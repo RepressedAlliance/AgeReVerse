@@ -77,6 +77,25 @@ class ImageSlotTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "unexpected add_telop position"):
                 build_phase1.patch_telop_positions(source, root / "payload")
 
+    def test_unchanged_character_name_card_copies_the_japanese_artwork(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            slot = "option/11_name_non_ja.webp"
+            source = root / "source" / slot
+            source.parent.mkdir(parents=True)
+            Image.new("RGBA", (224, 96), (20, 30, 40, 255)).save(
+                source, format="WEBP", lossless=True
+            )
+
+            build_phase1.render_character_name_rows(
+                root / "source",
+                root / "payload",
+                root / "unused-font.otf",
+                [{"target_ja": slot, "jp": "???", "zh_cn": "???"}],
+            )
+
+            self.assertEqual(source.read_bytes(), (root / "payload" / slot).read_bytes())
+
     def test_character_card_validator_checks_each_expected_output(self):
         self.assertTrue(
             hasattr(build_phase1, "validate_character_name_cards"),

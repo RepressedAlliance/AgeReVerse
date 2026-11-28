@@ -61,6 +61,10 @@ class PhaseOneManifestTests(unittest.TestCase):
         }
         self.assertEqual(len(rows), 37)
         self.assertEqual({row["target_ja"] for row in rows}, expected_targets)
+        fallback = next(
+            row for row in rows if row["target_ja"] == "option/11_name_non_ja.webp"
+        )
+        self.assertEqual((fallback["jp"], fallback["zh_cn"]), ("???", "???"))
         for row in rows:
             self.assertTrue(row["jp"])
             self.assertTrue(row["zh_cn"])

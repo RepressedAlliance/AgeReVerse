@@ -6,12 +6,12 @@ option/11_name03_ja.webp	石見 安芸	石见安艺	JP card + glossary
 option/11_name04_ja.webp	能登 和泉	能登和泉	JP card + glossary
 option/11_name05_ja.webp	真田 晃蔵	真田晃藏	JP card + glossary
 option/11_name06_ja.webp	斉藤助教	齐藤助教	JP card + glossary surname
-option/11_name07_ja.webp	蔵谷 榮二	藏谷荣二	JP card
+option/11_name07_ja.webp	巌谷 榮二	岩谷荣二	JP card + glossary
 option/11_name08_ja.webp	崇宰 恭子	崇宰恭子	JP card + glossary
 option/11_name09_ja.webp	煌武院 悠陽	煌武院悠阳	JP card + glossary
 option/11_name10_ja.webp	月詠 真耶	月咏真耶	JP card + glossary
 option/11_name11_ja.webp	月詠 真那	月咏真那	JP card + glossary
-option/11_name12_ja.webp	篁 柊納	篁柊纳	JP card
+option/11_name12_ja.webp	篁 栴納	篁栴纳	JP card + glossary
 option/11_name13_ja.webp	鎧衣 左近	铠衣左近	JP card + glossary
 option/11_name14_ja.webp	安倍大佐	安倍上校	JP card
 option/11_name15_ja.webp	小沢提督	小泽提督	JP card + glossary surname
@@ -35,4 +35,4 @@ option/11_name32_ja.webp	鎧衣 左近	铠衣左近	JP card + glossary
 option/11_name33_ja.webp	雨宮 鞠子	雨宫鞠子	JP card
 option/11_name34_ja.webp	指導者	指导者	JP card
 option/11_name35_ja.webp	その他	其他	JP card
-option/11_name_non_ja.webp	その他	其他	JP card fallback
+option/11_name_non_ja.webp	???	???	JP card fallback
