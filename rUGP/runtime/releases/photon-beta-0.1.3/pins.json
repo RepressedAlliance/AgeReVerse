@@ -1,0 +1,480 @@
+{
+  "zig_sha256": "086ce9d47ba42f33a514e1a6e04eb1d4a8fa1d75e0868e0213caad447c91e864",
+  "pf": {
+    "revision": "PF-r52",
+    "sha256": "91c28f6c17d2385f43a849f215ae82f86752db2d5f129ca4feb551ab78be5ee3",
+    "inputs": [
+      "build.py",
+      "generated/photon_combined_pf.generated.h",
+      "generated/photon_combined_pm.generated.h",
+      "generated/photon_v6_pf_exact_rgba_table.generated.h",
+      "generated/photon_v6_pf_shared_image_table.h",
+      "generated/photon_v6_pm_exact_rgba_table.generated.h",
+      "generated/photon_v6_pm_special40_table.generated.h",
+      "generated/photon_v6_saved_route_table.generated.h",
+      "generated/photon_v6_special57_table.generated.h",
+      "include/Ages3ResT.def",
+      "include/photon_font_policy.h",
+      "include/photon_optional_runtime_bridge.h",
+      "include/photon_pf_decoder_surface_view.h",
+      "include/photon_pm_ruo_base_fix.h",
+      "include/photon_speaker_aliases.h",
+      "include/photon_speaker_policy.h",
+      "include/photon_v6_cpu_surface_rgba.h",
+      "include/photon_v6_exact_overlay_core.h",
+      "include/photon_v6_exact_rgba_sidecar_loader.h",
+      "include/photon_v6_internal_route_gate.h",
+      "include/photon_v6_pf_native_runtime.h",
+      "include/photon_v6_pf_selector_adapter.h",
+      "include/photon_v6_pf_shared_image_table.h",
+      "include/photon_v6_pm_native_runtime.h",
+      "include/photon_v6_pm_shared_image_table.h",
+      "include/photon_v6_runtime_api.h",
+      "include/photon_v6_saved_routes.h",
+      "include/photon_v6_special57_sidecar_loader.h",
+      "include/photon_v6_surface_transaction.h",
+      "src/photon_combined_proxy.c",
+      "src/photon_font_policy.c",
+      "src/photon_optional_runtime_bridge.c",
+      "src/photon_pf_decoder_surface_view.c",
+      "src/photon_v6_cpu_surface_rgba.c",
+      "src/photon_v6_exact_overlay_core.c",
+      "src/photon_v6_exact_rgba_sidecar_loader.c",
+      "src/photon_v6_internal_route_gate.c",
+      "src/photon_v6_pf_native_runtime.S",
+      "src/photon_v6_pf_native_runtime.c",
+      "src/photon_v6_pf_selector_adapter.c",
+      "src/photon_v6_runtime_production.c",
+      "src/photon_v6_special57_sidecar_loader.c",
+      "src/photon_v6_surface_transaction.c"
+    ],
+    "linked_sha256": "664b7f6dafbfac0c2f93689d84b0bf4cfd09d85b913168374dc57977af9e78ed",
+    "image_digests": [
+      {
+        "offset": 352008,
+        "before": "c3b7e883b28faad1ea2a328431e7b37c7ff8c62f81c4937ada3e038f549a6092b0ef30053f0f47d15f1546047143d7ee8daf463b66210cc1f454ca0acac1222d",
+        "after": "cc199febf0bc1e6d8d834450d3d12e18b71057ee0e2a9910eede52112bb414aa13f919d7ac9db72e7f4f0826f94f54e819f5afc2168236a242b365b379a16d1e",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000006027_2A93B80F6D21E34D.png"
+      },
+      {
+        "offset": 352360,
+        "before": "977b6441d5964d9b97e98cb33b39c729b4e2c671f3fdb276a09693da01f10a002644e5a836d17f9c56f55a94681c1ec90c514b5dfb48dadd5d3656b4aa50a394",
+        "after": "ff4d10caffdea657f834e38e22b5c20c6b8abe93186d69f08a7b34d2967ee2051ff610a5c2c109a2099ab8ed9e8284f61dcea9677e463dbe64bfd78c01fdfedf",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000006310_B65CA4DDCF0297C5.png"
+      },
+      {
+        "offset": 358520,
+        "before": "2d36571813361976c7cd37eccce59a6b0b16b9a8f329e8da96fd8530c2443c2f5a1b1acbad33fd0a5836d8d64e1447ed56861ea291d56bd62f04986b04af4083",
+        "after": "423d92e41a5096e1139ef7b53ab1f5c684a2da3b3230667a4e27bd141ea12c8f0faee1f9fd9df6775260f5b64c269f70637dd861198822f05e749a4b1c5cacbd",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000007731_372A6424B186036F.png"
+      },
+      {
+        "offset": 366880,
+        "before": "743b4e63de80269d758631f53c11c6ac7d11a52ed57c7b0fc6c0779c65e13f13052e074e81cb5338b41c5df2fec3c99da2c9ad3767e8f4b47dfdcf519db82a94",
+        "after": "a02a586c708e140e42e5ca87350cc07c6be821fac1c354deb3608d42ce9dcce27e0644fb6300089616ce198f93bf0c8c85cea19808024d999e26240ea40cff91",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000010461_2751C29A1DD2C905.png"
+      },
+      {
+        "offset": 387120,
+        "before": "2e5973f29bee10a308deb7108fd5fe07f91899b29ea7e1c80774ac26cc7f8dff5c99981226ea442302990e101f28d160f30bb2bc8467c828fb81cd664cdd32b1",
+        "after": "8c3176bfe4e8a4f60643cc1f66c994a58e4ca48f42de3e4462ef0755a4931e4660f6e77d41bbe201784e9c2a2a1a4f63bb90586ed0302a98a0cd0e67598af1ef",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000017108_BE9B8D604DE639FC.png"
+      },
+      {
+        "offset": 427688,
+        "before": "bb2022361acf6694eddfa3ea5b10f0fc7d3a86b6f25b8e120f18d2178e517b5700f09f325cc782fff1eeb533470a20fbe7399f59f19f0db141bcc9a0f993193f",
+        "after": "842df351e08758c79881d13223c0c8da48bc5ff42c3730c1ab7f32d38c1361cac9c461088d6090b4f591fbde0e95188f88ce4411d98adf1f9a8afefd61a763f6",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000101200_DDCD57D1229C60C2.png"
+      },
+      {
+        "offset": 427776,
+        "before": "912cd60e654b7c021d81c51ab01c848557c820aa858869c9166cc9f3167ec528b5058e46c2b5a9d8f0a851d1175f24042e639dbb3923153bb7faa5cd913daac1",
+        "after": "7b4138804af1c4f7fe2aa1c37cd15fe9b2ec4811f47d2ea83a32d9b68edd274d49ddb3637482ef456b1551d72f7525f5845cf1a9af1e8d0fd631b7fb4511ed10",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000101225_9D5E30ECA90B833F.png"
+      },
+      {
+        "offset": 436048,
+        "before": "bf77d4b6827de52859bd50f5c2401a5f22e669a8d1c54518fe7c3aaa3b40511364430a64a1ee1c0553f66d488d7aabc5116fc86713ccb3e8b617e0d573845c29",
+        "after": "23b0a1e1a4604d54c221b3e794a79293266086fca0387a75ab89f08a0ac30e1e6999ffe4ebc2be90550b3e8b5f39fd7d715e085d8ad1f2e0a7f21655a9fed378",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000246052_3F867BBC47A47B51.png"
+      },
+      {
+        "offset": 436224,
+        "before": "977b6441d5964d9b97e98cb33b39c729b4e2c671f3fdb276a09693da01f10a002644e5a836d17f9c56f55a94681c1ec90c514b5dfb48dadd5d3656b4aa50a394",
+        "after": "ff4d10caffdea657f834e38e22b5c20c6b8abe93186d69f08a7b34d2967ee2051ff610a5c2c109a2099ab8ed9e8284f61dcea9677e463dbe64bfd78c01fdfedf",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000006310_B65CA4DDCF0297C5.png"
+      },
+      {
+        "offset": 436312,
+        "before": "c3b7e883b28faad1ea2a328431e7b37c7ff8c62f81c4937ada3e038f549a6092b0ef30053f0f47d15f1546047143d7ee8daf463b66210cc1f454ca0acac1222d",
+        "after": "cc199febf0bc1e6d8d834450d3d12e18b71057ee0e2a9910eede52112bb414aa13f919d7ac9db72e7f4f0826f94f54e819f5afc2168236a242b365b379a16d1e",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000006027_2A93B80F6D21E34D.png"
+      },
+      {
+        "offset": 436400,
+        "before": "2d36571813361976c7cd37eccce59a6b0b16b9a8f329e8da96fd8530c2443c2f5a1b1acbad33fd0a5836d8d64e1447ed56861ea291d56bd62f04986b04af4083",
+        "after": "423d92e41a5096e1139ef7b53ab1f5c684a2da3b3230667a4e27bd141ea12c8f0faee1f9fd9df6775260f5b64c269f70637dd861198822f05e749a4b1c5cacbd",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000007731_372A6424B186036F.png"
+      },
+      {
+        "offset": 436488,
+        "before": "743b4e63de80269d758631f53c11c6ac7d11a52ed57c7b0fc6c0779c65e13f13052e074e81cb5338b41c5df2fec3c99da2c9ad3767e8f4b47dfdcf519db82a94",
+        "after": "a02a586c708e140e42e5ca87350cc07c6be821fac1c354deb3608d42ce9dcce27e0644fb6300089616ce198f93bf0c8c85cea19808024d999e26240ea40cff91",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000010461_2751C29A1DD2C905.png"
+      },
+      {
+        "offset": 436576,
+        "before": "d51c4c2b49b5c2bd96b6beb22deabaa0bfc5113d099c3c7df88801c268f523beba13554dda2726f8122e848324bdc44be6723c9158c889b362b8481f5acebd0f",
+        "after": "67771f5c2e63644067270fd2a6a1be14df3706d5714e1a7ef24e3ac0ebb4e7a686de277a69aa4767f1e66331e0009910ee0d5838754be687070b62e69afb865b",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000271256_05554D42C9C504C9.png"
+      },
+      {
+        "offset": 436664,
+        "before": "bc93ee9d588d25a4d963131aacb2a39140cd90fd038e9df201e4f26ebcb4856bb6b41b9a38e19cd347cf6cfda4805007c9c8faf8477a5081688688678e267054",
+        "after": "12f32ab68f305454c5f0165d9dd7f684ff70f343c2ad8af0323e16df942a0622263193e4a9a994e360e1265c0539bd04e47c0b79248dd5c35ade33194aa57ea5",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000271448_065264ECA8A8EBE8.png"
+      },
+      {
+        "offset": 436840,
+        "before": "befc78f496c89f1890ca574da4ada7ba61e780dc2490142ebf1100345a91718dfb134d881d073c8577737050104c31be2c12ec2e85696190ab927bf4f0ddafda",
+        "after": "4377807f3e399ab79f9306b4550fa4f7bcbde735827f81746c540fe1e46102c944f171f03b82e92be18e593750a58d930234696d59e5ce74762fd31291452191",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000283466_A25532AA92F605F4.png"
+      },
+      {
+        "offset": 437016,
+        "before": "b4cb09c96046d6ce64ef40b5b12fcbd0df2208e10e5b656964e7b8eef4cfbe9dafe65f6f3e7bfc1a2d757de0302c5f82c880fd73e6b6c737e5e47a34a5eea2bd",
+        "after": "95c94754e8487448dd054a42c938d6fb3b0c774c8f8f19d7de1cf33415da5db6dd9b4bc88f921d86752aad4b1e2e32cb45ab88dfd13e5d39a7315cb4a8a4e9cc",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000290542_16DC16268596C4A2.png"
+      },
+      {
+        "offset": 438600,
+        "before": "9bfb423534fe3eed86321c98b7084f174054103eb7fba93d650d8222e781bfefd2de7365494cbb36d1220bd242e5881e94b62b6057edbfdd910e4815d1dbdccf",
+        "after": "80d2299ebc6470571709dafc578d486520c307ab540bbaad1056e8b5bee1de788616d5964901cc8f45e2516ac35da47a1d216e74829d0e21d4dedfa477c60a75",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000387022_3C20063569CD6647.png"
+      },
+      {
+        "offset": 438952,
+        "before": "b6f227d49e8c7c14d7efec304bf7817c1d5606dabcaf8469fa4e74f9c412f0c8ef1bdbc126656ba05cd2988c7bd0b2a509327de30fb9fad50df94a59fd2769ff",
+        "after": "154e85305a06a3422e87eff1135375761c1dd3c5ec877bbddedcefd7423f2d7c7cebca678d088c08059fc332b45cd1ebeb38ddd1a3b53b13a7be5a39742df5ef",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000414378_3AEE7D042701243F.png"
+      },
+      {
+        "offset": 439480,
+        "before": "8d334a86ec7dd6675339395e15781aa07e3b9337842e737ce2c7c8a41c0fe2aa6ccd116af3ac1a8f387c55bb58295296edf863fccf1d7130114bcb5cfc00b075",
+        "after": "599883c166c868889022aae374c4940773e13b5d6a3584756f581eca251b07e516cba35a9cdb8ade926cd89efb62eb3df7b36b8f408b81a479d2267a435922dd",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000426924_72801B43C8EF5FAC.png"
+      },
+      {
+        "offset": 439656,
+        "before": "90b08771e50021a1dd8cb02d3890628b2b442e2ee4703308deb0bdcdcc71d6ce233a18a7b397ab21440e4dbc8bf60979c9230fe0a37aa83385cbe4cd16d6d2c6",
+        "after": "feffeb4445f36982a6570e17ed6a554da3fc2b9fdae16cdddf78df4245467d2c7d00b2a7267e11370c451f35293e286bf329ea0ad76bdac3ff4ec6e276d7ad50",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000428364_C2980D87D60FC97B.png"
+      },
+      {
+        "offset": 440184,
+        "before": "c974ea2512293952e765f2be104feada37cb5d272dc2fa6bf58f5ffc263d93b6376c32f70da3314301ba1decfd7aa018952bd4e450ae939c1275706c91bea8ed",
+        "after": "5fa8223fac2bd159d21834c4208a57232e126b6f9aaa2f9620ea51c9558eb23179ef6aff49f0d884ef5b20ce65b57b2124ec80758baff67659d5ea198d089e8b",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000490754_E4A69AC01596E193.png"
+      },
+      {
+        "offset": 441240,
+        "before": "c3e8833c18b824fe3378d5946773ae8d817249651f2ca5cfd987e5189c71c58ea889dc306ce0d0e600add818a34a79557ab7ed65d77f981bc437eeac5532cd80",
+        "after": "d29ed2378fa0b2646c31e602fab8b84b1f312c71f192c23a38a5ba24a0bbfb01dadffe222313bb7ec7d85165160e018ae78e7cd8880c69b85d46d8ce8f130ee8",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000579734_36FAB16365757548.png"
+      },
+      {
+        "offset": 442208,
+        "before": "a1c38439b8e1400b9284c01f3f2d9442957714629a19671ff121db53874d02c1d49edd8a7aa4e7dc8e595fdce729c10da094639644afac6c6ddcf69a04be0a16",
+        "after": "2ef42f24b0864413681459c860d7500e000c9d560bdec9c55a1032f592fed79efc95070344fdda1582954aca07a77c7a2f3013bd12acca7405272a2a17b060a8",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000698581_F65147B1D6AFBA5A.png"
+      },
+      {
+        "offset": 442384,
+        "before": "6b30c0f026ab6e300fd88bb6b5422f1cb6ab5bcc0bcdb5c0fadb9f4c535604643bf77d3c8ee3f3c3f108ba6537ca4e375bfb2cc72a5b372902d9bdae41de64ab",
+        "after": "9f4ff2e7ebac5f0848fb8f69e4858072e46f78f68e52c67df75eec77b038df7396aed688b0ed50c5650beca95aae7145ca435bb2a4609ae228e99ff1690762f2",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000701796_267853DD26A73F29.png"
+      },
+      {
+        "offset": 443000,
+        "before": "d0929163e1b58cb56f8d1244e658bbe825805872e617037c337141ffbc442f989f75bfd34c517aaec7504d956bd8ee5af3e0382d4fcf35d61b047304946c7c11",
+        "after": "b99a3da98b8517075d536a20a0637c2257b5650acc51869381736fec376384770ce81f4bc28ea37a418a90d76cb4b31e493c84fefed35643b3f159f1250277f8",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000784056_D111D2F47C246818.png"
+      },
+      {
+        "offset": 443968,
+        "before": "92a96d9a6633de577f30a591603f6a740c10429a0295b369efe6b5c2601b9a17611924228927422f9499f0ee67a38f9878f8e0278bc85366bab16cf09ff0e4ca",
+        "after": "f4375eea0fc6337a53af9b957658c067ed1e06705984ffa98bcfae67ba78a8ec189ae579484855adc54e76f5e352fc5cc6b085f9d5ca18a79c18ce31a9780f08",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0001170199_CB474B42B1A1AFE3.png"
+      },
+      {
+        "offset": 444144,
+        "before": "575934e149399806daaba588cb456a0b6726dd9b37231d79de3f5724fa954cb914f9d5f0b96defe20710fd6b72005d92f00a41852d82cce4d892ddd135748cde",
+        "after": "cf69fc7e4a72eed6468c57b28eb1842ca3190d34dec29058a493faf4dae22748bc0c859da65ca1c9d4b5c1414d03878e9a01ffc644e3f957d174886fdd0cdcda",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0001750702_620EED4502711A20.png"
+      },
+      {
+        "offset": 501696,
+        "before": "d2c39ff19360539fea527f1315c408d2468f7747b02102814c81aea48193dff20ba02280f908d968e60902417d3c75624de027450e0361eff921397d7262258a",
+        "after": "17e6a1f788745fd943617c24a15b65d4a1a8d7da0d1720c77d439778b377dbcd557fd8844004638ed45ac8c3dd46a226540b50ede79c5630a598ec9b1b7e25da",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000015742_26EF11E826B4B095.png"
+      },
+      {
+        "offset": 532496,
+        "before": "84aaebdf02e42fc38854921fc56b3e66091683fa81eb744be262d682bf0c7d775dceeee9f386eb7fb18ae9defc8978c8b34c2409a057223ea69b5bb286061581",
+        "after": "c3c3d592301b88524c8e28a48785c21f443f03b89843c413ea0a928da05efd81f487df9edd419664867f363cbeb25cfdfdc1335565bd0cb012d983c3f3c88dcc",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000033598_AAA3E8911F8EF7AE.png"
+      },
+      {
+        "offset": 564088,
+        "before": "46e831982cc1aee73d7a0e8547ccf397a3baa95c33e01659e10336560c211d08a0b790c9a3c3ff407b7dc675ff88571332498f86a79d4fd32d3dc3171475dee5",
+        "after": "92f7f2d2626c43f0743d2057fc788103326d4963832c8b40eff68fcfefe1fa30cee3bd5f0f4d94c8e79941c2d9d9f579df9e9cf6169402b5dc54f509a7bc1f8c",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000065992_8A9883848E34CD96.png"
+      },
+      {
+        "offset": 568312,
+        "before": "51180f89777be71ca95d544bc6ca8a688cf76e6b41bdc7f7b55d48498830c8cf0028156fe2407c4ab60a10495f3c186598c5f42af2765c3db7d3de9f17b23ac9",
+        "after": "6d457bbeb161268f2efa3e170fc930b367ac739983fe55d07ed0b5cc1cdffa814d018447cb0b57c2316b0c536b7200148782d8436d26f0f058e08d28b6a39288",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000101980_CA269F5FA246F17A.png"
+      },
+      {
+        "offset": 593400,
+        "before": "c109d167f14bf952b0f4fd459f341a017d4600aa1131b4462187f1b650a748605b386564d7b6ee846e17e65f704b6954c926d0a1ae36a6f88fbd64b9ff18f12f",
+        "after": "bde4792dad25e6fe0ce0f13236f4a4c4ce35aebee02b8989a455933360387a0413a90cb296c3e59f9d073eb57150ee233a8db99c48591f6045c80fec5d714705",
+        "png": "files/PhotonR2Assets/v6/sidecars/PF/0000010380_724B1D3FED5CF2C9.png"
+      }
+    ]
+  },
+  "pm": {
+    "revision": "PM-r50",
+    "sha256": "d995c1012195a247ecf4d248492fb73b5a416df6c5e050ffe0aa5d079d1d9de1",
+    "inputs": [
+      "build.py",
+      "generated/photon_combined_pf.generated.h",
+      "generated/photon_combined_pm.generated.h",
+      "generated/photon_v6_pf_exact_rgba_table.generated.h",
+      "generated/photon_v6_pm_exact_rgba_table.generated.h",
+      "generated/photon_v6_pm_shared_image_table.h",
+      "generated/photon_v6_pm_special40_table.generated.h",
+      "generated/photon_v6_saved_route_table.generated.h",
+      "generated/photon_v6_special57_table.generated.h",
+      "include/Ages3ResT.def",
+      "include/photon_font_policy.h",
+      "include/photon_optional_runtime_bridge.h",
+      "include/photon_pf_decoder_surface_view.h",
+      "include/photon_pm_ruo_base_fix.h",
+      "include/photon_speaker_aliases.h",
+      "include/photon_speaker_policy.h",
+      "include/photon_v6_cpu_surface_rgba.h",
+      "include/photon_v6_exact_overlay_core.h",
+      "include/photon_v6_exact_rgba_sidecar_loader.h",
+      "include/photon_v6_internal_route_gate.h",
+      "include/photon_v6_pf_native_runtime.h",
+      "include/photon_v6_pf_selector_adapter.h",
+      "include/photon_v6_pf_shared_image_table.h",
+      "include/photon_v6_pm_native_runtime.h",
+      "include/photon_v6_pm_shared_image_table.h",
+      "include/photon_v6_runtime_api.h",
+      "include/photon_v6_saved_routes.h",
+      "include/photon_v6_special57_sidecar_loader.h",
+      "include/photon_v6_surface_transaction.h",
+      "src/photon_combined_proxy.c",
+      "src/photon_font_policy.c",
+      "src/photon_optional_runtime_bridge.c",
+      "src/photon_pf_decoder_surface_view.c",
+      "src/photon_v6_cpu_surface_rgba.c",
+      "src/photon_v6_exact_overlay_core.c",
+      "src/photon_v6_exact_rgba_sidecar_loader.c",
+      "src/photon_v6_internal_route_gate.c",
+      "src/photon_v6_pf_native_runtime.c",
+      "src/photon_v6_pm_native_runtime.S",
+      "src/photon_v6_pm_native_runtime.c",
+      "src/photon_v6_pm_selector_adapter.c",
+      "src/photon_v6_runtime_production.c",
+      "src/photon_v6_special57_sidecar_loader.c",
+      "src/photon_v6_surface_transaction.c"
+    ],
+    "linked_sha256": "edc629dcf470371624e577821e69b3041adb9a81cc58486fa53e94224d9702e5",
+    "image_digests": [
+      {
+        "offset": 370320,
+        "before": "84aaebdf02e42fc38854921fc56b3e66091683fa81eb744be262d682bf0c7d775dceeee9f386eb7fb18ae9defc8978c8b34c2409a057223ea69b5bb286061581",
+        "after": "c3c3d592301b88524c8e28a48785c21f443f03b89843c413ea0a928da05efd81f487df9edd419664867f363cbeb25cfdfdc1335565bd0cb012d983c3f3c88dcc",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000033598_AAA3E8911F8EF7AE.png"
+      },
+      {
+        "offset": 383520,
+        "before": "46e831982cc1aee73d7a0e8547ccf397a3baa95c33e01659e10336560c211d08a0b790c9a3c3ff407b7dc675ff88571332498f86a79d4fd32d3dc3171475dee5",
+        "after": "92f7f2d2626c43f0743d2057fc788103326d4963832c8b40eff68fcfefe1fa30cee3bd5f0f4d94c8e79941c2d9d9f579df9e9cf6169402b5dc54f509a7bc1f8c",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000065992_8A9883848E34CD96.png"
+      },
+      {
+        "offset": 386864,
+        "before": "51180f89777be71ca95d544bc6ca8a688cf76e6b41bdc7f7b55d48498830c8cf0028156fe2407c4ab60a10495f3c186598c5f42af2765c3db7d3de9f17b23ac9",
+        "after": "6d457bbeb161268f2efa3e170fc930b367ac739983fe55d07ed0b5cc1cdffa814d018447cb0b57c2316b0c536b7200148782d8436d26f0f058e08d28b6a39288",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000101980_CA269F5FA246F17A.png"
+      },
+      {
+        "offset": 443360,
+        "before": "12f43c5a4318e5e7393c2b874ed1ee83f47f57cad8341335e89848d0cbff07706349765ccc1a0e5478bf596b93654db54adfc1d36607a83206600b2231e7c9f1",
+        "after": "313c92173d77d95f64e7d8f605ac07abef20119f39374ee52ce939a7e4063b0d4e7e0115f952ba72d04f0d776826a2ae4b91cd063d611a062a70b79f11e62780",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000011953_DB6996887D84269A.png"
+      },
+      {
+        "offset": 536728,
+        "before": "42930f2dd4ff7ad640422b90394c7f22ec358aa275c9062f1f7163e1cdbcc6242435711c0a9c9680ea067c51e48080cf7b326b26dc2ce3ee1bc06e04bd2252ad",
+        "after": "2881be46e99b778946825f34e4834fc65cd39982623938f4e302c662a85e12d3ebfcb8266ecd13b12806c10b4d15c37aca9745e14697d3ae19050b50606e1d5c",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000203182_E9F8F757ED214888.png"
+      },
+      {
+        "offset": 537256,
+        "before": "8770b97e8297114e14bea14d187439ff1245c2309d7c930e8574d18d96cd34574cf6330bb396f53c10ba61c95a573520e86ac03a8b2df2d71159dd7ac3795d67",
+        "after": "2bac4333ffb51cb660d3d846f56211d8fd72520e86cac4e4c1d6c0a2938058e8bc9ff45f4dc40348ecd2bba39c6e464eded445f5f8ccd64c5c97f06c6b275f70",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000232792_2A51883686468460.png"
+      },
+      {
+        "offset": 540248,
+        "before": "2cdcacc5c4634c8ee3667936f25ff4216da959597cd67926004a96722090e0fd454883b33d9ee1bed4880cf30b78260d19ad25cc49342e283e81ac8d0cc910e6",
+        "after": "c29f5f7dbf97d41a516db3581dcb3d33d6a6daefdd255e20cffe0fa0af806ce8e510332458a00389656252380fd45f592687dba209e312acc288ebeddafb14fc",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000364418_893B93E51E156AED.png"
+      },
+      {
+        "offset": 543592,
+        "before": "4a570f35b4442177cb2a660d012ef2070dee0e44614a53a04cc282bce155b4f8bfbcda8b9c79e2b9deda185504b250cd0e8590a06ac9cb23f2cbbaa2dd1e57b2",
+        "after": "3e64c272881ee132202f84a3d8a9e0b6a25eeef73733fd33cf7416f10581606054de2a4bd226af43dd06f8f0459223aa1ed4b4e26b120ab0c404beaf84868e80",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000675758_B1FF83611990934A.png"
+      },
+      {
+        "offset": 594144,
+        "before": "6f774d5368bf4abb67d734f99096e451697817b21cf0021dd844499b29ec7962b219510abfe4ba7a28cb88ae87770dd8d1b86f8ca9694675854f0918dab410b7",
+        "after": "313c92173d77d95f64e7d8f605ac07abef20119f39374ee52ce939a7e4063b0d4e7e0115f952ba72d04f0d776826a2ae4b91cd063d611a062a70b79f11e62780",
+        "png": "files/PhotonR2Assets/v6/sidecars/PM/0000011953_DB6996887D84269A.png"
+      },
+      {
+        "offset": 598064,
+        "before": "741dccd9f42df53259f90101a6e3bd432f3777af08da5ae6b63c364a2fdb635457271e3783457c40e969eeedba9b80523910c23fc0ec184c4cd301b5457b490a",
+        "after": "88366029cfa1a8b384f90edbd1f0adf9756b1ef5a6021500c039b2c37bec77d40d5b6fd4426d85abb155d94ad9dded6426f7af2d57d308dcc08bfba5f1942916",
+        "png": "files/PhotonR2Assets/v6/payload/PM/pm_rio002_48a88010.png"
+      },
+      {
+        "offset": 598176,
+        "before": "8517979c576f865603415e0559c8fafb36505b4eea7aa6a149b7f2aa3b322afe7700c9ce6f770dfb39de9caf8bf15bfbc32ae6f56ec0ac0a5520f364b4efb3db",
+        "after": "86501a355a5fa8fd63c392344da938a70beaccb914148deb1221d1d07a17977b1e076693df67da881b7ef1ea80d95faaba857e330fb8095a1d6bab39ed4f5375",
+        "png": "files/PhotonR2Assets/v6/payload/PM/pm_rio002_48a88f00.png"
+      },
+      {
+        "offset": 600192,
+        "before": "47669d951d49e459595af4716aab3597852edf7a2a313d1df2a478592efaf44050aca5e37b853019f0a46fbc9b49434483f5c51d8bd078123fee45f2277b6c8c",
+        "after": "34900cec54c4871f3f9479b1a6499ac6e967fe826faa08be1eaa89274244f0a51cd4e11efe8d91fc25dbc9b62f3f55eda324d418120eb1550ef60aaa266e0808",
+        "png": "files/PhotonR2Assets/v6/payload/PM/shared_review/G3709.png"
+      },
+      {
+        "offset": 600864,
+        "before": "005fc0624c375b8f5f5b94fe0daa66cf59ac981a6786c08d35db993c8c696619e7b48179b027abde2c12d755621aaaa38c66fe0cd754514d19ffc5128e786f36",
+        "after": "d16e519a63158718ebe3b98bb29d1eeccf0f0ae1d672e1b2dcec637566558ed2ab07f476049b8224bf9e7697486d00128ed5e2e4a9bca04a0800dcaa5bfe2013",
+        "png": "files/PhotonR2Assets/v6/payload/PM/shared_review/G4529.png"
+      },
+      {
+        "offset": 603552,
+        "before": "0ca8cc7beaea1deec30dae0cfe0c1ad6d04c92e7442129ecf3b463c9f5ef0eb3617ecf3b034e653e34d54e2e48e246d3dcaac697902408671151533d650147ec",
+        "after": "e4fcaa3f7672d7f2e4c1dee3a2e7523f059664259cafc25eb5842570089289c202458cdef45bba5098b7e9e31bbacd30f7c64ccc22e7594c066047f2144c2c84",
+        "png": "files/PhotonR2Assets/v6/payload/PM/registered/G1049_42374_9EC6DF1888C76859.png"
+      },
+      {
+        "offset": 607136,
+        "before": "ab6b77d25563abb3a0fb7ccec1e7226f5caa8403bb0e716eeabe7934374767f318c1e4be2075963c1ebe7154161d93e3477a889c83c33477e70c7497bb0dd332",
+        "after": "a9a69232bfbf77d7520a4775634c6c4542fc7609f0d3a03745c262d326180b84b96a88295cb19383026b8e0b9da1349f62b3323c5adcc50e253f067e760fe3ce",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x53e9b8d0.png"
+      },
+      {
+        "offset": 607248,
+        "before": "7e96f2abb5e56a481bc00b4df792ba4eaef2ea801a74fe1e63790f90e016ce3671d6907ace011a0de118ae6adcfbad4e8d956c0d4b155f710242a2e38f170868",
+        "after": "aa2c5256d02f2fe97c63bca417f730f2f6ddeea54d2bf3eebc6618e558cf7f184faf535156743bde1b21d0b3b22a3360454a678ceede74d13dc3e6fcb7630b11",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x53f2f8cc.png"
+      },
+      {
+        "offset": 614304,
+        "before": "6084c85c81be7a64c1c0a9ce64542b934cd2ce435ca132bdcb88021d626476bf2d5a9413d4bdb12bd0541b4eeaa82af80201912b8275d68fc252e9e6dfae5899",
+        "after": "2d0ba91b774acd927e4a0c201fe11f4990af53d1e0aa2919da8e1a145edfc69c352cb43cd933205b8addb018205da455ad82c1c04edfb35d118db6e241d69702",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x53b27738.png"
+      },
+      {
+        "offset": 614416,
+        "before": "3a4b10212c18cd67816473cd30239989039d97cde5d2c6fffdbd2828bab244c9a11531b51526490d6f5dcfc133f61739c1199e83f1f3ce1d28dbbd669085645a",
+        "after": "f3c0c3a9a0249c65ec26f62a2f77e1ff44ae5a0dc920d48f67b0465deb924197e69ecb1fb2cd4706224e27cdcc3eb5a0087fe20d52cbf91c7d983241f1d62014",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x0e255178.png"
+      },
+      {
+        "offset": 614528,
+        "before": "913985683c6aba6ae55e1e1f86f27f74d55b582bc6fa4e448b6ee210528d7eb30f61dafdea97b9f8f5766d22b3a466aff34ba3640f4a8f7c8e53f768b13c1aa0",
+        "after": "98beef36baa1385b4e2f06db42a232ede1ba9612c3212d0d9dc6721b423be7e47274e5a467828b16edb5a82c4facca9dae29a3b21430207ece44b6f9df8a8273",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x0f268da0.png"
+      },
+      {
+        "offset": 614640,
+        "before": "3c8c03ffa1d767c9b5492c54783701ca9aa2db460ac0a1b4672587e8c09aca08413da5a7235333c088f574458f5a80ef9ad9c513af569ee21bc66cc7eeb98c9b",
+        "after": "4e1ef26eef58f5c4056a8abbe3d9388cde97bbe5fc91ef1d4904b38f7b296329fb0cb9e71cb539a011d07583cd96f93f3206917292466f12abedb88f56687942",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x0f57dd7c.png"
+      },
+      {
+        "offset": 614752,
+        "before": "d9fbb978f5421c29350074c2941e1d20c4f488363981205bbe5016c3cfe1b9d98e00c881ef842d4631f36e83a01db8f9aba74c202c272f6e2ecbef3a9300ace2",
+        "after": "a8416ea40994b9458d031f6893cade5476f1157c1e1e17e0a3ce55e23c8033a5fb1457aa78a5e9c9a8c509e9af300197f564f72c117a9bd4bb88614927ad4ca9",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x0f5ead18.png"
+      },
+      {
+        "offset": 614864,
+        "before": "9b082d9784759c6830120cf1a8d507ab50bf395133860d916a5cdf05915e523f55f93720290ace0162f22ff9f274c812fedc80ec045ac30384d437104af10c1a",
+        "after": "2b396107c50fc082481309ea44f8f4dfd541daf9e312382f26d56e70500fda901c9009a84f5979a4db71a6033898e9027bfa0e7dbc2179807d7f065cf76b2f2f",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x0f647e70.png"
+      },
+      {
+        "offset": 614976,
+        "before": "3785fb0c2b00c88607ca7433ddf3b249b491a3e7549473b3a23f500f996b01ceb3ec207e09b83a18f1aba1d33e05f9ca4b941f6ccf2b9f9ddf62af0c8ce91552",
+        "after": "ab7e93319770a5feacbd47743b8e4609808b74dcd7803218a2c2845467d2b35b520fb2e4c3d668ebed34ee9d0f8519a224332d89279f97faf65cdf747c1a47db",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x1533fe74.png"
+      },
+      {
+        "offset": 615088,
+        "before": "12684739ee6e1c746aea139d6b60d0b4e6ac83e1a15b303d6a393e7ac09c6f8aa55eaa47a0083f1c414153ef9cebfca266fc4ac42d212082a17134380741f2b3",
+        "after": "0b5010e0ee3d81af421eb91a3765dc03cfda810dcf712f36004acd02e021ecb93dcb717c7e5251f1da733f64443a775b4a064f1569fac88ee51fc61fe2bb0475",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio003_0x7c2b2b64.png"
+      },
+      {
+        "offset": 616768,
+        "before": "6b1a7a3dc8191aae5eac45cfb13110cdc193edefe770d96e9377a7014ddf7d51ac60cf22acdd0a84462d3632e7bc54cdb964bff6a5dc180612ed23f4a637b585",
+        "after": "21deb5ec802c423c92d6a0f06a44e1a13643abbd324166ccd2cae51d52bb0ec05f66ba5c20a9a532cd0eac3ef3c45747b4776a7f94c75d88250853b87a6e68bc",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x204a6320.png"
+      },
+      {
+        "offset": 616880,
+        "before": "050bd22fcad2bf8a9c7a21293422da873b5e1652f94237db09d11c355f7ec5067abc07a1c051fc14ede603833a56655f620c881eb0aae4c8ddd2304575e0f811",
+        "after": "9ab2e23cfb017a05e9202f3aaa38b107511287204e7288e9cd1606921dbc90b9e229600db8a5fafe3b3499dd491686980f00c4b1af3ec1785a07bfda597f99c3",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x204eb7e8.png"
+      },
+      {
+        "offset": 616992,
+        "before": "5de457dee17f0ac2dbd2a387a672e222aa459be9823970ff234f0a7591539bde015f3ec54fe3c7a958f4e5a3cd7856ec84cb81a516fa3d2b790ac1c85e96a0b2",
+        "after": "80bada3b052209cb21cbc5713564334aec62ea5b59e83ba5ced71235c0d8b7e337c2c58b1e2ffd210db54ed4ec4b23320e777908be8818081b3b1868f153c486",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x24c42414.png"
+      },
+      {
+        "offset": 618336,
+        "before": "d00d16c6c0d3958e71cb42dbc6359d03034d0aa53e8ad5a9f19fc34782debfd07ba73a6517ad38459de8266611f22c0ac15fca6443fdb00061ce5d23ea0503e6",
+        "after": "dad0e9107a91c03de1b0d4a0c436404c0826d6e75f1022ac07aae9533820635d30435631fc4a1ab7769db3d5f540022eefd3487bdaeed469f5aa280a9be18df9",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio003_0x6e0e57b0.png"
+      },
+      {
+        "offset": 619344,
+        "before": "997928c604dd75d2c25718bcc62faf50b1ad813c975789c0fe8051f0c5b286f35afd7ef910b1c4f1f7707246eff0a3c2ef614bd825ab1bbcaeb4938be2af17de",
+        "after": "efa2d2bb72cf67762c90f2a9aa5bec3c94da8aabebeecf741e6127f6f051d01d8c215f8ee3b2a8d3d756ec63627f344f55b493ae3cd05ee80479cf47bb88d4f1",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x0669e4fc.png"
+      },
+      {
+        "offset": 619456,
+        "before": "2193bb5d88150953ec057e4a8df0693e23b0e06faeff8b06d9ffc301f6e8699d479d045091818193db5c5559864c8cff7bacd88ee3dbcf5cea371ab1fd0678f2",
+        "after": "deb2a86b3266ce6fade2b8c24599df899d8fc5f7ffc53873b20775d4a972c35d5dd2a996bc0ffb7b6ff33f711963a32fd598501dee60f214eeb5bc13a3223f96",
+        "png": "files/PhotonR2Assets/v6/payload/PM/backgrounds/pm_rio004_0x06b1cf00.png"
+      }
+    ]
+  }
+}
