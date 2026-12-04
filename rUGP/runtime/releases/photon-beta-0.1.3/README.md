@@ -1,6 +1,6 @@
 # Photon BETA 0.1.3 运行库复现
 
-本目录固定 PF r52、PM r50 随安装器分发的 `Ages3ResT.dll`。在 Windows 上准备 Python 3.12、Git 和 Zig 0.16.0（Windows x86-64 版），从仓库根目录执行：
+本目录固定 PF r52、PM r51 随安装器分发的 `Ages3ResT.dll`。在 Windows 上准备 Python 3.12、Git 和 Zig 0.16.0（Windows x86-64 版），从仓库根目录执行：
 
 ```powershell
 python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.exe的路径> --output <DLL输出路径>
@@ -12,6 +12,17 @@ python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pm --zig <zig.e
 | 作品 | 成品运行库 SHA-256 |
 | --- | --- |
 | 光子之花 PF r52 | `91c28f6c17d2385f43a849f215ae82f86752db2d5f129ca4feb551ab78be5ee3` |
-| 光子旋律 PM r50 | `d995c1012195a247ecf4d248492fb73b5a416df6c5e050ffe0aa5d079d1d9de1` |
+| 光子旋律 PM r51 | `d995c1012195a247ecf4d248492fb73b5a416df6c5e050ffe0aa5d079d1d9de1` |
 
 复现运行库无需游戏原卷或发行版的图片、视频等载荷。正式安装器源码和升级归属清单见 [Windows 安装器目录](../../../packaging/windows/photon-beta-0.1.3/README.md)。
+
+## PM r51 简介返回键资源
+
+PM r51 的 DLL 与 r50 完全相同。RUO 重定向修改了简介脚本的日文按钮槽，让普通态和悬停态读取日文原图。中文槽沿用 r50。准备合法取得的原卷 `photonmelodies11.rio.002` 和 PM r50 包中的 `photonmelodies11.rio.ruo1`，在仓库根目录运行下列命令。参数为示例路径，请替换为实际文件。
+
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+python rUGP/runtime/releases/photon-beta-0.1.3/pm_information_return.py --original-volume .\photonmelodies11.rio.002 --base-ruo .\r50.ruo1 --output .\r51.ruo1 --report .\r51-ruo.json
+```
+
+生成的 RUO SHA-256 为 `b8aba308a5953f894e3fe04493221ea6be1c5bfe625e7f777be714af2e842c0e`。
