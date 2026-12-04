@@ -33,6 +33,31 @@ actual selector dispatcher but does not execute a real game action or prove that
 all album images are translated. The repaired selector resolved the observed album-entry crash; this does
 not establish that every album image is translated.
 
+## Follow-up on album images still using the original art
+
+The November reproduction found two integers on the same VM setter path. The
+archive object at `CInt@568804` held the selected image language, Translation.
+On entering the album, the old selector associated its state with a different
+integer that used the same command and object layout. A subsequent store to the
+menu integer revoked that association. The game still selected Translation,
+but the selector had returned to UNKNOWN and declined the shared images.
+
+The selector now authenticates the language object's archive key, extent, and
+linked owner before using a native write. A profile can restore its settings
+before the setter hook sees a write. On first use of a language-dependent
+route, the selector can recover the value from a unique live instance of the
+same archive object. Cached Cr6Ti objects are checked against their complete
+payload identity again before a surface can use them in the new generation.
+
+Run [`verify_pm_production`](../../tools/images/verify_pm_production.py) for
+the cold Translation and Japanese cases, the menu flag, and ambiguous owner
+rejection. For in-game verification, open the album straight from the title,
+then load an Adoration save and return to the album. Check the hanging scroll,
+the two Resurrection thumbnails, and an ordinary image such as the notebook.
+The Adoration story scene uses its own physical hanging-scroll resource. A
+diagnostic build can report the exact commits and pixel readbacks for those
+routes and confirm that Japanese mode keeps the original shared images.
+
 A separate 光子之花 festival case shows a translated thumbnail and
 Japanese signs during the animated presentation. The thumbnail G2498 is Cr6Ti
 210×123; background G2018 is CRip008 800×600, and a partial G2019 variant also

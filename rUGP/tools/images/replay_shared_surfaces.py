@@ -64,7 +64,9 @@ def validate_cases(result: dict, game: str, codec: str, returncode: int,
                    transport: str = 'ordinary', target_index: int | None = None) -> None:
     cases = result['cases']
     special = game == 'PF' and transport == 'special'
-    count = 19 if game == 'PM' else 40 if special else 36
+    pm_special = game == 'PM' and codec == 'Cr6Ti'
+    pm_ordinary = game == 'PM' and codec == 'CRip008'
+    count = 19 if pm_special else 54 if pm_ordinary else 40 if special else 36
     if special and (type(target_index) is not int or not 0 <= target_index <= 6
                     or type(result['target_index']) is not int or result['target_index'] != target_index
                     or type(result['provider']) is not int or result['provider'] not in (0, 1)
@@ -73,11 +75,11 @@ def validate_cases(result: dict, game: str, codec: str, returncode: int,
     if len(cases) != count or [r['case'] for r in cases] != list(range(count)):
         raise ValueError('Incomplete or duplicate shared Surface replay matrix')
     for i, case in enumerate(cases):
-        positive = i < (16 if game == 'PM' else 32 if codec == 'Cr6Ti' else 24)
+        positive = i < (16 if pm_special else 32 if codec == 'Cr6Ti' else 24)
         for field in ('prepared', 'pixels_ok', 'guards_ok', 'before_clean', 'passed'):
             if type(case[field]) is not bool:
                 raise ValueError(f'Non-boolean replay field: {field}')
-        if game == 'PM':
+        if pm_special:
             expected = dict(state=0 if i == 16 else -1 if i == 17 else 1,
                             alt=(i & 1) if positive else 0,
                             compose=((i >> 1) & 1) if positive else 0,
@@ -105,22 +107,22 @@ def validate_cases(result: dict, game: str, codec: str, returncode: int,
                                 stride_sign=-1 if positive and i & 8 else 1,
                                 slack=16 if positive and i & 16 else 0, extra_bytes=0)
             else:
-                variant = 0 if positive else (i - 24) // 3 + 1
-                config = i // 3 if positive else 0
+                variant = 0 if positive else (i - 24) // (6 if pm_ordinary else 3) + 1
+                config = i // 3 if positive else ((i - 24) // 3 % 2 if pm_ordinary else 0)
                 ext = i % 3
                 expected = dict(variant=variant, active=0, alternate=config & 1,
                                 compose=0, stride_sign=-1 if config & 2 else 1,
                                 slack=16 if config & 4 else 0,
                                 extra_bytes=ext + 1 if ext else 0)
             expected['state'] = 0 if variant == 1 else -1 if variant == 2 else 1
-            prepared = positive or variant >= 3
+            prepared = positive or variant in (3, 4)
             if type(case['lease_released']) is not bool:
                 raise ValueError('Non-boolean lease result')
         if any(type(case[key]) is not type(value) or case[key] != value for key, value in expected.items()):
             raise ValueError(f'Unexpected replay scenario at case {i}')
         if case['passed'] and (case['prepared'] != prepared or
                 not all(case[k] for k in ('pixels_ok', 'guards_ok', 'before_clean')) or
-                (game == 'PF' and not case['lease_released'])):
+                (not pm_special and not case['lease_released'])):
             raise ValueError(f'Contradictory successful case {i}')
     failures = sum(not c['passed'] for c in cases)
     if type(result['required_failures']) is not int or result['required_failures'] != failures or returncode != int(bool(failures)):
@@ -132,7 +134,9 @@ def compile_fixture(zig: Path, game: str, roots: dict, output: Path,
     lower = game.lower()
     special = game == 'PF' and transport == 'special'
     family = 'special' if special else 'shared'
-    exe = output / f'{lower}-{family}-surface.exe'
+    pm_ordinary = game == 'PM' and transport == 'ordinary'
+    fixture = 'pf_shared_surface_replay.c' if pm_ordinary else f'{lower}_{family}_surface_replay.c'
+    exe = output / ('pm-ordinary-surface.exe' if pm_ordinary else f'{lower}-{family}-surface.exe')
     command = [str(zig), 'cc', '-target', 'x86-windows-gnu', '-std=c11', '-O2',
                '-Wall', '-Wextra', '-Werror', '-municode', f'-DPHOTON_BUILD_{game}=1',
                '-DPHOTON_V6_NATIVE_TEST_HOOKS=1', f'-DPHOTON_V6_PRODUCTION_{game}=1',
@@ -140,13 +144,13 @@ def compile_fixture(zig: Path, game: str, roots: dict, output: Path,
                f'-DPHOTON_V6_{game}_SELECTOR_TEST_HOOKS=1']
     for kind in ('generated', 'include', 'source'):
         command += ['-I', str(roots[kind])]
-    command += [str(FIXTURES / f'{lower}_{family}_surface_replay.c'),
+    command += [str(FIXTURES / fixture),
                 str(FIXTURES / f'{lower}_shared_selector_bridge.c'),
                 str(roots['source'] / f'photon_v6_{lower}_native_runtime.S'),
                 *[str(roots['source'] / name) for name in COMMON],
                 '-o', str(exe), '-Wl,--image-base,0x10000000',
                 '-ladvapi32', '-luser32', '-lgdi32', '-lwindowscodecs', '-lole32']
-    prefix = 'compile-special' if special else 'compile'
+    prefix = 'compile-ordinary' if pm_ordinary else 'compile-special' if special else 'compile'
     (output / (prefix + '-command.json')).write_text(json.dumps(command, indent=2), 'utf-8')
     run = subprocess.run(command, capture_output=True, text=True, timeout=180)
     (output / (prefix + '.log')).write_text(run.stdout + run.stderr, 'utf-8')
@@ -166,6 +170,13 @@ def run(args: argparse.Namespace) -> dict:
     manifest = args.binding_manifest.resolve()
     manifest_bytes = manifest.read_bytes()
     rows = select_rows(json.loads(manifest_bytes), game, args.selected_ids)
+    for row in rows:
+        # Older PM Cr6Ti receipts carry a stable selector identity without a transport field.
+        if game == 'PM':
+            codec = row.get('codec', 'Cr6Ti')
+            row.setdefault('transport', 'special' if codec == 'Cr6Ti' else 'ordinary')
+            if (codec, row['transport']) not in (('Cr6Ti', 'special'), ('CRip008', 'ordinary')):
+                raise ValueError('Unsupported PM shared replay transport/codec')
     transports = {row.get('transport', 'ordinary') for row in rows}
     if not transports <= {'ordinary', 'special'}:
         raise ValueError('Unsupported shared replay transport')
@@ -185,12 +196,14 @@ def run(args: argparse.Namespace) -> dict:
                   fixtures={p.name: sha(p.read_bytes()) for p in
                             {FIXTURES / f'{game.lower()}_shared_surface_replay.c',
                              FIXTURES / f'{game.lower()}_shared_selector_bridge.c',
+                             *({FIXTURES / 'pf_shared_surface_replay.c', FIXTURES / 'shared_surface_fixture_helpers.h'}
+                               if game == 'PM' and 'ordinary' in transports else set()),
                              *({FIXTURES / 'pf_special_surface_replay.c',
                                 FIXTURES / 'shared_surface_fixture_helpers.h'} if game == 'PF' else set())}},
                   coverage=dict(native_c_prepare_commit=True,
-                                native_c_load_surface=game == 'PM',
+                                native_c_load_surface=game == 'PM' and 'special' in transports,
                                 native_c_causal_selector=game == 'PF' and 'special' in transports,
-                                native_c_surface_scope=game == 'PM' or 'special' in transports,
+                                native_c_surface_scope='special' in transports,
                                 synthetic_language_and_owner=True,
                                 synthetic_original_decoder_writes=True,
                                 assembly_wrapper_executed=False,
@@ -233,10 +246,10 @@ def run(args: argparse.Namespace) -> dict:
                     not 0 < w < 65536 or not 0 < h < 65536):
                 raise ValueError('Invalid source dimensions')
             codec = row.get('codec', 'Cr6Ti' if game == 'PM' else '')
-            if codec not in (('Cr6Ti',) if game == 'PM' else ('Cr6Ti', 'CRip008')):
+            if codec not in ('Cr6Ti', 'CRip008'):
                 raise ValueError(f'Unsupported shared replay codec: {codec}')
             command = [str(exes[transport]), str(bundle), str(payload_path.resolve())]
-            if game == 'PM':
+            if game == 'PM' and transport == 'special':
                 if row.get('translation_witness') is not False:
                     raise ValueError('PM shared replay requires an explicit non-witness binding')
                 command += [str(row['stable_identity'] - 1), str(w), str(h), str(len(payload)),
@@ -249,9 +262,9 @@ def run(args: argparse.Namespace) -> dict:
                             row['source_asset_id'], row['context_identity_key'],
                             row['relative_path'].replace('/', '\\')]
             else:
-                expected_path = f'sidecars/PF/{len(payload):010d}_{fnv1a64(payload)}.png'
+                expected_path = f'sidecars/{game}/{len(payload):010d}_{fnv1a64(payload)}.png'
                 if row['relative_path'].replace('\\', '/') != expected_path:
-                    raise ValueError('PF PNG path does not match the production loader identity')
+                    raise ValueError('PNG path does not match the production loader identity')
                 command += [str(len(payload)), str(w), str(h), '1' if codec == 'Cr6Ti' else '2']
             replay = subprocess.run(command, capture_output=True, text=True, timeout=90)
             item = dict(id=row['id'], codec=codec, transport=transport, payload_path=str(payload_path.resolve()),

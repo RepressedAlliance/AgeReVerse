@@ -100,19 +100,25 @@ class RegisterBindingsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'already exists'):
             register_headers(self.headers, [self.item], self.root)
 
-    def test_pf_shared_registration_adds_both_png_identity_and_language_lease(self):
-        headers = {'pf': deepcopy(self.headers['pm'])}
-        fallback = Path(__file__).resolve().parents[3] / 'runtime/include/photon_v6_pf_shared_image_table.h'
-        headers['pf'][fallback.name] = fallback.read_text(encoding='utf-8')
+    def prepare_shared_registration(self, game='pf', codec='Cr6Ti'):
+        headers = {game: deepcopy(self.headers['pm'])}
+        fallback = Path(__file__).resolve().parents[3] / f'runtime/include/photon_v6_{game}_shared_image_table.h'
+        headers[game][fallback.name] = fallback.read_text(encoding='utf-8')
         item = self.item
         target = item['target']
         payload = target['identity']['payload']
-        target.update(game='pf', transport='ordinary', path=f"PhotonR2Assets/v6/sidecars/PF/{payload['bytes']:010d}_{payload['fnv1a64']}.png",
+        target.update(game=game, transport='ordinary', path=f"PhotonR2Assets/v6/sidecars/{game.upper()}/{payload['bytes']:010d}_{payload['fnv1a64']}.png",
                       language=dict(mode='shared', context=''))
-        target['identity']['source_asset_id'] = 'pf:rio003:0x0'
-        self.authority.update(game='pf', source_asset_id='pf:rio003:0x0', transport='ordinary', context='',
-                              admission='translation-state-required', requires_pf_language_lease=True)
+        target['identity'].update(source_asset_id=f'{game}:rio003:0x0', codec=codec)
+        self.authority.update(game=game, source_asset_id=target['identity']['source_asset_id'], codec=codec, transport='ordinary', context='',
+                              admission='translation-state-required', **{f'requires_{game}_language_lease': True})
         self.write_authority()
+        return headers, fallback.name
+
+    def test_pf_shared_registration_adds_both_png_identity_and_language_lease(self):
+        headers, _ = self.prepare_shared_registration()
+        item = self.item
+        target = item['target']
         register_headers(headers, [item], self.root)
         authenticate_selector(target, headers['pf'])
         entries = table_rows(headers['pf']['photon_v6_pf_exact_rgba_table.generated.h'], 'pf')
@@ -121,6 +127,42 @@ class RegisterBindingsTests(unittest.TestCase):
         self.write_authority()
         with self.assertRaisesRegex(ValueError, 'Translation language lease'):
             register_headers(deepcopy(headers), [item], self.root)
+
+    def test_pm_shared_crip008_requires_matching_ordinary_and_lease_rows(self):
+        headers, name = self.prepare_shared_registration('pm', 'CRip008')
+        target = self.item['target']
+        register_headers(headers, [self.item], self.root)
+        authenticate_selector(target, headers['pm'])
+        entries = table_rows(headers['pm']['photon_v6_pm_exact_rgba_table.generated.h'], 'pm')
+        self.assertEqual(sum(r['path'] == target['path'] for r in entries), 1)
+        corrupt = deepcopy(target)
+        corrupt['identity']['payload']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'lease table'):
+            authenticate_selector(corrupt, headers['pm'])
+        with self.assertRaisesRegex(ValueError, 'lease table'):
+            authenticate_selector(target, {k: v for k, v in headers['pm'].items() if k != name})
+        target['identity']['codec'] = 'Cr6Ti'
+        with self.assertRaisesRegex(ValueError, 'only supports CRip008'):
+            register_headers(headers, [self.item], self.root)
+
+    def test_existing_pf_ordinary_route_can_require_a_translation_lease(self):
+        headers, lease_name = self.prepare_shared_registration()
+        original_lease = headers['pf'][lease_name]
+        register_headers(headers, [self.item], self.root)
+        headers['pf'][lease_name] = original_lease
+        target = self.item['target']
+        ordinary_name = 'photon_v6_pf_exact_rgba_table.generated.h'
+        ordinary_before = headers['pf'][ordinary_name]
+        target.update(integration='existing', previous={'sha256': self.item['selected']['sha256']})
+        self.authority['existing_sidecar_requires_lease'] = True
+        self.write_authority()
+        invalid = deepcopy(self.item)
+        invalid['target']['previous']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'authorized baseline'):
+            register_headers(deepcopy(headers), [invalid], self.root)
+        register_headers(headers, [self.item], self.root)
+        self.assertEqual(headers['pf'][ordinary_name], ordinary_before)
+        authenticate_selector(target, headers['pf'])
 
     def test_pf_rebinds_one_existing_special_row_in_place(self):
         name = 'photon_v6_special57_table.generated.h'

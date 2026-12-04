@@ -52,11 +52,11 @@ def run(zig: Path, output: Path) -> dict:
     ) + re.sub(r"UINT32_C\(\d+\)", "UINT32_C(1)", header[suffix:], count=1)
     (headers / "photon_v6_pm_exact_rgba_table.generated.h").write_text(header, "utf-8")
     production = (RUNTIME / "src/photon_v6_runtime_production.c").read_text("utf-8")
-    current = "#define PHOTON_PRODUCTION_SELECTOR_HOOK_COUNT UINT32_C(1)\n#define PHOTON_PRODUCTION_NATIVE_HOOK_COUNT UINT32_C(9)"
+    current = "#define PHOTON_PRODUCTION_SELECTOR_HOOK_COUNT UINT32_C(1)\n#define PHOTON_PRODUCTION_NATIVE_HOOK_COUNT UINT32_C(11)"
     if current not in production:
         raise ValueError("PM production contract changed; review this regression fixture")
     previous = output / "previous_production.c"
-    previous.write_text(production.replace(current, current.replace("UINT32_C(9)", "UINT32_C(7)")), "utf-8")
+    previous.write_text(production.replace(current, current.replace("UINT32_C(11)", "UINT32_C(7)")), "utf-8")
     sources = [
         "photon_v6_pm_native_runtime.c", "photon_v6_pm_native_runtime.S",
         "photon_v6_cpu_surface_rgba.c", "photon_v6_exact_rgba_sidecar_loader.c",
@@ -85,7 +85,7 @@ def run(zig: Path, output: Path) -> dict:
                                  "0", str(len(payload)), str(width), str(height)],
                                 capture_output=True, text=True, encoding="utf-8", timeout=30)
         results[name] = dict(exit_code=result.returncode, stdout=result.stdout.strip(), stderr=result.stderr.strip())
-    if results["previous"]["exit_code"] != 70 or "native=9 expected=9 selector=1 gate_disabled=1" not in results["previous"]["stderr"]:
+    if results["previous"]["exit_code"] != 70 or "native=11 expected=11 selector=1 gate_disabled=1" not in results["previous"]["stderr"]:
         raise RuntimeError("The previous production rejection was not reproduced")
     if results["fixed"]["exit_code"] or not json.loads(results["fixed"]["stdout"])["passed"]:
         raise RuntimeError("Current production/sidecar transaction check failed")

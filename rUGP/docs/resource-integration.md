@@ -71,11 +71,19 @@ payload 长度／FNV／SHA、size、transport、language_mode、context，并列
 实际 static/source/caller 证据文件的 path／SHA。这是静态绑定合同，仍需
 对应接入验证；图片已经获批不等于新入口已经实机通过。
 
-普通 Translation 绑定使用 `exclusive-translation-endpoint`。PF shared ordinary
-使用 `translation-state-required` 并声明 `requires_pf_language_lease: true`。
-PM shared 使用 `translation-state-required`、special、non-witness，稳定 ID
-在当前表末尾追加。相册图的 JP／EN 若是独立物理端点，两个端点都要列出。
-witness 索引始终保持 39..49。
+普通 Translation 绑定使用 `exclusive-translation-endpoint`。PF shared
+ordinary 使用 `translation-state-required` 并声明
+`requires_pf_language_lease: true`。PM shared CRip008 同样使用 ordinary
+和 `translation-state-required`，声明 `requires_pm_language_lease: true`，
+并在 `baseline.generated.pm` 冻结 `photon_v6_pm_shared_image_table.h`。
+首次接入以仓库 `rUGP/runtime/include` 下的空表为基线。
+PM shared Cr6Ti 使用 special、non-witness，稳定 ID 在当前表末尾追加。
+相册图的 JP／EN 若是独立物理端点，两个端点都要列出。witness 索引保持 39..49。
+
+PF 现有普通图如果与日文共用同一压缩载荷，可以保留原表行和路径，给该行加
+中文语言状态限制。使用 `integration="existing"`，并在 shared authority 中声明
+`existing_sidecar_requires_lease: true`。接入按现有表校验上一版 PNG 摘要，
+新增语言限制后用常规换稿流程更新 PNG 摘要。
 
 PF Auto-Read 第二个状态从设置脚本中的 alias 读另一条 Cr6Ti 记录。用
 `pf-autoread-secondary` 证据核对脚本、alias 和原记录。若修正已有 special

@@ -447,6 +447,9 @@ static volatile LONG fatal_latch;
 static volatile LONG telemetry_generation;
 static volatile LONG language_state = PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
 static volatile LONG language_state_sequence;
+static volatile LONG image_language_initialized_by_game;
+static volatile LONG story_graph_loaded;
+static volatile LONG resume_language_pending;
 static volatile LONG graph_epoch_sequence;
 static volatile LONG graph_enter_sequence;
 static volatile LONG cref_identity_sequence;
@@ -2769,11 +2772,14 @@ static int purge_all_runtime_identity(LONG new_state) {
     return !active_seen;
 }
 
-static int begin_language_transition(LONG expected_previous) {
+static int begin_language_transition_checked(LONG expected_previous,
+    int only_before_game_initialization) {
     int census_exact=0;
     int claimed=0;
     AcquireSRWLockExclusive(&state_lock);
     if (!InterlockedCompareExchange(&lifecycle_admission_revoked,0,0) &&
+        !(only_before_game_initialization &&
+            InterlockedCompareExchange(&image_language_initialized_by_game,0,0)) &&
         InterlockedCompareExchange(&language_transition_inflight,1,0)==0) {
         InterlockedExchange(&language_transition_owner_tid,
             (LONG)GetCurrentThreadId());
@@ -2837,6 +2843,10 @@ static int begin_language_transition(LONG expected_previous) {
         return 0;
     }
     return 1;
+}
+
+static int begin_language_transition(LONG expected_previous) {
+    return begin_language_transition_checked(expected_previous, 0);
 }
 
 static int begin_language_bootstrap(void) {
@@ -2965,6 +2975,13 @@ static int image_language_live_candidate_exact(void *object, void **owner_out,
     return 1;
 }
 
+int photon_v6_saved_image_language(const void *object) {
+    LONG value;
+    return selector_semantics_enabled() &&
+        image_language_live_candidate_exact((void *)object, NULL, &value)
+        ? (int)value : -1;
+}
+
 static int scan_unique_live_image_language(void **object_out,
     void **owner_out, LONG *value_out) {
     SYSTEM_INFO system_info;
@@ -3010,10 +3027,26 @@ static int scan_unique_live_image_language(void **object_out,
         if (matches>1U) break;
         cursor=next;
     }
-    if (matches!=1U) return 0;
+    if (matches!=1U) return matches ? -1 : 0;
     *object_out=matched_object;
     *owner_out=matched_owner;
     *value_out=matched_value;
+    return 1;
+}
+
+static int apply_resume_image_default(void *object, void *owner, LONG *value) {
+    if (!InterlockedCompareExchange(&resume_language_pending,0,0)) return 1;
+    if (*value == PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE) {
+        void *actual_owner;
+        LONG actual;
+        if (!image_language_live_candidate_exact(object,&actual_owner,&actual) ||
+            actual_owner!=owner || actual!=*value) return 0;
+        real_cint_setter(object,PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
+        if (!image_language_live_candidate_exact(object,&actual_owner,&actual) ||
+            actual_owner!=owner || actual!=PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION) return 0;
+        *value=actual;
+    }
+    InterlockedExchange(&resume_language_pending,0);
     return 1;
 }
 
@@ -3022,6 +3055,7 @@ static int refresh_live_image_language(int force_scan) {
     LONG current,value=PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
     DWORD now;
     int exact=0;
+    int resume=InterlockedCompareExchange(&resume_language_pending,0,0)!=0;
     if (!InterlockedCompareExchange(&initialized,0,0) ||
         InterlockedCompareExchange(&shutting_down,0,0) ||
         InterlockedCompareExchange(&fatal_latch,0,0) ||
@@ -3040,10 +3074,11 @@ static int refresh_live_image_language(int force_scan) {
             set_fatal();
             return 0;
         }
-        if (value==current) return 1;
-        if (!begin_language_transition(current)) return 0;
+        if (value==current && !resume) return 1;
+        if (!begin_language_transition_checked(current,resume)) return 0;
+        exact=apply_resume_image_default(known_this,known_owner,&value);
         return finish_language_transition(
-            value,1,0,known_this,known_owner);
+            value,exact,0,known_this,known_owner);
     }
     if (current!=PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN) {
         telemetry_increment(&language_bootstrap_conflict_rejects);
@@ -3051,7 +3086,7 @@ static int refresh_live_image_language(int force_scan) {
         return 0;
     }
     now=GetTickCount();
-    if (!force_scan) {
+    if (!force_scan && !resume) {
         DWORD previous=(DWORD)InterlockedCompareExchange(
             &language_scan_last_tick,0,0);
         if (previous && (DWORD)(now-previous)<250U) return 0;
@@ -3060,11 +3095,15 @@ static int refresh_live_image_language(int force_scan) {
     InterlockedExchange(&language_scan_last_tick,(LONG)now);
     exact=scan_unique_live_image_language(
         &found_this,&found_owner,&value);
-    if (exact && begin_language_bootstrap())
+    if (exact==1 && begin_language_bootstrap()) {
+        exact=apply_resume_image_default(found_this,found_owner,&value);
         exact=finish_language_transition(
-            value,1,1,found_this,found_owner);
-    else if (!exact)
+            value,exact,1,found_this,found_owner);
+    } else {
+        if (exact<0) InterlockedExchange(&resume_language_pending,0);
+        exact=0;
         telemetry_increment(&language_bootstrap_conflict_rejects);
+    }
     InterlockedExchange(&language_scan_inflight,0);
     return exact;
 }
@@ -4112,6 +4151,9 @@ static void reset_runtime_state(void) {
     InterlockedExchange(&language_state,
         PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN);
     InterlockedExchange(&language_state_sequence,0);
+    InterlockedExchange(&image_language_initialized_by_game,0);
+    InterlockedExchange(&story_graph_loaded,0);
+    InterlockedExchange(&resume_language_pending,0);
     InterlockedExchange(&graph_epoch_sequence,0);
     InterlockedExchange(&graph_enter_sequence,0);
     InterlockedExchange(&cref_identity_sequence,0);
@@ -4546,6 +4588,29 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_language_query(
     *allow_translation=allowed?1U:0U;
     ReleaseSRWLockShared(&state_lock);
     return allowed;
+}
+
+int photon_v6_saved_route_language(void) {
+    int first_load = InterlockedExchange(&story_graph_loaded, 1) == 0;
+    /* Auto resume skips the title's Translation default. The image CInt can
+     * be created by the saved graph itself. Prepare its locale addresses now
+     * and apply the same default when that exact CInt becomes live. */
+    if (first_load && !InterlockedCompareExchange(&image_language_initialized_by_game,0,0))
+        InterlockedExchange(&resume_language_pending,1);
+    (void)refresh_live_image_language(first_load);
+    AcquireSRWLockShared(&state_lock);
+    int value = -1;
+    if (!InterlockedCompareExchange(&language_transition_inflight, 0, 0)) {
+        void *object = InterlockedCompareExchangePointer(&language_cint_this, NULL, NULL);
+        value = photon_v6_saved_image_language(object);
+        if (value != InterlockedCompareExchange(&language_state, 0, 0))
+            value = -1;
+        if (value < 0 && first_load && selector_semantics_enabled() &&
+            InterlockedCompareExchange(&resume_language_pending,0,0))
+            value = PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION;
+    }
+    ReleaseSRWLockShared(&state_lock);
+    return value;
 }
 
 int __attribute__((cdecl)) photon_v6_pf_selector_adapter_ordinary_lease_acquire(
@@ -6808,6 +6873,10 @@ hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
              (action_candidate && known_this==self && known_owner==
                 (void *)(uintptr_t)cint_owner));
         if (known_anomaly) exact=0;
+        if (exact) {
+            InterlockedExchange(&image_language_initialized_by_game,1);
+            InterlockedExchange(&resume_language_pending,0);
+        }
         if (!finish_language_transition((LONG)value,exact,
                 bootstrap_candidate,self,(void *)(uintptr_t)cint_owner))
             return relevant_setter_hard_failure(previous);

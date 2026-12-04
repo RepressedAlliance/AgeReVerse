@@ -30,12 +30,13 @@ def _source(source: dict, root: Path, packaged: bytes | None = None) -> bytes:
     return data
 
 
-def provider_pairs(data: bytes) -> list[dict]:
-    """Read the complete bounded CRefMappingSingle object, including cache rules."""
+def provider_pairs(data: bytes, game: str = 'pm') -> list[dict]:
+    """Read the complete bounded Photon CRefMappingSingle object."""
     _require(data[:2] == b'\x00\x01', 'unsupported provider preamble')
     count = struct.unpack_from('<H', data, 2)[0]
-    _require(count == 302, 'PM provider must retain all 302 pairs')
-    parser = CrsaVmStream(data, NativeVmSchema('pm'))
+    expected = {'pf': 168, 'pm': 302}[game]
+    _require(count == expected, f'{game.upper()} provider must retain all {expected} pairs')
+    parser = CrsaVmStream(data, NativeVmSchema(game))
     parser.cache.extend(dict(kind='object', name='provider_root_' + str(i)) for i in range(3))
     parser.pos = 4
     pairs = []

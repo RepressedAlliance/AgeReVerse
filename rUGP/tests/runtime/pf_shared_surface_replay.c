@@ -1,5 +1,9 @@
 /* Private real payloads/PNGs with synthetic native objects and decoder writes. */
+#if defined(PHOTON_BUILD_PM)
+#include "photon_v6_pm_native_runtime.c"
+#else
 #include "photon_v6_pf_native_runtime.c"
+#endif
 #include "photon_v6_exact_rgba_sidecar_loader.h"
 #include <stdio.h>
 void pf_shared_fixture_reset(int);
@@ -16,11 +20,16 @@ int wmain(int argc,wchar_t **argv) {
     CHECK(fread(payload,1,n,file)==n && fgetc(file)==EOF);fclose(file);memset(payload+n,0x9b,4);
     CHECK(wcslen(argv[1])<ARRAYSIZE(ordinary_root));wcscpy(ordinary_root,argv[1]);
     PhotonV6ExactRgbaImage source={0};
-    CHECK(photon_v6_exact_rgba_sidecar_load(argv[1],PHOTON_V6_EXACT_RGBA_GAME_PF,n,fnv1a64(payload,n),&source)==0);
+    CHECK(photon_v6_exact_rgba_sidecar_load(argv[1],(PhotonV6ExactRgbaGame)PHOTON_NATIVE_ROUTE_GAME,n,fnv1a64(payload,n),&source)==0);
     CHECK(source.width==w && source.height==h);
     InitializeCriticalSection(&state_lock);lock_ready=1;
     BYTE object[0x80]={0};*(void **)(object+0x18)=payload;*(void **)(object+0x20)=object+0x60;*(uint32_t *)(object+0x58)=n;
     unsigned positive_count=codec==1?32:24,total=36,failures=0;
+#if defined(PHOTON_BUILD_PM)
+    CHECK(codec == 2);
+    /* Five denial/mutation paths on both entries, with 0, 2 and 3 tail bytes. */
+    total = positive_count + 5 * 2 * 3;
+#endif
     puts("{\"cases\":[");
     for(unsigned test=0;test<total;test++) {
         int positive=test<positive_count,variant=0,active=0,alt=0,compose=0,sign=1;
@@ -33,7 +42,13 @@ int wmain(int argc,wchar_t **argv) {
             alt=config&1;sign=(config&2)?-1:1;slack=(config&4)?16:0;
         } else if(codec==1)variant=(int)(test-positive_count)+1;
         else {
-            variant=(int)((test-positive_count)/3)+1;
+            unsigned negative = test - positive_count;
+#if defined(PHOTON_BUILD_PM)
+            variant = (int)(negative / 6) + 1;
+            alt = (negative / 3) % 2;
+#else
+            variant = (int)(negative / 3) + 1;
+#endif
             unsigned ext=(test-positive_count)%3;extra=ext?ext+1:0;
         }
         int state=variant==1?0:variant==2?-1:1;
@@ -44,6 +59,7 @@ int wmain(int argc,wchar_t **argv) {
         BYTE *memory=HeapAlloc(GetProcessHeap(),0,span+256);CHECK(memory);memset(memory,0x5a,span+256);
         BYTE *zero=memory+128+(sign<0?(h-1)*row:0);int stride=sign*(int)row;uint32_t rb=w|(h<<16);
         void *prepared=NULL;
+        if(variant==5)payload[n-1]^=1;
         if(codec==1) {
             bind_object(object,payload,n,fnv1a64(payload,n),1,0,NULL,NULL,NULL);
             ObjectBinding binding;CHECK(find_binding(object,&binding));
@@ -53,6 +69,7 @@ int wmain(int argc,wchar_t **argv) {
         } else {
             prepared=alt?photon_v6_pf_crip008_direct_decode_prepare(payload,n+extra,NULL,zero,-stride,0,rb):photon_v6_pf_crip008_decode_prepare(payload,n+extra,NULL,zero,-stride,0,rb,0,rb,1);
         }
+        if(variant==5)payload[n-1]^=1;
         int before=filled(memory,span+256,0x5a);
         for(unsigned y=0;y<h;y++)memset(zero+(intptr_t)y*stride,0x33,w*4);
         if(variant==3)pf_shared_fixture_expire();
@@ -75,7 +92,7 @@ int wmain(int argc,wchar_t **argv) {
         }
         int guards=filled(memory,128,0x5a)&&filled(memory+128+span,128,0x5a);
         int empty=pf_shared_fixture_leases_empty();
-        int good=before&&pixels&&guards&&empty&&((prepared!=NULL)==(positive||variant>=3));
+        int good=before&&pixels&&guards&&empty&&((prepared!=NULL)==(positive||variant==3||variant==4));
         if(positive && fatal_latch)good=0;
         if(!good)failures++;
         printf("%s{\"case\":%u,\"variant\":%d,\"state\":%d,\"active\":%d,\"alternate\":%d,\"compose\":%d,\"stride_sign\":%d,\"slack\":%u,\"extra_bytes\":%u,\"prepared\":%s,\"pixels_ok\":%s,\"guards_ok\":%s,\"lease_released\":%s,\"before_clean\":%s,\"passed\":%s}",test?",\n":"",test,variant,state,active,alt,compose,sign,slack,extra,prepared?"true":"false",pixels?"true":"false",guards?"true":"false",empty?"true":"false",before?"true":"false",good?"true":"false");

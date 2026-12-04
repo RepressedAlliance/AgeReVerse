@@ -1,6 +1,11 @@
 #ifndef PHOTON_V6_PF_SELECTOR_ADAPTER_H
 #define PHOTON_V6_PF_SELECTOR_ADAPTER_H
 
+/* The current menu preference is carried into story saves by the game.
+ * Only the exact live Image Language CInt can supply that preference. */
+int photon_v6_saved_image_language(const void *object);
+int photon_v6_saved_route_language(void);
+
 #include <windows.h>
 #include <stdint.h>
 

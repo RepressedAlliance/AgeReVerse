@@ -98,6 +98,76 @@ class IntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "conflicting"):
             resolve(spec, self.root)
 
+    def test_pm_tutorial_requires_both_registered_routes_for_one_png(self):
+        path = "PhotonR2Assets/v6/payload/PM/tutorial.png"
+        self.spec["baseline"]["files"].append(
+            dict(**self.lock("tutorial.png", self.old), game="pm", target=path))
+        generated = self.spec["baseline"]["generated"]["pm"]
+        table_rows_text = []
+        selectors = []
+        source = "pm:rio000:0x0"
+        for number, index in enumerate((40, 99)):
+            selectors.extend('    {\n        1U, UINT64_C(0x1)\n    },\n'
+                             for _ in range(index - len(selectors) - 1))
+            row = deepcopy(self.spec["rows"][0])
+            row["id"] = f"tutorial-{index}"
+            row["required_targets"] = ["pm:" + path]
+            target, = row["targets"]
+            context = f"tutorial-route-{index}"
+            data = self.payload + bytes(number)
+            fnv = 14695981039346656037
+            for byte in data:
+                fnv = ((fnv ^ byte) * 1099511628211) & 0xFFFFFFFFFFFFFFFF
+            target.update(path=path, transport="special", stable_identity=index,
+                          language=dict(mode="translation" if index == 40 else "shared",
+                                        context=context, translation_witness=index == 40))
+            target["identity"].update(codec="Cr6Ti",
+                                      record=dict(**self.lock(f"native-{index}.record", data),
+                                                  offset=0, bytes=len(data)),
+                                      payload=dict(offset=0, bytes=len(data), sha256=digest(data),
+                                                   fnv1a64=f"{fnv:016X}"))
+            self.spec["scope_ids"].append(row["id"])
+            self.spec["rows"].append(row)
+            table_rows_text.append(
+                f'    {{\n        "{source}", "{context}", L"payload\\\\PM\\\\tutorial.png",\n'
+                f'        2U, {len(data)}U, UINT64_C(0x{fnv:016X}), 2U, 2U,\n'
+                f'        {c_array(digest(self.old))},\n        {c_array(png_info(self.old)[1])},\n'
+                '        1U, 1U, 0U\n    },\n')
+            selectors.append(
+                f'    {{\n        {len(data)}U, UINT64_C(0x{fnv:016X}),\n'
+                f'        {c_array(digest(data))},\n        "{source}", "{context}", {index}U\n    }},\n')
+        for name, entries in (("special57", table_rows_text), ("pm_special40", selectors)):
+            filename = f"photon_v6_{name}_table.generated.h"
+            generated.append(dict(**self.lock(filename, "".join(entries).encode()), target=filename))
+
+        result = resolve(self.spec, self.root)
+        self.assertEqual(result["files"]["pm", path], self.new)
+        effective = table_rows(result["generated"]["pm"]["photon_v6_special57_table.generated.h"], "special")
+        self.assertEqual([entry["png_sha256"] for entry in effective], [digest(self.new)] * 2)
+        replay_payloads = {value for (key, _), value in result["payloads"].items() if key == ("pm", path)}
+        self.assertEqual(replay_payloads, {self.payload, self.payload + b"\0"})
+
+        incomplete = deepcopy(self.spec)
+        incomplete["scope_ids"].pop()
+        incomplete["rows"].pop()
+        with self.assertRaisesRegex(ValueError, "target/table physical identity mismatch"):
+            resolve(incomplete, self.root)
+        displaced = deepcopy(self.spec)
+        header = displaced["baseline"]["generated"]["pm"][-1]
+        header.update(self.lock("displaced.h", "".join(selectors[1:]).encode()))
+        with self.assertRaisesRegex(ValueError, "runtime table position"):
+            resolve(displaced, self.root)
+        self.spec["rows"][-1]["selected"] = dict(**self.lock("wrong.png", self.old), size=[2, 2])
+        with self.assertRaisesRegex(ValueError, "conflicting bindings"):
+            resolve(self.spec, self.root)
+        self.spec["rows"][-1]["selected"] = self.spec["rows"][-2]["selected"]
+        self.spec["rows"][-1]["targets"][0]["language"]["context"] = "tutorial-route-40"
+        for header in generated[-2:]:
+            data = (self.root / header["path"]).read_bytes()
+            header.update(self.lock(header["path"], data.replace(b"tutorial-route-99", b"tutorial-route-40")))
+        with self.assertRaisesRegex(ValueError, "conflicting bindings"):
+            resolve(self.spec, self.root)
+
     def test_defer_explicitly_retains_baseline_without_claiming_new_art(self):
         self.spec["rows"][0]["decision"]["action"] = "defer"
         result = resolve(self.spec, self.root)

@@ -13,11 +13,7 @@
 #include "photon_v6_pm_special40_table.generated.h"
 
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
-/* Internal diagnostic-only sink. Call outside state_lock and never query the
- * selector from the sink: these arguments are captured transition results. */
-void photon_v6_native_diagnostic_pm_language(const char *event,
-    int32_t state, uint32_t generation, uintptr_t self, uintptr_t owner,
-    uint32_t target_index);
+#include "photon_v6_pm_native_runtime.h"
 #endif
 
 #if !defined(PHOTON_V6_PRODUCTION_PM)
@@ -33,10 +29,10 @@ void photon_v6_native_diagnostic_pm_language(const char *event,
 /*
  * PM selector adapter v1.
  *
- * PM's exact CInt image-language setter is instruction-for-instruction
- * equivalent to PF's authenticated setter path.  This adapter hooks only that
- * setter and binds the declared Cr6Ti exceptional endpoints by complete physical
- * identity (length + FNV-1a + SHA-256).  State 0 is Japanese official and can
+ * The typed VM setter is shared by PM's CInt resources. Only the archive
+ * object used by the game's image-language scripts may change the selector.
+ * Cr6Ti endpoints are bound by complete physical identity (length + FNV-1a +
+ * SHA-256). State 0 is Japanese official and can
  * never authorize a sidecar; state 1 is Translation.  Unknown state, a torn
  * transition, a stale object generation, or any identity disagreement fails
  * closed.  The remaining CRip008 endpoint has a distinct ABI and is not
@@ -51,6 +47,8 @@ enum {
     PM_CVM_FLAG_OP_VTABLE_RVA = 0x00230D30,
     PM_CVM_FLAG_OP_EXEC_RVA = 0x000C50D0,
     PM_CINT_VTABLE_RVA = 0x002424E0,
+    PM_CINT_TYPE_METADATA_RVA = 0x00287C58,
+    PM_CINT_OWNER_DESCRIPTOR_RVA = 0x00289140,
     PM_CR6TI_PRIMARY_VTABLE_RVA = 0x0023C320,
     PM_CR6TI_SECONDARY_VTABLE_RVA = 0x0023C2E4,
     PM_MAX_OBJECT_BINDINGS = 256,
@@ -59,8 +57,11 @@ enum {
     PM_MAX_SUSPENDED_THREADS = 512,
     PM_MAX_PAYLOAD_BYTES = 128U * 1024U * 1024U,
     PM_TRANSITION_DRAIN_RETRIES = 10000,
+    PM_LANGUAGE_SCAN_INTERVAL_MS = 250,
     PM_EXPECTED_HOOK_COUNT = 1
 };
+
+#define PM_IMAGE_LANGUAGE_ARCHIVE_KEY UINT32_C(0xA2FD964A)
 
 typedef uintptr_t (__attribute__((thiscall)) *CIntSetterFn)(
     void *self, uint32_t value);
@@ -124,8 +125,12 @@ static volatile LONG fatal_latch;
 static volatile LONG telemetry_generation;
 static volatile LONG language_state = PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
 static volatile LONG language_state_sequence;
+static volatile LONG image_language_initialized_by_game;
+static volatile LONG story_graph_loaded;
 static volatile LONG language_transition_inflight;
 static volatile LONG language_transition_owner_tid;
+static volatile LONG language_scan_inflight;
+static volatile LONG language_scan_last_tick;
 static volatile LONG lifecycle_admission_revoked;
 static volatile LONG translation_write_leases;
 static volatile LONG ordinary_write_lease_count;
@@ -309,32 +314,114 @@ static int selector_semantics_enabled(void) {
         !InterlockedCompareExchange(&lifecycle_admission_revoked, 0, 0);
 }
 
-static int exact_action_stack(void) {
-    static const DWORD expected[] = {
-        0x00043132, 0x00042409, 0x00122EB8, 0x0012D327
-    };
-    void *frames[32];
-    USHORT count = CaptureStackBackTrace(1, 32, frames, NULL);
-    size_t found = 0, index;
-    for (index = 0; index < count && found < ARRAYSIZE(expected); ++index)
-        if (main_rva((uintptr_t)frames[index]) == expected[found]) ++found;
-    return found == ARRAYSIZE(expected);
+static int read_language_record(const void *address, void *record, SIZE_T bytes) {
+    SIZE_T read = 0;
+    return address && ReadProcessMemory(GetCurrentProcess(), address,
+        record, bytes, &read) && read == bytes;
 }
 
-static int exact_bootstrap_stack(void) {
-    static const DWORD expected[] = {
-        0x000C5A98, 0x00042F72, 0x0003F4A4, 0x0003F0B6, 0x00007C03
-    };
-    void *frames[32];
-    USHORT count = CaptureStackBackTrace(1, 32, frames, NULL);
-    size_t found = 0, index;
-    for (index = 0; index < count && found < ARRAYSIZE(expected); ++index)
-        if (main_rva((uintptr_t)frames[index]) == expected[found]) ++found;
-    return found == ARRAYSIZE(expected);
+/* The original provider and options scripts use CInt@568804 (extent 6).
+ * The encoded key and extent distinguish it from the other CInt objects on
+ * the same VM path, including the adjacent album/menu flag. */
+static int image_language_owner_identity(const void *object, const void *owner,
+                                        uint32_t fields[11]) {
+    return read_language_record(owner, fields, 11 * sizeof(fields[0])) &&
+        fields[0] == (uintptr_t)object &&
+        main_rva(fields[5]) == PM_CINT_OWNER_DESCRIPTOR_RVA &&
+        fields[8] == PM_IMAGE_LANGUAGE_ARCHIVE_KEY && fields[9] == UINT32_C(0xE7B699FE);
+}
+
+static int image_language_owner_shape(const uint32_t fields[11]) {
+    static const WCHAR marker[] = L"_$unrefix";
+    WCHAR name[ARRAYSIZE(marker)];
+    /* The engine changes the adjacent owner flags while executing the setter. */
+    return fields[4] == 0 && fields[10] == 0 &&
+        read_language_record((const void *)(uintptr_t)fields[2], name, sizeof(name)) &&
+        memcmp(name, marker, sizeof(name)) == 0;
+}
+
+static int image_language_object_exact(const void *object, const void *owner,
+                                       uint32_t *value) {
+    const BYTE *descriptor = main_base + PM_CINT_TYPE_METADATA_RVA;
+    uint32_t fields[5], metadata[3];
+    if (!read_language_record(object, fields, sizeof(fields)) ||
+        main_rva(fields[0]) != PM_CINT_VTABLE_RVA || fields[1] != (uintptr_t)owner ||
+        fields[3] != (uintptr_t)descriptor ||
+        !read_language_record(descriptor, metadata, sizeof(metadata)) || metadata[1] != 4 ||
+        (metadata[2] & UINT32_C(0x7FFFFFFF)) != UINT32_C(0x16000000)) return 0;
+    if (value) *value = fields[4];
+    return 1;
+}
+
+static int read_live_image_language(const void *object, const void *owner, uint32_t *value) {
+    uint32_t fields[11];
+    return object && image_language_owner_identity(object, owner, fields) &&
+        image_language_owner_shape(fields) && image_language_object_exact(object, owner, value);
+}
+
+int photon_v6_saved_image_language(const void *object) {
+    uint32_t value;
+    const void *owner = (const void *)safe_pointer(object, 4);
+    return selector_semantics_enabled() &&
+        read_live_image_language(object, owner, &value) ? (int)value : -1;
+}
+
+/* The game may restore its settings before the VM setter hook observes a
+ * store. Find the unique loaded archive owner rather than infer the setting
+ * from a menu flag or a shared image. ReadProcessMemory bounds reads across
+ * regions that another thread may have released since VirtualQuery. */
+static int find_live_image_language(void **object_out, void **owner_out) {
+    SYSTEM_INFO system;
+    uintptr_t cursor, limit;
+    uint32_t words[4096];
+    void *object = NULL, *owner = NULL;
+    GetSystemInfo(&system);
+    cursor = (uintptr_t)system.lpMinimumApplicationAddress;
+    limit = (uintptr_t)system.lpMaximumApplicationAddress;
+    while (cursor < limit) {
+        MEMORY_BASIC_INFORMATION region;
+        uintptr_t at, end;
+        DWORD protection;
+        if (VirtualQuery((const void *)cursor, &region, sizeof(region)) != sizeof(region))
+            break;
+        at = (uintptr_t)region.BaseAddress;
+        end = at + region.RegionSize;
+        if (end <= cursor || end < at) break;
+        cursor = end;
+        protection = region.Protect & UINT32_C(0xFF);
+        if (region.State != MEM_COMMIT || region.Type != MEM_PRIVATE ||
+            (region.Protect & PAGE_GUARD) ||
+            (protection != PAGE_READWRITE && protection != PAGE_WRITECOPY &&
+             protection != PAGE_EXECUTE_READWRITE && protection != PAGE_EXECUTE_WRITECOPY))
+            continue;
+        while (at < end) {
+            SIZE_T read = 0, index;
+            SIZE_T bytes = end - at < sizeof(words) ? end - at : sizeof(words);
+            if (ReadProcessMemory(GetCurrentProcess(), (const void *)at, words, bytes, &read)) {
+                for (index = 0; index < read / sizeof(words[0]); ++index) {
+                    void *candidate, *instance;
+                    if (words[index] != PM_IMAGE_LANGUAGE_ARCHIVE_KEY ||
+                        at + index * sizeof(words[0]) < 0x20) continue;
+                    candidate = (void *)(at + index * sizeof(words[0]) - 0x20);
+                    if (!read_language_record(candidate, &instance, sizeof(instance)) ||
+                        !read_live_image_language(instance, candidate, NULL)) continue;
+                    if (object) return 0;
+                    object = instance;
+                    owner = candidate;
+                }
+            }
+            at += bytes;
+        }
+    }
+    if (!object) return 0;
+    *object_out = object;
+    *owner_out = owner;
+    return 1;
 }
 
 static void clear_runtime_identity_locked(void) {
-    memset(object_bindings, 0, sizeof(object_bindings));
+    /* Existing raw bindings can be revalidated for a new surface. Their
+     * old language generation cannot authorize a write. */
     memset(active_surfaces, 0, sizeof(active_surfaces));
     InterlockedIncrement(&global_language_generation_purges);
 }
@@ -376,21 +463,19 @@ static int lease_census_exact_locked(void) {
                &translation_write_leases, 0, 0);
 }
 
-/* The addendum witnesses are complete physical identities of official
- * Translation endpoints and are absent from the Japanese branch.  A cold
- * save-load can therefore establish Translation state from one such payload
- * without guessing a persisted setting or authorizing any Japanese bytes. */
-static int bootstrap_translation_from_witness(uint32_t target_index) {
+static int bootstrap_language(void *object, void *owner, uint32_t target_index,
+                              LONG previous_generation) {
     int committed = 0, conflict = 0;
+    uint32_t value = PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION;
+    int value_exact;
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
     LONG diagnostic_generation = 0;
 #endif
-    if (!target_is_translation_witness(target_index)) return 0;
+    if (!object && !target_is_translation_witness(target_index)) return 0;
     AcquireSRWLockExclusive(&state_lock);
-    if (!InterlockedCompareExchange(&shutting_down, 0, 0) &&
-        !InterlockedCompareExchange(&fatal_latch, 0, 0) &&
-        !InterlockedCompareExchange(&semantic_gate_disabled, 0, 0) &&
-        !InterlockedCompareExchange(&lifecycle_admission_revoked, 0, 0) &&
+    value_exact = !object || (read_live_image_language(object, owner, &value) && value <= 1);
+    if (value_exact && selector_semantics_enabled() &&
+        InterlockedCompareExchange(&language_state_sequence, 0, 0) == previous_generation &&
         !InterlockedCompareExchange(&language_transition_inflight, 0, 0) &&
         InterlockedCompareExchange(&language_state, 0, 0) ==
             PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN &&
@@ -398,8 +483,9 @@ static int bootstrap_translation_from_witness(uint32_t target_index) {
         InterlockedCompareExchange(&translation_write_leases, 0, 0) == 0 &&
         active_surface_count_locked() == 0) {
         clear_runtime_identity_locked();
-        InterlockedExchange(&language_state,
-            PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
+        InterlockedExchangePointer(&language_cint_this, object);
+        InterlockedExchangePointer(&language_cint_owner, owner);
+        InterlockedExchange(&language_state, (LONG)value);
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
         diagnostic_generation =
 #endif
@@ -414,21 +500,45 @@ static int bootstrap_translation_from_witness(uint32_t target_index) {
     ReleaseSRWLockExclusive(&state_lock);
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
     if (committed)
-        photon_v6_native_diagnostic_pm_language("pm_language_translation_witness",
-            PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION,
-            (uint32_t)diagnostic_generation, 0, 0, target_index);
+        photon_v6_native_diagnostic_pm_language(
+            object ? "pm_language_live_restored" : "pm_language_translation_witness",
+            (int32_t)value, (uint32_t)diagnostic_generation, (uintptr_t)object,
+            (uintptr_t)owner, target_index);
 #endif
     if (conflict) telemetry_increment(&language_bootstrap_conflict_rejects);
     return committed;
 }
 
-static int begin_language_transition(LONG expected_previous, int bootstrap) {
+static void refresh_unknown_image_language(void) {
+    DWORD now, last;
+    LONG generation;
+    void *object, *owner;
+    if (InterlockedCompareExchange(&language_state, 0, 0) !=
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN ||
+        !selector_semantics_enabled() ||
+        InterlockedCompareExchange(&language_transition_inflight, 0, 0)) return;
+    now = GetTickCount();
+    last = (DWORD)InterlockedCompareExchange(&language_scan_last_tick, 0, 0);
+    if ((last && now - last < PM_LANGUAGE_SCAN_INTERVAL_MS) ||
+        InterlockedCompareExchange(&language_scan_inflight, 1, 0)) return;
+    InterlockedExchange(&language_scan_last_tick, (LONG)now);
+    generation = InterlockedCompareExchange(&language_state_sequence, 0, 0);
+    if (find_live_image_language(&object, &owner))
+        (void)bootstrap_language(object, owner, UINT32_MAX, generation);
+    InterlockedExchange(&language_scan_inflight, 0);
+}
+
+static int begin_language_transition(int only_before_game_initialization) {
     DWORD tid = GetCurrentThreadId();
+    LONG expected_previous = PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
     int claimed = 0, retry;
     AcquireSRWLockExclusive(&state_lock);
     if (!InterlockedCompareExchange(&lifecycle_admission_revoked, 0, 0) &&
+        !(only_before_game_initialization &&
+            InterlockedCompareExchange(&image_language_initialized_by_game, 0, 0)) &&
         InterlockedCompareExchange(&language_transition_inflight, 1, 0) == 0 &&
         !current_thread_owns_lease_locked()) {
+        expected_previous = InterlockedCompareExchange(&language_state, 0, 0);
         InterlockedExchange(&language_transition_owner_tid, (LONG)tid);
         claimed = 1;
     }
@@ -450,19 +560,18 @@ static int begin_language_transition(LONG expected_previous, int bootstrap) {
         ReleaseSRWLockExclusive(&state_lock);
         Sleep(1);
     }
-    (void)bootstrap;
     set_fatal();
     return 0;
 }
 
-static int finish_language_transition(LONG value, int exact, int bootstrap,
+static int finish_language_transition(LONG value, int bootstrap,
                                       void *self, void *owner) {
     int committed = 0;
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
     LONG diagnostic_generation = 0;
 #endif
     AcquireSRWLockExclusive(&state_lock);
-    if (exact && value >= 0 && value <= 1 &&
+    if (value >= 0 && value <= 1 &&
         InterlockedCompareExchange(&language_transition_inflight, 0, 0) == 1 &&
         InterlockedCompareExchange(&language_transition_owner_tid, 0, 0) ==
             (LONG)GetCurrentThreadId()) {
@@ -545,115 +654,88 @@ static int revoke_language_binding(void) {
 
 static uintptr_t __attribute__((cdecl,noinline,used))
 hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
-    uint32_t vm_vtable, vm_command, vm_source, vm_target, vm_exec;
-    uint32_t cint_vtable, cint_owner, cint_meta, cint_type, previous, stored;
+    uint32_t vm_vtable, vm_target, vm_exec, previous, stored;
+    uint32_t owner_fields[11];
     uint16_t vm_opcode;
-    void *known_this, *known_owner;
+    void *owner;
     LONG observed_language;
-    int bootstrap_exact, action_exact, bootstrap_candidate;
-    int action_bind_candidate, action_candidate, action_same_value;
-    int known_anomaly, transition_started = 0;
+    int exact, new_binding, transition;
     uintptr_t result;
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    PhotonV6PmLanguageStoreTrace store_trace;
+#endif
     if (!selector_semantics_enabled()) return real_cint_setter(self, value);
+    owner = (void *)safe_pointer(self, 4);
+    if (!image_language_owner_identity(self, owner, owner_fields))
+        return real_cint_setter(self, value);
+
     vm_vtable = safe_u32((void *)vm_this, 0);
-    vm_command = safe_u32((void *)vm_this, 8);
-    vm_source = safe_u32((void *)vm_this, 12);
     vm_target = safe_u32((void *)vm_this, 16);
     vm_opcode = safe_u16((void *)vm_this, 24);
     vm_exec = vm_vtable != UINT32_MAX ?
         safe_u32((void *)(uintptr_t)vm_vtable, 0x1C) : UINT32_MAX;
-    cint_vtable = safe_u32(self, 0);
-    cint_owner = safe_u32(self, 4);
-    cint_meta = safe_u32(self, 12);
     previous = safe_u32(self, 0x10);
-    cint_type = cint_meta != UINT32_MAX ?
-        safe_u32((void *)(uintptr_t)cint_meta, 8) & UINT32_C(0x7FFFFFFF) :
-        UINT32_MAX;
-    bootstrap_exact =
+    exact =
         main_rva(vm_vtable) == PM_CVM_FLAG_OP_VTABLE_RVA &&
-        main_rva(vm_exec) == PM_CVM_FLAG_OP_EXEC_RVA &&
-        vm_command == 0x22 && vm_source == 0x06 && vm_opcode == 0 &&
-        main_rva(cint_vtable) == PM_CINT_VTABLE_RVA &&
-        vm_target == cint_owner && cint_type == UINT32_C(0x16000000) &&
-        exact_bootstrap_stack();
-    action_exact =
-        main_rva(vm_vtable) == PM_CVM_FLAG_OP_VTABLE_RVA &&
-        main_rva(vm_exec) == PM_CVM_FLAG_OP_EXEC_RVA &&
-        vm_command == 0x237 && vm_opcode == 0 &&
-        main_rva(cint_vtable) == PM_CINT_VTABLE_RVA &&
-        vm_target == cint_owner && cint_type == UINT32_C(0x16000000) &&
-        exact_action_stack();
-    known_this = InterlockedCompareExchangePointer(
-        (void *volatile *)&language_cint_this, NULL, NULL);
-    known_owner = InterlockedCompareExchangePointer(
-        (void *volatile *)&language_cint_owner, NULL, NULL);
+        main_rva(vm_exec) == PM_CVM_FLAG_OP_EXEC_RVA && vm_opcode == 0 &&
+        vm_target == (uintptr_t)owner && previous <= 1 && value <= 1 &&
+        image_language_owner_shape(owner_fields) && image_language_object_exact(self, owner, NULL);
     observed_language = InterlockedCompareExchange(&language_state, 0, 0);
-    bootstrap_candidate = !known_this && !known_owner && bootstrap_exact &&
-        value <= 1 && observed_language ==
-            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
-    action_bind_candidate = !known_this && !known_owner && action_exact &&
-        previous <= 1 && value <= 1 &&
-        (observed_language == PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN ||
-         observed_language == (LONG)previous);
-    action_candidate = known_this == self && known_owner &&
-        known_owner == (void *)(uintptr_t)cint_owner && action_exact &&
-        previous <= 1 && value <= 1 && previous != value &&
-        observed_language == (LONG)previous;
-    action_same_value = known_this == self && known_owner &&
-        known_owner == (void *)(uintptr_t)cint_owner && action_exact &&
-        previous <= 1 && value == previous &&
-        observed_language == (LONG)previous;
-    known_anomaly = (known_this || known_owner) && !action_candidate &&
-        !action_same_value &&
-        (known_this == self || (action_exact && vm_command == 0x237));
-    if (bootstrap_candidate)
-        transition_started = begin_language_transition(
-            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN, 1);
-    else if (action_bind_candidate)
-        transition_started = begin_language_transition(observed_language, 1);
-    else if (action_candidate)
-        transition_started = begin_language_transition((LONG)previous, 0);
-    else if (known_anomaly)
-        transition_started = begin_language_transition(
-            InterlockedCompareExchange(&language_state, 0, 0), 0);
-    if ((bootstrap_candidate || action_bind_candidate || action_candidate ||
-         known_anomaly) &&
-        !transition_started) return relevant_setter_failure(previous);
-    if (known_anomaly) {
-        /* PM's album entry can reach the remembered address with different
-         * CInt metadata (observed 0x16000001). An address is not a lifetime
-         * identity. Drain/revoke old translation leases before forwarding the
-         * engine's store, then require an exact action or payload witness to
-         * establish language again. Never authorize this mismatched call. */
-        if (!revoke_language_binding()) return relevant_setter_failure(previous);
-        return real_cint_setter(self, value);
+    new_binding = InterlockedCompareExchangePointer(&language_cint_this, NULL, NULL) != self ||
+        InterlockedCompareExchangePointer(&language_cint_owner, NULL, NULL) != owner;
+    transition = !exact || new_binding || previous != value ||
+        observed_language != (LONG)value;
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    {
+        const void *descriptor = (const void *)safe_pointer(self, 12);
+        store_trace = (PhotonV6PmLanguageStoreTrace){
+            .object = (uintptr_t)self,
+            .owner = (uintptr_t)owner,
+            .owner_descriptor_rva = main_rva(owner_fields[5]),
+            .owner_archive_key = owner_fields[8],
+            .owner_archive_extent = owner_fields[9],
+            .owner_has_object = 1,
+            .object_descriptor_rva = main_rva((uintptr_t)descriptor),
+            .object_type = safe_u32(descriptor, 8) & UINT32_C(0x7FFFFFFF),
+            .vm_command = safe_u32((void *)vm_this, 8),
+            .vm_source = safe_u32((void *)vm_this, 12),
+            .vm_opcode = vm_opcode,
+            .vm_targets_owner = vm_target == (uintptr_t)owner,
+            .previous = previous,
+            .requested = value,
+            .language_before = observed_language,
+            .binding_revoked = (uint32_t)!exact,
+        };
     }
+#endif
+    if (transition && !begin_language_transition(0))
+        return relevant_setter_failure(previous);
     result = real_cint_setter(self, value);
     stored = safe_u32(self, 0x10);
-    if (action_same_value) {
-        if (stored != value) return relevant_setter_failure(previous);
-        telemetry_increment(&language_setter_exact_events);
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
-        photon_v6_native_diagnostic_pm_language("pm_language_same_value_action",
-            (int32_t)value,
-            (uint32_t)InterlockedCompareExchange(&language_state_sequence,0,0),
-            (uintptr_t)self, (uintptr_t)cint_owner, UINT32_MAX);
+    store_trace.stored = stored;
+    photon_v6_native_diagnostic_pm_language_store(&store_trace);
 #endif
-    }
-    if (transition_started) {
-        int identity_bootstrap = bootstrap_candidate || action_bind_candidate;
-        int exact = stored == value && value <= 1 && !known_anomaly &&
-            ((bootstrap_candidate && !known_this) ||
-             (action_bind_candidate && !known_this && !known_owner &&
-              (observed_language ==
-                   PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN ||
-               observed_language == (LONG)previous)) ||
-             (action_candidate && known_this == self &&
-              known_owner == (void *)(uintptr_t)cint_owner));
-        if (!finish_language_transition((LONG)value, exact,
-                identity_bootstrap, self,
-                (void *)(uintptr_t)cint_owner))
+    if (!exact) {
+        /* Keep admission closed during an unrecognized write to the real flag. */
+        if (!revoke_language_binding()) return relevant_setter_failure(previous);
+    } else {
+        uint32_t actual;
+        if (stored != value || !read_live_image_language(self, owner, &actual) || actual != value)
             return relevant_setter_failure(previous);
+        InterlockedExchange(&image_language_initialized_by_game, 1);
+        if (transition) {
+            if (!finish_language_transition((LONG)value, new_binding, self, owner))
+                return relevant_setter_failure(previous);
+        } else {
+            telemetry_increment(&language_setter_exact_events);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+            photon_v6_native_diagnostic_pm_language("pm_language_same_value_action",
+                (int32_t)value,
+                (uint32_t)InterlockedCompareExchange(&language_state_sequence,0,0),
+                (uintptr_t)self, (uintptr_t)owner, UINT32_MAX);
+#endif
+        }
     }
     return result;
 }
@@ -872,11 +954,9 @@ static void decision_from_binding(const PmObjectBinding *binding,
     decision->special_context_identity_key = target->context_identity_key;
 }
 
-static int binding_live_exact(const PmObjectBinding *binding) {
+static int binding_payload_live_exact(const PmObjectBinding *binding) {
     BYTE digest[32];
     if (!binding || !binding->active || !cr6_object_exact(binding->object) ||
-        binding->language_generation !=
-            InterlockedCompareExchange(&language_state_sequence, 0, 0) ||
         safe_pointer(binding->object, 0x18) != (uintptr_t)binding->payload ||
         safe_u32(binding->object, 0x58) != binding->payload_bytes ||
         !range_readable(binding->payload, binding->payload_bytes) ||
@@ -887,6 +967,12 @@ static int binding_live_exact(const PmObjectBinding *binding) {
     return memcmp(digest, binding->payload_sha256, 32) == 0 &&
         target_exact(binding->payload_bytes, binding->payload_fnv1a64,
                      digest) == (int)binding->target_index;
+}
+
+static int binding_live_exact(const PmObjectBinding *binding) {
+    return binding->language_generation ==
+        InterlockedCompareExchange(&language_state_sequence, 0, 0) &&
+        binding_payload_live_exact(binding);
 }
 
 static void clear_object_locked(void *object) {
@@ -928,16 +1014,22 @@ static int bind_object(void *object, const BYTE *payload, uint32_t bytes,
     return 1;
 }
 
-static int binding_snapshot(void *object, PmObjectBinding *output) {
+static PmObjectBinding *find_object_binding_locked(void *object) {
     PmObjectBinding *match = NULL;
     size_t index;
-    AcquireSRWLockShared(&state_lock);
     for (index = 0; index < PM_MAX_OBJECT_BINDINGS; ++index) {
         PmObjectBinding *at = &object_bindings[index];
         if (!at->active || at->object != object) continue;
-        if (match) { match = NULL; break; }
+        if (match) return NULL;
         match = at;
     }
+    return match;
+}
+
+static int binding_snapshot(void *object, PmObjectBinding *output) {
+    PmObjectBinding *match;
+    AcquireSRWLockShared(&state_lock);
+    match = find_object_binding_locked(object);
     if (match && output) *output = *match;
     ReleaseSRWLockShared(&state_lock);
     return match != NULL;
@@ -990,10 +1082,13 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_note_load(
         InterlockedDecrement(&hook_inflight);
         return 0;
     }
+    refresh_unknown_image_language();
+    /* These exact original Translation assets have no Japanese route. */
     if (InterlockedCompareExchange(&language_state, 0, 0) ==
             PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN &&
         target_is_translation_witness((uint32_t)exact))
-        (void)bootstrap_translation_from_witness((uint32_t)exact);
+        (void)bootstrap_language(NULL, NULL, (uint32_t)exact,
+            InterlockedCompareExchange(&language_state_sequence, 0, 0));
     memset(&binding, 0, sizeof(binding));
     bind_object(cr6_object, (const BYTE *)payload, payload_bytes, hash,
                 digest, (uint32_t)exact, &binding);
@@ -1014,8 +1109,9 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_note_load(
 int __attribute__((cdecl)) photon_v6_pf_selector_adapter_surface_enter(
     void *cr6_object, PhotonV6PfSelectorDecision *decision) {
     PmObjectBinding binding;
+    PmObjectBinding *current;
     PmActiveSurface *slot = NULL;
-    LONG sequence;
+    LONG sequence = 0, generation;
     size_t index;
     memset(&binding, 0, sizeof(binding));
     InterlockedIncrement(&hook_inflight);
@@ -1023,7 +1119,7 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_surface_enter(
     if (!decision || !cr6_object || !selector_semantics_enabled() ||
         InterlockedCompareExchange(&language_transition_inflight, 0, 0) ||
         !binding_snapshot(cr6_object, &binding) ||
-        !binding_live_exact(&binding)) {
+        !binding_payload_live_exact(&binding)) {
         if (decision && binding.active) {
             decision->target_index = binding.target_index;
             decision->decision = PHOTON_V6_PF_SELECTOR_REJECT_CAUSAL_IDENTITY;
@@ -1032,11 +1128,23 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_surface_enter(
         InterlockedDecrement(&hook_inflight);
         return 0;
     }
+    refresh_unknown_image_language();
     AcquireSRWLockExclusive(&state_lock);
+    current = find_object_binding_locked(cr6_object);
     for (index = 0; index < PM_MAX_ACTIVE_SURFACES; ++index)
         if (!active_surfaces[index].active) { slot = &active_surfaces[index]; break; }
-    if (slot && !InterlockedCompareExchange(
-            &language_transition_inflight, 0, 0)) {
+    if (slot && current && current->object_generation == binding.object_generation &&
+        !InterlockedCompareExchange(&language_transition_inflight, 0, 0) &&
+        safe_pointer(cr6_object, 0x18) == (uintptr_t)binding.payload &&
+        safe_u32(cr6_object, 0x58) == binding.payload_bytes) {
+        /* Only advance the exact row just verified. A concurrent load at
+         * this address owns its newer row and must keep its provenance. */
+        generation = InterlockedCompareExchange(&language_state_sequence, 0, 0);
+        if (current->language_generation != generation) {
+            current->language_generation = generation;
+            current->object_generation = InterlockedIncrement(&object_generation_sequence);
+        }
+        binding = *current;
         sequence = InterlockedIncrement(&surface_sequence);
         memset(slot, 0, sizeof(*slot));
         slot->tid = GetCurrentThreadId();
@@ -1044,8 +1152,6 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_surface_enter(
         slot->binding = binding;
         MemoryBarrier();
         slot->active = 1;
-    } else {
-        sequence = 0;
     }
     ReleaseSRWLockExclusive(&state_lock);
     if (!slot || sequence <= 0) {
@@ -1175,6 +1281,7 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_language_query(
     LONG state, sequence;
     int allowed;
     if (!output_state || !output_sequence || !allow_translation) return 0;
+    refresh_unknown_image_language();
     AcquireSRWLockShared(&state_lock);
     state = InterlockedCompareExchange(&language_state, 0, 0);
     sequence = InterlockedCompareExchange(&language_state_sequence, 0, 0);
@@ -1188,6 +1295,43 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_language_query(
     return allowed;
 }
 
+int photon_v6_saved_route_language(void) {
+    int first_load = InterlockedExchange(&story_graph_loaded, 1) == 0;
+    refresh_unknown_image_language();
+    AcquireSRWLockShared(&state_lock);
+    int value = -1;
+    void *object = NULL, *owner = NULL;
+    if (!InterlockedCompareExchange(&language_transition_inflight, 0, 0)) {
+        object = InterlockedCompareExchangePointer(&language_cint_this, NULL, NULL);
+        owner = InterlockedCompareExchangePointer(&language_cint_owner, NULL, NULL);
+        value = photon_v6_saved_image_language(object);
+        if (value != InterlockedCompareExchange(&language_state, 0, 0))
+            value = -1;
+    }
+    ReleaseSRWLockShared(&state_lock);
+
+    /* An automatic resume can bypass the title script that initializes PM's
+     * image language to Translation. Its blank CInt is then zero even with a
+     * Chinese patch installed. Apply the title default before the first saved
+     * graph resolves its image addresses, provided the game hasn't set it. */
+    if (!first_load || value != PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE ||
+        InterlockedCompareExchange(&image_language_initialized_by_game, 0, 0))
+        return value;
+    if (!begin_language_transition(1)) return -1;
+    uint32_t actual;
+    if (!read_live_image_language(object, owner, &actual) || actual != (uint32_t)value) {
+        if (!revoke_language_binding()) set_fatal();
+        return -1;
+    }
+    real_cint_setter(object, PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
+    if (!read_live_image_language(object, owner, &actual) ||
+        actual != PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION) {
+        if (!revoke_language_binding()) set_fatal();
+        return -1;
+    }
+    return finish_language_transition((LONG)actual, 0, object, owner) ? (int)actual : -1;
+}
+
 int __attribute__((cdecl)) photon_v6_pf_selector_adapter_ordinary_lease_acquire(
     uint32_t *lease_token, uint32_t *language_generation) {
     PmOrdinaryLease *slot = NULL;
@@ -1198,6 +1342,7 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_ordinary_lease_acquire(
     if (language_generation) *language_generation = 0;
     if (!lease_token || !language_generation) return 0;
     InterlockedIncrement(&hook_inflight);
+    refresh_unknown_image_language();
     AcquireSRWLockExclusive(&state_lock);
     generation = InterlockedCompareExchange(&language_state_sequence, 0, 0);
     if (selector_semantics_enabled() &&
@@ -1292,8 +1437,12 @@ static void reset_state(void) {
     InterlockedExchange(&language_state,
         PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN);
     InterlockedExchange(&language_state_sequence, 0);
+    InterlockedExchange(&image_language_initialized_by_game, 0);
+    InterlockedExchange(&story_graph_loaded, 0);
     InterlockedExchange(&language_transition_inflight, 0);
     InterlockedExchange(&language_transition_owner_tid, 0);
+    InterlockedExchange(&language_scan_inflight, 0);
+    InterlockedExchange(&language_scan_last_tick, 0);
     InterlockedExchange(&lifecycle_admission_revoked, 0);
     InterlockedExchange(&translation_write_leases, 0);
     InterlockedExchange(&ordinary_write_lease_count, 0);

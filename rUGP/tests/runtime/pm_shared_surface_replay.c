@@ -56,7 +56,8 @@ int wmain(int argc,wchar_t **argv) {
     const PhotonV6Special57Entry *entry=NULL;
     for(size_t i=0;i<PHOTON_V6_SPECIAL57_ENTRY_COUNT;i++) {
         if(photon_v6_special57_entries[i].game==PHOTON_V6_SPECIAL57_GAME_PM &&
-           !strcmp(photon_v6_special57_entries[i].source_asset_id,asset)) {
+           !strcmp(photon_v6_special57_entries[i].source_asset_id,asset) &&
+           !strcmp(photon_v6_special57_entries[i].context_identity_key,context)) {
             entry=&photon_v6_special57_entries[i];break;
         }
     }

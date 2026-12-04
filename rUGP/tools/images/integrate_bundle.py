@@ -61,6 +61,15 @@ def physical_target_key(target: dict) -> str:
     return key
 
 
+def runtime_image_binding(target: dict) -> tuple:
+    identity = target["identity"]
+    payload = identity["payload"]
+    special = target["transport"] == "special"
+    return (target["transport"], payload["bytes"], payload["fnv1a64"].upper(),
+            identity["source_asset_id"] if special else None,
+            target["language"]["context"] if special else None)
+
+
 def png_info(data: bytes) -> tuple[list[int], str]:
     with Image.open(BytesIO(data)) as image:
         if image.format != "PNG":
@@ -204,16 +213,19 @@ def _authenticate_special57_endpoint(row: dict, identity: dict, physical: str) -
 def authenticate_selector(target: dict, headers: dict, *, source_root: Path | None = None,
                           siblings: list[dict] | None = None) -> dict | None:
     """A special PNG row cannot stand in for the selector's payload authority."""
-    if target["game"] == "pf" and target["transport"] == "ordinary" and target["language"]["mode"] == "shared":
+    if target["transport"] == "ordinary" and target["language"]["mode"] == "shared":
+        game = target["game"]
+        if game == "pm" and target["identity"].get("codec") != "CRip008":
+            raise ValueError("PM shared ordinary bindings only support CRip008")
         payload = target["identity"]["payload"]
         codec = {"Cr6Ti": 1, "CRip008": 2}[target["identity"]["codec"]]
-        text = headers.get("photon_v6_pf_shared_image_table.h", "")
+        text = headers.get(f"photon_v6_{game}_shared_image_table.h", "")
         pattern = r"\{\s*(\d+)U,\s*(\d+)U,\s*UINT64_C\(0x([0-9a-fA-F]+)\),\s*(\{[^}]+\})\s*\}"
         candidates = [(int(c), int(n), f.upper(), array_hash(a)) for c, n, f, a in re.findall(pattern, text)]
         wanted = (codec, payload["bytes"], payload["fnv1a64"].upper(), payload["sha256"].lower())
-        count = re.search(r"#define PHOTON_V6_PF_SHARED_IMAGE_COUNT (\d+)", text)
+        count = re.search(rf"#define PHOTON_V6_{game.upper()}_SHARED_IMAGE_COUNT (\d+)", text)
         if count is None or int(count[1]) != len(candidates) or candidates.count(wanted) != 1:
-            raise ValueError("PF shared target lacks exact language lease table authority")
+            raise ValueError(f"{game.upper()} shared target lacks exact language lease table authority")
         return
     if target['game'] == 'pf' and target['transport'] == 'special':
         from rUGP.tools.images.pf_special_binding import authenticate_pf_special
@@ -267,7 +279,7 @@ def authenticate_selector(target: dict, headers: dict, *, source_root: Path | No
         raise ValueError("unsupported PM special selector codec")
     text = headers["photon_v6_pm_special40_table.generated.h"]
     found = []
-    for match in BLOCK.finditer(text):
+    for ordinal, match in enumerate(BLOCK.finditer(text), start=1):
         block = match[0]
         key = re.search(r'(\d+)U,\s*UINT64_C\(0x([0-9A-Fa-f]+)\)', block)
         if key and (int(key[1]), key[2].upper()) == (payload["bytes"], payload["fnv1a64"].upper()):
@@ -278,7 +290,9 @@ def authenticate_selector(target: dict, headers: dict, *, source_root: Path | No
                     or strings != [identity["source_asset_id"], language["context"]]
                     or stable is None):
                 raise ValueError("PM selector full payload/source/context mismatch")
-            found.append(int(stable[1]))
+            if int(stable[1]) != ordinal:
+                raise ValueError("PM selector stable identity differs from the runtime table position")
+            found.append(ordinal)
     if len(found) != 1 or found[0] != target["stable_identity"]:
         raise ValueError("PM selector stable identity is missing or ambiguous")
     if language.get("translation_witness") != (40 <= found[0] <= 50):
@@ -296,7 +310,7 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
         raise ValueError("scope_ids must exactly cover unique adoption rows")
     if not spec["baseline"].get("id"):
         raise ValueError("explicit package baseline is required")
-    files, generated, resolved, claims, payloads = {}, {}, [], {}, {}
+    files, generated, resolved, claims, payloads = {}, {}, [], defaultdict(dict), {}
     crmt_claims = {}
     windows_targets, baseline_specs = set(), {}
     for anchor in spec["baseline"].get("anchors", []):
@@ -381,6 +395,7 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                 continue
             if target["transport"] not in ("ordinary", "special"):
                 raise ValueError("unsupported transport: requires a new integration contract")
+            native_payload = None
             if target["identity"].get("origin") == "existing-runtime-binding":
                 identity = target["identity"]
                 if (target["integration"] != "existing" or target["transport"] != "ordinary"
@@ -391,15 +406,13 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                     raise ValueError("existing-runtime binding cannot authorize a new/shared/special or mismatched target")
                 from rUGP.tools.images.existing_binding import authenticate_existing_binding
                 binding_report = authenticate_existing_binding(identity, root=root)
-                payloads[key] = None
             elif target["identity"].get("origin") == "retained-native-candidate":
                 from rUGP.tools.images.retained_binding import authenticate_retained_binding
                 binding_report = authenticate_retained_binding(target, row['id'], targets, generated[key[0]], root, source_root)
-                payloads[key] = None
             else:
                 binding_report = None
                 try:
-                    payloads[key] = authenticate_identity(target["identity"], root)
+                    native_payload = authenticate_identity(target["identity"], root)
                 except (ValueError, OSError) as error:
                     raise ValueError(f"{row['id']}: {key[0]}:{key[1]}: {error}") from error
             if not target["identity"]["source_asset_id"].startswith(key[0] + ":"):
@@ -416,8 +429,7 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                 raise ValueError("physical endpoint relationship belongs to a different selector context")
             if language.get("mode") not in ("translation", "shared") or "context" not in language:
                 raise ValueError("explicit language relation and context are required")
-            if key[0] == "pm" and target["transport"] == "ordinary" and language["mode"] == "shared":
-                raise ValueError("PM shared targets require a special selector integration")
+            binding = runtime_image_binding(target)
             if not adopted:
                 if key not in baseline_files:
                     raise ValueError("retained target is absent from baseline")
@@ -446,24 +458,33 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                 claim["existing_binding"] = binding_report
             if selector_route:
                 claim["selector_route"] = selector_route
-            if key in claims:
-                other = claims[key]
-                def physical_contract(value):
-                    target = value["target"]
-                    ident = target["identity"]
-                    return (value["png_sha256"], value["rgba_sha256"], value["size"],
-                            target["transport"], ident["payload"]["bytes"],
-                            ident["payload"]["fnv1a64"].upper(), ident["payload"]["sha256"].lower(),
-                            target["language"], target["placement"], target.get("stable_identity"),
-                            ident["source_asset_id"] if target["transport"] == "special" else None)
-                if physical_contract(other) != physical_contract(claim):
+            physical_claims = claims[key]
+            if binding in physical_claims:
+                other = physical_claims[binding]
+                prior = other["target"]
+                if (other["png_sha256"] != claim["png_sha256"]
+                        or prior["identity"]["payload"]["sha256"].lower()
+                        != target["identity"]["payload"]["sha256"].lower()
+                        or prior["language"] != target["language"]
+                        or prior["placement"] != target["placement"]
+                        or prior.get("stable_identity") != target.get("stable_identity")):
                     raise ValueError(f"conflicting selections for shared target: {key}")
-            else:
-                claims[key] = claim
+            elif physical_claims:
+                other = next(iter(physical_claims.values()))
+                prior = other["target"]
+                if not (key[0] == "pm" and other["png_sha256"] == claim["png_sha256"]
+                        and prior["transport"] == target["transport"] == "special"
+                        and prior["integration"] == target["integration"] == "existing"
+                        and prior["identity"]["codec"] == target["identity"]["codec"] == "Cr6Ti"
+                        and prior["identity"]["source_asset_id"] == target["identity"]["source_asset_id"]
+                        and all(existing[-1] != binding[-1] for existing in physical_claims)):
+                    raise ValueError(f"conflicting bindings for shared target: {key}")
+            physical_claims[binding] = claim
+            payloads[key, binding] = native_payload
             files[key] = data
             resolved.append(claim)
     # The very same resolved rows drive file bytes and both effective hash tables.
-    matches = defaultdict(set)
+    matched_bindings = set()
     for buildgame, headers in generated.items():
         for name, text in list(headers.items()):
             ordinary = re.fullmatch(r"photon_v6_(pf|pm)_exact_rgba_table.generated.h", name)
@@ -475,25 +496,20 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                 key = entry["game"], entry["path"]
                 if entry["game"] != buildgame:
                     continue
-                claim = claims.get(key)
-                if claim:
-                    target = claim["target"]
-                    payload = target["identity"]["payload"]
-                    if (target["transport"] != ("special" if table == "special" else "ordinary")
-                            or payload["bytes"] != entry["payload_bytes"]
-                            or payload["fnv1a64"].upper() != entry["payload_fnv1a64"]
-                            or claim["size"] != entry["size"]):
+                physical_claims = claims.get(key)
+                if physical_claims:
+                    transport = "special" if table == "special" else "ordinary"
+                    binding = (transport, entry["payload_bytes"], entry["payload_fnv1a64"],
+                               entry["asset"], entry["context"])
+                    claim = physical_claims.get(binding)
+                    if not claim or claim["size"] != entry["size"] or (key, binding) in matched_bindings:
                         raise ValueError("target/table physical identity mismatch")
-                    if table == "special" and (
-                        target["identity"]["source_asset_id"] != entry["asset"]
-                        or target["language"]["context"] != entry["context"]):
-                        raise ValueError("special source/context identity mismatch")
                     block = entry["block"]
                     for part, value in reversed(list(zip(ARRAY.finditer(block),
                             (claim["png_sha256"], claim["rgba_sha256"])))):
                         block = block[:part.start()] + c_array(value) + block[part.end():]
                     text = text[:entry["start"]] + block + text[entry["end"]:]
-                    matches[key].add(buildgame)
+                    matched_bindings.add((key, binding))
                 else:
                     if key not in files:
                         raise ValueError(f"effective table target missing from declared baseline: {key}")
@@ -502,9 +518,10 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                             or png_info(data) != (entry["size"], entry["rgba_sha256"])):
                         raise ValueError(f"inherited effective PNG mismatch: {key}")
             headers[name] = text
-    for key in claims:
-        if key[0] not in matches[key]:
-            raise ValueError(f"target has no effective runtime entry: {key}")
+    for key, physical_claims in claims.items():
+        for binding in physical_claims:
+            if (key, binding) not in matched_bindings:
+                raise ValueError(f"target has no effective runtime entry: {key}")
     return dict(files=files, generated=generated, rows=resolved, payloads=payloads,
                 registrations=registration_reports)
 
@@ -596,20 +613,23 @@ def assemble(spec: dict, root: Path, output: Path, *, zig: Path | None = None,
         pf_special = target['game'] == 'pf' and route.get('status') == 'active-native-special'
         if not ((target["game"] == "pm" and target["transport"] == "special"
                  and target["language"].get("translation_witness") is False)
-                or (target["game"] == "pf" and target["transport"] == "ordinary"
+                or (target["transport"] == "ordinary"
                     and target["language"]["mode"] == "shared") or pf_special):
             continue
         payload = target["identity"]["payload"]
         path = output / "replay-payloads" / f"{number:04d}.payload"
         path.parent.mkdir(exist_ok=True)
-        path.write_bytes(plan["payloads"][target["game"], target["path"]])
+        key = target["game"], target["path"]
+        path.write_bytes(plan["payloads"][key, runtime_image_binding(target)])
         replay = dict(id=row["id"], game=target["game"].upper(),
                       source_asset_id=target["identity"]["source_asset_id"], source_size=row["size"],
                       payload_path=path.relative_to(output).as_posix(), payload_bytes=payload["bytes"],
                       payload_fnv1a64=payload["fnv1a64"], payload_sha256=payload["sha256"],
                       relative_path=target["path"].removeprefix("PhotonR2Assets/v6/"),
                       png_sha256=row["png_sha256"], codec=target["identity"]["codec"])
-        if target["game"] == "pm":
+        if target["game"] == "pm" and target["transport"] == "ordinary":
+            replay.update(transport="ordinary")
+        elif target["game"] == "pm":
             replay.update(stable_identity=target["stable_identity"],
                           context_identity_key=target["language"]["context"], translation_witness=False)
         elif pf_special:

@@ -69,10 +69,11 @@ mtime、“静态PNG”等浏览 family、旧 manifest 的 draft 状态猜测采
 绑定先提供源身份与静态路由证据，再以 new 状态验证；它
 仍然不能因文件齐全升级为实机通过。
 
-PM shared 必须走 special selector。PF shared 普通目标必须完整匹配 generated
-lease 表的 codec／长度／FNV／SHA。PM 的特殊 payload、source、context、stable
-身份均交叉核对，witness 固定为索引 39..49。G4095 的 stable 79 和 S05496 的
-stable 84 都不是 witness，自身加载不能解除 UNKNOWN。
+PM 的 shared Cr6Ti 使用 special selector。PF shared 普通目标和 PM shared
+CRip008 普通目标都必须完整匹配本作生成表的 codec／长度／FNV／SHA。只在当前
+图像语言为 Translation 时取得写入租约，提交前复核语言代次和载荷。PM 的特殊
+payload、source、context、stable 身份均交叉核对，witness 固定为索引 39..49。
+G4095 的 stable 79 和 S05496 的 stable 84 都不是 witness，自身加载不能解除 UNKNOWN。
 
 逻辑 source 与物理 Translation record 不同时，`physical_source_asset_id` 必须
 给出实际归档位置，`physical_binding_evidence` 锁定原始证据和准确 JSON pointer。
@@ -86,6 +87,24 @@ PM 源码明确启用 ordinary table、固定 payload 和尺寸吻合，且同�
 完全相同 payload 的 Translation ordinary 入口时，才允许保留并更新该旧 PNG。
 报告将它记为 `dormant-legacy-special` 并指出实际入口，不导出 Cr6Ti 回放，
 不把它算作活跃 shared 路由；不满足这些条件时阻断。
+
+## 旧存档中的图片
+
+PM 和 PF 的剧情存档会带回已入场的图片编号，有时还会带回旧的图片语言。读取时要按游戏内选定的图片语言恢复这些编号。两作也可能在启动时直接续玩，跳过标题脚本的中文初始化。PM 会在恢复画面前补上初始化。PF 的图片语言对象可能随画面一起加载，因此先选择中文图片编号，再等实际对象出现后补上初始化。
+
+`audit_installed_routes` 从实际安装目录读 ICI、RIO 和 RUO，依照已验证的对应表核对原图、中文端和批准稿。对照结果要与本次构建用的图片清单一起保存。`build_photon_saved_image_update` 接收这份结果和上一版的生成表，补齐能明确对应到正式稿的记录，再编译玩家版运行库。PM 西瓜教程的完整画面和计时层用同一条命令生成。
+
+```powershell
+python -m rUGP.tools.images.audit_installed_routes --pm <PM测试目录> --pf <PF测试目录> --manifest <本次图片清单> --ledger <批准稿总表> --catalog rUGP/evidence/photon/routes/routes.json --image-catalog rUGP/evidence/photon/images/manifest.json --output <全量对应报告>
+python -m rUGP.tools.images.resolve_installed_providers --census <全量对应报告> --pm <PM测试目录> --pf <PF测试目录> --pm-generated <PM原生成表目录> --pf-generated <PF原生成表目录> --ledger <批准稿总表> --output <已核对语言入口报告>
+python -m rUGP.tools.resources.build_photon_saved_image_update --game pm --installed <PM测试目录> --generated <PM原生成表目录> --census <已核对语言入口报告> --saves <PM普通存档副本目录> --zig <zig.exe> --output <新输出目录>
+```
+
+第二条命令从已装归档读取两作各自的语言映射，跟到实际生效的图。两个游戏的原图和翻译端压缩字节、类型、画布和放置位置都相同，才允许复用另一作已采用的稿。脚本还有自己的语言分支时，将该分支的实际引用补进同一份对应报告。
+
+PF 用同一条构建命令，将游戏和目录换成 PF。如果上一版启用了说话人姓名颜色，构建时加 `--speaker-colors`。把输出的 `images/resource-manifest.json` 交给既有安装包构建程序。用独立安装各截取相册缩略图和大图、正常剧情、同一旧档的中文和日文对照、重启自动续玩四类样本。
+
+游戏解密后在内存里选择相应编号。存档引用要求原图与翻译端同类、同画布，通常还要求同一绘制矩形。已经从实际语言映射证实的 CRip008 可以在同一画布内由局部图切到整图，绘制矩形由原生图片记录提供。`peer-bindings.json` 列出替换的图片、旧档实际命中的引用和仍需按脚本入口核对的例外。提供 `--saves` 时，构建会扫描当前收集到的剧情存档。如果命中一条还不能安全替换的引用，报告会指出存档和图片。安装包保留其余 CRmt／CRmti、CRip007、CRip008、Cr6Ti 和视频资源。
 
 ## CRmt／CRmti
 

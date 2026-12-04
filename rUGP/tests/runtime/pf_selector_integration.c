@@ -59,6 +59,8 @@ enum {
     CRIP008_DECODE_SITE = 0x00179810,
     CRIP008_DIRECT_DECODE_SITE0 = 0x001775D8,
     CRIP008_DIRECT_DECODE_SITE1 = 0x001776B1,
+    SAVE_LANGUAGE_SITE = 0x001E398A,
+    SAVE_GRAPH_SITE = 0x0003C00C,
     COOKIE = 0x0026D014,
     RECORD_PAYLOAD_OFFSET = 44,
     RECORD_OVERHEAD_BYTES = 46
@@ -84,6 +86,10 @@ static const BYTE alt_call_bytes1[] = {0xE8,0x22,0xDA,0xFF,0xFF};
 static const BYTE crip008_call_bytes[] = {0xE8,0x2B,0x00,0x00,0x00};
 static const BYTE crip008_direct_call_bytes0[] = {0xE8,0x13,0x15,0x00,0x00};
 static const BYTE crip008_direct_call_bytes1[] = {0xE8,0x3A,0x14,0x00,0x00};
+static const BYTE save_language_bytes[] = {
+    0x8B,0x46,0x30,0x8B,0x00,0x89,0x47,0x10,0x83,0x46,0x30,0x04
+};
+static const BYTE save_graph_bytes[] = {0xE8,0xFF,0x09,0x18,0x00};
 
 static void synthesize_native_overlay(BYTE *base) {
     IMAGE_DOS_HEADER *dos = (IMAGE_DOS_HEADER *)base;
@@ -117,6 +123,8 @@ static void synthesize_native_overlay(BYTE *base) {
     memcpy(base + CRIP008_DIRECT_DECODE_SITE1,
            crip008_direct_call_bytes1,
            sizeof(crip008_direct_call_bytes1));
+    memcpy(base + SAVE_LANGUAGE_SITE, save_language_bytes, sizeof(save_language_bytes));
+    memcpy(base + SAVE_GRAPH_SITE, save_graph_bytes, sizeof(save_graph_bytes));
 }
 
 static void synthesize(BYTE *base) {
@@ -735,7 +743,7 @@ static int run_selector_fatal_before_native_publish(
     memset(&status,0,sizeof(status)); status.struct_size=sizeof(status);
     photon_v6_pf_native_runtime_query(&status);
     CHECK(status.native_initialized==0 && status.native_initializing==0 &&
-          status.native_hooks_installed==9 && status.hooks_installed==13 &&
+          status.native_hooks_installed==11 && status.hooks_installed==15 &&
           status.fatal_latch==1 && status.semantic_gate_disabled==1 &&
           status.selector_fatal_latch==1 &&
           status.selector_semantic_gate_disabled==1 &&
@@ -769,7 +777,7 @@ static int run_benign_selector_activity_before_native_publish(
     memset(&status,0,sizeof(status)); status.struct_size=sizeof(status);
     photon_v6_pf_native_runtime_query(&status);
     CHECK(status.native_initialized==1 && status.native_initializing==0 &&
-          status.native_hooks_installed==9 && status.hooks_installed==13 &&
+          status.native_hooks_installed==11 && status.hooks_installed==15 &&
           status.fatal_latch==0 && status.semantic_gate_disabled==0 &&
           status.selector_initialized==1 && status.selector_fatal_latch==0 &&
           status.selector_semantic_gate_disabled==0 &&
@@ -783,7 +791,7 @@ static int run_benign_selector_activity_before_native_publish(
           status.semantic_gate_disabled==1 &&
           status.selector_semantic_gate_disabled==1 &&
           status.selector_lifecycle_admission_revoked==1 &&
-          status.hooks_installed==13 && status.unload_safe==0);
+          status.hooks_installed==15 && status.unload_safe==0);
     return 0;
 }
 
@@ -828,7 +836,7 @@ static int run_selector_query_drift(
 static int run_no_hot_lifecycle(const wchar_t *root, BYTE *base,
     int partial_native) {
     PhotonV6PfNativeStatus status,before;
-    uint32_t expected_native=partial_native?2U:9U;
+    uint32_t expected_native=partial_native?2U:11U;
     uint32_t expected_total=expected_native+4U;
     int init_result;
     CHECK(photon_v6_pf_selector_test_synthesize_image(base,IMAGE_BYTES));
@@ -928,7 +936,7 @@ int wmain(int argc, wchar_t **argv) {
     if (argc==6 && wcscmp(argv[5],L"no-hot-success")==0) {
         result=run_no_hot_lifecycle(argv[2],base,0);
         if (!result) printf("PASS_PF_SELECTOR_COMBINED_NO_HOT_FIXTURE "
-            "partial_native=0 module_pinned=1 retained_hooks=13 "
+            "partial_native=0 module_pinned=1 retained_hooks=15 "
             "late_decode_stable=1 retry_rejected=1 unload_safe=0\n");
         return result;
     }
@@ -943,7 +951,7 @@ int wmain(int argc, wchar_t **argv) {
         wcscmp(argv[5],L"selector-fatal-before-native-publish")==0) {
         result=run_selector_fatal_before_native_publish(argv[2],base);
         if (!result) printf("PASS_PF_SELECTOR_COMBINED_FINAL_PUBLISH_REJECT "
-            "selector_fatal=1 native_initialized=0 retained_hooks=13 "
+            "selector_fatal=1 native_initialized=0 retained_hooks=15 "
             "late_decode_stable=1 retry_rejected=1 unload_safe=0\n");
         return result;
     }

@@ -83,13 +83,15 @@ int wmain(int argc,wchar_t **argv) {
         memcpy(main_base+s->VirtualAddress,raw+s->PointerToRawData,s->SizeOfRawData);
     }
     int image_ok=verify_image(), sites_ok=prepare_hooks();
-    uint32_t sites[9]={PF_CR6_LOAD_SLOT_RVA,PF_CR6_SURFACE_SLOT_RVA,PF_CR6_RECT_SLOT_RVA,
+    uint32_t sites[]={PF_CR6_LOAD_SLOT_RVA,PF_CR6_SURFACE_SLOT_RVA,PF_CR6_RECT_SLOT_RVA,
         PF_CR6_DECODE_CALLSITE_RVA,PF_CR6_ALT_DECODE_CALLSITE0_RVA,PF_CR6_ALT_DECODE_CALLSITE1_RVA,
         PHOTON_NATIVE_CRIP008_DECODE_CALLSITE_RVA,PHOTON_NATIVE_CRIP008_DIRECT_DECODE_CALLSITE0_RVA,
-        PHOTON_NATIVE_CRIP008_DIRECT_DECODE_CALLSITE1_RVA};
+        PHOTON_NATIVE_CRIP008_DIRECT_DECODE_CALLSITE1_RVA,
+        PHOTON_SAVE_CINT_READ_RVA,PHOTON_SAVE_GRAPH_CALL_RVA};
     unsigned rejected=0;
+    const unsigned site_count = sizeof(sites) / sizeof(*sites);
     puts("{\"sites\":[");
-    for (unsigned i=0;i<9;++i) {
+    for (unsigned i=0;i<site_count;++i) {
         main_base[sites[i]]^=1;
         int deny=!prepare_hooks();
         main_base[sites[i]]^=1;
@@ -99,7 +101,7 @@ int wmain(int argc,wchar_t **argv) {
     int restored=verify_image()&&prepare_hooks();
     unsigned abi_passed=check_abi();
     int selector_count=selector_sites_offline(main_base);
-    int good=image_ok&&sites_ok&&rejected==9&&restored&&abi_passed==8&&
+    int good=image_ok&&sites_ok&&rejected==site_count&&restored&&abi_passed==8&&
         selector_count==PHOTON_NATIVE_SELECTOR_EXPECTED_HOOK_COUNT;
     printf("\n],\"image_signature_passed\":%s,\"sites_passed\":%s,\"negative_sites_rejected\":%u,\"restored_data_passed\":%s,\"abi_passthrough_cases_passed\":%u,\"selector_positive_and_negative_sites_passed\":%d,\"passed\":%s,\"game_started\":false,\"game_code_executed\":false,\"hooks_installed\":false}\n",
         image_ok?"true":"false",sites_ok?"true":"false",rejected,restored?"true":"false",abi_passed,selector_count,good?"true":"false");

@@ -52,9 +52,15 @@ def register_headers(generated: dict, registrations: list[dict], root: Path) -> 
     for item in sorted(registrations, key=lambda r: (r["target"]["game"], r["target"].get("stable_identity", 0), r["id"])):
         target, selected = item["target"], item["selected"]
         game, transport = target["game"], target["transport"]
-        if target["integration"] != "new" or transport not in ("ordinary", "special"):
-            raise ValueError("registration is only for explicit new ordinary/special bindings")
         identity, language = target["identity"], target["language"]
+        existing = target["integration"] == "existing"
+        shared_ordinary = transport == "ordinary" and language["mode"] == "shared"
+        if shared_ordinary and game == "pm" and identity["codec"] != "CRip008":
+            raise ValueError("PM shared ordinary registration only supports CRip008")
+        if target["integration"] != "new" and not (existing and shared_ordinary):
+            raise ValueError("registration requires a new binding or an existing shared ordinary binding")
+        if transport not in ("ordinary", "special"):
+            raise ValueError("registration requires an ordinary or special binding")
         payload = identity["payload"]
         authenticate_identity(identity, root)
         data = locked_file(selected, root)
@@ -83,16 +89,15 @@ def register_headers(generated: dict, registrations: list[dict], root: Path) -> 
         headers = generated[game]
         path = safe_target(target["path"])
         if transport == "ordinary":
-            pf_shared = game == 'pf' and language['mode'] == 'shared'
-            if language["mode"] != "translation" and not pf_shared:
+            if language["mode"] != "translation" and not shared_ordinary:
                 raise ValueError("new shared bindings require separately reviewed language admission")
             # A Translation endpoint must have explicit exclusive-route evidence;
             # a differently named PNG or an _en suffix cannot establish it.
-            if pf_shared:
+            if shared_ordinary:
                 if (authority.get('admission') != 'translation-state-required'
-                        or authority.get('requires_pf_language_lease') is not True
+                        or authority.get(f'requires_{game}_language_lease') is not True
                         or identity['codec'] not in ('Cr6Ti', 'CRip008')):
-                    raise ValueError('PF shared registration lacks an exact Translation language lease')
+                    raise ValueError('shared registration lacks an exact Translation language lease')
             elif authority.get("admission") != "exclusive-translation-endpoint":
                 raise ValueError("ordinary registration lacks exclusive Translation authority")
             wanted = f"PhotonR2Assets/v6/sidecars/{game.upper()}/{payload['bytes']:010d}_{payload['fnv1a64'].upper()}.png"
@@ -101,46 +106,56 @@ def register_headers(generated: dict, registrations: list[dict], root: Path) -> 
             name = f"photon_v6_{game}_exact_rgba_table.generated.h"
             text = headers[name]
             entries = table_rows(text, game)
-            if any((r["payload_bytes"], r["payload_fnv1a64"]) == key[1:] for r in entries):
-                raise ValueError("identity already registered; update its existing route explicitly")
-            block = ("    {\n" + f"        UINT32_C({payload['bytes']}), UINT64_C(0x{payload['fnv1a64'].upper()}),\n"
-                     + f"        UINT32_C({size[0]}), UINT32_C({size[1]}),\n"
-                     + f"        {c_array(digest(data))},\n        {c_array(rgba)},\n    }},")
-            blocks = {(r["payload_bytes"], r["payload_fnv1a64"]): r["block"] for r in entries}
-            blocks[key[1:]] = block
-            text = text[:entries[0]["start"]] + "\n".join(blocks[k] for k in sorted(blocks)) + text[entries[-1]["end"]:]
-            text, count = re.subn(rf"(photon_v6_{game}_exact_rgba_count\s*=\s*UINT32_C\()\d+(\))",
-                                 lambda m: m[1] + str(len(blocks)) + m[2], text)
-            if count != 1:
-                raise ValueError("ordinary generated count layout changed")
-            headers[name] = text
-            if pf_shared:
-                lease_name = 'photon_v6_pf_shared_image_table.h'
+            prior = [row for row in entries if (row["payload_bytes"], row["payload_fnv1a64"]) == key[1:]]
+            if existing:
+                if (len(prior) != 1 or prior[0]["size"] != size
+                        or prior[0]["png_sha256"] != target.get("previous", {}).get("sha256", "").lower()
+                        or authority.get("existing_sidecar_requires_lease") is not True):
+                    raise ValueError("existing shared route differs from its authorized baseline")
+            else:
+                if prior:
+                    raise ValueError("identity already registered; update its existing route explicitly")
+                block = ("    {\n" + f"        UINT32_C({payload['bytes']}), UINT64_C(0x{payload['fnv1a64'].upper()}),\n"
+                         + f"        UINT32_C({size[0]}), UINT32_C({size[1]}),\n"
+                         + f"        {c_array(digest(data))},\n        {c_array(rgba)},\n    }},")
+                blocks = {(r["payload_bytes"], r["payload_fnv1a64"]): r["block"] for r in entries}
+                blocks[key[1:]] = block
+                text = text[:entries[0]["start"]] + "\n".join(blocks[k] for k in sorted(blocks)) + text[entries[-1]["end"]:]
+                text, count = re.subn(rf"(photon_v6_{game}_exact_rgba_count\s*=\s*UINT32_C\()\d+(\))",
+                                     lambda m: m[1] + str(len(blocks)) + m[2], text)
+                if count != 1:
+                    raise ValueError("ordinary generated count layout changed")
+                headers[name] = text
+            if shared_ordinary:
+                lease_name = f'photon_v6_{game}_shared_image_table.h'
+                count_name = f'PHOTON_V6_{game.upper()}_SHARED_IMAGE_COUNT'
+                array_name = f'photon_v6_{game}_shared_images'
+                type_name = f'PhotonV6{game.title()}SharedImageIdentity'
                 lease = headers.get(lease_name, '')
                 pattern = r'\{\s*(\d+)U,\s*(\d+)U,\s*UINT64_C\(0x([0-9a-fA-F]+)\),\s*(\{[^}]+\})\s*\}'
                 entries = list(re.finditer(pattern, lease))
-                count_match = re.search(r'#define PHOTON_V6_PF_SHARED_IMAGE_COUNT (\d+)', lease)
+                count_match = re.search(rf'#define {count_name} (\d+)', lease)
                 if count_match is None or int(count_match[1]) != len(entries):
-                    raise ValueError('PF shared lease table count/layout changed')
+                    raise ValueError('shared lease table count/layout changed')
                 if any((int(m[2]), m[3].upper()) == key[1:] for m in entries):
-                    raise ValueError('PF shared lease identity is already registered')
+                    raise ValueError('shared lease identity is already registered')
                 codec = {'Cr6Ti': 1, 'CRip008': 2}[identity['codec']]
                 entry = f"\n    {{ {codec}U, {payload['bytes']}U, UINT64_C(0x{payload['fnv1a64'].upper()}), {c_array(payload['sha256'])} }},"
                 if entries:
                     insert = lease.index(',', entries[-1].end()) + 1
                     lease = lease[:insert] + entry + lease[insert:]
                 else:
-                    if lease.count('#endif') != 1 or 'photon_v6_pf_shared_images' in lease:
-                        raise ValueError('empty PF shared lease header layout changed')
+                    if lease.count('#endif') != 1 or array_name in lease:
+                        raise ValueError('empty shared lease header layout changed')
                     declaration = ('#include <stdint.h>\n'
-                        'typedef struct PhotonV6PfSharedImageIdentity {\n'
+                        f'typedef struct {type_name} {{\n'
                         '    uint32_t codec; uint32_t payload_bytes; uint64_t payload_fnv1a64;\n'
                         '    uint8_t payload_sha256[32];\n'
-                        '} PhotonV6PfSharedImageIdentity;\n'
-                        'static const PhotonV6PfSharedImageIdentity photon_v6_pf_shared_images[] = {'
+                        f'}} {type_name};\n'
+                        f'static const {type_name} {array_name}[] = {{'
                         + entry + '\n};\n')
                     lease = lease.replace('#endif', declaration + '#endif')
-                lease = re.sub(r'(#define PHOTON_V6_PF_SHARED_IMAGE_COUNT )\d+',
+                lease = re.sub(rf'(#define {count_name} )\d+',
                                lambda m: m[1] + str(len(entries) + 1), lease)
                 headers[lease_name] = lease
         elif game == 'pf':
@@ -150,7 +165,9 @@ def register_headers(generated: dict, registrations: list[dict], root: Path) -> 
                 raise ValueError("new special registrations require PM shared, non-witness admission")
             if authority.get("admission") != "translation-state-required":
                 raise ValueError("special registration lacks explicit language admission")
-            if not path.startswith("PhotonR2Assets/v6/payload/PM/"):
+            reuse_sidecar = registration.get("reuse_existing_sidecar") is True
+            ordinary_path = path.startswith("PhotonR2Assets/v6/sidecars/PM/")
+            if not path.startswith("PhotonR2Assets/v6/payload/PM/") and not (reuse_sidecar and ordinary_path):
                 raise ValueError("special registration must use a declared PM payload path")
             selector_name = "photon_v6_pm_special40_table.generated.h"
             selector = headers[selector_name]
@@ -178,9 +195,18 @@ def register_headers(generated: dict, registrations: list[dict], root: Path) -> 
             special_name = "photon_v6_special57_table.generated.h"
             special = headers[special_name]
             existing = table_rows(special, "special")
-            if any((r["game"] == game and r["path"].casefold() == path.casefold())
-                   or (r["game"], r["payload_bytes"], r["payload_fnv1a64"]) == key for r in existing):
+            if any((r["game"], r["payload_bytes"], r["payload_fnv1a64"]) == key for r in existing):
                 raise ValueError("special loader binding already exists")
+            path_owners = table_rows(headers["photon_v6_pm_exact_rgba_table.generated.h"], "pm") if ordinary_path else existing
+            siblings = [r for r in path_owners if r["game"] == game and r["path"].casefold() == path.casefold()]
+            if siblings:
+                if not reuse_sidecar:
+                    raise ValueError("special sidecar path already exists")
+                if any((r["size"], r["png_sha256"], r["rgba_sha256"]) !=
+                       (size, digest(data), rgba) for r in siblings):
+                    raise ValueError("reused special sidecar differs from its existing binding")
+            elif reuse_sidecar:
+                raise ValueError("the requested existing sidecar has no current binding")
             relative = path.removeprefix("PhotonR2Assets/v6/").replace("/", "\\\\")
             entry = ("\n    {\n" + f'        "{source}",\n        "{context}",\n        L"{relative}",\n'
                      + f"        2U, {payload['bytes']}U, UINT64_C(0x{payload['fnv1a64'].upper()}),\n"
