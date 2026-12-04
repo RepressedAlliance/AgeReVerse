@@ -1,0 +1,3416 @@
+{
+  "format": "age2-cn-history-1",
+  "game": "tda03",
+  "versions": [
+    "tda03-BETA-0.2.6",
+    "tda03-BETA-0.2.7",
+    "tda03-beta0.1",
+    "tda03-beta0.1.6"
+  ],
+  "patched_exes": [
+    "51881a6b379d8ae66a5f4941ba8bc1f54b0b8e9bb61528695e938568e1899278"
+  ],
+  "files": [
+    {
+      "path": "game/COPYING-frida.txt",
+      "hashes": [
+        "5ea1544b51a28bc823b03159190d4108f9fb4f4ef912389f5137c6d295e175b2"
+      ]
+    },
+    {
+      "path": "game/FridaGadget.config",
+      "hashes": [
+        "fdcbbe9111bb0f2a2cee76a01aefd453e1fbc8bc399e23bb53cc0dae0d63bb5f"
+      ]
+    },
+    {
+      "path": "game/FridaGadget.dll",
+      "hashes": [
+        "b91da66331f04250737947f363aafee275dc35679a4a1b217e7bcc24148ab595"
+      ]
+    },
+    {
+      "path": "game/age2-cn.js",
+      "hashes": [
+        "627c3e034b2a634c245b96e706555ea2c78b1e7b9304af000f1f95f5445b8005"
+      ]
+    },
+    {
+      "path": "root/assets/data/epk/uistring.epk",
+      "hashes": [
+        "2db3ebe19b690b27542f9b1613b646e34ee48b5081872c21abd9f097f7e60fcd",
+        "8548605bf9aaab26649eefffc94db53234ead6d8af25145760552c504d8b19bb",
+        "fbb5404d9d62202e64943c62749c7c257eeb56befa011f8da8ce17a5ff93f003"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/components/cvicon.gut",
+      "hashes": [
+        "5e345a005f0911792e024e59289d1b7b94d0a6eff56e706e6538c56d7c03f981"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/AGE2FallbackSC-Dash.ttf",
+      "hashes": [
+        "2992cdf0b376e2f165413332ff8ad66e9d5efc75090493cf69be43eed834b24d"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/AGE2GenSekiSC-OFL.txt",
+      "hashes": [
+        "d84b652ca46586043946969a33c1dbf5a43028440825ae744a325965bec4c8fb"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/AGE2GenSekiSC-Regular.otf",
+      "hashes": [
+        "ed17b8117775a17910f6d9fa5dd0dcf3f10e45020513e44e744a8a0702fab51b"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/AGE2UISansSC-Dash.otf",
+      "hashes": [
+        "50c9ae65fa238862e1374d399655e2168f4d1e8964fb40ef7174b533c0fcc098"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/BWCKKT-Bold.ttf",
+      "hashes": [
+        "9cd231ded039b40bd3e568f220d9a208bb23a890f4375e5d649fe1b367e59c4b"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/BWCKKT-Regular.ttf",
+      "hashes": [
+        "f3f9f46cb3f06aabe1dfeb4a20c0b2242b738644c6f1f0e4cc8b18283c241b3e"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/BWCKKT-source.txt",
+      "hashes": [
+        "bc859daa31a9cb244a974da9f2b928583fd4a8ec4e8ed258895e9df364adfe6b"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font.cfg",
+      "hashes": [
+        "6bda53b11ab25f0dfb8494c51edd6bc9ed052eaaa84aea66bc93586f133ccad7",
+        "72f473093286d0dfc08085bbd85403d35f275b3cfc248102b26b534451d889bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font_cn.cfg",
+      "hashes": [
+        "a423fabd88f22c58eaab39c691ace3429e342e4409d96e91ab64c750cc7259eb"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font_en.cfg",
+      "hashes": [
+        "36e4f428d40753e7f81219eee1e2c67d98b3bf596a421b79bf59ee3b75e5bb6f",
+        "72f473093286d0dfc08085bbd85403d35f275b3cfc248102b26b534451d889bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font_ja.cfg",
+      "hashes": [
+        "72f473093286d0dfc08085bbd85403d35f275b3cfc248102b26b534451d889bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font_jp.cfg",
+      "hashes": [
+        "72f473093286d0dfc08085bbd85403d35f275b3cfc248102b26b534451d889bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font_zh_hans.cfg",
+      "hashes": [
+        "72f473093286d0dfc08085bbd85403d35f275b3cfc248102b26b534451d889bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/Font_zh_hant.cfg",
+      "hashes": [
+        "72f473093286d0dfc08085bbd85403d35f275b3cfc248102b26b534451d889bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/GenSeki-OFL.txt",
+      "hashes": [
+        "d84b652ca46586043946969a33c1dbf5a43028440825ae744a325965bec4c8fb"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/GenSekiGothic2TW-R.otf",
+      "hashes": [
+        "bb3cccb9594a5a9c759a92bbbf147eb87826b8317d07d20f48ee7ebdcec684fa"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/IBMPlexSansSC-OFL.txt",
+      "hashes": [
+        "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/IBMPlexSansSC-Regular.otf",
+      "hashes": [
+        "fc42109cec4e0af7efd4d4d7f6de138d00e87b8b48987432808e43af33580530"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/MEBheiheiti-source.txt",
+      "hashes": [
+        "a3506bfa38534ba348bc598939f8189f09eabf893bdc5c3ca584696852da764a"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/MEBheiheiti.ttf",
+      "hashes": [
+        "66ca28693b9c9c8badaea877a4e9ea97af754dd21b8909406ebaee8c26dadbbc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/NotoSansSC-500.ttf",
+      "hashes": [
+        "e4844970769adc67f2dce64c1ba3f95a17d85976fc843b26ccc9d53bff7a4ef6"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/NotoSansSC-OFL.txt",
+      "hashes": [
+        "27a08e604abd5b4bcc8cfe47d0f6f4339a0a3a6286d8ff806e06e09deafdc0b3"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/SourceHanSans-OFL.txt",
+      "hashes": [
+        "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/SourceHanSansSC-Bold.otf",
+      "hashes": [
+        "df560f379d55a0c9859add605dd67e0721955fde3cd76c41c5f8d6cba7823d41"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/SweiSugar-OFL.txt",
+      "hashes": [
+        "e564f06d018e7b95bc3594c96a17f1d41865af4038c375e7aa974dd69df38602"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/SweiSugarCJKsc-Medium.ttf",
+      "hashes": [
+        "8a215f56715901d238c412c2ddd1fa140915cc1349260ee255bfc025894d7941"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/font/SweiSugarCJKsc-SemiBold.ttf",
+      "hashes": [
+        "b5280d9ca2bbe7638c7182f43e7c3a95b0a87d01bc98d7fb032d0f95a72aa0d5"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/adv_msg_wnd.gut",
+      "hashes": [
+        "03249a411c08bff40fdf4bc547737decd3cf7e54290eeeebad327de1874b72cf"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/adv_msg_wnd_v.gut",
+      "hashes": [
+        "d77f7f16118e092369b5060cd00785a32219211202dc3d4e5c5d046cf5b487df"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/advance_option_h.gut",
+      "hashes": [
+        "6ca2d035369b568830190b12d550d130db3f25a4e1f5e95e9255d7d58f3df61a"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/advance_option_v.gut",
+      "hashes": [
+        "f2f66e5ab5b087a200749e5639b1e1596a1c2747717499de5a859200021e3c6c"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/backlog_h_list.gut",
+      "hashes": [
+        "43b2e900917ae3e7c6514d2bda90c76901bba4c87c715cd2c60b35c89be6a606"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/cv_option_h.gut",
+      "hashes": [
+        "35495c3777f6b3a9d24ab2f1691dce3b0a93a7e46bb67fca49c17a9de6a1d4d7"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/cv_option_v.gut",
+      "hashes": [
+        "52b19bc3ce85d41e5dfd4ffa7792e693de30de293c795a451fff3c511744b782"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/save_h.gut",
+      "hashes": [
+        "4523b6aa6cce2d2060beffa599333c914063b98d348eff3a53a559883c14ca5b"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/save_v.gut",
+      "hashes": [
+        "9bf49e6213f18ebae0ce6431a105f7878629174a4051901bb8699cde0707e104"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/screen_h.gut",
+      "hashes": [
+        "4c58ec4917582787810d3987780629ce4ca69eb55dc4cbf4b51c1ba32fc53e34"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/layers/screen_v.gut",
+      "hashes": [
+        "c7c7e1c62e3666fc4fb4de77cb5b1dc1d02db221ddecbab85c0bea980d6210d8"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/backlog/15_title000_ja.webp",
+      "hashes": [
+        "c581e90675726c24d8ee27e58bc2bb3f6fc7cfcb7ae11f86ff8416572ba0b27a"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/backlog/15_title000_zh.webp",
+      "hashes": [
+        "c581e90675726c24d8ee27e58bc2bb3f6fc7cfcb7ae11f86ff8416572ba0b27a",
+        "ef321392949eb2bdf64ad554f0e95777be35a6b082afcd6523b5b3f6077c2f65"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/boot/00_note000_ja.webp",
+      "hashes": [
+        "fe6e5c3dfeff30d02f4b2303ea75ea822c5bd8005ddee4a15274f83c4d308734"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/boot/00_note000_zh.webp",
+      "hashes": [
+        "36c684f6aab2bbbf98d27e9cb4032d33ad49a3eb65ddd6bb871c9ade197cf354",
+        "fe6e5c3dfeff30d02f4b2303ea75ea822c5bd8005ddee4a15274f83c4d308734"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/boot/00_v_note000_ja.webp",
+      "hashes": [
+        "4e5d591ab79d9de18b5f17613fa9b183dbb89839d4550a963890b2bcd5a5f062"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/boot/00_v_note000_zh.webp",
+      "hashes": [
+        "4e5d591ab79d9de18b5f17613fa9b183dbb89839d4550a963890b2bcd5a5f062",
+        "7b4bf2f1636da5706205f53dce8b066e74261ac56f009741bfb6bf842d5a0cc7"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/11_back000_ja.webp",
+      "hashes": [
+        "71a6a712cfad9ca24180491f7400a78976af987a8e477010ee708de801ca7444"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/11_back000_zh.webp",
+      "hashes": [
+        "71a6a712cfad9ca24180491f7400a78976af987a8e477010ee708de801ca7444",
+        "fa5ab436c22144ef839527767896eb2f0abd48c39087bfa132c03864e8ef9e27"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/d_title000_ja.webp",
+      "hashes": [
+        "6b15811a22eff0b4b7e0ea62cab33583e4b4db14f8c1e89f19e7c3b0c488b7da"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/d_title000_zh.webp",
+      "hashes": [
+        "6b15811a22eff0b4b7e0ea62cab33583e4b4db14f8c1e89f19e7c3b0c488b7da"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/d_title010_ja.webp",
+      "hashes": [
+        "51cab040c2d9374115f1a3f6721d158c0f003e25e9c974b2beb327271e27165a"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/d_title010_zh.webp",
+      "hashes": [
+        "51cab040c2d9374115f1a3f6721d158c0f003e25e9c974b2beb327271e27165a"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/next_fnt010_ja.webp",
+      "hashes": [
+        "9c94278c9c8ed041ccfdb95a576c5c29c54e859480f04dd42a54979663119a15"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/common/next_fnt010_zh.webp",
+      "hashes": [
+        "9c94278c9c8ed041ccfdb95a576c5c29c54e859480f04dd42a54979663119a15"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn020_ja.webp",
+      "hashes": [
+        "015a74d3069d18425b2ac8ebe37a38759e5ea2d78b8cdbe4bff82b2d36922225"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn020_zh.webp",
+      "hashes": [
+        "015a74d3069d18425b2ac8ebe37a38759e5ea2d78b8cdbe4bff82b2d36922225",
+        "ac1c8432584056b6725ce15d3499d0133b2f44ae48cd7c3cfdfc82b2c427c70c"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn021_ja.webp",
+      "hashes": [
+        "60d706de5d45cc72b7d106d2ae31886a96b57175bd4e2f947833131c74389105"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn021_zh.webp",
+      "hashes": [
+        "09c78292d4bdbcf5dfe90a7f8797fbc828dd3a9a524a85a688e13a7973c3f49b",
+        "60d706de5d45cc72b7d106d2ae31886a96b57175bd4e2f947833131c74389105"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn030_ja.webp",
+      "hashes": [
+        "fd9cd4f4c89c564d0e6cfc9ac83a70ce60e9fa1bcdafab69a63acd878d4a0bee"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn030_zh.webp",
+      "hashes": [
+        "96157820a971f31d6167abab1bcb118da1bef3df09062c4e6b437fe7f3af7f8e",
+        "fd9cd4f4c89c564d0e6cfc9ac83a70ce60e9fa1bcdafab69a63acd878d4a0bee"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn031_ja.webp",
+      "hashes": [
+        "298ad3ae9c7ba02fdc2fa5ea81ce442d6ca161bcfca4a31ed41c0d3ee6fc3c65"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn031_zh.webp",
+      "hashes": [
+        "298ad3ae9c7ba02fdc2fa5ea81ce442d6ca161bcfca4a31ed41c0d3ee6fc3c65",
+        "64182582cb98236f664d4a97acf2f0da44626fc384d89cc95125b3a13b5204e7"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn050_ja.webp",
+      "hashes": [
+        "488a17060c604211063763ae532a219e3de13856520b316c0c2494f4c0a29f01"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn050_zh.webp",
+      "hashes": [
+        "488a17060c604211063763ae532a219e3de13856520b316c0c2494f4c0a29f01",
+        "88bb61473422e3f62d1125cd7794eb0929f0f380d121e9da88ef8b48e3ac32c5"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn051_ja.webp",
+      "hashes": [
+        "d063265cfef710a59c14c25be3851265347349df62ce6824dabb29b794938924"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_btn051_zh.webp",
+      "hashes": [
+        "7cdbdf0d9259e0136b2c0046d5321b5d511cf209ad1036ab767035a8ec92a397",
+        "d063265cfef710a59c14c25be3851265347349df62ce6824dabb29b794938924"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_title000_ja.webp",
+      "hashes": [
+        "2fa7407b329a85b256478092e77de79398e90c8887e33feee2d861ff78a8b43e"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/control/14_title000_zh.webp",
+      "hashes": [
+        "2fa7407b329a85b256478092e77de79398e90c8887e33feee2d861ff78a8b43e",
+        "d80c0d932921ca24c618f872663d30864d8c3483de2a5f1fb09125adff99c216"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/gallery/09_thumb000_ja.webp",
+      "hashes": [
+        "65ed62cd6bd2d3781e16f869c0c1d04c27aaf49256f13f0e1c755fef4584edcf"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/gallery/09_thumb000_zh.webp",
+      "hashes": [
+        "65ed62cd6bd2d3781e16f869c0c1d04c27aaf49256f13f0e1c755fef4584edcf"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/gallery/09_title000_ja.webp",
+      "hashes": [
+        "dfeed376989ce4e1e8ee7ea6c5dbcaf77910b1fe9c3743d947b16aaf7dd79052"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/gallery/09_title000_zh.webp",
+      "hashes": [
+        "3754b735c4dc7ff1b25798b20086ddd7d5182fbf1c4175d1379d158a2d17583f",
+        "dfeed376989ce4e1e8ee7ea6c5dbcaf77910b1fe9c3743d947b16aaf7dd79052"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/load/04_nod000_ja.webp",
+      "hashes": [
+        "886e91e1de67c29ccf75438c17e644771b7e42dc1278bd59744f7eb515c1b488"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/load/04_nod000_zh.webp",
+      "hashes": [
+        "886e91e1de67c29ccf75438c17e644771b7e42dc1278bd59744f7eb515c1b488"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/load/04_title000_ja.webp",
+      "hashes": [
+        "8ad49b0c1381c7182e507851c2e1b06c1209f3c2dab33324638b24bb09c410c2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/load/04_title000_zh.webp",
+      "hashes": [
+        "6d822d6b2a279d299a7e0d7e7f906cc0a57d2692291d850e3deefefe55603b6b",
+        "8ad49b0c1381c7182e507851c2e1b06c1209f3c2dab33324638b24bb09c410c2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt020_ja.webp",
+      "hashes": [
+        "7d7282cc4cec551cd0e25e218507e4b6a5a21d280da8d3a5eda596280425d3c2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt020_zh.webp",
+      "hashes": [
+        "457f7725c508f7ddf97b6fbd8d57efbccf668f1ba18554b75869266650e17927",
+        "7d7282cc4cec551cd0e25e218507e4b6a5a21d280da8d3a5eda596280425d3c2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt021_ja.webp",
+      "hashes": [
+        "efbb68835c8f8efdc711e5a7afe6243db4c4b0e64246171ac72f6771732fa69c"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt021_zh.webp",
+      "hashes": [
+        "13f4d0dc8555e878c01640555f1a08221fd64df91b3f25820f90c9e22c7a0f90",
+        "efbb68835c8f8efdc711e5a7afe6243db4c4b0e64246171ac72f6771732fa69c"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt030_ja.webp",
+      "hashes": [
+        "5fd357b72be5a09a3c471eb70990691024e1fedb2ceadaecbc5b67e1ae6924cf"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt030_zh.webp",
+      "hashes": [
+        "5fd357b72be5a09a3c471eb70990691024e1fedb2ceadaecbc5b67e1ae6924cf",
+        "e1baed60aaf2c3d7ac8d70a868c18d8d2221a07a150d7fee4442fa5773d728a4"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt031_ja.webp",
+      "hashes": [
+        "fb16407258c37f7464f670dc75122943defec2d73fa218f7006ad96fa0c26c0e"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt031_zh.webp",
+      "hashes": [
+        "562e93cefed5e9365e9c9df739c6bfb8d943d510b0e645769c235728e1b36a7d",
+        "fb16407258c37f7464f670dc75122943defec2d73fa218f7006ad96fa0c26c0e"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt040_ja.webp",
+      "hashes": [
+        "5e129069b2691c8858d580832894feec75172f514cfd66f6674cd9c566068deb"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt040_zh.webp",
+      "hashes": [
+        "557a2a850e52f130033fea3b04b07340143873fe102722df5d47134387bd7533",
+        "5e129069b2691c8858d580832894feec75172f514cfd66f6674cd9c566068deb"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt041_ja.webp",
+      "hashes": [
+        "121d69e5f83b747c145d3096009419eebdaee0f3a2604c344690cd2b3916602d"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt041_zh.webp",
+      "hashes": [
+        "121d69e5f83b747c145d3096009419eebdaee0f3a2604c344690cd2b3916602d",
+        "85dcc252801492fa6fe8173bd15a05918f141f1af89ef86fa3ad7777720ba6a2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt050_ja.webp",
+      "hashes": [
+        "a23ceebc1c55da13b9990fa56f1d54b40111cca4552890c673e528e90aa7bd07"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt050_zh.webp",
+      "hashes": [
+        "a23ceebc1c55da13b9990fa56f1d54b40111cca4552890c673e528e90aa7bd07",
+        "f252068d5cc0db7c998412f329ce87f2ffa3889ef0b859c31f86e971c9c5e1f7"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt051_ja.webp",
+      "hashes": [
+        "097956d1592522f1149fed497fb592c1c416cfea1138625cb987387c2461f2b2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_bt051_zh.webp",
+      "hashes": [
+        "097956d1592522f1149fed497fb592c1c416cfea1138625cb987387c2461f2b2",
+        "2baefdaa35b9e6ad175af3cca828405fdf870c09017b88643e99648f17ac0478"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_title000_ja.webp",
+      "hashes": [
+        "fda14097994511eda3b4c2ac5093b7ca5412398cea849656158a2d31b923a11b"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/main/13_title000_zh.webp",
+      "hashes": [
+        "267f6bf4a0a9b03037f8a58d13f05f2885d0a71db9321c26148047c230c68324",
+        "fda14097994511eda3b4c2ac5093b7ca5412398cea849656158a2d31b923a11b"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/manual/12_bg000_pc_ja.webp",
+      "hashes": [
+        "d318759711d106e02eba6df69efa63ffc256eff882a32ea47bea104f73e5d6a1"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/manual/12_bg000_pc_zh.webp",
+      "hashes": [
+        "d318759711d106e02eba6df69efa63ffc256eff882a32ea47bea104f73e5d6a1",
+        "ef568aae0f2f1342344109d0af77ae0562acac2c3c5ceb8f0c94e6d67dce0819"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/manual/12_bg000_sp_ja.webp",
+      "hashes": [
+        "166697267f0256824e2463651dcafa65f5b11382bf58c89e218ffed2e712fad2"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/manual/12_bg000_sp_zh.webp",
+      "hashes": [
+        "166697267f0256824e2463651dcafa65f5b11382bf58c89e218ffed2e712fad2",
+        "b143154844016f2d48e796b4aee4e054cabbf577870b4775f7f79eb7b6d5c3f4"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/option/11_title000_ja.webp",
+      "hashes": [
+        "7c77e529fb0e986dfc45a2d0282f41240f489a56da03c6018453007a8b1c6f76"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/option/11_title000_zh.webp",
+      "hashes": [
+        "7c77e529fb0e986dfc45a2d0282f41240f489a56da03c6018453007a8b1c6f76",
+        "fe9990b699cbab74331c608baa164e4d981ef25986105f0d209be33ef89b929e"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/option/11_title001_ja.webp",
+      "hashes": [
+        "37f38c56535b5f552b97bd456972f389cb9abd656619cfe4bd19bbfcf4b3ad04"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/option/11_title001_zh.webp",
+      "hashes": [
+        "37f38c56535b5f552b97bd456972f389cb9abd656619cfe4bd19bbfcf4b3ad04",
+        "7afb03a79332fbdec1170246e05d347c0de8b5cd4b2b714ba736a00ad56dc9c4"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/save/06_thumb000_ja.webp",
+      "hashes": [
+        "886e91e1de67c29ccf75438c17e644771b7e42dc1278bd59744f7eb515c1b488"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/save/06_thumb000_zh.webp",
+      "hashes": [
+        "886e91e1de67c29ccf75438c17e644771b7e42dc1278bd59744f7eb515c1b488"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/save/06_title000_ja.webp",
+      "hashes": [
+        "640f160c920775fb60e3918b351ef7b7781091607ed55930d1c4de9b9a26e252"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/save/06_title000_zh.webp",
+      "hashes": [
+        "640f160c920775fb60e3918b351ef7b7781091607ed55930d1c4de9b9a26e252",
+        "808dfb62e17e5239e5312c3312d651603007c40e5a93b8118a95563017c729d5"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt000_ja.webp",
+      "hashes": [
+        "f9e27c4ba10d0aa6b719a8a1ae8102420366858113b5c18e10fc3fc409186a28"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt000_zh.webp",
+      "hashes": [
+        "c48ab6dabdf8d193c14479e7cba6057c3ded0b51c7f56a28cbdbd48c39ace050",
+        "f9e27c4ba10d0aa6b719a8a1ae8102420366858113b5c18e10fc3fc409186a28"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt001_ja.webp",
+      "hashes": [
+        "7260faa4c0f6eabf4f9fb06d4e567cbeb38113028083c6544868d34cd7a561dd"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt001_zh.webp",
+      "hashes": [
+        "07f202ba9a61f22a19cec3faf7e5ba5297b9798f8ae8bc3e1ba444b2c6cb01df",
+        "7260faa4c0f6eabf4f9fb06d4e567cbeb38113028083c6544868d34cd7a561dd"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt010_ja.webp",
+      "hashes": [
+        "7e32479655ad0fae399ac2daf2f78f4d8c3807de43e80aec3796a7a063727a04"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt010_zh.webp",
+      "hashes": [
+        "7e32479655ad0fae399ac2daf2f78f4d8c3807de43e80aec3796a7a063727a04",
+        "8fb71dcb217ccf1c0be449577262a8e860a9a4381db8d075e49dfeb4a58651bc"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt011_ja.webp",
+      "hashes": [
+        "79ba8a0d4379ca145099f3c7766bed62626eb59686ad73df3191a61acce19cff"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt011_zh.webp",
+      "hashes": [
+        "79ba8a0d4379ca145099f3c7766bed62626eb59686ad73df3191a61acce19cff",
+        "ac854fd027a659e459eda35ea06d6e78788eb29f965c01ef4f80631616bd3617"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt020_ja.webp",
+      "hashes": [
+        "8073bafc9be2a3c4ae4cde486ab0e94644056d62e0b7de246cf38bef705cfe13"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt020_zh.webp",
+      "hashes": [
+        "8073bafc9be2a3c4ae4cde486ab0e94644056d62e0b7de246cf38bef705cfe13",
+        "f26702b1a645b587c0160baeb7cb9b5ec1a7e4bf68245e73c7016aadb378fe12"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt021_ja.webp",
+      "hashes": [
+        "5af3db93d7dd14e5bd4be9552ddd83a6b25a19659746f4e13c72e0626bfd1029"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt021_zh.webp",
+      "hashes": [
+        "219d8f924bb3dae36757c9715c4292cd0e2ddb7d8856653c002bd64fee17e27d",
+        "5af3db93d7dd14e5bd4be9552ddd83a6b25a19659746f4e13c72e0626bfd1029"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt030_ja.webp",
+      "hashes": [
+        "cc246bc5d2d41d785d9c26853393a55e4faa0263a15e17f85b90aac2d5fc5527"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt030_zh.webp",
+      "hashes": [
+        "468972e4f4089747284a3c77f462bf1c484ac0d8b01ea07674853e5810dbe1d2",
+        "cc246bc5d2d41d785d9c26853393a55e4faa0263a15e17f85b90aac2d5fc5527"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt031_ja.webp",
+      "hashes": [
+        "3fbd12530d54302d4a41ce0541bc685ae3e8cb3fcbd6e1e98fc66da1666fc754"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt031_zh.webp",
+      "hashes": [
+        "25bd799155947900fedf26479d442b246637d4c90eec14327907cdacd1b1f99e",
+        "3fbd12530d54302d4a41ce0541bc685ae3e8cb3fcbd6e1e98fc66da1666fc754"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt040_ja.webp",
+      "hashes": [
+        "b2dda0c3d79b2e85d31554f40f39a88202f9dfed4ab855afe56627d466702fc5"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt040_zh.webp",
+      "hashes": [
+        "b2dda0c3d79b2e85d31554f40f39a88202f9dfed4ab855afe56627d466702fc5",
+        "d21ee332fdc848c61753e3d8f99f97d6afeab236069c8f49ea7be25e436188ff"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt041_ja.webp",
+      "hashes": [
+        "8abee921f149fd08d13635fc13b9775b78c27500cca161147e36a8fb0a3ad5c9"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_bt041_zh.webp",
+      "hashes": [
+        "8abee921f149fd08d13635fc13b9775b78c27500cca161147e36a8fb0a3ad5c9",
+        "f0b06711510b47cffd53ae82c7c78de4bd90454be9843845f9a42b945e8fa49f"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_lic000_ja.webp",
+      "hashes": [
+        "97b614ffa8a77c2f2b0c1bbcf078d5595544afcb4c54f700b1a3946f5ad98790"
+      ]
+    },
+    {
+      "path": "root/assets/data/gui/textures/title/01_lic000_zh.webp",
+      "hashes": [
+        "97b614ffa8a77c2f2b0c1bbcf078d5595544afcb4c54f700b1a3946f5ad98790"
+      ]
+    },
+    {
+      "path": "root/assets/data/locale/ck/epk/uistring.epk",
+      "hashes": [
+        "89f7325b1fd8b89af697b499c3fc362b75a3516602cec0a03d8a3d291879c4e9"
+      ]
+    },
+    {
+      "path": "root/assets/data/locale/en/epk/uistring.epk",
+      "hashes": [
+        "2ff00e54a5e13511f7dab3a7c052139eb78afab47231289dd5a3e40aab630180"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/015_TDA2話_Map/EV_世界各国の拠点移動1ソ連_ck.webp",
+      "hashes": [
+        "af1c3ab1ad866b79d0e0c0737bfd02eb1bb5cd2a8708fbbe923caea29801bd2a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/015_TDA2話_Map/EV_世界各国の拠点移動2イタリア_ck.webp",
+      "hashes": [
+        "45cad6881f56268ae08a8487056e464f1295f311dfbdcebea92ab269cdac8f4b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/015_TDA2話_Map/EV_世界各国の拠点移動3フランス_ck.webp",
+      "hashes": [
+        "d437f8b6ab2d2c6bba50e09232ce06cb67c7d0e740b6643b7bcebacbf8fd78d3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/015_TDA2話_Map/戦術マップ_1222侵入部隊説明d_ck.webp",
+      "hashes": [
+        "93378c39c4ed860bcbdcee593c78eeb00a770d93e444351fd69af71b8f831048"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/015_TDA2話_Map/戦術マップ_1222侵入部隊説明e_ck.webp",
+      "hashes": [
+        "72c49ce8e8b57ad7c42de96797618c11b62beb2de7074871022f21936b3dd713"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第1段階：艦砲射撃と誘導弾の飽和攻撃による面制圧によって_ck.webp",
+      "hashes": [
+        "4ec1e90cc61382884210cbb4e748a17b1cd938d04ab141833d70b4a08cf0ce3d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第1段階：重金属雲を展開。通常の70%。第１段階で初期展開_ck.webp",
+      "hashes": [
+        "e2e6362c79452fcfd34ec583d26e3825dd27f3e485aa22d9d4f16a583e549971"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第2段階：上陸した戦術機部隊は分散して光線級吶喊_ck.webp",
+      "hashes": [
+        "b74e538ce6844ec01a6abf5cfacec14e33a6eb4c6b1fb5be6bb9516021eb48c9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第2段階：橋頭堡から上陸した部隊が更に展開。後続の上陸支援_ck.webp",
+      "hashes": [
+        "ddad1937c85b36cab299612088f1445a059936348fa2efe3f965dfd008f2ad7f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第2段階：米国海兵隊のF-18Eと帝国海兵隊A-6Jが上陸_ck.webp",
+      "hashes": [
+        "e15e33563ff87bd12203337bd0cae3b72f3666f971ffd833ae27c0421d453a09"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第3段階：OSP-1400投下。発射後25分で地上に到達_ck.webp",
+      "hashes": [
+        "470b4a292cc9f303f2aebdaf4e0fae0035eb49cc5f2fd8f7ace7ee782b37f2f4"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第3段階：衛星軌道上で突入準備に入っている軌道降下兵団_ck.webp",
+      "hashes": [
+        "2a390417a778d4ef9319ba66468900cb3bb167ad8b907f68b5db059bab2e7790"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_JFKハイヴ攻略：戦域図：第4段階：ハイヴ突入。米国陸軍第1軍団第66戦術機甲大隊_ck.webp",
+      "hashes": [
+        "4de9b5a654fc294c748b053c059a02f8ea74a7a9d429ef1351536662764a454f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp",
+      "hashes": [
+        "ceab5fb9afb65bcdec5a4eb29e8f0b505697989ebec8b5deb234b213948afaaf"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp",
+      "hashes": [
+        "4ed38c7f0ca8f351ff6959af5f1ec797adeb787544e550a74f059dd7badd2c6f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp",
+      "hashes": [
+        "84a8e5d8f14ecc3fa98a73a7755f5b3ce92834cca45f9a9c64f25735ac2f1b18"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp",
+      "hashes": [
+        "fd29b6de70fe3abbaa78353baddd3dbcefca98a021e31a8b95b96ee2f53d5978"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp",
+      "hashes": [
+        "725434ee620816b8615d8472a747c002743e737888c20e65f9f53d453d7e2188"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_01 ＢＥＴＡ大戦.webp",
+      "hashes": [
+        "c93f92636ae6abbee0c093820c325289b384ed4d2e5dcc4d1807221ea0f3656d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_01 ＢＥＴＡ大戦_ck.webp",
+      "hashes": [
+        "0e798109e08e055cc3541c2e3dafc134d2831da6b9260d1bfe9c9760255f0bcb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_01 ＢＥＴＡ大戦_en.webp",
+      "hashes": [
+        "c93f92636ae6abbee0c093820c325289b384ed4d2e5dcc4d1807221ea0f3656d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_02 西暦1973.webp",
+      "hashes": [
+        "4401cae359acfefc29c55a9dd30ec99ad6d7b96b35f133c6cd8f47eee8b14c30"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_02 西暦1973_ck.webp",
+      "hashes": [
+        "b65f7505d7aa56c811a0b26380e893a46ab04fc7c241d3979c62160ece6eaffa"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_02 西暦1973_en.webp",
+      "hashes": [
+        "4401cae359acfefc29c55a9dd30ec99ad6d7b96b35f133c6cd8f47eee8b14c30"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_03 国土を追われた.webp",
+      "hashes": [
+        "fe7c0578dbd95fd298aa58ed1717b856ec0dc98ba8f519f8b95e18d9d7bf2847"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_03 国土を追われた_ck.webp",
+      "hashes": [
+        "f1f020564274fd95e27f28e979eaccb21e10a6bf34473ce3a4e6e0759593c06a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_03 国土を追われた_en.webp",
+      "hashes": [
+        "fe7c0578dbd95fd298aa58ed1717b856ec0dc98ba8f519f8b95e18d9d7bf2847"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_04 一度は国土を.webp",
+      "hashes": [
+        "9bfd805d0b7de53ecdbbb8ec6bd0901d1f5466e03a37e01bf515d2849353451c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_04 一度は国土を_en.webp",
+      "hashes": [
+        "9bfd805d0b7de53ecdbbb8ec6bd0901d1f5466e03a37e01bf515d2849353451c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_05 それもままならぬ国.webp",
+      "hashes": [
+        "b461e43af0f16e8b3171940ed4d6a33e8db1092485dc33f2b41e30f6baa461f5"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_05 それもままならぬ国_ck.webp",
+      "hashes": [
+        "680272a38631525b56edd4a90992219b3ee980b1db268f20091d014b23eb64ac"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_05 それもままならぬ国_en.webp",
+      "hashes": [
+        "b461e43af0f16e8b3171940ed4d6a33e8db1092485dc33f2b41e30f6baa461f5"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_06 そして西暦２００４.webp",
+      "hashes": [
+        "d0b36bb14520d8e5cc27a4a797f3ffde8762fbc6c4a4bb9b221358483d25abd9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_06 そして西暦２００４_ck.webp",
+      "hashes": [
+        "78fe61440d96fd6ac4752793ad43eee41e4278689ed6d533f556fc4cbdf90a07"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_06 そして西暦２００４_en.webp",
+      "hashes": [
+        "d0b36bb14520d8e5cc27a4a797f3ffde8762fbc6c4a4bb9b221358483d25abd9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_07 ３０年の長きに渡る.webp",
+      "hashes": [
+        "2d14896e8fd0883371f154f6a9727dbf611b4d4467d6513dacc4e9a3f2b055fa"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_07 ３０年の長きに渡る_en.webp",
+      "hashes": [
+        "2d14896e8fd0883371f154f6a9727dbf611b4d4467d6513dacc4e9a3f2b055fa"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_08 ――その名を『バビロン作戦』.webp",
+      "hashes": [
+        "603b3af635949f53e6cc3c18936ef7c32c797f1ad3a3dffdc59cef5d7166c286"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_08 ――その名を『バビロン作戦』_ck.webp",
+      "hashes": [
+        "d4c0828ec4a790eef6cfa2f86db987fada6262dd281bb96bc5a9872a55527700"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_08 ――その名を『バビロン作戦』_en.webp",
+      "hashes": [
+        "603b3af635949f53e6cc3c18936ef7c32c797f1ad3a3dffdc59cef5d7166c286"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_09 選ばれし十数万人.webp",
+      "hashes": [
+        "7631eeac0a8a4744f8e4b24743dc34c82f48c332eb5bf086511853089586d5a8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_09 選ばれし十数万人_ck.webp",
+      "hashes": [
+        "260abc9f77ff984a3774e92923eef9fb5ddd0ad45dd5b424672650677633a360"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_09 選ばれし十数万人_en.webp",
+      "hashes": [
+        "7631eeac0a8a4744f8e4b24743dc34c82f48c332eb5bf086511853089586d5a8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_10 だが、Ｇ弾の一斉起爆.webp",
+      "hashes": [
+        "7963f3281e5284e1826b9d5aa7c3a0c9a9e38d7c8fb1d531371522a1244b268a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_10 だが、Ｇ弾の一斉起爆_ck.webp",
+      "hashes": [
+        "c171d516cfba51d21e4ac594debdeb30b261654d723ca48f9e5b34e0b91fe070"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_10 だが、Ｇ弾の一斉起爆_en.webp",
+      "hashes": [
+        "7963f3281e5284e1826b9d5aa7c3a0c9a9e38d7c8fb1d531371522a1244b268a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_11 重力異常によって.webp",
+      "hashes": [
+        "3a0d3ff81b457558966dee9e8e16257000f5daf7ab87f4028348b896e295ddd0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_11 重力異常によって_ck.webp",
+      "hashes": [
+        "3cececa560f37c35b5079c18b18f3581d64620203bcb1f03b1b39d884dd0d35e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_11 重力異常によって_en.webp",
+      "hashes": [
+        "3a0d3ff81b457558966dee9e8e16257000f5daf7ab87f4028348b896e295ddd0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_12 安全だった筈の他.webp",
+      "hashes": [
+        "de159b64a63023782a290e269577d5ff18b662ba2b488727ce209916e8501ddd"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_12 安全だった筈の他_ck.webp",
+      "hashes": [
+        "7971ffff3f9a15dbe2cb0ea9c3cadbd5f951ad281e33b871b7632187e22c9fe2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_12 安全だった筈の他_en.webp",
+      "hashes": [
+        "de159b64a63023782a290e269577d5ff18b662ba2b488727ce209916e8501ddd"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_13 かつて海底だった大地.webp",
+      "hashes": [
+        "d08708d5ba4c666537be3161cc3dfd97da7c0bfa266c61b1fc2915bf36a9ab5e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_13 かつて海底だった大地_ck.webp",
+      "hashes": [
+        "3cb87618e9fbe2d420b7fba070b409ed3b72f93358e0822a952d81d99d253c24"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_13 かつて海底だった大地_en.webp",
+      "hashes": [
+        "d08708d5ba4c666537be3161cc3dfd97da7c0bfa266c61b1fc2915bf36a9ab5e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_14 バビロン作戦に展開.webp",
+      "hashes": [
+        "e125bf7abfefd9f4b518f66adc860fec5a0f83a95d4feed31578896c07e4fe0b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_14 バビロン作戦に展開_ck.webp",
+      "hashes": [
+        "ac878b061d4900fbeb0254f28dc72313c1ed1c9006703712a572ae9b35fb8122"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_14 バビロン作戦に展開_en.webp",
+      "hashes": [
+        "e125bf7abfefd9f4b518f66adc860fec5a0f83a95d4feed31578896c07e4fe0b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_15 だが.webp",
+      "hashes": [
+        "c0c4930361582ac358ad516f9bb700f2adbeb337f9642b6142f41415a8309f48"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_15 だが_ck.webp",
+      "hashes": [
+        "12c80785682f1d0e4cf3fa94a16f513f74df6dacf04e672760a08f37e0f4136e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_15 だが_en.webp",
+      "hashes": [
+        "c0c4930361582ac358ad516f9bb700f2adbeb337f9642b6142f41415a8309f48"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_16 人類の前に再び.webp",
+      "hashes": [
+        "33efa2049197228cbca79ef75d4f80e18e0cca0fbded43f74fb1b71ce6bd0af9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_16 人類の前に再び_ck.webp",
+      "hashes": [
+        "a01530f83ceb31d9d1ee7e76904ae49e8ae7aca0e24f01b13f25432554101592"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_16 人類の前に再び_en.webp",
+      "hashes": [
+        "33efa2049197228cbca79ef75d4f80e18e0cca0fbded43f74fb1b71ce6bd0af9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_17 必ずや緑の地球を.webp",
+      "hashes": [
+        "7cf616470498d76d97119823f1b33c234535f72b644e4afe8ea50210b5e41e59"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_17 必ずや緑の地球を_ck.webp",
+      "hashes": [
+        "905309a81a596707581754977af8aeecdfe49a20cc1ff8ab21a4d350b9d2f3aa"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_17 必ずや緑の地球を_en.webp",
+      "hashes": [
+        "7cf616470498d76d97119823f1b33c234535f72b644e4afe8ea50210b5e41e59"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_18 ――宇宙に発った者達.webp",
+      "hashes": [
+        "8dfd21efb50f4daa650355ca2df6ca34a1c6d45f745a84d60c2f3b082fbb5cc9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_18 ――宇宙に発った者達_ck.webp",
+      "hashes": [
+        "b817e8d81d8ec394e2069d2c47298121fbdfb4ea47adf87ce6ea654ba20fa865"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_18 ――宇宙に発った者達_en.webp",
+      "hashes": [
+        "8dfd21efb50f4daa650355ca2df6ca34a1c6d45f745a84d60c2f3b082fbb5cc9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_19 ――そして、生存可能な.webp",
+      "hashes": [
+        "b391e9ba4bafa1d4413505bc5dac7326dd8c39e4d2b9e4b4e4097cd60522e23f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_19 ――そして、生存可能な_ck.webp",
+      "hashes": [
+        "88855e5e3afc013c4d5b70ad99acb01e48ebb4db7061f90420e45569c208bfd2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_19 ――そして、生存可能な_en.webp",
+      "hashes": [
+        "b391e9ba4bafa1d4413505bc5dac7326dd8c39e4d2b9e4b4e4097cd60522e23f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C2_H0258_ck.webp",
+      "hashes": [
+        "d80f56cd7ca501c90b6303fbb105edb36836f8431682a1e538fa708ab40c130a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0001_ck.webp",
+      "hashes": [
+        "e770a2685bae343476ba4d146373ae0d8ff5a33dfa370f4d890f65d360571f53"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0002_ck.webp",
+      "hashes": [
+        "5033d9ad1857fa0a8e0f32e992fd7283480edb5591853ea9b8a2f878a8644b00"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0003_ck.webp",
+      "hashes": [
+        "bfe9501887ebb3e33a1b7ff0bb6b6a1a717a308ea01096b9d96c5ba8199fcf7f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0004_ck.webp",
+      "hashes": [
+        "3a0af0eb6fdad32b862e241215129786ff1cd6bbefbe321db871020a648548e6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0005_ck.webp",
+      "hashes": [
+        "b5b52ee35dcdb829ae49bb6b47a0797bd4a2aa0d584ff696c7b11284169a79a4"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0006_ck.webp",
+      "hashes": [
+        "95c6daeb6617a3de23e96828ac6a3fa7fa629e7225d957910df9e9a74e261277"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話テロップ_/TDA3話テロップ_国連宇宙総軍宇宙港“ＯＳＰ－１４００”_ck.webp",
+      "hashes": [
+        "03fe90ce2b613db7fd632e30322ef8d4d3dfda8623da07e182a7de74be9a4168"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話テロップ_/TDA3話テロップ_地球低軌道１４００Ｋｍ　 _ck.webp",
+      "hashes": [
+        "4a59dd7dcbe90041efef20766966821396fe64b6aafe756476425732461835db"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００５年１２月２７日_ck.webp",
+      "hashes": [
+        "85cf7c121be525be398a08103469702910bc8b80c2972364f12e6c257a4ff275"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００５年１２月２９日_ck.webp",
+      "hashes": [
+        "5f49ebc89b6fe80336951dc6f60068bd90394679700b40891b827f228970d13a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００５年１２月３０日_ck.webp",
+      "hashes": [
+        "9833eb55e9f8281d185bb3d349a442c3d7cef9c426a6137d388471e483c78476"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月１０日_ck.webp",
+      "hashes": [
+        "24c3c435897ede4d7349656c845d6c42e4de86103264b4b3805fdf565807e5b7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２１日_ck.webp",
+      "hashes": [
+        "00faaf94c3d6e7adf41ceee5d9830e58e9c1b86b1afd7edebf5179691e82d812"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２２日_ck.webp",
+      "hashes": [
+        "ef3125f493150a2474fcab8388dfa98399bfa2eaa9e8b6e9bb06887e25399d6c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２３日_ck.webp",
+      "hashes": [
+        "0c15ce10ec928b8af4ab6f90cbf2a9cadc43ae22af9936d5cf0f7c5477f5b8fc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２４日_ck.webp",
+      "hashes": [
+        "fbc4b1b038b156182e4937b33060c1851f1c0c4452033881cd6b2accc620640e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２５日_ck.webp",
+      "hashes": [
+        "ed758c9d33109592ea49b7691a75650ed801109d2748759fc0770a57f63914c2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２６日_ck.webp",
+      "hashes": [
+        "5d266a955625c687aa500376a37a0c876ba350d1dc2aa1f6f49d6e571266fead"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２７日_ck.webp",
+      "hashes": [
+        "4d89db32cb0373e83d92ef41ecda86675b754a958fe7dcc5446b9ae3711fc3ae"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２８日_ck.webp",
+      "hashes": [
+        "1a89cfc1d90d0fd2c15f989baa8620dd961052dfea14b78d9a630af08a66eacb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月２９日_ck.webp",
+      "hashes": [
+        "3ea9640f1b8f693d8d2388598e6d46e138221189d09f9534aeaaa48c65215288"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月３０日_ck.webp",
+      "hashes": [
+        "bbc408c7f75bd5ccd95500cc249de728289386f8df9104dc4cf8e3e89297ec26"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月３１日_ck.webp",
+      "hashes": [
+        "abeb997f1836e9c01910ff0cd548f7ca73e8f4afe581fdceceb77cf640abddc8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月４日_ck.webp",
+      "hashes": [
+        "09e8ca97eced2eac13084fbcfe0cf88906ca02463bb762cc8f6ce6b8a2b60825"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月７日_ck.webp",
+      "hashes": [
+        "d16d06fbe3738f65e98d421451a124b2107a5d28d91396d3d100a2084ab98b91"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年１月９日_ck.webp",
+      "hashes": [
+        "8acbee7b26c34fbf5a15cb686fc7a5c285c293f8c21e2d1915ad487d068c88e2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１4日_ck.webp",
+      "hashes": [
+        "f5875fc7eda3d4827dd2832a75d9322b8d12ea010f5e505566fded224c38092b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１日_ck.webp",
+      "hashes": [
+        "67717e2498a5d6d3850ebb8d6d6ad446253f21243f46c05b23263051cd68050c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１０日_ck.webp",
+      "hashes": [
+        "7becb9c81fe1033449c0dd9c540ce0deb1a89362a77feb72bd1a8daeea2ac2f3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１１日_ck.webp",
+      "hashes": [
+        "c2ad61be124a38acb41cae2a6c677816dae3dd531b7c0f4a9a865a8f4b813bc1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１２日_ck.webp",
+      "hashes": [
+        "ec9486e2be5b55c579016817604596ece9e77437fcf63899a37d792f1e57733b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１３日_ck.webp",
+      "hashes": [
+        "e3e12fc42b39a3ed6c454d4e9a83dd0dd26eb9055b20ebb7817eeb59af4958b1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１５日_ck.webp",
+      "hashes": [
+        "d14f21b1e7c8c9e42fff30a9548cff317c002f55379c9b0929a5adfe3f2c6ac6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１７日_ck.webp",
+      "hashes": [
+        "c5bc0eec7ad1bd4c36460b0f55510cce82f7e9840b989d8863b883958c6350bf"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月１８日_ck.webp",
+      "hashes": [
+        "7672fec28c8c9e601dd8936bf03c1964d1764ed54e0f0e147185e79a093e06fb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月２日_ck.webp",
+      "hashes": [
+        "ee0ff60058106752dd4527bbb75ca48e040c43233a4ce2ac4ed1eeba65ac735c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月３日_ck.webp",
+      "hashes": [
+        "3caec71d2d569eff5cd25f7d1528ced3659108187112707368076e97aaad1d43"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月４日_ck.webp",
+      "hashes": [
+        "2176dbbe39ddb3295c35ae838b3a588de634a6288b2a180fb5c38d12f24ac39d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月５日_ck.webp",
+      "hashes": [
+        "d298d5d376c6d4c420ec3b2cc9af76db2e580f575cabf5881638a0d11fa52dba"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月６日_ck.webp",
+      "hashes": [
+        "1a711f7423e289754ce02a6deed6791ba52c36a442258c7ac0c89624eb939d60"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月７日_ck.webp",
+      "hashes": [
+        "963767cb873ee97aede3bf15548c86c36a4618e4c7cf49ed261a0bd38b1444ef"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月８日_ck.webp",
+      "hashes": [
+        "e9d3d787db1ca6a749fcfc199f20ff0d5c5da690acf75c78f0195833e5dcdfec"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話日付テロップ_/TDA3話日付テロップ_２００６年２月９日_ck.webp",
+      "hashes": [
+        "b3b70ffa716e243d1858114ace327c4b99592b84a6187e9d4715daee74c0712e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年01月01日_01：北米航空宇宙防衛司令部現在.egpack",
+      "hashes": [
+        "b04b8ce0fe718d0514b0fc8b8be7fadccca1d8f9995555aa015af7aa4e774e0f",
+        "c9d504e91729c7d893a36b3a74fea5463d8d2bbe25c13b226c112302f807d0c4"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月27日_01：夜・響の部屋.egpack",
+      "hashes": [
+        "bbb9cc5e6dd6f1e081a73df8a2fd2c29ce7e1d150b5e32ce30574ae0428450da",
+        "e278091969702d62d0a68ffd9ef52ec6ad2ab07e59e1df49ad33228c3d4b4d6f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月27日_02：夜・悠陽との謁見.egpack",
+      "hashes": [
+        "2a5f5ae0adc8e59a91344aae4a92ab830a48ae30e243a5528fac7a62fe4be0df",
+        "5647db334ed49934fd20b322508c96e037af6e19b09ba7f4afa71acc57293a8a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_01：日中・国境線現在.egpack",
+      "hashes": [
+        "6b11971ebf7ac5e266d69b9a20d5da9fb4789f9fcf745ce79a8bef0b9182fdde",
+        "7d1e341bd2e0f3c18a368dbc9290ddb9f7f143da8a37d0456887aba00b0842f9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_02：同時刻・その頃のフランス軍.egpack",
+      "hashes": [
+        "570324aea86b3f6d7ab2822c7b668a39fdfb73876fa0e4eaf2b1199bd4d646ad",
+        "aca418dc9d30d846df962346b43e38f43d852faa21713d8687491fb594976e5c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_03：同時刻・斑鳩到着のお知らせ.egpack",
+      "hashes": [
+        "8567533eddd3ce51a2eaa94f2cbb6002c278c5369a93ff8ccc5a9f2dfeb37402",
+        "b47687e447ff3c579c04d5bce7be67bfaeeb712688fa09ac45e783ec3ad9a264"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_04：夕方・帰投し千堂親子再会.egpack",
+      "hashes": [
+        "1c7ff1f180c73d68545a018f217798a8ac3edd126e18e1e787d2b3d2afe93af2",
+        "5e2f2b4332160ac61ff97855691ef4d36fb8282d1904cb5751fef1dea9184044"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_05：夜：酒場にて.egpack",
+      "hashes": [
+        "8fb38947025cf78998f88cefae26e4488364f291da0c8e9ca2d9635e74361a42",
+        "cf274fbcb546665b4c7fa5cf013329a8a3a2f447155bdb7e08c9d41c5984933e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_06：深夜・柚香とエレン.egpack",
+      "hashes": [
+        "4ede0fa15db832d70d036d51f16739385b6cf8b18c4d1a8eb63a7bf527d5dbcf",
+        "ba2cb16087db069d62c8659898a03cccd51ff0b8c034cfb67be9ae2160a950a9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月29日_07：深夜：自室.egpack",
+      "hashes": [
+        "0b9bc72515dc0872d043138394cdf9592b21e7a8867dec07807e28fd14323720",
+        "dc4a5030d80498658d94b6ffbd6d25814855d2b531c7aa1aaed42e8d2e34a8e2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_01：朝・斑鳩と真壁.egpack",
+      "hashes": [
+        "23e99041c94afd7025c47528fa0d5296dfe3eaeb09e65f828cc54509f76d814c",
+        "99293f76d409f8d5f819425f0927abbb13e948fcaafd7d2c0089d13dd5aaf388"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_02：朝・駒木と移動中.egpack",
+      "hashes": [
+        "1eaa7b8a2970f3a3a2ba02b54809ddf212f7982f8d2ef0be891bddbd18e1a992",
+        "860a87bb0198a99b8866a3d252448d726ad73fdd0814004870f5ae7f6edc42ac"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_03：日中・駒木と千堂父.egpack",
+      "hashes": [
+        "a7775075cb1fc6c27a33bf6cd9fd6b3b72c12bd6f55293b54c53c315457ccebe",
+        "cf209a75b28649c074e316a55c3e22edfe4b92709492eb9db4bcd04706592268"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_04：日中・会議後.egpack",
+      "hashes": [
+        "8588115f46d5a8c94c28c940227b68ca093b7494028a237d9d01e2a428533485",
+        "d2ec3022aabb870e0365c646a7bcfea15e980130f17f4145197cc8c287692e6e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_05：夜・真壁と悠陽会談.egpack",
+      "hashes": [
+        "2c210360559ba6123469139ffec7eacda0468cdefda89f6e4839370757e7ee37",
+        "4cb6cda64c88761dbc1a8f58b7ad566ebcef9b70d742f77b73f394050e323b6a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_06：夜・エレンと酒場1.egpack",
+      "hashes": [
+        "38ab50c1d5c467ed96bc123faffe9289bb186264683efdcaca4e8382b7f5f026",
+        "df0398d1119be6b1327592a4aac4f57b6aa903781635c97832f13d772a64757b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月30日_07：夜・エレンと酒場2.egpack",
+      "hashes": [
+        "307e6c2a765996646067ecfe5d921fa8ce2caa3ad3da09564ae871dc5bac53ef",
+        "94bed8463248868d6f528cd26bd39b5f83c5413510f6f45f78b586b6e85ec218"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_01：四カ国会議2日め.egpack",
+      "hashes": [
+        "d597692a8f71a334b815743f77d2ba9e0c26e9bde0b6d7360c9e4320b8fce310",
+        "d8b6bb3076545c68fb70e0822ce2bbe094996750052ef5af9a3c95f36cbe11e1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_02：ブリーフィング.egpack",
+      "hashes": [
+        "227a16bb44a2385d41dfa40c39989a3f17bc960e8ca97b54658d44b96c79ae0d",
+        "b62b8a2e572e848c1854264e897a0e3cc3c9ccf66f3137d05f121a581e952f5c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_03：格納庫.egpack",
+      "hashes": [
+        "937b9cfb98a8bfdd4c95680b0367741d143391e055933111103ac7143d6b6ce8",
+        "ac813df8b445aac494c1b271a810cace6ed320244c087ecd5c40c9fe441a4d18"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_04：米軍格納庫.egpack",
+      "hashes": [
+        "160e8494bfee406b55f8ec6b1d0ff1a90afc5b3aafddbd3791a86664aa7c9f58",
+        "60947bc91bf3d9e9b5a4bbe6d45046b325b1d1f84c3bff73b40efe14fb20a6b4"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_05：道中.egpack",
+      "hashes": [
+        "c0b0593fd0f0a116e4aff82d2d57a30be45a75dd4274eb0e86659440ddd06e9b",
+        "c8d75727201a3c38dfea36f849b3c1903c199841a3e5e28efea8caf460bce546"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_06：待ち受ける者.egpack",
+      "hashes": [
+        "0cbb132cc24524eee2e45fa50200429ed3cb89b9bb3564cb9ae1bba8ae3f5168",
+        "37daeb7108f667756fd20074019a16d5e6af9f9afbc299bf307d112540d5e464"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2005年12月31日_07：沙霧.egpack",
+      "hashes": [
+        "e7ba89cba216f2dc7733920e4a5cc94300b211c7ac401095a4199cb2f8112547",
+        "e8750015c723b1ff698af35b6d6b07706db37260528ed86126df518782ce24b6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_01：北米航空宇宙防衛司令部攻防戦開始.egpack",
+      "hashes": [
+        "2383f3e7daf8ef02b00ac9232f9e02f203cfc56d91bdd3bb4a7007b3af40f752",
+        "3af09c8f1b8fddb47700d8e2dee38bb1f70086f6f2d38d4e0a86624098b518b6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_02：シアトル混乱.egpack",
+      "hashes": [
+        "034a59abc4f3375ed2921eda6375a8fa88406bc9b7f7c0aa4394f224e729ef89",
+        "08034f28ef3670e74dd5b64fad8be5536f68dc6fd727653ffb61aa2dda82c746"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_03：フランス歓喜.egpack",
+      "hashes": [
+        "28c40766c2aa49ea84f877aa956ccf3a874881532270cbd9e65d7c569a4dcc94",
+        "4f9b64d0942d2f382cb1f4e2c2ce6610b80e8b6c0e1eeab7c746aa15b2b2ccf5"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_04：悠陽と斑鳩.egpack",
+      "hashes": [
+        "2ceb9a1c1b3f802dfdeb811d469a40a9f8d90f551b3e67b8c224c4cb4e1d52a4",
+        "6581363cebecc5e1d7f80d220bddd94524328129d25dc8d70860bb95213f258d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_05：北米航空宇宙防衛司令部攻防戦1膠着.egpack",
+      "hashes": [
+        "1c4af92eddfe42c2c755ccfeb48187129eb42a11379520698ace41987c14ba30",
+        "3fff226cecd452e1f1482d421a45d4bc7b9eea0863221cb70934be350d29fad1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_06：衛星軌道上.egpack",
+      "hashes": [
+        "c7a7829154a6cc21777ba39d6b5690be7a9f8a86ee675ba8483480427daa77f3",
+        "e36e2edf0d2834fb21543639d9f4a1c4bd14101986cb2b71221da412f39f599e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_07：斯衛登場.egpack",
+      "hashes": [
+        "c66fabd06a85194f5bba4b0d4959d6a3a8ed888955ca5e9350a5308b0feb9998",
+        "e242f2def99f2f0be27d679cf9a22c286ba88bdd9b6580fd48c1af76617dfac1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_08：フランス軍.egpack",
+      "hashes": [
+        "04de920bffdc2f2f2ae03da7dcab4ba176f7aa14e191fbe93eb48f746658b71c",
+        "66b0da59dbef698c7b0f9f794a22c3811efb5856ef2de6865c6e92ff23f70ac0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_09：斯衛と沙霧.egpack",
+      "hashes": [
+        "657d157ad93b15de635399b13faeb4da6feb7f5da00fdb76e98d26619d565129",
+        "86dd771ef0f5796e38e0954f9c9061ab36fda73594bbc587411ec9a374fd0077"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_10：核の足元.egpack",
+      "hashes": [
+        "85420310c58f2307e62ea950aa1d47298b45b0a09c00f42fa1ca1dbfc7ac69d4",
+        "b88b523666f59fac22dc35ba9de1b9e6050848ee2567b64e126832974ea4a84c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_11：斯衛と帝国.egpack",
+      "hashes": [
+        "3ec34b91b0c86506d73744388b102dc75e4e97f0359447c0c1cfdfe79b0da2cc",
+        "6794ca8369f570c94c4ce76a660aaa654fb84492bcd0a31f9e1b6a7713a357dc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_12：北米航空宇宙防衛司令部攻防戦2.egpack",
+      "hashes": [
+        "8335f69da51b9a2c3ce86f3cef887c5d410eb2468a4295f85f92d1cf55874131",
+        "d8559c5eacfb37e406def865dbb17fbc5f2c02350ca45703e446cb60d6dddac0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_13：ベルナデット.egpack",
+      "hashes": [
+        "4202a1efd3fb2c866d5ab360dd9b46ba2212fbe49ce8df8f3048dd9053d2cacc",
+        "91c7781ffaf69cca34793170f6f444ade041ce6deb3d36a650821465a80d91cb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_14：起爆前のOSP-1400.egpack",
+      "hashes": [
+        "8788b0569de4351eb2dbad739b3f3e90a46cfc790e8dc88815a1b98824cc6e3f",
+        "a9bfe39889f9ea49e618a2bfa151921d07c9d0a0895551dc815ac9d2fd77afad"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_15：核爆発.egpack",
+      "hashes": [
+        "56301564e9f69ed7c6d3022ad57ace905905130dcdc2a713b421153062cb5792",
+        "72b1d4d89088b5cd2f40a2db4479e1b9dc59da2538cd6364d2fb3c39b8a1679f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_16：起爆後のゲグラン.egpack",
+      "hashes": [
+        "756354c4f894892b9516df69d359986b922cf2ce54af0de490829f13eb038e01",
+        "eae14061289cd168f173be3d59119a57f6deed8f96fbbdcf005b7a48db75de8d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_17：救助.egpack",
+      "hashes": [
+        "41005f70f765dfbec1bedd40c9fe652abcecdfea15d6e61352e3ca00ea95a609",
+        "9b091f9d98c16d35d0cbd6729cb7147a283ced6b8763b89d652f1f4692f1159b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_18：斯衛.egpack",
+      "hashes": [
+        "6345ed3c08234931501ffb74540e02ddc22616b9de3d6c66264210a0177fee38",
+        "8d1e5f6392e863ed24b263fb9f840e16f6beec17821b3934360730f7c83466c1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_19：救出２.egpack",
+      "hashes": [
+        "508ac6444de6608aaffe53e901eb177989e1500001412c429c69b09e98c7ba70",
+        "a44fb4be3c0b978c9509e1cb77d97b8c5269af9f2b619f472b6dbc053c5f0d8d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_20：北米航空宇宙防衛司令部崩壊.egpack",
+      "hashes": [
+        "ba067dd25e2a1ac2253d23a954d6b83c7e6d258f6abe25b4f0aaee18ad611570",
+        "d088691bf2f67906f4f50573acd116568d2a1c64b8b9ba6a45c348feae592e22"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_21：シアトルで報告を聞く悠陽.egpack",
+      "hashes": [
+        "777dfc5017939a0a1a0b696a57786cb4e6c9342ff2e11fd8342b8fcb5fee3a3d",
+        "796ecd730af5a48542d4a0210f7469664824e41aae493b781271666a6c2062ad"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月01日_22：沙霧たち.egpack",
+      "hashes": [
+        "8342fc0b7511d19b829ce91673227c3062a2648e74f30fdd15ae6b5fc670e91c",
+        "e558c7c8c7cfef338b8c6819c603b1391a9617fefe791909158af644f9460a79"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月04日_01：孤児院に向かう【0729修正】.egpack",
+      "hashes": [
+        "13d76530742926376a905a46ada1939f04223aabcebbff682f7d754acbe452e4",
+        "1c4a7ea5eebb8caacee0d4b5501bfd21d20075a0bdce843761b4cd47ca5581c3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月04日_02：斑鳩.egpack",
+      "hashes": [
+        "4759ca83eb580bd21e8dcc67bc2a88a2c1752608898e1ea813730b9d3d193cac",
+        "96397a460cabe94bc2b183fc5e1d7d2313d0974eb9eef2ac53f62c4d9008ed5b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月04日_03：医者【0729修正】.egpack",
+      "hashes": [
+        "165ad50e07486af94f7d0b561c56fdedc42827cbd2863b14ccebfbabc5282d34",
+        "f29f2a6e3de1c0a7dce15357697d6b7bbfd578b86cb97ff71736af02fce21734"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月07日_01：格納庫.egpack",
+      "hashes": [
+        "43d602fdbdc304eb7482c7b75cf070bf0e93aa06590b6c973e4afef8097abe35",
+        "e1c9705e6040468e7a6263aba68446578d01ba2dd871a085a1477a2859a5e3c7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月07日_02：柚香入院.egpack",
+      "hashes": [
+        "1d32f01b0ece264b09223489402ad178f12e84987a7aeced5dbbde58aba06d65",
+        "30eadd806ac29b8c6e97accac0e07e3440ced47861b8fe81de8108d757691fdc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月07日_03：柚香の部屋.egpack",
+      "hashes": [
+        "46560dabaf06e54ff0469c44117c21d6ba9b83c27240db98ef8bab4262a738cc",
+        "aebdbcfe26ca51a88c6c794e7ec1774b9d346bd494b2eee8225f2fec6a66299a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月07日_04：夜、エレンと.egpack",
+      "hashes": [
+        "6ead9f017f2c7ccf83ae39696d0147915f2a9f3e692aa02997a3eb8350456d7b",
+        "aae63062d197eb3f617e7e94c7de37c51fa73eebf9a6e6b75370d473c320693b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月09日_01：格納庫.egpack",
+      "hashes": [
+        "1aa165f989237b7523e5959e903c442a2d836b41ce3782b024cd5c1d179b327f",
+        "c9b6d1cedf7bdb01eaf0b815a30e322b0821839167d9d6330c4a61a1f400a771"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月09日_02：斑鳩と柚香父.egpack",
+      "hashes": [
+        "02cd19e8f48663c6e0938eb66632c69c1122b21055ea3aff2717f4f7e2401a86",
+        "2765debb4c0028a283fbe649d77542561b2380c9aac2a3908ef9e4d6593facad"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月09日_03：呼び出し.egpack",
+      "hashes": [
+        "382e5ecfee9cee29588fc3fb32447e7557c0ee7567ec10933c7b0ee272e485dd",
+        "5775dd7d0a80399c901301fef332aa33cf052192aab056ca787fe965388f19a0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月09日_04：呼び出し続き.egpack",
+      "hashes": [
+        "29de717540afeb43487e47a916e7f5c75c69032a982bdca53305e0c45c11969d",
+        "73e15a504e71af593bf930dff6796f1683e83a1d6d83dd1686e5e1d08ab0ecc3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月10日_01：響の夢.egpack",
+      "hashes": [
+        "2a5f7746bd3c3c298490fe842134552b1dd155bade3c6c00be823adb61c932b2",
+        "a0e37e247604e30fa7e93d4cca229fec14d4c8cedb0600ed548505008962ac53"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月10日_02：駒木と響.egpack",
+      "hashes": [
+        "89c654460c250dbcc3348cd65c6679e7942ef81fd5ac0d0185ba92aa8f22abfd",
+        "ad942e80f1867681432dbf7fe18e6ff79545a05e1a67175ebdbaeaccdebc17ec"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月10日_03：柚香との会話【0730修正】.egpack",
+      "hashes": [
+        "adccf85736273eb27b73cadb451599c59ca867831fa9985b68ff945a7ccf8fdb",
+        "b161ff05cb8a5662881e398b26697c19ca481e8f8d75dcda70aaf436c3f3fabb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月10日_04：柚香の病室【0730修正】.egpack",
+      "hashes": [
+        "61af384459427f46e214e8b7eecae50f3b3bd23302e09f82e8a9b25dcc9e39d8",
+        "96d3e9e89e82afffa518231a1eeaa52d47789cfe27cf756e4f29219acafc9a19"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月10日_05：駒木回想　沙霧と.egpack",
+      "hashes": [
+        "76360b400fe877d3a81c6695858e65ccc6cf46be23c3b152474c1901f7507a7f",
+        "a28b325ede321b8990f2a5d52158a6a5e6df7e86f6bbad6985f5572809e77900"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月21日_01：JFKハイヴ攻略戦準備【0730修正】.egpack",
+      "hashes": [
+        "5af4991bce17533190f93632af74d1d39e1680359bc112ba4e2c050511d5da4a",
+        "ddd78cda2b7ca5b94f8bbcc629a5061ecb514bff7e49715f9790016f0a87889d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月21日_02：真壁と響【0730修正】.egpack",
+      "hashes": [
+        "92b7f21934f10c83d18a4b04cdb107e50b25edcf1ab321e884d828df9ddc98fe",
+        "da3fff1ee69537faf91435ea41aa617177e0a03c8db47cc2d11fcbcdb0b7a3b8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月21日_03：真壁、白銀、まりも.egpack",
+      "hashes": [
+        "56753c163136e49584efecba29d72ce1648fd77f471b07a255b2a90304b7e115",
+        "aa8b3924b39c99b1c43853a6a421c9350fbd8b9378ea1977d34bbd968b9476ae"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年01月21日_04：柚香と父【0730修正】.egpack",
+      "hashes": [
+        "60d970d1ef07beb141bbde628b9cea5edd157e434375226addc708be557708b2",
+        "d1fddd5cde1de0387ae1878f1bcb847b2ba3d8b97d4ad83b0645e69344d28946"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月14日_02：施設.egpack",
+      "hashes": [
+        "d42a43ff790b4a931c38d8f3d1735b21288269d0191488012372035342a19ecb",
+        "d45be50f69b7d9881d65ad4fa2a88f07e6e8c7761e003859179e6263a733ebde"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月14日_03：まりもの話【0730修正】.egpack",
+      "hashes": [
+        "b3fd0f140656865e575802067db6b955b326d358ad4d3d2928e1b5f0f84c0b69",
+        "b601375e5d111b1f1f0db069b7d2e0edba797a742734f29403bdb16d60d187c2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月14日_04：出征式【0730修正】.egpack",
+      "hashes": [
+        "0b6f25d30845db678250ebb4288cc6d1eccb7d9ed52c7599bcb27081b134fbc8",
+        "fd2146d12254b6133b7e4e1de25d94c974c6b5793301b9f176f081bd02fb2cfb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月15日_01：洋上の出来事【0730修正】.egpack",
+      "hashes": [
+        "4d99648e365164c4eb715066bdf24eea15857d5ad0ad940f1bc87891c13ffb00",
+        "d4f1721e58e3345892f7da3e2f940c610b7a1a0b29d0bd65a8e83f897c8f19c8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月15日_02：作戦会議【0730修正】.egpack",
+      "hashes": [
+        "0c4c0ad9edd4e4f980d071f2e90c0954258ee8c5dcac8b987b1823310455e94e",
+        "676eb6de3422fd22c953919452191c9bf820428758d55e81ff63d0349fd353df"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月17日_01：リリア.egpack",
+      "hashes": [
+        "aba4e4e7447ee8f3f69811f2a3e97f3c23a8298b7a545694f74a48ceed75cb3c",
+        "ec12d49d92d663ecfb468a52ce98658edc0f5cd19b5f3ea0db0f08b6b8d9355c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月17日_02：エレンと響.egpack",
+      "hashes": [
+        "614c0f4d12c96e72c12fd269474fb03154dc6bceeeca21e91f247fa137d9ae7a",
+        "c41bfa8e0a472e29a516fd3179aaa9926d4d137e706da9aaa9fc384e0a0299b9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_01：JFK攻略開始.egpack",
+      "hashes": [
+        "06b4524d1648c75cff57bb5c73a2daa252e397270ec83685623ce34f99863c9e",
+        "aea0d155b3f95a7fd0f725aa323dc42485144d7984d8a9fb428d08391b149cc5"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_02：米軍戦術機部隊投入.egpack",
+      "hashes": [
+        "9d4d7c298834603f9dd4130caaef91d5984d4b50ed179912c42bcfe94f57df7b",
+        "f3649a1dd643b64a25df407abaf0f0411a2ef8f517aa09defb91504771a5d755"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_03：フェイズ２からフェイズ３へ.egpack",
+      "hashes": [
+        "97dfbcfaab468b4b9063a4e305d75bec879e35ec1ac427b7d4192ed55d428996",
+        "bb7b976510c16b6c8cfa0ad8016ecbd3a900c0b0eee715be799dca30d23970cc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_04：戦術機部隊撤退.egpack",
+      "hashes": [
+        "4eda55b1eedea450309d3b80ef639f6878af1566f99d0d91e0875d0f7c4b8188",
+        "85ce5aa46310d9b9cfd8b2e2be3ccf6a48bd23f128dad35a8e785cb6c909adaf"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_05：核爆発.egpack",
+      "hashes": [
+        "14041a16f6c21452b87075cf46c94cd1cc33090af453af8d35bd9046e3fa93dc",
+        "b3c61ed3dc7cfdac74e60447dc0035c4482ac3a422abc6cd6b20382c1637ec69"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_06：再攻撃.egpack",
+      "hashes": [
+        "25fb986c25ec89d922494b12ea557df60084880668fbcb6bdc2107d54f65f139",
+        "ebd6e732a5fac9a3c81445900e0a9849818a3fe36b8f966843e1ae0504af0207"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_07：後方の人々.egpack",
+      "hashes": [
+        "036d489d796f9914af1e381640f93e796fc093c319b5b149cbdcd6101ab83fea",
+        "9e8c1a79628c45c15bf106b037f9bd4bbd85b644e08e6c891ded57388da12c95"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_08：『門』入り口.egpack",
+      "hashes": [
+        "3e783373b115f94829b1cd395b567e2d11c6870f686921472147ea87805b170f",
+        "a9ef1cbf0d33c9a4432b18a454d60dfd6d49fc5b9d14f027bd90c5e87c015b7b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_09：日本帝国.egpack",
+      "hashes": [
+        "57c34b78a35b48f3e52474a08a2e5ef7cf1cc522419ac3c55c90e0a99c4771a3",
+        "5fa692a7dfbba413fcdc769c0948543c7ef7356f90d64f80e68022b1b4c36456"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_10：米軍突入部隊.egpack",
+      "hashes": [
+        "894e7feb961e4884c042d800f3c04a9605ab117df52485641edfecfeaf8c3a87",
+        "a7c7d25992e680baf81e0dda07003e7cec17c6b80c550a5d33466209009f5d9d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_11：その頃のシアトル.egpack",
+      "hashes": [
+        "89afdddc4e8b4bb2b60f0e6d1117cfa732e120f1adcecdae6a305e133a643f10",
+        "e65de67d08ece562fee759845b10e1bacef592f489b67a3d5754763283fc28c8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_12：地下茎.egpack",
+      "hashes": [
+        "5eb70da245a7a5676462ae4678f4ab3931968c93a73e88917a8f655aeded5866",
+        "93b8a74c97e69f2e1fb8545069e36a34226da7f0393433dfb4d561ed37b1db7f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_13：フランス・カナダの死闘.egpack",
+      "hashes": [
+        "da915181772f613f5076515640f35c0198c279c050b993ba80df08af288ae53b",
+        "deb1b2fee58dd7e02c606bffb4073e2b3214e87dc6a249b4e4d617009f5bbc0b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_15：後退するフランス部隊.egpack",
+      "hashes": [
+        "0c5d9160e6bfcda4ee32b30a62ad2e6fa86d818a2bc24fb21bcb026bfe792dfb",
+        "4f18d59ea930bebaafcaf143b75029d9c91515dfd9bd864c30755ff3372bf816"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_16：救援.egpack",
+      "hashes": [
+        "451e7bb82024cc246e8615f476e896679c632fa5a6a7b1e6492727f22eec5c63",
+        "7a94056b8060f88542e54b931280afe004fa4a57dc591380a09050a20b6acb10"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_17：再編成.egpack",
+      "hashes": [
+        "69a9fa3c3443f21a462e0d5cf91743022b0aeca1f44753aaa351d4203755fac8",
+        "d20d672f07544e2ddc276d127eaa33478ed705187b2e3cfe9f73b436e36edde5"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_19：追いつく.egpack",
+      "hashes": [
+        "583872b56991fae285affab2100d8af237855438eddf9e5e3299a2398c913972",
+        "d8f5c1be879065c2dbd2d0ef6688216d87337b02d0e3d8245b6ff10b39a6fdee"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_21：JFK脳髄の間.egpack",
+      "hashes": [
+        "aa484e9ec173a7914997d4c512622aefc4fd5f7ff7628754bfe66b189add178b",
+        "ab7812256635e44f906d997ff0e0d40745e5cd36b1379a0ba7acfde3adca76f6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_22：柚香脱出.egpack",
+      "hashes": [
+        "b0a8354e74c513dbe7985afb485b29692483f28bca1ce652bb4809df90a7d751",
+        "fa33eccb1dd6429296504840a8735e99991fb812f1b252e4f137733ba8036d7f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_23：特攻前.egpack",
+      "hashes": [
+        "b121eee1f98ae770c28685b5ce76893937651d5e928484823c5b05a7aa685101",
+        "ded6541eb74c823b3607d6207e83094391ed02d048ef16d815c02c4b6d395439"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_24：反応炉区画での激戦.egpack",
+      "hashes": [
+        "eeb39208dc0517caa3c3ec85d3b1edbb61e111331fe93af0386d73c53b850a6b",
+        "f3b9f5a32c4eb7652cc10bc2d51e324bb268f605e58584f218e6e3d663b999e9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_25：勝負あり.egpack",
+      "hashes": [
+        "a54e9d10484cba73850bd18dbcf8c3a34f497ce4a6c3c276e0da636a99c27903",
+        "ad392ebd6567ed06f87b64a0698164253acebd57b9250ee9615768974318e880"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_26：斑鳩.egpack",
+      "hashes": [
+        "4c40394eaefadcc67dc234e08ca506f9e0a21b2f941b9ce5724321f74c5ab634",
+        "707da618dd810b9e25ac396eb573a647b3fb633a2a5f1bc0174d7e95922163da"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_27：リリア.egpack",
+      "hashes": [
+        "13980bf42c4e51580d4b60ce6b6c2b891da6c2db41fbaf304c2d6d676966c85e",
+        "56b84ab8622efd641a5c36c320666c6129e50a350a18b55bc81b5bb54517366b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月18日_28：JFKからの帰還.egpack",
+      "hashes": [
+        "b147db84b9a64dcef76a12f275c92cd24b813a5acabab4c37e0b40c27dc3d24e",
+        "f0f2cf1eee353e40d73269fcfe50238d74261484e8ea5304a048409a3459886c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/2006年02月19日_01：白銀武.egpack",
+      "hashes": [
+        "45f8f081fd3458a83f6c8809aa30c8963dd84b93a7e757d85ea98e52003be054",
+        "e8e7ad566456c5f5ed8021f72ffe9b2c05dda0d7c744a8723a794b2ac8528773"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/__speakers__.egpack",
+      "hashes": [
+        "8777b28b2f3a18cb0f499aa71ecbb518728cbbb5de837ea188fe9a3faa9298cc",
+        "c81106883b63b1f4b4bd40e1fe49eee763f767a7baf8a14fdf8a1356a93c4e58"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/adv/game/scr/localized/__staffroll__.egpack",
+      "hashes": [
+        "68a7c9cfa32480dd37a905d0fa24b3a0732da0dc774dd623af10143dc6bc05af",
+        "7d756dae781ab1e96e2be6b046809bb4c35b70d1c765795f3a6b3173e66930a8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/layers/option_h.gut",
+      "hashes": [
+        "b9a4b8ce8fbdb0a19e527cd9500edd652e64404a3ea123c0867783668489c594"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/layers/option_v.gut",
+      "hashes": [
+        "56c9b5e73665ea45621adfb68e59ca844faee78d3cd26101e4fa6a82281ec94b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/Jukebox/16_title000_ja.webp",
+      "hashes": [
+        "0b06b4fc635a2b29e7240838f2783c4c13509c5c2942a9e08f0240cd0c070fb0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/backlog/15_title000_ja.webp",
+      "hashes": [
+        "db7ed9454e57454c6ba84293c50baa12a97d65335c482b4de33958320fd3a881"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/backlog/15_title000_zh.webp",
+      "hashes": [
+        "db7ed9454e57454c6ba84293c50baa12a97d65335c482b4de33958320fd3a881"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/chapter/16_title000_ja.webp",
+      "hashes": [
+        "ba4948fd5a6b800f6e3f15e348d29d600a849e96513f431a13cb71894c7a8428"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_c01_01_ja.webp",
+      "hashes": [
+        "ad853858caf0bcb9040a099db2be2d8682264402c8625a31363eba0d37dd258f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_c02_01_ja.webp",
+      "hashes": [
+        "46cc3038447816cb4d1183ee33c56cab2abd8963568a4647baaf488d6a0eeb9b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_chiz01_ja.webp",
+      "hashes": [
+        "bc169e4b1df991b93f9b1ff5f4558a4f4107eb4cfc0b638ff7f1dc6fd1f29465"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_kei01_ja.webp",
+      "hashes": [
+        "7b94803b0f973f85fd73f9d358246772fe9eaf08cfde2bce855d1b0855f0b1e0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_meiy01_ja.webp",
+      "hashes": [
+        "11a1362dba4aada6f35cf329fa61efd3ff62098286ade29941f6033b428836ae"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_miki01_ja.webp",
+      "hashes": [
+        "4e70ca43f3f69efb991dd9889f81ce56e9a1417974333beef74bfc205cc2251b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_ex_sumi01_ja.webp",
+      "hashes": [
+        "ddf38266fb6580d2da542abe1969bd47300fb3c4aeebbb1e0f4bb10a1df3ff1d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_title000_ja.webp",
+      "hashes": [
+        "189e91a9d4f84994c260bc1c59b8d6276bedb8b13f2f10704ec287d07b5b44c3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_chiz01_ja.webp",
+      "hashes": [
+        "830554432ba0cae758df97964673ee0a6441a42d0f327576fda9f12932ff6c49"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_chiz02_ja.webp",
+      "hashes": [
+        "298507ada3793ae26051053a91bde7f56ec3725428693c3ce24cce7b9c39b444"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_chiz03_ja.webp",
+      "hashes": [
+        "9eb5da9ccb61e153b3f200dcc2e236e36cd07ac9e9aa021f9b4b4d1152af4de7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_kei01_ja.webp",
+      "hashes": [
+        "25ae7bc880fb7547cc3eafc2d22c376379f85d5a0af225365b3d58109eda72c9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_kei02_ja.webp",
+      "hashes": [
+        "786a01a1ee19c4355719f099b2af5ddcdb5da032f269bc79a4727bb1861deba7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_kei03_ja.webp",
+      "hashes": [
+        "01a4e4521585f352da2c1f9ddf029a70b5b85e7be8edd71951e1440b5c1c0143"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_meiy01_ja.webp",
+      "hashes": [
+        "188ad9da7d01cfd2be47b9afeeeb7814bea8f3ac9e340fe19130acc1e21f47c7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_meiy02_ja.webp",
+      "hashes": [
+        "83a73127761960c5799581105a996c2df7eaa824a058bc120f6b0b8027a0a1f0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_meiy03_ja.webp",
+      "hashes": [
+        "5d5e262928f92a2e9938f6326825128f8fbe09725e2d71f3ffce7cb6ed720e6a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_miki01_ja.webp",
+      "hashes": [
+        "3f49be1d64b63a0bd66a7af6d92c42178be5738670b76d7ec61abcc7f66176ab"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_miki02_ja.webp",
+      "hashes": [
+        "aef8bffd5f67fd8ad4625db493d8f901b8fa79d483044d744dec263ff710f765"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_miki03_ja.webp",
+      "hashes": [
+        "b4412c9804f8cab62efcbdeea86b10562b7da12d8931e53318cf0e58e09759e3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_miko01_ja.webp",
+      "hashes": [
+        "fb41474b8b1bb7def82ecba53f897a90723aff9425948e6cab62d8e0477d062d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_miko02_ja.webp",
+      "hashes": [
+        "03e5d662d82e0dd7ddee43523625ebadd3b76608e723a2b9976f8568431227bc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_miko03_ja.webp",
+      "hashes": [
+        "daed7239613c1982d52bbe9fdc63deb0f246e66c0ff9953eddabcddbd1c63e26"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/clearlist/21_un_yuko01_ja.webp",
+      "hashes": [
+        "271ea9df8dc5867b6fed17608b37d21c29a40c01be7b82c99a5bdbf26a267332"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/11_back000_ja.webp",
+      "hashes": [
+        "0b2a962ae7ecb075cf01e9a4cc5dcbbf9a96af92566da2012a0f63a2dab8ba62"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/11_back000_zh.webp",
+      "hashes": [
+        "0b2a962ae7ecb075cf01e9a4cc5dcbbf9a96af92566da2012a0f63a2dab8ba62"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/d_title000_ja.webp",
+      "hashes": [
+        "e72909bd64459301da7a0157a1c89f26f1c76984bd8d53ca3039ebe308888569"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/d_title000_zh.webp",
+      "hashes": [
+        "e72909bd64459301da7a0157a1c89f26f1c76984bd8d53ca3039ebe308888569"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/d_title010_ja.webp",
+      "hashes": [
+        "5773b187ffa6bbc56420292e463033aa44b9b6930d999ccf7198ec75bee61f5f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/d_title010_zh.webp",
+      "hashes": [
+        "5773b187ffa6bbc56420292e463033aa44b9b6930d999ccf7198ec75bee61f5f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/common/next_fnt010_ja.webp",
+      "hashes": [
+        "9c94278c9c8ed041ccfdb95a576c5c29c54e859480f04dd42a54979663119a15"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn020_ja.webp",
+      "hashes": [
+        "647f3d0f874656ec890429411d3f7be8e1e735ab7c2291d0616e5617da0291eb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn020_zh.webp",
+      "hashes": [
+        "647f3d0f874656ec890429411d3f7be8e1e735ab7c2291d0616e5617da0291eb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn021_ja.webp",
+      "hashes": [
+        "0064d2cc734078328ab28cc9407ab4e3ad2e0eb26f303386beff901101e3c2de"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn021_zh.webp",
+      "hashes": [
+        "0064d2cc734078328ab28cc9407ab4e3ad2e0eb26f303386beff901101e3c2de"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn030_ja.webp",
+      "hashes": [
+        "6ebecee1fe1691343b7d67fe0dca93db4dab819e11f649cc5755299f909d9ca3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn030_zh.webp",
+      "hashes": [
+        "6ebecee1fe1691343b7d67fe0dca93db4dab819e11f649cc5755299f909d9ca3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn031_ja.webp",
+      "hashes": [
+        "5997587eef8751004872fb464cdc4e708cda4015cea7d7054f8628cd471e80ef"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn031_zh.webp",
+      "hashes": [
+        "5997587eef8751004872fb464cdc4e708cda4015cea7d7054f8628cd471e80ef"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn050_ja.webp",
+      "hashes": [
+        "488a17060c604211063763ae532a219e3de13856520b316c0c2494f4c0a29f01"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn050_zh.webp",
+      "hashes": [
+        "488a17060c604211063763ae532a219e3de13856520b316c0c2494f4c0a29f01"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn051_ja.webp",
+      "hashes": [
+        "d063265cfef710a59c14c25be3851265347349df62ce6824dabb29b794938924"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_btn051_zh.webp",
+      "hashes": [
+        "d063265cfef710a59c14c25be3851265347349df62ce6824dabb29b794938924"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_title000_ja.webp",
+      "hashes": [
+        "f59ecebe369a9c7ac0941531d37313a4ed6a80e0664212303b945522db477a6e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/control/14_title000_zh.webp",
+      "hashes": [
+        "f59ecebe369a9c7ac0941531d37313a4ed6a80e0664212303b945522db477a6e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt00_ja.webp",
+      "hashes": [
+        "8dd5abbaee1ff5830c68c7888ddc5a180d9e477c4b1d17c7723cc395943e9de8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt01_ja.webp",
+      "hashes": [
+        "306a90fb2fafbc8c2f44fc8e81e241e9037ba3cf4a17ef764f855d07fbfc8acc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt02_ja.webp",
+      "hashes": [
+        "083efc9ff8a721c37d4e0c3c73d7efd02c8010ea49514d4777528be9728cf8e4"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt03_ja.webp",
+      "hashes": [
+        "a92fa472d1344945eb8efbb86aa4a1a719ba245a63b07063b23714fefe2f583a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt04_ja.webp",
+      "hashes": [
+        "8e24e4c8b0f74ea51d88738e83c79c4f77ad7c231eb9dd7862748a2bd9fa714e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt05_ja.webp",
+      "hashes": [
+        "dbb524a0311c12d9184a1ef9e629403d4fa8c83806b62eacf721eb58e47b9449"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt06_ja.webp",
+      "hashes": [
+        "4698c4dfee772a27d82950deb910c0507c518eeb8ab3f62ba8fc4e7d2a52c36f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_chr_bt07_ja.webp",
+      "hashes": [
+        "8357a1465252ebfeebe2b02af9ad1779c0ca6cbe047630806a7481a8493ebd59"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_thumb000_ja.webp",
+      "hashes": [
+        "876be255bd5a5b13202ac79537ae999250e65d19b0ce4902e11bea18b51634ce"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_thumb000_zh.webp",
+      "hashes": [
+        "876be255bd5a5b13202ac79537ae999250e65d19b0ce4902e11bea18b51634ce"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_title000_ja.webp",
+      "hashes": [
+        "5f2af9f9e288ddcc7950121e051129f68c4329a92ea53596d4101e5ca825e10b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/gallery/09_title000_zh.webp",
+      "hashes": [
+        "5f2af9f9e288ddcc7950121e051129f68c4329a92ea53596d4101e5ca825e10b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/load/04_nod000_ja.webp",
+      "hashes": [
+        "290211567887e1d5db1a6f09983337ddd91ae93b998c2c7513cdd735e24ac8f6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/load/04_nod000_zh.webp",
+      "hashes": [
+        "290211567887e1d5db1a6f09983337ddd91ae93b998c2c7513cdd735e24ac8f6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/load/04_title000_ja.webp",
+      "hashes": [
+        "7b366e7fc8c2f9be93aecf554460573434d938873ce8b9a1ce5f5211c4084860"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/load/04_title000_zh.webp",
+      "hashes": [
+        "7b366e7fc8c2f9be93aecf554460573434d938873ce8b9a1ce5f5211c4084860"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt020_ja.webp",
+      "hashes": [
+        "00c40f0469bfeff0b92051e6e62cfbfb9b827519d32959fda4ad3f1a20fc4873"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt020_zh.webp",
+      "hashes": [
+        "00c40f0469bfeff0b92051e6e62cfbfb9b827519d32959fda4ad3f1a20fc4873"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt021_ja.webp",
+      "hashes": [
+        "efbb68835c8f8efdc711e5a7afe6243db4c4b0e64246171ac72f6771732fa69c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt021_zh.webp",
+      "hashes": [
+        "efbb68835c8f8efdc711e5a7afe6243db4c4b0e64246171ac72f6771732fa69c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt030_ja.webp",
+      "hashes": [
+        "3fc439d2bef6cc084c8e1a0d31a07518a3b177bb5973a2495045d8ff6e03e200"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt030_zh.webp",
+      "hashes": [
+        "3fc439d2bef6cc084c8e1a0d31a07518a3b177bb5973a2495045d8ff6e03e200"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt031_ja.webp",
+      "hashes": [
+        "4cc3487bab7e115e8f044b0effa22fbd7561033dbc0126e2a591034b3d4a2d6e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt031_zh.webp",
+      "hashes": [
+        "4cc3487bab7e115e8f044b0effa22fbd7561033dbc0126e2a591034b3d4a2d6e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt040_ja.webp",
+      "hashes": [
+        "48dfe1a3da542a6a36421af186edb1153ce510c043304a36da1d5d1f535f7cb6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt040_zh.webp",
+      "hashes": [
+        "48dfe1a3da542a6a36421af186edb1153ce510c043304a36da1d5d1f535f7cb6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt041_ja.webp",
+      "hashes": [
+        "94567ccbaffe504ab026cc5f490692fb877893cecccd713a3643b385800f619e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt041_zh.webp",
+      "hashes": [
+        "94567ccbaffe504ab026cc5f490692fb877893cecccd713a3643b385800f619e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt050_ja.webp",
+      "hashes": [
+        "705180e8adc1a73163693cbb859eab5e0cfdc2d774b78c18b8b23757be96e89e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt050_zh.webp",
+      "hashes": [
+        "705180e8adc1a73163693cbb859eab5e0cfdc2d774b78c18b8b23757be96e89e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt051_ja.webp",
+      "hashes": [
+        "b000ab58ae177dac38f4d5b60ccfcdd8e5feaafe0d64a0ae3fe3affa8629d100"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt051_zh.webp",
+      "hashes": [
+        "b000ab58ae177dac38f4d5b60ccfcdd8e5feaafe0d64a0ae3fe3affa8629d100"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt060_ja.webp",
+      "hashes": [
+        "046ececb653ed3f05214b296262d6726c845303385c65664f6d601635ad7b632"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_bt061_ja.webp",
+      "hashes": [
+        "40f30ed06cf67ec52337e21bd3632b1d2ff0b86c2ef6f1930a4ff4d8a68e7160"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_title000_ja.webp",
+      "hashes": [
+        "43576688951e650e49183f20b0f9a5ee3797dab7fed77e5891118834312c7250"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/main/13_title000_zh.webp",
+      "hashes": [
+        "43576688951e650e49183f20b0f9a5ee3797dab7fed77e5891118834312c7250"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/manual/12_bg000_pc_ja.webp",
+      "hashes": [
+        "c767968a5e4b70ca0129ae0f426427402e58864a983d2d27459d130b6a4353c8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/manual/12_bg000_pc_zh.webp",
+      "hashes": [
+        "c767968a5e4b70ca0129ae0f426427402e58864a983d2d27459d130b6a4353c8"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/manual/12_bg000_sp_ja.webp",
+      "hashes": [
+        "ebfb6aa748fd302b92ef7463dcb5f1a19bb91eec9671828efec07a6b0235d83a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/manual/12_bg000_sp_zh.webp",
+      "hashes": [
+        "ebfb6aa748fd302b92ef7463dcb5f1a19bb91eec9671828efec07a6b0235d83a"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name00_ja.webp",
+      "hashes": [
+        "f26bac667219bf892bd6ccba9f01c672c8b7027b99ad32c54cd37ed887804ebc"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name00_zh.webp",
+      "hashes": [
+        "532cf9b80a99a10eab1690e83e4b5a5a14760d9d0fb948b3c5a18753e5845da1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name01_ja.webp",
+      "hashes": [
+        "2ec7be742fc5b0447a4dacd70531533b609692852781fc5b68441a70d28e71e1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name01_zh.webp",
+      "hashes": [
+        "d07659486fcd2d76043b203019985b14786f4e4800def0fa10af905ed7701518"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name02_ja.webp",
+      "hashes": [
+        "dd8de22ce7bb8317cfa059d545368e087ac3c70d583e547ab2c984fc4098d38b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name02_zh.webp",
+      "hashes": [
+        "5af29df6be71a4747f1973888b26a4a2debe56f530d2df9261978fa91761d5c7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name03_ja.webp",
+      "hashes": [
+        "346a1dab794420f80a1e6782c91c955c044f7f1b171766fbf7b81bdf4712cf32"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name03_zh.webp",
+      "hashes": [
+        "69a0aded392fcfcb03a2cacefc883c4f039faf8612d42462593b12e4e52d6458"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name04_ja.webp",
+      "hashes": [
+        "cd5c74cde4f46f16230fa95defef9b7ce63da919ed384f0c0ae741e36184b010"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name04_zh.webp",
+      "hashes": [
+        "0600c247ee647cc4136bbfe1b71a76f1d2f13e70b8e43059438558a5cffc6168"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name05_ja.webp",
+      "hashes": [
+        "820440515d060e988aba92ad989c69d252060e50b5a8ee6bcad16ad65e1d3b63"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name05_zh.webp",
+      "hashes": [
+        "e6a5e7a2a36c3ed4fb08696c5f09d602a9af8f06fb4bb33a9b64058eaee64054"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name06_ja.webp",
+      "hashes": [
+        "24e2a991b8c02fd915c0dd470686278f3abcb3864486198ff0968bdba763710c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name06_zh.webp",
+      "hashes": [
+        "dec04ad71fecf192df76f7093981f10eeb9d0ef4b722fcf1c1dba8a313a68cb3"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name07_ja.webp",
+      "hashes": [
+        "819357a7d0a8d239c4e35e0f42edc6cf52a6e6ff3289244b8fa189c81b05a978"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name07_zh.webp",
+      "hashes": [
+        "fc85d5e7bfb72fa8e9e34fded70ea44f5941290b54c120f7457235587d0f817e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name08_ja.webp",
+      "hashes": [
+        "db7b5d76285b9a2ea279cc96e603bfb9f656c6f1bbea44870c5e67627563b661"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name08_zh.webp",
+      "hashes": [
+        "5f819c00639b882452195d86e90ab0a319b89ecf1fa5db8d970e692dc9432572"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name09_ja.webp",
+      "hashes": [
+        "c84edc12460ddcc2b8b65e6e2bc2166ddf97ed0ff99d3f766d33951bc753df98"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name09_zh.webp",
+      "hashes": [
+        "1c8aa93c760f1222d642ef80b2874755cd2d3c89aa1726b3b4e4bc8b3477a806"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name10_ja.webp",
+      "hashes": [
+        "be97c70fe54cea02376a325429e07e0cca9fcab390dc0b7658fdec1c81eb106c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name10_zh.webp",
+      "hashes": [
+        "eeab2d0830ca4dbd5f901f5028b30fb54baecf2ae4ba1d81e8438f757a122b93"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name11_ja.webp",
+      "hashes": [
+        "66ba4ee91633cb9528b09084a245153c255dfae22a1dd0a94263cc4a8aea242e"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name11_zh.webp",
+      "hashes": [
+        "84e0ca5bd0684503d33e89e05cb3a5b4eb031214534bf0dffde4232edbecec70"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name12_ja.webp",
+      "hashes": [
+        "d234fc7df4ce086f04130f535a55e5fd78308e41a959d28825a57a3497588bf9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name12_zh.webp",
+      "hashes": [
+        "220d20caed85567c6d56b0a73c04a4283b3be3b6cab02ec76baa20c56c4c7972"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name13_ja.webp",
+      "hashes": [
+        "a245ebdf1a4c8f92bc45c8f2310f72fe17097d25ff595ecd784086632186a730"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name13_zh.webp",
+      "hashes": [
+        "ae27c4a741b395197f80c07d286e4390f16818ceaaadfff12c6f85a2b24fe4bd"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name14_ja.webp",
+      "hashes": [
+        "6f3a41101d66b19f423c93959fae7a24ca0e92ecea9e04f51d6ff65f66143fcb"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name14_zh.webp",
+      "hashes": [
+        "f5732dd0682d0b7b1b9686c5cfbfa46add2daba9064bbc9fad25cfea4bad5c9f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name15_ja.webp",
+      "hashes": [
+        "0cd1216c9d7a0ea7dc47e35a56dc2d2f67baaa88fccdba5392abe0b841694c22"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name15_zh.webp",
+      "hashes": [
+        "c5c8d08f4600dd90b4ce5635dc20a3f4f8256c30b693e25dda9c1e343b3852bf"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name16_ja.webp",
+      "hashes": [
+        "61ec75d1848cce19e90bb7925124e0eeddd328d3076cb70fc8c59714b4239166"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name16_zh.webp",
+      "hashes": [
+        "6eb8e976aef7698e6255e17292ccbf947c7815f1e686e519e6fff76d1d41a69b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name17_ja.webp",
+      "hashes": [
+        "218c036edfbe4739efc80e088b223e151d0ac8303eef9e39c6fe94a365f30248"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name17_zh.webp",
+      "hashes": [
+        "fb48399c20cc506ec3ef6d4db3a5f3f4c0e18359b8d1ea01d03adba28d792db7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name18_ja.webp",
+      "hashes": [
+        "62425da184a8b0068b7131918fe810b2758afbc820ed947424663e91f858bb09"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name18_zh.webp",
+      "hashes": [
+        "c63beace8836f23cf93dbd5f1e6a27c976fc07827b4a32010219bc71f57d7c53"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name19_ja.webp",
+      "hashes": [
+        "e604ea9ef3b8ab4896bcf08f1ab4742a6ee951f6c59fc966dd090e1eeacc9960"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name19_zh.webp",
+      "hashes": [
+        "aa87388ff055431f9b9b7636bf7dcee4724412042ade949ce39c5705acb49ad0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name20_ja.webp",
+      "hashes": [
+        "fde75519edc9dd1d55ba99c14336974fa89e4db063d4d78d2c4417c6044fe26c"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name20_zh.webp",
+      "hashes": [
+        "623a30fe4d04bd89ace7d39dae277ffa7f325c16489e8a899078956eabcd2f06"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name21_ja.webp",
+      "hashes": [
+        "4763f5c5743ba765fd0c02a17efac9cba6577f6ad5ef96fe96ade053e7bab8b1"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name21_zh.webp",
+      "hashes": [
+        "b9571076b89c3aa79b7ae93fd73d046403043536b4e45ea9b6daf38032faa481"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name22_ja.webp",
+      "hashes": [
+        "26324d9fe9636beba74e908510cef88ef47b1b3e2fa6ed7688bb6bc7aacef088"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name22_zh.webp",
+      "hashes": [
+        "af7423b1f6f68a1e3ca693235b85f91930ce437b5a2d1b8e72f1f785bf9d5e79"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name23_ja.webp",
+      "hashes": [
+        "be6ad78776feaedc2f250108dd918fe32b6ad82241851ad15e8c1416365e60a7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name23_zh.webp",
+      "hashes": [
+        "a35fa1deb246a3c902cdb8a7a223a785343ec2ab169b4204b798bb9f4bac9422"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name24_ja.webp",
+      "hashes": [
+        "af74043f8551f1770d505c74327ac04a746392a3b08dffb812cf45614e2cfb20"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name24_zh.webp",
+      "hashes": [
+        "f582d869101bed8bde69bdc13e9bd95b454089d3d0cdc02682fb13afc5cb1d9d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name25_ja.webp",
+      "hashes": [
+        "309d79a5526bec16f44ad86026e520c29813aeda101d24795f67006c1967f896"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name25_zh.webp",
+      "hashes": [
+        "d91d551d1d9b94d7f3133287d623a407e01f594e19c5bf81b298160c14cf7b40"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name26_ja.webp",
+      "hashes": [
+        "f267f59f7c912e34e7233ee3acaa89ce5f237fa970f46c631c96473391594900"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name26_zh.webp",
+      "hashes": [
+        "afd8d3127f0312fedf3f7996483c23d067cc0f441bcce851801853f83585917f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name27_ja.webp",
+      "hashes": [
+        "644d67e3fd9f9e8f7f7fd34f2c721c8244b76615301abfc16c619c4499c250ff"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name27_zh.webp",
+      "hashes": [
+        "c49221a6a2861b68db4c2ff34a440129af60cb1d9ac817710977cb3edbc2c194"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name_non_ja.webp",
+      "hashes": [
+        "5edb072b9263de78266babe168b69f5a1195a04a5ca682a7dfd43218c04289b9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_name_non_zh.webp",
+      "hashes": [
+        "beebc8987f71375f6a2e5767bee69895f3ea3d8db55a94bf31af498e740c3bf9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_title000_ja.webp",
+      "hashes": [
+        "7ebfa3b9010211b0330435e2024e42d69f542a9d4897b34c2fcbe4e2db41af43"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_title000_zh.webp",
+      "hashes": [
+        "7ebfa3b9010211b0330435e2024e42d69f542a9d4897b34c2fcbe4e2db41af43"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_title001_ja.webp",
+      "hashes": [
+        "57a7e13257a4582cf2967195f294e46bff506b7536407014c1214155acea6473"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/option/11_title001_zh.webp",
+      "hashes": [
+        "57a7e13257a4582cf2967195f294e46bff506b7536407014c1214155acea6473"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/save/06_thumb000_ja.webp",
+      "hashes": [
+        "290211567887e1d5db1a6f09983337ddd91ae93b998c2c7513cdd735e24ac8f6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/save/06_thumb000_zh.webp",
+      "hashes": [
+        "290211567887e1d5db1a6f09983337ddd91ae93b998c2c7513cdd735e24ac8f6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/save/06_title000_ja.webp",
+      "hashes": [
+        "acaf98e2d6ba6b2d3dd68ea9c2386e467a059009bd46007e0e0cf9094485bce2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/save/06_title000_zh.webp",
+      "hashes": [
+        "acaf98e2d6ba6b2d3dd68ea9c2386e467a059009bd46007e0e0cf9094485bce2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/theater/22_thumb01_ja.webp",
+      "hashes": [
+        "970d8274d5a88dfa03ed5a9791f3ed4c4bd10b8f373581fa42892f130f9c3150"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/theater/22_thumb02_ja.webp",
+      "hashes": [
+        "01b44ace6ac0705a7d6dec9d032c9d7edeb4d4717c73986ee4a2a07da3bd6aaf"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/theater/22_thumb03_ja.webp",
+      "hashes": [
+        "5e5c60971bd38ddd94eb39b7cdcb3b90fb8be0b5b150ec3d70f4ab2f8fb4991f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/theater/22_title000_ja.webp",
+      "hashes": [
+        "0420c44ad436f1dda4bdebce3df31878bfacd500a92645a16209352083bd3cb6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt000_ja.webp",
+      "hashes": [
+        "de0c43582808efdf8b28846b2a18293f83c8c19e8a6cb6c08a0c3156a078d0a0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt001_ja.webp",
+      "hashes": [
+        "7260faa4c0f6eabf4f9fb06d4e567cbeb38113028083c6544868d34cd7a561dd"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt010_ja.webp",
+      "hashes": [
+        "1da77fcf78c8f0dbc052fadfc642cb88a2ed6e2b1e60e49508ff800b8c845562"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt011_ja.webp",
+      "hashes": [
+        "79ba8a0d4379ca145099f3c7766bed62626eb59686ad73df3191a61acce19cff"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt020_ja.webp",
+      "hashes": [
+        "c769718eec31857bd7d3cedf586c98fb92eb2a661b85d9476b74e1608afd3ba7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt021_ja.webp",
+      "hashes": [
+        "f6082f79eccded9be951ec72b02d463729835d4f635ece7b1ed1055a6a8cd18d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt030_ja.webp",
+      "hashes": [
+        "0c1756569e638c1b5e5e13eebbc50405d906fc95e0ce9c495b51eb115e7e2d8b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt031_ja.webp",
+      "hashes": [
+        "3fbd12530d54302d4a41ce0541bc685ae3e8cb3fcbd6e1e98fc66da1666fc754"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt040_ja.webp",
+      "hashes": [
+        "5df86ee0681a172bc0225532cad1bed38fa80ad136bc10e6d6dee1c146487a2f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt041_ja.webp",
+      "hashes": [
+        "8abee921f149fd08d13635fc13b9775b78c27500cca161147e36a8fb0a3ad5c9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt050_ja.webp",
+      "hashes": [
+        "74177a2e55aee002e5d494c163741e6b212e1e40fc0bd2acde8dc2feedea5a62"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt051_ja.webp",
+      "hashes": [
+        "15bdf9e82830db68bd0610266cf8b2c156d99fd6dab7ed05c794db11586cb699"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt060_ja.webp",
+      "hashes": [
+        "aef51ad35a2fddfda771c97af552f2113a034fcc90ce9584a60d826d2409c9da"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt061_ja.webp",
+      "hashes": [
+        "74f21b5196158a1da8f3cc355b0862c80c202f416693abe8e1f7b49bea949319"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt070_ja.webp",
+      "hashes": [
+        "737976c1202d0f47a787e2a04fb7cbcaf5823184409b315af88d16bcb1e20799"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt071_ja.webp",
+      "hashes": [
+        "f77b971d596ee3e1acc55e76c8ba6de5fb7f4c7dcb790647ce20d3ac3ffba3f2"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt080_ja.webp",
+      "hashes": [
+        "add943ff92428b50b3c078436e01a9c31876e783d353618ee3b3b1009e3a8c1b"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt081_ja.webp",
+      "hashes": [
+        "ea9f6fc7d1cd5f759a8bd416e4649af099364359b9eefac77e508b0d47ce38f9"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt090_ja.webp",
+      "hashes": [
+        "84850c970640fff1354e45625d01a817df4c38444e53446754d023c2df5cfcf7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt091_ja.webp",
+      "hashes": [
+        "6c493e9d9de4bb54a07edff835897c5add816b35136ec65b7f84bacd74f14647"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt100_ja.webp",
+      "hashes": [
+        "44577b7abad922e4b15e59be34726b3f54c29110fd4d8815ee61342a5d91fb0d"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_bt101_ja.webp",
+      "hashes": [
+        "ff6ef5b7c2c4ad47a9b287d7bd93a1ed71af7c3f1cafbaa0f5e68c2fb566c11f"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_lic000_ja.webp",
+      "hashes": [
+        "d46a6e5d7aa943c5cb1b27382e4297f62443b0a9394bbf9024dd11d34e7244c0"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_title_000_ja.webp",
+      "hashes": [
+        "5c0dd321621153d29cee7699a6e5c339ef6aa943ddcecfd351db162e62814cb6"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/01_title_000_zh.webp",
+      "hashes": [
+        "5c0dd321621153d29cee7699a6e5c339ef6aa943ddcecfd351db162e62814cb6",
+        "ff97b955c293a9f18215ca91b04ec671176dd243466d3a376817533ab1dddfc7"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/t2_title000_ja.webp",
+      "hashes": [
+        "8957bc3de5e3ef8c567a99240e3fa6072246fe7eca156e57aa91d35196a2d7ab"
+      ]
+    },
+    {
+      "path": "root/assets/data_spec/gui/textures/title/t2_title000_zh.webp",
+      "hashes": [
+        "8957bc3de5e3ef8c567a99240e3fa6072246fe7eca156e57aa91d35196a2d7ab"
+      ]
+    },
+    {
+      "path": "root/data/hiscore.conf",
+      "hashes": [
+        "1d5b88328185b4dda7b5b2ab668a8eb836d3691eb79e0e9245d64249fd507f5c"
+      ]
+    },
+    {
+      "path": "root/readme.txt",
+      "hashes": [
+        "ddd6c6307c6e63467100431d6aa313d4fcad07859a3d8db816ffef990d844d22"
+      ]
+    },
+    {
+      "path": "root/resident.list",
+      "hashes": [
+        "45afd4d9675c55498a1431f7a06fd89611bbe4c2ddc06c1c32e0130911a09b42"
+      ]
+    }
+  ]
+}
