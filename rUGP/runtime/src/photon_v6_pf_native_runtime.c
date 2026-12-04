@@ -27,6 +27,19 @@
 #else
 #define PHOTON_NATIVE_SELECTOR_ENABLED 0
 #endif
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE) && !PHOTON_NATIVE_SELECTOR_ENABLED
+#include "photon_v6_pf_selector_adapter.h"
+#endif
+
+#if defined(PHOTON_BUILD_PF)
+#include "photon_v6_pf_shared_image_table.h"
+#endif
+#if PHOTON_NATIVE_SELECTOR_ENABLED && defined(PHOTON_BUILD_PF) && \
+    PHOTON_V6_PF_SHARED_IMAGE_COUNT > 0
+#define PHOTON_NATIVE_PF_SHARED_IMAGES 1
+#else
+#define PHOTON_NATIVE_PF_SHARED_IMAGES 0
+#endif
 
 #if !defined(__i386__) && !defined(_M_IX86)
 #error photon_v6_pf_native_runtime must use the 32-bit Windows ABI.
@@ -87,10 +100,10 @@
 #define PHOTON_NATIVE_ROUTE_GAME PHOTON_V6_ROUTE_GAME_PF
 #endif
 #ifndef PHOTON_NATIVE_SPECIAL_TARGET_COUNT
-#define PHOTON_NATIVE_SPECIAL_TARGET_COUNT UINT32_C(6)
+#define PHOTON_NATIVE_SPECIAL_TARGET_COUNT PHOTON_V6_PF_SELECTOR_SPECIAL_TARGET_COUNT
 #endif
 #ifndef PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT
-#define PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT UINT32_C(6)
+#define PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT PHOTON_NATIVE_SPECIAL_TARGET_COUNT
 #endif
 #ifndef PHOTON_NATIVE_SPECIAL_SIDECAR_GAME
 #define PHOTON_NATIVE_SPECIAL_SIDECAR_GAME PHOTON_V6_SPECIAL57_GAME_PF
@@ -201,6 +214,7 @@ typedef struct ObjectBinding {
     void *payload;
     uint32_t payload_bytes;
     uint64_t payload_fnv1a64;
+    uint32_t binding_sequence;
     uint32_t selector_special57_tracked;
     uint8_t selector_payload_sha256[32];
     const char *selector_special_source_asset_id;
@@ -286,6 +300,7 @@ static wchar_t ordinary_root[32768];
 static ObjectBinding bindings[MAX_BINDINGS];
 static ActiveBinding active_bindings[MAX_ACTIVE];
 static LONG binding_write_cursor;
+static LONG binding_sequence_counter;
 
 static int range_readable(const void *pointer, SIZE_T count);
 
@@ -298,6 +313,66 @@ static int range_readable(const void *pointer, SIZE_T count);
  */
 static SRWLOCK diagnostic_trace_lock = SRWLOCK_INIT;
 static volatile LONG diagnostic_trace_ordinal;
+
+static void diagnostic_trace_write(const char *event, const char *fields) {
+    wchar_t path[32768];
+    char line[6144];
+    HANDLE file;
+    DWORD written = 0;
+    LONG ordinal;
+    int length;
+    if (!event || !fields || !ordinary_root[0]) return;
+    ordinal = InterlockedIncrement(&diagnostic_trace_ordinal);
+    if (ordinal > 8192) return;
+    length = swprintf(path, sizeof(path) / sizeof(path[0]),
+        L"%ls\\photon_v6_native_image_trace.ndjson", ordinary_root);
+    if (length <= 0 || (size_t)length >= sizeof(path) / sizeof(path[0])) return;
+    length = snprintf(line, sizeof(line),
+        "{\"event\":\"%s\",\"ordinal\":%ld,\"tick\":%llu,"
+        "\"pid\":%lu,\"tid\":%lu,%s}", event, ordinal,
+        (unsigned long long)GetTickCount64(),
+        GetCurrentProcessId(), GetCurrentThreadId(), fields);
+    if (length <= 0 || (size_t)length >= sizeof(line)) return;
+    AcquireSRWLockExclusive(&diagnostic_trace_lock);
+    file = CreateFileW(path, FILE_APPEND_DATA,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file != INVALID_HANDLE_VALUE) {
+        WriteFile(file, line, (DWORD)length, &written, NULL);
+        WriteFile(file, "\r\n", 2, &written, NULL);
+        FlushFileBuffers(file);
+        CloseHandle(file);
+    }
+    ReleaseSRWLockExclusive(&diagnostic_trace_lock);
+}
+
+/* Only the fixed identifier alphabet may enter JSON as text. Context identity
+ * is recorded as a bounded fingerprint rather than copying an arbitrary string. */
+static void diagnostic_safe_id(char output[128], const char *value) {
+    size_t index;
+    output[0] = 0;
+    if (!value) return;
+    for (index = 0; value[index] && index < 127; ++index) {
+        unsigned char c = (unsigned char)value[index];
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+              (c >= '0' && c <= '9') || c == ':' || c == '_' ||
+              c == '-' || c == '.')) return;
+    }
+    if (index == 127 && value[index]) return;
+    memcpy(output, value, index);
+    output[index] = 0;
+}
+
+static uint64_t diagnostic_context_hash(const char *value) {
+    uint64_t hash = UINT64_C(14695981039346656037);
+    size_t index;
+    if (!value) return 0;
+    for (index = 0; value[index] && index < 1024; ++index) {
+        hash ^= (unsigned char)value[index];
+        hash *= UINT64_C(1099511628211);
+    }
+    return value[index] ? 0 : hash;
+}
 
 static void diagnostic_trace_event(
     const char *event,
@@ -312,25 +387,70 @@ static void diagnostic_trace_event(
     uint32_t a6,
     uint32_t a7,
     const PhotonV6ExactOverlayReport *report,
-    LONG overlay_status) {
-    wchar_t path[32768];
-    char line[2048];
-    HANDLE file;
-    DWORD written = 0;
-    LONG ordinal;
-    int path_length;
-    if (!event || !ordinary_root[0]) return;
-    ordinal = InterlockedIncrement(&diagnostic_trace_ordinal);
-    if (ordinal > 8192) return;
-    path_length = swprintf(
-        path, sizeof(path) / sizeof(path[0]),
-        L"%ls\\photon_v6_native_image_trace.ndjson", ordinary_root);
-    if (path_length <= 0 ||
-        (size_t)path_length >= sizeof(path) / sizeof(path[0])) return;
-    snprintf(
+    LONG overlay_status,
+    const PhotonV6PfSelectorDecision *selector) {
+    char line[4096], selector_fields[2048], source_asset_id[128], payload_sha256[65];
+    static const char hex[] = "0123456789ABCDEF";
+    size_t index;
+    int length;
+    for (index = 0; index < 32; ++index) {
+        unsigned byte = selector ? selector->payload_sha256[index] : 0;
+        payload_sha256[index * 2] = hex[byte >> 4];
+        payload_sha256[index * 2 + 1] = hex[byte & 15];
+    }
+    payload_sha256[64] = 0;
+    diagnostic_safe_id(source_asset_id,
+        selector ? selector->special_source_asset_id : NULL);
+    length = snprintf(selector_fields, sizeof(selector_fields),
+        "\"selector_present\":%u,\"selector_decision\":%lu,"
+        "\"language_state\":%ld,\"language_state_sequence\":%lu,"
+        "\"language_state_known\":%lu,\"target_index\":%lu,"
+        "\"selector_payload_bytes\":%lu,\"selector_payload_fnv1a64\":\"%016llX\","
+        "\"selector_payload_sha256\":\"%s\",\"graph_root\":\"0x%08lX\","
+        "\"selected_resource_node\":\"0x%08lX\","
+        "\"object_generation\":%lu,\"selected_surface_sequence\":%lu,"
+        "\"selected_materializer_sequence\":%lu,\"selected_cref_identity_sequence\":%lu,"
+        "\"selected_cr6_object\":\"0x%08lX\",\"provider_role\":%lu,"
+        "\"raw_handle\":\"%08lX\",\"branch_identity_exact\":%lu,"
+        "\"target_payload_exact\":%lu,\"materializer_commit_exact\":%lu,"
+        "\"graph_epoch_current\":%lu,\"surface_scope_exact\":%lu,"
+        "\"decode_scope_exact\":%lu,\"translation_overlay_allowed\":%lu,"
+        "\"japanese_overlay_allowed\":%lu,\"source_asset_id\":\"%s\","
+        "\"context_identity_fnv1a64\":\"%016llX\"",
+        selector ? 1U : 0U,
+        (unsigned long)(selector ? selector->decision : UINT32_MAX),
+        (long)(selector ? selector->language_state : -1),
+        (unsigned long)(selector ? selector->language_state_sequence : 0),
+        (unsigned long)(selector ? selector->language_state_known : 0),
+        (unsigned long)(selector ? selector->target_index : UINT32_MAX),
+        (unsigned long)(selector ? selector->payload_bytes : 0),
+        (unsigned long long)(selector ? selector->payload_fnv1a64 : 0),
+        payload_sha256,
+        (unsigned long)(selector ? selector->graph_root : 0),
+        (unsigned long)(selector ? selector->selected_resource_node : 0),
+        (unsigned long)(selector ? selector->object_generation : 0),
+        (unsigned long)(selector ? selector->selected_surface_sequence : 0),
+        (unsigned long)(selector ? selector->selected_materializer_sequence : 0),
+        (unsigned long)(selector ? selector->selected_cref_identity_sequence : 0),
+        (unsigned long)(selector ? selector->selected_cr6_object : 0),
+        (unsigned long)(selector ? selector->provider_role : 0),
+        (unsigned long)(selector ? selector->raw_handle : 0),
+        (unsigned long)(selector ? selector->branch_identity_exact : 0),
+        (unsigned long)(selector ? selector->target_payload_exact : 0),
+        (unsigned long)(selector ? selector->materializer_commit_exact : 0),
+        (unsigned long)(selector ? selector->graph_epoch_current : 0),
+        (unsigned long)(selector ? selector->surface_scope_exact : 0),
+        (unsigned long)(selector ? selector->decode_scope_exact : 0),
+        (unsigned long)(selector ? selector->translation_overlay_allowed : 0),
+        (unsigned long)(selector ? selector->japanese_overlay_allowed : 0),
+        source_asset_id,
+        (unsigned long long)diagnostic_context_hash(
+            selector ? selector->special_context_identity_key : NULL));
+    if (length <= 0 || (size_t)length >= sizeof(selector_fields)) return;
+    length = snprintf(
         line, sizeof(line),
-        "{\"event\":\"%s\",\"ordinal\":%ld,\"tick\":%llu,"
-        "\"pid\":%lu,\"tid\":%lu,\"binding_source\":%lu,"
+        "\"binding_source\":%lu,\"binding_sequence\":%lu,"
+        "\"binding_special_tracked\":%lu,"
         "\"decoder\":\"0x%08lX\",\"object\":\"0x%08lX\","
         "\"payload\":\"0x%08lX\",\"payload_bytes\":%lu,"
         "\"payload_fnv1a64\":\"%016llX\",\"surface\":\"0x%08lX\","
@@ -342,10 +462,10 @@ static void diagnostic_trace_event(
         "\"transaction_status\":%lu,\"destination_committed\":%lu,"
         "\"original_rgba_fnv1a64\":\"%016llX\","
         "\"requested_rgba_fnv1a64\":\"%016llX\","
-        "\"readback_rgba_fnv1a64\":\"%016llX\"}",
-        event, ordinal, (unsigned long long)GetTickCount64(),
-        GetCurrentProcessId(), GetCurrentThreadId(),
+        "\"readback_rgba_fnv1a64\":\"%016llX\",%s",
         (unsigned long)binding_source,
+        (unsigned long)(binding ? binding->binding_sequence : 0),
+        (unsigned long)(binding ? binding->selector_special57_tracked : 0),
         (unsigned long)(uintptr_t)decoder,
         (unsigned long)(uintptr_t)(binding ? binding->object : NULL),
         (unsigned long)(uintptr_t)(binding ? binding->payload : NULL),
@@ -363,20 +483,27 @@ static void diagnostic_trace_event(
         (unsigned long long)(report ?
             report->transaction.requested_rgba_fnv1a64 : 0),
         (unsigned long long)(report ?
-            report->transaction.readback_rgba_fnv1a64 : 0));
-    AcquireSRWLockExclusive(&diagnostic_trace_lock);
-    file = CreateFileW(
-        path, FILE_APPEND_DATA,
-        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-        NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (file != INVALID_HANDLE_VALUE) {
-        WriteFile(file, line, (DWORD)strlen(line), &written, NULL);
-        WriteFile(file, "\r\n", 2, &written, NULL);
-        FlushFileBuffers(file);
-        CloseHandle(file);
-    }
-    ReleaseSRWLockExclusive(&diagnostic_trace_lock);
+            report->transaction.readback_rgba_fnv1a64 : 0), selector_fields);
+    if (length <= 0 || (size_t)length >= sizeof(line)) return;
+    diagnostic_trace_write(event, line);
 }
+
+#if defined(PHOTON_V6_PRODUCTION_PM)
+/* Called after releasing the selector lock; never queries or changes it. */
+void photon_v6_native_diagnostic_pm_language(const char *event,
+    int32_t state, uint32_t generation, uintptr_t self, uintptr_t owner,
+    uint32_t target_index) {
+    char fields[512];
+    snprintf(fields, sizeof(fields),
+        "\"payload_bytes\":0,\"payload_fnv1a64\":\"0000000000000000\","
+        "\"language_state\":%ld,\"language_state_sequence\":%lu,"
+        "\"language_state_known\":%u,\"language_this\":\"0x%08lX\","
+        "\"language_owner\":\"0x%08lX\",\"target_index\":%lu",
+        (long)state, (unsigned long)generation, state == 0 || state == 1,
+        (unsigned long)self, (unsigned long)owner, (unsigned long)target_index);
+    diagnostic_trace_write(event, fields);
+}
+#endif
 
 /*
  * Bounded CRip008 payload capture for the controlled PF date-card audit.
@@ -697,8 +824,8 @@ static uint64_t fnv1a64(const BYTE *data, SIZE_T bytes) {
     return value;
 }
 
-#if PHOTON_NATIVE_HAS_CRIP008_EXACT_OVERLAY && \
-    !PHOTON_NATIVE_CRIP008_ORDINARY_TABLE
+#if (PHOTON_NATIVE_HAS_CRIP008_EXACT_OVERLAY && \
+     !PHOTON_NATIVE_CRIP008_ORDINARY_TABLE) || PHOTON_NATIVE_PF_SHARED_IMAGES
 static int native_sha256_bytes(const BYTE *data, DWORD bytes,
                                BYTE output[32]) {
     HCRYPTPROV provider = 0;
@@ -1324,18 +1451,6 @@ static int find_binding(void *object, ObjectBinding *output) {
     return found;
 }
 
-static int find_binding_by_decoder(void *decoder, ObjectBinding *output) {
-    int found = 0, index;
-    EnterCriticalSection(&state_lock);
-    for (index = 0; index < MAX_BINDINGS; ++index) {
-        if (bindings[index].active && bindings[index].decoder == decoder) {
-            *output = bindings[index]; found = 1; break;
-        }
-    }
-    LeaveCriticalSection(&state_lock);
-    return found;
-}
-
 static int binding_live_header_exact(const ObjectBinding *binding) {
     if (!binding || !binding->active || !binding->object ||
         !binding->payload || !binding->payload_bytes) return 0;
@@ -1345,6 +1460,30 @@ static int binding_live_header_exact(const ObjectBinding *binding) {
         (!binding->decoder || safe_pointer(binding->object, 0x20) ==
             (uintptr_t)binding->decoder) &&
         range_readable(binding->payload, binding->payload_bytes);
+}
+
+static int find_binding_by_decoder(void *decoder, ObjectBinding *output) {
+    int found = 0, index;
+    uint32_t newest_sequence = 0;
+    if (!decoder || !output) return 0;
+    EnterCriticalSection(&state_lock);
+    for (index = 0; index < MAX_BINDINGS; ++index) {
+        ObjectBinding *candidate = &bindings[index];
+        /* Decoder objects are pooled and their addresses are reused by the
+         * retail engine. A stale earlier table entry must not hide a later
+         * live entry with the same decoder address. Validate the complete
+         * Cr6 object header while the table is stable, then choose the newest
+         * exact binding if more than one live object shares the decoder. */
+        if (!candidate->active || candidate->decoder != decoder ||
+            !binding_live_header_exact(candidate)) continue;
+        if (!found || candidate->binding_sequence > newest_sequence) {
+            *output = *candidate;
+            newest_sequence = candidate->binding_sequence;
+            found = 1;
+        }
+    }
+    LeaveCriticalSection(&state_lock);
+    return found;
 }
 
 static int snapshot_live_binding(void *object, ObjectBinding *output) {
@@ -1395,6 +1534,8 @@ static void bind_object(void *object, void *payload, uint32_t bytes,
             free_slot->payload = payload;
             free_slot->payload_bytes = bytes;
             free_slot->payload_fnv1a64 = hash;
+            free_slot->binding_sequence = (uint32_t)
+                InterlockedIncrement(&binding_sequence_counter);
             free_slot->selector_special57_tracked=
                 selector_special57_tracked?1U:0U;
             if (selector_special57_tracked && selector_payload_sha256)
@@ -1477,7 +1618,7 @@ static int selector_string_equal(const char *left, const char *right) {
 
 static int selector_translation_provider_exact(
     const PhotonV6PfSelectorDecision *decision) {
-    int translation_role,c07_primary_identity;
+    int translation_role,c07_primary_identity,c07_secondary_identity;
     if (!decision ||
         decision->target_index>=PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT)
         return 0;
@@ -1491,13 +1632,20 @@ static int selector_translation_provider_exact(
             "pf:rio000:0x1cc0ea48") &&
         selector_string_equal(decision->special_context_identity_key,
             "0x0000BCD8:0x000009D1:0x0E6B0654:OPTIONS_AUTOPLAY_VM_PRIMARY");
-    if (decision->target_index!=5) return !c07_primary_identity;
-    /* Target 5 is collision-07.  Only the runtime-proven inactive-selected
-     * Auto-Read primary branch is authorized; a forged secondary decision or
-     * another shared provider must still fail this independent native gate. */
-    return decision->provider_role==
+    c07_secondary_identity=decision->raw_handle==UINT32_C(0x0E6B146C) &&
+        selector_string_equal(decision->special_source_asset_id,
+            "pf:rio000:0x1cc1685c") &&
+        selector_string_equal(decision->special_context_identity_key,
+            "0x0000BDD4:0x000009D8:0x0000BE30:0x000009D9:0x0E6B146C:OPTIONS_AUTOPLAY_VM_SECONDARY");
+    /* Keep the two Auto-Read providers tied to distinct physical targets. */
+    if (decision->target_index==5) return decision->provider_role==
             PHOTON_V6_PF_SELECTOR_PROVIDER_TRANSLATION_PRIMARY &&
         c07_primary_identity;
+    if (decision->target_index==6) return decision->provider_role==
+            PHOTON_V6_PF_SELECTOR_PROVIDER_TRANSLATION_SECONDARY &&
+        c07_secondary_identity;
+    return decision->raw_handle!=UINT32_C(0x0E6B0654) &&
+        decision->raw_handle!=UINT32_C(0x0E6B146C);
 }
 
 static int selector_decision_is_special(
@@ -1659,6 +1807,55 @@ static int selector_decision_same(
                               right->special_context_identity_key);
 }
 
+static int selector_decision_tracks_binding_identity(
+    const ObjectBinding *binding,
+    const PhotonV6PfSelectorDecision *decision) {
+    return binding && binding->active &&
+        selector_decision_is_special(decision) &&
+        decision->target_index < PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT &&
+        decision->target_payload_exact == 1 &&
+        decision->materializer_commit_exact == 1 &&
+        decision->graph_epoch_current == 1 &&
+        decision->surface_scope_exact == 1 &&
+        decision->selected_cr6_object == (uintptr_t)binding->object &&
+        decision->payload_bytes == binding->payload_bytes &&
+        decision->payload_fnv1a64 == binding->payload_fnv1a64 &&
+        selector_digest_nonzero(decision->payload_sha256) &&
+        decision->special_source_asset_id &&
+        decision->special_source_asset_id[0];
+}
+
+static int refresh_selector_special_binding(
+    ObjectBinding *binding,
+    const PhotonV6PfSelectorDecision *decision) {
+    if (!selector_decision_tracks_binding_identity(binding, decision))
+        return 0;
+    if (binding->selector_special57_tracked == 1 &&
+        memcmp(binding->selector_payload_sha256,
+               decision->payload_sha256,32)==0 &&
+        selector_string_equal(binding->selector_special_source_asset_id,
+            decision->special_source_asset_id) &&
+        selector_string_equal(binding->selector_special_context_identity_key,
+            decision->special_context_identity_key))
+        return 1;
+    binding->selector_special57_tracked = 1;
+    memcpy(binding->selector_payload_sha256, decision->payload_sha256, 32);
+    binding->selector_special_source_asset_id =
+        decision->special_source_asset_id;
+    binding->selector_special_context_identity_key =
+        decision->special_context_identity_key;
+    /* Load may complete before the selector has published its causal object
+     * binding. Surface-enter is the first point at which that exact identity
+     * can be complete. Promote only the same object+payload tuple; never
+     * infer a special route from dimensions, decoder address, or timing. */
+    bind_object(binding->object, binding->payload, binding->payload_bytes,
+        binding->payload_fnv1a64, 1, 1,
+        binding->selector_payload_sha256,
+        binding->selector_special_source_asset_id,
+        binding->selector_special_context_identity_key);
+    return 1;
+}
+
 static int selector_translation_language_exact(
     const PhotonV6PfSelectorDecision *expected) {
     int32_t state = PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
@@ -1693,7 +1890,7 @@ static int selector_prepare_special57(
     PhotonV6Special57LoadStatus load_status;
     PhotonV6ExactOverlayStatus overlay_status;
     uint64_t expected_bytes;
-    int result = -1;
+    int result = -1, query_result;
     memset(&image, 0, sizeof(image));
     memset(&prepare_decision, 0, sizeof(prepare_decision));
     if (!binding || !derived || !prepared || !report ||
@@ -1717,7 +1914,13 @@ static int selector_prepare_special57(
         image.stride != width * 4U ||
         image.bytes != (uint32_t)expected_bytes)
         goto done;
-    if (photon_v6_pf_selector_adapter_decode_query(&prepare_decision) != 1 ||
+    query_result = photon_v6_pf_selector_adapter_decode_query(&prepare_decision);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    diagnostic_trace_event("selector_special_prepare_decision", binding,
+        binding->decoder, 0, 0, 0, 0, 0, 0, 0, 0, NULL,
+        (LONG)query_result, &prepare_decision);
+#endif
+    if (query_result != 1 ||
         !selector_decision_same(selected, &prepare_decision) ||
         !selector_decision_allows_special(binding,&prepare_decision) ||
         !selector_translation_language_exact(&prepare_decision)) {
@@ -1744,9 +1947,16 @@ static int selector_commit_special57(
     PhotonV6ExactOverlayReport *report) {
     PhotonV6PfSelectorDecision commit_decision;
     PhotonV6ExactOverlayStatus overlay_status;
+    int query_result;
     memset(&commit_decision, 0, sizeof(commit_decision));
     if (!binding || !prepared || !report) return -1;
-    if (photon_v6_pf_selector_adapter_decode_query(&commit_decision) != 1 ||
+    query_result = photon_v6_pf_selector_adapter_decode_query(&commit_decision);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    diagnostic_trace_event("selector_special_commit_decision", binding,
+        binding->decoder, 0, 0, 0, 0, 0, 0, 0, 0, NULL,
+        (LONG)query_result, &commit_decision);
+#endif
+    if (query_result != 1 ||
         !selector_decision_same(selected, &commit_decision) ||
         !selector_decision_allows_special(binding,&commit_decision) ||
         !selector_translation_language_exact(&commit_decision)) {
@@ -1806,14 +2016,15 @@ uintptr_t __attribute__((fastcall)) photon_v6_pf_hook_load_impl(
         diagnostic_binding.payload = payload;
         diagnostic_binding.payload_bytes = readable ? bytes : 0;
         diagnostic_binding.payload_fnv1a64 = readable ? payload_hash : 0;
+        if (readable) (void)find_binding(object, &diagnostic_binding);
         diagnostic_trace_event(
             readable ? "load" : "load_unreadable", &diagnostic_binding,
             diagnostic_binding.decoder, 0, 0, 0, 0, 0, 0, 0, 0,
             NULL,
 #if PHOTON_NATIVE_SELECTOR_ENABLED
-            (LONG)selector_decision.decision
+            (LONG)selector_decision.decision, &selector_decision
 #else
-            -1
+            -1, NULL
 #endif
         );
     }
@@ -1843,6 +2054,11 @@ static uintptr_t surface_common(SurfaceFn original, void *secondary,
 #endif
     bound=find_binding(object,&binding);
     if (bound && !binding_live_header_exact(&binding)) bound=0;
+#if PHOTON_NATIVE_SELECTOR_ENABLED
+    if (bound && selector_entered)
+        (void)refresh_selector_special_binding(
+            &binding, &selector_decision);
+#endif
     if (!bound && snapshot_live_binding(object,&binding)) {
 #if PHOTON_NATIVE_SELECTOR_ENABLED
         if (selector_entered && selector_decision_is_special(
@@ -1874,7 +2090,13 @@ static uintptr_t surface_common(SurfaceFn original, void *secondary,
                 "rect_method_enter",
             &binding, binding.decoder, 1,
             (uint32_t)(uintptr_t)a1, (int32_t)a2, (uint32_t)a3,
-            0, 0, 0, (uint32_t)(uintptr_t)a4, NULL, -1);
+            0, 0, 0, (uint32_t)(uintptr_t)a4, NULL, -1,
+#if PHOTON_NATIVE_SELECTOR_ENABLED
+            &selector_decision
+#else
+            NULL
+#endif
+        );
     }
 #endif
     if (bound) pushed = push_active(&binding);
@@ -1912,6 +2134,69 @@ typedef enum PhotonV6PfPreparedDecodeKind {
     PHOTON_V6_PF_PREPARED_SPECIAL57 = 2
 } PhotonV6PfPreparedDecodeKind;
 
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+typedef struct PfSharedImageLease {
+    uint32_t token;
+    uint32_t generation;
+    const BYTE *payload;
+    const PhotonV6PfSharedImageIdentity *identity;
+} PfSharedImageLease;
+
+static int pf_shared_language_acquire(const BYTE *payload, uint32_t bytes,
+                                      uint32_t codec, PfSharedImageLease *lease) {
+    uint32_t index;
+    BYTE digest[32];
+    memset(lease, 0, sizeof(*lease));
+    for (index = 0; index < PHOTON_V6_PF_SHARED_IMAGE_COUNT; ++index) {
+        const PhotonV6PfSharedImageIdentity *entry =
+            &photon_v6_pf_shared_images[index];
+        /* Only CRip008's proven two/three allocation bytes may be excluded.
+         * Its existing prepare/commit path still checks the full live extent. */
+        int extent_exact = bytes == entry->payload_bytes;
+        if (!extent_exact && !(codec == 2 && entry->codec == 2 &&
+            bytes > entry->payload_bytes &&
+            (bytes - entry->payload_bytes == 2 ||
+             bytes - entry->payload_bytes == 3))) continue;
+        if (!payload || !range_readable(payload, entry->payload_bytes)) return 0;
+        if (fnv1a64(payload, entry->payload_bytes) != entry->payload_fnv1a64)
+            continue;
+        if (codec != entry->codec ||
+            !native_sha256_bytes(payload, entry->payload_bytes, digest) ||
+            memcmp(digest, entry->payload_sha256, 32) != 0) return 0;
+        lease->payload = payload;
+        lease->identity = entry;
+        if (!photon_v6_pf_selector_adapter_ordinary_lease_acquire(
+                &lease->token, &lease->generation)) return 0;
+        if (photon_v6_pf_selector_adapter_ordinary_lease_validate(
+                lease->token, lease->generation)) return 1;
+        photon_v6_pf_selector_adapter_ordinary_lease_release(
+            lease->token, lease->generation);
+        lease->token = 0;
+        return 0;
+    }
+    return 1; /* Existing exclusive Translation identities retain their path. */
+}
+
+static int pf_shared_language_valid(const PfSharedImageLease *lease) {
+    BYTE digest[32];
+    if (!lease->identity) return 1;
+    return lease->token &&
+        photon_v6_pf_selector_adapter_ordinary_lease_validate(
+            lease->token, lease->generation) &&
+        range_readable(lease->payload, lease->identity->payload_bytes) &&
+        native_sha256_bytes(lease->payload, lease->identity->payload_bytes, digest) &&
+        memcmp(digest, lease->identity->payload_sha256, 32) == 0;
+}
+
+static void pf_shared_language_release(PfSharedImageLease *lease) {
+    if (lease->token) {
+        photon_v6_pf_selector_adapter_ordinary_lease_release(
+            lease->token, lease->generation);
+        lease->token = 0;
+    }
+}
+#endif
+
 typedef struct PhotonV6PfPreparedDecode {
     uint32_t kind;
     ObjectBinding binding;
@@ -1921,6 +2206,9 @@ typedef struct PhotonV6PfPreparedDecode {
     uint32_t binding_source;
     void *decoder;
     uint32_t args[7];
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    PfSharedImageLease shared_lease;
+#endif
 #if PHOTON_NATIVE_SELECTOR_ENABLED
     PhotonV6PfSelectorDecision selector_decision;
 #endif
@@ -1967,7 +2255,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
             diagnostic_trace_event(
                 "decode_binding_miss", NULL, decoder, 0, a1, (int32_t)a2,
-                a3, a4, a5, a6, a7, NULL, -1);
+                a3, a4, a5, a6, a7, NULL, -1, NULL);
 #endif
             telemetry_increment(&untargeted_decodes); return NULL;
         }
@@ -1977,7 +2265,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
         diagnostic_trace_event(
             "decode_rect_rejected", &binding, decoder, binding_source,
-            a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1);
+            a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1, NULL);
 #endif
         telemetry_increment(&rejected_decodes); return NULL;
     }
@@ -1995,7 +2283,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
         diagnostic_trace_event(
             "decode_surface_rejected", &binding, decoder, binding_source,
-            a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1);
+            a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1, NULL);
 #endif
         telemetry_increment(&rejected_decodes); return NULL;
     }
@@ -2004,7 +2292,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
     selector_allowed = photon_v6_pf_selector_adapter_decode_query(
         &selector_decision);
     if (binding.selector_special57_tracked) {
-        /* A load classified as one of the six tracked physical endpoints is
+        /* A load classified as one of the tracked physical endpoints is
          * permanently dominated by the selector.  Any missing/stale/negative
          * decision is a deny tombstone and must never fall through to the
          * ordinary exact-payload gate. */
@@ -2017,7 +2305,8 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
             diagnostic_trace_event(
                 "decode_special_denied", &binding, decoder, binding_source,
-                a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1);
+                a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1,
+                &selector_decision);
 #endif
             telemetry_increment(&untargeted_decodes);
             return NULL;
@@ -2050,7 +2339,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
                         "decode_special_prepare_fatal",
                     &binding, decoder, binding_source, a1, (int32_t)a2,
                     a3, a4, a5, a6, a7, &prepared->report,
-                    (LONG)special_result);
+                    (LONG)special_result, &prepared->selector_decision);
 #endif
                 if (special_result == 0)
                     telemetry_increment(&untargeted_decodes);
@@ -2069,7 +2358,8 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
         diagnostic_trace_event(
             "decode_special_conflict", &binding, decoder, binding_source,
-            a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1);
+            a1, (int32_t)a2, a3, a4, a5, a6, a7, NULL, -1,
+            &selector_decision);
 #endif
         telemetry_increment(&untargeted_decodes);
         return NULL;
@@ -2102,13 +2392,24 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
     prepared->args[2] = a3; prepared->args[3] = a4;
     prepared->args[4] = a5; prepared->args[5] = a6;
     prepared->args[6] = a7;
+    /* Explicit PF shared-source rows require a current Translation lease.
+     * They are never authorized by their ordinary PNG identity alone. */
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    if (!pf_shared_language_acquire((const BYTE *)binding.payload,
+            binding.payload_bytes, 1, &prepared->shared_lease)) {
+        HeapFree(GetProcessHeap(), 0, prepared);
+        telemetry_increment(&untargeted_decodes);
+        return NULL;
+    }
+#endif
     /* Ordinary identities are themselves the write authority.  The generated
      * table admits only (a) custom Translation payloads proven absent from the
      * complete official PF/PM corpus, or (b) immutable official Translation
      * targets proven one-to-one, non-shared with Japanese, geometry-exact, and
      * free of out-of-scope aliases.  Consequently the PF language snapshot is
      * neither needed nor reliable here.  The 57 shared/conflicting identities
-     * above remain selector-dominated and never reach this branch. */
+     * above remain selector-dominated and never reach this branch. Explicit
+     * PF shared-source additions are separately lease-gated just above. */
 #if PHOTON_NATIVE_SELECTOR_ENABLED && defined(PHOTON_V6_NATIVE_TEST_HOOKS)
     InterlockedIncrement(&native_test_ordinary_gate_attempts);
 #endif
@@ -2127,7 +2428,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
                 "decode_ordinary_prepare_failed",
             &binding, decoder, binding_source, a1, (int32_t)a2,
             a3, a4, a5, a6, a7, &prepared->report,
-            (LONG)overlay_status);
+            (LONG)overlay_status, NULL);
 #endif
     switch (overlay_status) {
     case PHOTON_V6_EXACT_OVERLAY_OK:
@@ -2139,6 +2440,9 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
         break;
     }
     photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    pf_shared_language_release(&prepared->shared_lease);
+#endif
     HeapFree(GetProcessHeap(), 0, prepared);
     return NULL;
 }
@@ -2147,6 +2451,15 @@ void __attribute__((cdecl)) photon_v6_pf_decode_commit(void *opaque) {
     PhotonV6PfPreparedDecode *prepared =
         (PhotonV6PfPreparedDecode *)opaque;
     if (!prepared) return;
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    if (!pf_shared_language_valid(&prepared->shared_lease)) {
+        pf_shared_language_release(&prepared->shared_lease);
+        photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
+        HeapFree(GetProcessHeap(), 0, prepared);
+        telemetry_increment(&untargeted_decodes);
+        return;
+    }
+#endif
 #if PHOTON_NATIVE_SELECTOR_ENABLED
     if (prepared->kind == PHOTON_V6_PF_PREPARED_SPECIAL57) {
         int special_result = selector_commit_special57(
@@ -2167,7 +2480,8 @@ void __attribute__((cdecl)) photon_v6_pf_decode_commit(void *opaque) {
             prepared->binding_source, prepared->args[0],
             (int32_t)prepared->args[1], prepared->args[2],
             prepared->args[3], prepared->args[4], prepared->args[5],
-            prepared->args[6], &prepared->report, (LONG)special_result);
+            prepared->args[6], &prepared->report, (LONG)special_result,
+            &prepared->selector_decision);
 #endif
         photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
         HeapFree(GetProcessHeap(), 0, prepared);
@@ -2190,7 +2504,7 @@ void __attribute__((cdecl)) photon_v6_pf_decode_commit(void *opaque) {
             prepared->binding_source, prepared->args[0],
             (int32_t)prepared->args[1], prepared->args[2],
             prepared->args[3], prepared->args[4], prepared->args[5],
-            prepared->args[6], &prepared->report, (LONG)overlay_status);
+            prepared->args[6], &prepared->report, (LONG)overlay_status, NULL);
 #endif
         if (overlay_status == PHOTON_V6_EXACT_OVERLAY_OK)
             telemetry_increment(&overlay_commits);
@@ -2199,6 +2513,9 @@ void __attribute__((cdecl)) photon_v6_pf_decode_commit(void *opaque) {
     } else {
         telemetry_reject_fatal();
     }
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    pf_shared_language_release(&prepared->shared_lease);
+#endif
     photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
     HeapFree(GetProcessHeap(), 0, prepared);
 }
@@ -2259,6 +2576,9 @@ typedef struct PhotonV6PfCrip008OrdinaryPrepared {
     PhotonV6ExactOverlayReport report;
     ObjectBinding binding;
     uint32_t args[7];
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    PfSharedImageLease shared_lease;
+#endif
 } PhotonV6PfCrip008OrdinaryPrepared;
 
 /*
@@ -2434,7 +2754,7 @@ void *__attribute__((cdecl)) photon_v6_pf_crip008_decode_prepare(
             (void *)payload, 3, (uint32_t)(uintptr_t)destination, stride,
             target_left_top, target_right_bottom,
             clip_left_top, clip_right_bottom,
-            (uint32_t)mode, NULL, -1);
+            (uint32_t)mode, NULL, -1, NULL);
 #endif
         telemetry_increment(&untargeted_decodes);
         return NULL;
@@ -2465,6 +2785,14 @@ void *__attribute__((cdecl)) photon_v6_pf_crip008_decode_prepare(
     prepared->args[4] = clip_left_top;
     prepared->args[5] = clip_right_bottom;
     prepared->args[6] = (uint32_t)mode;
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    if (!pf_shared_language_acquire(payload, payload_bytes, 2,
+            &prepared->shared_lease)) {
+        HeapFree(GetProcessHeap(), 0, prepared);
+        telemetry_increment(&untargeted_decodes);
+        return NULL;
+    }
+#endif
     memset(&request, 0, sizeof(request));
     request.struct_size = sizeof(request);
     request.game = PHOTON_NATIVE_ROUTE_GAME;
@@ -2496,7 +2824,7 @@ void *__attribute__((cdecl)) photon_v6_pf_crip008_decode_prepare(
             &prepared->binding, (void *)payload, 3,
             prepared->args[0], stride, prepared->args[2],
             prepared->args[3], prepared->args[4], prepared->args[5],
-            prepared->args[6], &prepared->report, (LONG)overlay_status);
+            prepared->args[6], &prepared->report, (LONG)overlay_status, NULL);
 #endif
     switch (overlay_status) {
     case PHOTON_V6_EXACT_OVERLAY_OK:
@@ -2511,6 +2839,9 @@ void *__attribute__((cdecl)) photon_v6_pf_crip008_decode_prepare(
         break;
     }
     photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    pf_shared_language_release(&prepared->shared_lease);
+#endif
     HeapFree(GetProcessHeap(), 0, prepared);
     return NULL;
 }
@@ -2533,6 +2864,9 @@ void __attribute__((cdecl)) photon_v6_pf_crip008_decode_commit(void *opaque) {
     int payload_exact;
     if (!prepared) return;
     payload_exact = native_semantics_enabled() &&
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+        pf_shared_language_valid(&prepared->shared_lease) &&
+#endif
         !InterlockedCompareExchange(&shutting_down, 0, 0) &&
         !InterlockedCompareExchange(&fatal_latch, 0, 0) &&
         prepared->payload && prepared->payload_bytes &&
@@ -2574,7 +2908,10 @@ void __attribute__((cdecl)) photon_v6_pf_crip008_decode_commit(void *opaque) {
         &prepared->binding, (void *)prepared->payload, 3,
         prepared->args[0], (int32_t)prepared->args[1], prepared->args[2],
         prepared->args[3], prepared->args[4], prepared->args[5],
-        prepared->args[6], &prepared->report, (LONG)overlay_status);
+        prepared->args[6], &prepared->report, (LONG)overlay_status, NULL);
+#endif
+#if PHOTON_NATIVE_PF_SHARED_IMAGES
+    pf_shared_language_release(&prepared->shared_lease);
 #endif
     photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
     HeapFree(GetProcessHeap(), 0, prepared);
@@ -2912,9 +3249,11 @@ int photon_v6_native_test_selector_decode(
             load_identity->special_context_identity_key:NULL);
     telemetry_increment(&exact_payload_loads);
     if (!find_binding(object, &binding)) return 0;
-    pushed = push_active(&binding);
     selector_scope=photon_v6_pf_selector_adapter_surface_enter(
         object, &surface_decision)==1;
+    if (selector_scope)
+        (void)refresh_selector_special_binding(&binding,&surface_decision);
+    pushed = push_active(&binding);
     (void)photon_v6_pf_selector_adapter_decode_query(&decode_decision);
     if (decoded_identity) *decoded_identity=decode_decision;
     packed = width | (height << 16);

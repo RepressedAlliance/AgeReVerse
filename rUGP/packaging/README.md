@@ -24,6 +24,58 @@ identities are admitted for direct upgrades. See the
 
 ## Player installer and delivery assembly
 
+`rebuild_photon_resources.py` prepares a new package directory from one sealed
+baseline package and one completed resource integration manifest. It preserves
+the baseline archive deltas and other files, then replaces only manifest-listed
+`PhotonR2Assets/` assets and the existing game DLL/RUO. Replaced payload identities
+remain in `accepted_bases`, so the preceding package remains an admitted upgrade
+base. Extra files in either input directory are never imported.
+Retained payloads are read and checked against the sealed baseline. When a file
+is fully replaced, its old hash comes from the sealed manifest and the archived
+payload itself can stay offline.
+
+The private input JSON uses schema `photon-resource-package-rebuild/v1`:
+
+```json
+{
+  "schema": "photon-resource-package-rebuild/v1",
+  "game": "pm",
+  "version": "explicit version",
+  "package_id": "explicit package identity",
+  "build_id": "explicit build identity",
+  "baseline": {
+    "root": "sealed-baseline",
+    "manifest": {"path": "package_manifest.20260910.json", "bytes": 123, "sha256": "actual SHA-256"},
+    "seal": {"path": "package_seal.20260910.json", "bytes": 123, "sha256": "actual SHA-256"}
+  },
+  "resources": {
+    "root": "verified-resource-bundle",
+    "manifest": {"path": "resource-manifest.json", "bytes": 123, "sha256": "actual SHA-256"}
+  }
+}
+```
+
+Roots are relative to the private input JSON, or explicit absolute local paths.
+Each document descriptor must contain its actual byte count and SHA-256. The
+resource document must use the successful `isolated_resource_test_bundle`
+protocol. This prepares bytes already selected and verified by the resource
+workflow; it grants no additional resource or game acceptance.
+
+```powershell
+python -m rUGP.packaging.rebuild_photon_resources --manifest private-input.json --output new-package --receipt receipts/new-package.json
+python -m unittest rUGP.tests.packaging.test_rebuild_photon_resources
+```
+
+Output and receipt paths must be new, separate from the inputs; the receipt must
+stay outside the public package. The public manifest contains no workstation
+paths. The package uses the current repository `Install-PhotonCN.ps1` and the
+installer's existing manifest/seal filenames and status protocol, with explicit
+`game_acceptance: AWAITING_USER_GAME_ACCEPTANCE`. This status does not claim game
+QA. The preparer builds no executable and performs no installation. Its tests use
+synthetic archives, DLL/RUO/asset bytes and the installer's `VerifyPackage` action.
+Implementing or testing this preparer does not itself create a current player
+release; preparing an actual package belongs to the subsequent release phase.
+
 `build_photon_player.py` consumes a separately assembled and verified 光子之花/光子旋律
 snapshot, builds the union of changes needed by stock and known previous bases,
 and verifies the complete virtual result from every admitted base. It emits one

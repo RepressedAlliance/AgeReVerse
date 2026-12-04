@@ -12,6 +12,14 @@
 #include "photon_v6_pf_selector_adapter.h"
 #include "photon_v6_pm_special40_table.generated.h"
 
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+/* Internal diagnostic-only sink. Call outside state_lock and never query the
+ * selector from the sink: these arguments are captured transition results. */
+void photon_v6_native_diagnostic_pm_language(const char *event,
+    int32_t state, uint32_t generation, uintptr_t self, uintptr_t owner,
+    uint32_t target_index);
+#endif
+
 #if !defined(PHOTON_V6_PRODUCTION_PM)
 #error photon_v6_pm_selector_adapter requires PHOTON_V6_PRODUCTION_PM
 #endif
@@ -27,7 +35,7 @@
  *
  * PM's exact CInt image-language setter is instruction-for-instruction
  * equivalent to PF's authenticated setter path.  This adapter hooks only that
- * setter and binds the 50 Cr6Ti exceptional endpoints by complete physical
+ * setter and binds the declared Cr6Ti exceptional endpoints by complete physical
  * identity (length + FNV-1a + SHA-256).  State 0 is Japanese official and can
  * never authorize a sidecar; state 1 is Translation.  Unknown state, a torn
  * transition, a stale object generation, or any identity disagreement fails
@@ -374,6 +382,9 @@ static int lease_census_exact_locked(void) {
  * without guessing a persisted setting or authorizing any Japanese bytes. */
 static int bootstrap_translation_from_witness(uint32_t target_index) {
     int committed = 0, conflict = 0;
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    LONG diagnostic_generation = 0;
+#endif
     if (!target_is_translation_witness(target_index)) return 0;
     AcquireSRWLockExclusive(&state_lock);
     if (!InterlockedCompareExchange(&shutting_down, 0, 0) &&
@@ -389,6 +400,9 @@ static int bootstrap_translation_from_witness(uint32_t target_index) {
         clear_runtime_identity_locked();
         InterlockedExchange(&language_state,
             PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+        diagnostic_generation =
+#endif
         InterlockedIncrement(&language_state_sequence);
         MemoryBarrier();
         telemetry_increment(&language_bootstrap_exact_events);
@@ -398,6 +412,12 @@ static int bootstrap_translation_from_witness(uint32_t target_index) {
         conflict = 1;
     }
     ReleaseSRWLockExclusive(&state_lock);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    if (committed)
+        photon_v6_native_diagnostic_pm_language("pm_language_translation_witness",
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION,
+            (uint32_t)diagnostic_generation, 0, 0, target_index);
+#endif
     if (conflict) telemetry_increment(&language_bootstrap_conflict_rejects);
     return committed;
 }
@@ -438,12 +458,18 @@ static int begin_language_transition(LONG expected_previous, int bootstrap) {
 static int finish_language_transition(LONG value, int exact, int bootstrap,
                                       void *self, void *owner) {
     int committed = 0;
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    LONG diagnostic_generation = 0;
+#endif
     AcquireSRWLockExclusive(&state_lock);
     if (exact && value >= 0 && value <= 1 &&
         InterlockedCompareExchange(&language_transition_inflight, 0, 0) == 1 &&
         InterlockedCompareExchange(&language_transition_owner_tid, 0, 0) ==
             (LONG)GetCurrentThreadId()) {
         InterlockedExchange(&language_state, value);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+        diagnostic_generation =
+#endif
         InterlockedIncrement(&language_state_sequence);
         if (bootstrap) {
             InterlockedExchangePointer(
@@ -463,6 +489,13 @@ static int finish_language_transition(LONG value, int exact, int bootstrap,
         set_fatal();
     }
     ReleaseSRWLockExclusive(&state_lock);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    if (committed)
+        photon_v6_native_diagnostic_pm_language(
+            bootstrap ? "pm_language_identity_bound" : "pm_language_setter",
+            value, (uint32_t)diagnostic_generation,
+            (uintptr_t)self, (uintptr_t)owner, UINT32_MAX);
+#endif
     return committed;
 }
 
@@ -477,6 +510,9 @@ static uintptr_t relevant_setter_failure(uint32_t previous) {
 
 static int revoke_language_binding(void) {
     int revoked = 0;
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    LONG diagnostic_generation = 0;
+#endif
     AcquireSRWLockExclusive(&state_lock);
     if (InterlockedCompareExchange(&language_transition_inflight, 0, 0) == 1 &&
         InterlockedCompareExchange(&language_transition_owner_tid, 0, 0) ==
@@ -488,6 +524,9 @@ static int revoke_language_binding(void) {
         InterlockedExchangePointer((void *volatile *)&language_cint_owner, NULL);
         InterlockedExchange(&language_state,
             PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+        diagnostic_generation =
+#endif
         InterlockedIncrement(&language_state_sequence);
         InterlockedExchange(&language_transition_owner_tid, 0);
         MemoryBarrier();
@@ -495,6 +534,12 @@ static int revoke_language_binding(void) {
         revoked = 1;
     }
     ReleaseSRWLockExclusive(&state_lock);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+    if (revoked)
+        photon_v6_native_diagnostic_pm_language("pm_language_binding_revoked",
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN,
+            (uint32_t)diagnostic_generation, 0, 0, UINT32_MAX);
+#endif
     return revoked;
 }
 
@@ -588,6 +633,12 @@ hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
     if (action_same_value) {
         if (stored != value) return relevant_setter_failure(previous);
         telemetry_increment(&language_setter_exact_events);
+#if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
+        photon_v6_native_diagnostic_pm_language("pm_language_same_value_action",
+            (int32_t)value,
+            (uint32_t)InterlockedCompareExchange(&language_state_sequence,0,0),
+            (uintptr_t)self, (uintptr_t)cint_owner, UINT32_MAX);
+#endif
     }
     if (transition_started) {
         int identity_bootstrap = bootstrap_candidate || action_bind_candidate;
@@ -1277,6 +1328,33 @@ static void reset_state(void) {
 #undef PM_RESET_COUNTER
 }
 
+static int pm_special_table_valid(void) {
+    size_t index, previous;
+    /* Additions may extend the special table, but the authenticated bootstrap
+     * witnesses remain the reviewed original range. Added shared images must
+     * never establish Translation state by loading themselves. */
+    if (PHOTON_V6_PM_SPECIAL_CR6_TARGET_COUNT < 50 ||
+        PHOTON_V6_PM_TRANSLATION_WITNESS_FIRST_INDEX != 39 ||
+        PHOTON_V6_PM_TRANSLATION_WITNESS_COUNT != 11 ||
+        PHOTON_V6_PM_TRANSLATION_WITNESS_FIRST_INDEX +
+            PHOTON_V6_PM_TRANSLATION_WITNESS_COUNT >
+                PHOTON_V6_PM_SPECIAL_CR6_TARGET_COUNT) return 0;
+    for (index = 0; index < PHOTON_V6_PM_SPECIAL_CR6_TARGET_COUNT; ++index) {
+        const PhotonV6PmSpecialCr6Target *entry =
+            &photon_v6_pm_special_cr6_targets[index];
+        if (!entry->payload_bytes || entry->stable_identity != index + 1 ||
+            !entry->source_asset_id || !entry->source_asset_id[0] ||
+            !entry->context_identity_key) return 0;
+        for (previous = 0; previous < index; ++previous)
+            if (entry->payload_bytes ==
+                    photon_v6_pm_special_cr6_targets[previous].payload_bytes &&
+                entry->payload_fnv1a64 ==
+                    photon_v6_pm_special_cr6_targets[previous].payload_fnv1a64)
+                return 0;
+    }
+    return 1;
+}
+
 int __attribute__((cdecl)) photon_v6_pf_selector_adapter_init(
     BYTE *verified_main_base) {
     if (!verified_main_base ||
@@ -1287,7 +1365,7 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_init(
         return -1;
     main_base = verified_main_base;
     if (!verify_image(main_base) ||
-        PHOTON_V6_PM_SPECIAL_CR6_TARGET_COUNT != 50) {
+        !pm_special_table_valid()) {
         main_base = NULL;
         InterlockedExchange(&initializing, 0);
         return -2;

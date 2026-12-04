@@ -11,8 +11,10 @@ import re
 
 from rUGP.tools.images.replay_crip008_routes import sha
 
-COMMIT_EVENTS = {'decode_ordinary_composited_commit', 'crip008_ordinary_commit'}
-FAIL_WORDS = ('failed', 'fatal', 'rejected', 'denied', 'not_targeted', 'conflict')
+COMMIT_EVENTS = {'decode_ordinary_composited_commit': 0,
+                 'crip008_ordinary_commit': 0,
+                 'decode_special_commit': 1}
+FAIL_WORDS = ('failed', 'fatal', 'rejected', 'denied', 'not_targeted', 'untargeted', 'conflict')
 
 
 def zero_extended_hash(value: str, count: int) -> str:
@@ -69,7 +71,7 @@ def reconcile(manifest: dict, events: list[dict], game: str) -> dict:
             # A commit label alone is insufficient: require the actual write
             # flag, successful status and nonzero equal requested/readback.
             requested = event.get('requested_rgba_fnv1a64', '').upper()
-            good = (event.get('overlay_status') == 0 and
+            good = (event.get('overlay_status') == COMMIT_EVENTS[name] and
                     event.get('transaction_status') == 0 and
                     event.get('destination_committed') == 1 and
                     bool(re.fullmatch('[0-9A-F]{16}', requested)) and

@@ -62,6 +62,17 @@ def synthetic_pe() -> bytes:
 
 
 class RuntimeBuildTests(unittest.TestCase):
+    def test_source_local_header_cannot_shadow_explicit_generated_configuration(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "src"
+            source.mkdir()
+            (source / "photon_v6_pm_special40_table.generated.h").write_text("old table", encoding="utf-8")
+            with patch("rUGP.runtime.build.SRC", source):
+                with self.assertRaisesRegex(BuildError, "shadow"):
+                    prepare_generated(root / "generated", True)
+            self.assertFalse((root / "generated").exists())
+
     def test_build_rejects_unsearchable_generated_image_tables(self):
         # Mutate real sealed tables: the packaging regression retained every
         # image/hash but emitted manifest order instead of binary-search order.

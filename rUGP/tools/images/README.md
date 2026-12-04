@@ -1,5 +1,13 @@
 # rUGP image tools
 
+The cross-format entry point is [`resources.integrate`](../../docs/resource-integration.md):
+images, native records and videos share one collision-checked cumulative RUO.
+
+For explicit adoption pointers, physical targets, actual package baselines and
+isolated runtime test bundles, use [`integrate_bundle`](../../docs/image-integration.md).
+It generates matching PNG/table/RUO manifests and never publishes or installs a
+player patch. CRmt contracts and shared Surface replays are linked from that guide.
+
 ## Current static review
 
 ```powershell
@@ -80,8 +88,21 @@ Diagnostic preparation builds each game twice using existing instrumentation;
 output DLLs are diagnostic-only and remain local. The trace stops at 8,192 events
 per process. Before a future capture, select the game/session, record its DLL
 identity, and preserve/restore the normal installed file. A capped or untriggered
-capture cannot establish full coverage. Only prepare failures and commit outcomes
-are logged, so successful prepare is inferred from a verified commit.
+capture cannot establish full coverage. Preparation failures and commit outcomes
+are logged; a successful decision snapshot alone does not establish that
+preparation or writing succeeded.
+
+Native diagnostic events retain the selector decisions already obtained at
+Load, Surface and special prepare/commit. They include language state/generation,
+target and payload identity, object generation, exact-scope flags and native
+binding sequence. They do not issue extra selector queries. PM language
+establishment, witness bootstrap and identity revocation also produce events
+after the selector lock is released. Source identifiers use a restricted JSON-safe
+alphabet; context identities are fingerprints. These fields are diagnostic-only;
+the normal runtime has no trace writer. The special commit event reports success
+as `overlay_status=1`; ordinary commits use `0`. Reconciliation accepts each
+event's own status only with successful write/readback fields and never upgrades
+a historical capture to current-build acceptance.
 
 Reconciliation requires one identified capture, matches exact identities (plus
 labelled CRip008 zero-padding candidates), and credits a commit only with
@@ -102,6 +123,7 @@ separate. See the [runtime validation guide](../../docs/postmortems/runtime-vali
 - [`verify_route_closure.py`](verify_route_closure.py) verifies the frozen 1,490-row Photon route closure.
 - [`build_static_review.py`](build_static_review.py) verifies a portable current catalog against explicit local images, then generates categorized HTML cards and an optional streamed full PNG atlas.
 - [`verify_pm_production.py`](verify_pm_production.py) reproduces the 光子旋律 7/9-hook admission failure and verifies the repair using only a synthetic Windows host and artwork.
+- [`verify_binding_order.py`](verify_binding_order.py) checks pooled decoder address reuse in PF/PM and the PM generated-table admission contract, including rejected witness-range, duplicate-payload and stable-ID changes. [`verify_pf_load_order.py`](verify_pf_load_order.py) checks first/cached PF special-image loads when identity becomes available at Surface. Both accept `--source-root`, `--include-root` and `--generated-root` to test the selected final runtime inputs; `--previous-native-source` adds a failing old-source control. These are synthetic process fixtures, not game validation. The PF fixture supplies synthetic artwork and bypasses selector lifecycle preparation; neither executes the proprietary decoder or the complete live assembly write chain.
 
 Codec implementations and their proven boundaries live in [`rUGP/formats/images`](../../formats/images/README.md). These tools do not infer a locale peer, choose a writer or authorize a package merely because an image decodes successfully.
 

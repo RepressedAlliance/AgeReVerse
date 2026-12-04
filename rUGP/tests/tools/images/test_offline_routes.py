@@ -70,6 +70,30 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(r['statuses'],{'observed_failure':1})
         self.assertEqual(r['rows'][0]['zero_padding_matches'],1)
 
+    def test_special_commit_uses_its_own_success_status_and_readback(self):
+        event = self.event(event='decode_special_commit', overlay_status=1)
+        report = reconcile(self.manifest(), [event], 'PF')
+        self.assertEqual(report['statuses'], {'commit_readback_observed': 1})
+        self.assertFalse(report['current_build_runtime_verified'])
+        self.assertFalse(report['capture_exhaustive'])
+        for changes in (dict(overlay_status=0), dict(overlay_status=-1),
+                        dict(destination_committed=0), dict(transaction_status=1),
+                        dict(requested_rgba_fnv1a64='0000000000000000'),
+                        dict(readback_rgba_fnv1a64='2222222222222222')):
+            with self.subTest(changes=changes):
+                bad = dict(event, **changes)
+                report = reconcile(self.manifest(), [bad], 'PF')
+                self.assertEqual(report['statuses'], {'observed_failure': 1})
+
+    def test_special_failure_does_not_gain_credit_from_commit_like_name(self):
+        for name in ('decode_special_untargeted', 'decode_special_fatal',
+                     'decode_special_denied'):
+            with self.subTest(event=name):
+                report = reconcile(self.manifest(),
+                    [self.event(event=name, overlay_status=1)], 'PF')
+                self.assertEqual(report['statuses'], {'observed_failure': 1})
+                self.assertEqual(report['rows'][0]['commits'], 0)
+
     def test_failure_is_not_hidden_by_later_success(self):
         r=reconcile(self.manifest(),[self.event(event='crip008_surface_rejected'),self.event(ordinal=2)],'PF')
         self.assertEqual(r['statuses'],{'observed_failure':1})

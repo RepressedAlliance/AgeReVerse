@@ -208,7 +208,7 @@ def normalize_pe_reproducibility_fields(data: bytes) -> bytes:
 
 
 def require_files(paths: Iterable[Path]) -> None:
-    missing = [path.relative_to(ROOT).as_posix() for path in paths if not path.is_file()]
+    missing = [str(path) for path in paths if not path.is_file()]
     if missing:
         raise BuildError(f"missing runtime sources: {', '.join(missing)}")
 
@@ -236,6 +236,10 @@ def validate_exact_rgba_tables(generated: Path) -> None:
 def prepare_generated(destination: Path, authorized: bool, pm_font_candidate: bool = False) -> None:
     if pm_font_candidate and not authorized:
         raise BuildError('PM font candidate requires pinned authorization')
+    authority_names = {p.name.casefold() for folder in (GENERATED, INCLUDE) for p in folder.rglob("*.h")}
+    shadowed = [p.name for p in SRC.glob("*.h") if p.name.casefold() in authority_names]
+    if shadowed:
+        raise BuildError(f"source-local headers would shadow controlled configuration: {', '.join(shadowed)}")
     shutil.copytree(GENERATED, destination)
     validate_exact_rgba_tables(destination)
     for game in ("pf", "pm"):
@@ -278,7 +282,7 @@ def _manifest_inputs(game: str, generated: Path, speaker_color_candidate: bool =
     command_sources = _command_sources(game, speaker_color_candidate)
     rows: list[tuple[str, Path, str]] = []
     rows.extend(
-        (path.relative_to(ROOT).as_posix(), path, "command_source")
+        (f"src/{path.name}", path, "command_source")
         for path in command_sources
     )
 
@@ -286,13 +290,17 @@ def _manifest_inputs(game: str, generated: Path, speaker_color_candidate: bool =
     # photon_v6_pm_native_runtime.c, rather than as a separate command token.
     if game == "pm":
         indirect = SRC / "photon_v6_pf_native_runtime.c"
-        rows.append((indirect.relative_to(ROOT).as_posix(), indirect, "included_source"))
+        rows.append((f"src/{indirect.name}", indirect, "included_source"))
 
     definition = INCLUDE / "Ages3ResT.def"
-    rows.append((definition.relative_to(ROOT).as_posix(), definition, "module_definition"))
+    rows.append(("include/Ages3ResT.def", definition, "module_definition"))
     rows.extend(
-        (path.relative_to(ROOT).as_posix(), path, "header")
+        (f"include/{path.relative_to(INCLUDE).as_posix()}", path, "header")
         for path in sorted(INCLUDE.rglob("*.h"))
+    )
+    rows.extend(
+        (f"src/{path.relative_to(SRC).as_posix()}", path, "source_header")
+        for path in sorted(SRC.rglob("*.h"))
     )
     rows.extend(
         (f"generated/{path.name}", path, "generated_header")
@@ -322,7 +330,7 @@ def _compile_command(
 ) -> list[str]:
     config = GAMES[game]
     if portable_paths:
-        sources = [path.relative_to(ROOT).as_posix() for path in _command_sources(game, speaker_color_candidate)]
+        sources = [f"src/{path.name}" for path in _command_sources(game, speaker_color_candidate)]
         include = "include"
         definition = "include/Ages3ResT.def"
     else:
@@ -515,7 +523,15 @@ def build(
 
 
 def main() -> int:
+    global ROOT, SRC, INCLUDE, GENERATED, COMPILE_FLAGS
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, default=SRC,
+                        help="Compile this explicit src directory in place; no source copying or rewriting")
+    parser.add_argument("--include-root", type=Path, default=INCLUDE)
+    parser.add_argument("--generated-root", type=Path, default=GENERATED,
+                        help="Explicit sealed or integration-generated configuration directory")
+    parser.add_argument("--diagnostic-native-trace", action="store_true",
+                        help="Build a local diagnostic variant with native image event logging")
     parser.add_argument("--game", choices=sorted(GAMES), required=True)
     parser.add_argument("--zig", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -534,6 +550,14 @@ def main() -> int:
         ),
     )
     args = parser.parse_args()
+    SRC = args.source_root.resolve(strict=True)
+    INCLUDE = args.include_root.resolve(strict=True)
+    GENERATED = args.generated_root.resolve(strict=True)
+    ROOT = SRC.parent
+    if args.diagnostic_native_trace:
+        if args.verify_release_code:
+            raise BuildError("diagnostic build cannot verify as an approved release")
+        COMPILE_FLAGS = (*COMPILE_FLAGS[:-1], "-DPHOTON_V6_NATIVE_DIAGNOSTIC_TRACE=1", COMPILE_FLAGS[-1])
     output = args.output.resolve(strict=False)
     manifest = (
         args.manifest.resolve(strict=False)
