@@ -56,7 +56,7 @@ PF active special 行使用相同公共字段，增加以下字段；`codec` 只
 
 ## 检查范围
 
-- PM 每图 19 例：真实 C `hook_load_impl → surface_common → prepare → commit`；正负 stride、行尾 padding、两个 decoder prepare、replace/compose，外加 UNKNOWN、Japanese、commit 前语言 generation 失效。
+- PM 每图 19 例，经过真实 C `hook_load_impl → surface_common → prepare → commit`，覆盖正负 stride、行尾 padding、两个 decoder prepare、replace/compose，以及 Japanese、UNKNOWN 和提交前语言代次失效。对于生成表明确指定的语言见证项，UNKNOWN 用例要求初始化翻译状态并成功绘制。其余项在 UNKNOWN 时应保留原画面。
 - PF ordinary 每图 36 例：真实 C prepare/commit、Translation lease 获取/验证/释放。Cr6Ti 含 active binding、两个 prepare、replace/compose、正负 stride 和 padding；CRip008 含 direct/常规入口、stride、padding 和声明长度/额外字节变体。负例覆盖 UNKNOWN、Japanese、commit 前语言失效、payload 变化。
 - PF special 每入口 40 例：用生产 selector 的 test-input helper 构造 graph／CRef／materializer／Load-note 因果链，再进入真实 C Surface scope 与 native special prepare／commit。32 例组合覆盖 fresh／cached、active binding／精确 decoder lookup、两个 prepare、replace／compose、正负 stride 和 padding。八个负例覆盖 UNKNOWN、Japanese、prepare 前错误 owner、commit 前 generation／owner／payload 漂移、错 object 与禁用 provider。Auto-Read 两个状态分别试用对方的 provider，其他目标试用 Japanese provider。测试要求 prepared 对象来自 special57，并检查离开 scope 后所有写 lease 已释放。ordinary 和 special 可在同一清单中混合选择。
 - 每例检查 prepare 前不写入、提交后逐像素结果、保护区和 padding。像素 oracle 独立计算 BGRA/alpha/compose 结果。失效语言或身份负例应保留模拟原 decoder 的输出。

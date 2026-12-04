@@ -61,7 +61,8 @@ def select_rows(data: dict, game: str, selected_ids: list[str]) -> list[dict]:
 
 
 def validate_cases(result: dict, game: str, codec: str, returncode: int,
-                   transport: str = 'ordinary', target_index: int | None = None) -> None:
+                   transport: str = 'ordinary', target_index: int | None = None,
+                   translation_witness: bool = False) -> None:
     cases = result['cases']
     special = game == 'PF' and transport == 'special'
     pm_special = game == 'PM' and codec == 'Cr6Ti'
@@ -86,7 +87,7 @@ def validate_cases(result: dict, game: str, codec: str, returncode: int,
                             sign=-1 if positive and i & 4 else 1,
                             slack=16 if positive and i & 8 else 0,
                             expired_before_commit=i == 18)
-            prepared = positive or i == 18
+            prepared = positive or i == 18 or (i == 17 and translation_witness)
         elif special:
             expected = dict(state=-1 if i == 32 else 0 if i == 33 else 1,
                 provider=({5: 1, 6: 0}.get(target_index, 2) if i == 39 else result['provider']),
@@ -250,8 +251,8 @@ def run(args: argparse.Namespace) -> dict:
                 raise ValueError(f'Unsupported shared replay codec: {codec}')
             command = [str(exes[transport]), str(bundle), str(payload_path.resolve())]
             if game == 'PM' and transport == 'special':
-                if row.get('translation_witness') is not False:
-                    raise ValueError('PM shared replay requires an explicit non-witness binding')
+                if type(row.get('translation_witness')) is not bool:
+                    raise ValueError('PM special replay requires an explicit witness status')
                 command += [str(row['stable_identity'] - 1), str(w), str(h), str(len(payload)),
                             row['source_asset_id'], row['context_identity_key'],
                             row['relative_path'].replace('/', '\\')]
@@ -276,7 +277,8 @@ def run(args: argparse.Namespace) -> dict:
             if binding:
                 item['active_binding'] = binding
             result = json.loads(replay.stdout)
-            validate_cases(result, game, codec, replay.returncode, transport, row.get('target_index'))
+            validate_cases(result, game, codec, replay.returncode, transport, row.get('target_index'),
+                           row.get('translation_witness', False))
             item['replay'] = result
             if sha(payload_path.read_bytes()) != item['payload_sha256'] or sha(png.read_bytes()) != png_hash:
                 raise ValueError('Selected payload/PNG changed during replay')

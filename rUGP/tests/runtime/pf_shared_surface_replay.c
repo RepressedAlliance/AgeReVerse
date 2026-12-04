@@ -12,9 +12,21 @@ int pf_shared_fixture_leases_empty(void);
 #define CHECK(x) do { if(!(x)) { fprintf(stderr,"line %d: %s\n",__LINE__,#x);return 1; } } while(0)
 #include "shared_surface_fixture_helpers.h"
 int wmain(int argc,wchar_t **argv) {
-    CHECK(argc==7);
+    CHECK(argc==7 || argc==11);
     unsigned n=wcstoul(argv[3],NULL,10),w=wcstoul(argv[4],NULL,10),h=wcstoul(argv[5],NULL,10),codec=wcstoul(argv[6],NULL,10);
     CHECK(codec==1 || codec==2);
+    unsigned left=0,top=0,draw_width=w,draw_height=h;
+    if (argc==11) {
+        CHECK(codec==1);
+        left=wcstoul(argv[7],NULL,10);
+        top=wcstoul(argv[8],NULL,10);
+        draw_width=wcstoul(argv[9],NULL,10);
+        draw_height=wcstoul(argv[10],NULL,10);
+        CHECK(left<=w && top<=h && draw_width && draw_height &&
+              draw_width<=w-left && draw_height<=h-top);
+    }
+    const uint32_t lt=left|(top<<16);
+    const uint32_t rb=(left+draw_width)|((top+draw_height)<<16);
     FILE *file=_wfopen(argv[2],L"rb");CHECK(file);
     BYTE *payload=HeapAlloc(GetProcessHeap(),0,n+4);CHECK(payload);
     CHECK(fread(payload,1,n,file)==n && fgetc(file)==EOF);fclose(file);memset(payload+n,0x9b,4);
@@ -57,7 +69,7 @@ int wmain(int argc,wchar_t **argv) {
         memset(bindings,0,sizeof(bindings));memset(active_bindings,0,sizeof(active_bindings));
         size_t row=w*4+slack,span=row*h;
         BYTE *memory=HeapAlloc(GetProcessHeap(),0,span+256);CHECK(memory);memset(memory,0x5a,span+256);
-        BYTE *zero=memory+128+(sign<0?(h-1)*row:0);int stride=sign*(int)row;uint32_t rb=w|(h<<16);
+        BYTE *zero=memory+128+(sign<0?(h-1)*row:0);int stride=sign*(int)row;
         void *prepared=NULL;
         if(variant==5)payload[n-1]^=1;
         if(codec==1) {
@@ -65,7 +77,7 @@ int wmain(int argc,wchar_t **argv) {
             ObjectBinding binding;CHECK(find_binding(object,&binding));
             if(active)CHECK(push_active(&binding));
             BYTE metadata[10]={0};metadata[7]=(BYTE)compose;
-            prepared=alt?photon_v6_pf_alt_decode_prepare(object+0x60,metadata,(uint32_t)(uintptr_t)zero,(uint32_t)-stride,0,rb):photon_v6_pf_decode_prepare(object+0x60,(uint32_t)(uintptr_t)zero,(uint32_t)-stride,0,rb,0,rb,compose?0:1);
+            prepared=alt?photon_v6_pf_alt_decode_prepare(object+0x60,metadata,(uint32_t)(uintptr_t)zero,(uint32_t)-stride,lt,rb):photon_v6_pf_decode_prepare(object+0x60,(uint32_t)(uintptr_t)zero,(uint32_t)-stride,lt,rb,lt,rb,compose?0:1);
         } else {
             prepared=alt?photon_v6_pf_crip008_direct_decode_prepare(payload,n+extra,NULL,zero,-stride,0,rb):photon_v6_pf_crip008_decode_prepare(payload,n+extra,NULL,zero,-stride,0,rb,0,rb,1);
         }
@@ -85,7 +97,8 @@ int wmain(int argc,wchar_t **argv) {
             BYTE *dst=zero+(intptr_t)y*stride;const BYTE *src=source.pixels+(size_t)y*source.stride;
             for(unsigned x=0;x<w && pixels;x++)for(unsigned c=0;c<4;c++) {
                 unsigned channel=c==0?2:c==2?0:c;
-                BYTE expected=positive?(codec==1?expected_channel(src+x*4,channel,compose):src[x*4+channel]):0x33;
+                int inside=x>=left && x<left+draw_width && y>=top && y<top+draw_height;
+                BYTE expected=positive && inside?(codec==1?expected_channel(src+x*4,channel,compose):src[x*4+channel]):0x33;
                 if(dst[x*4+c]!=expected){pixels=0;break;}
             }
             if(!filled(dst+w*4,slack,0x5a))pixels=0;

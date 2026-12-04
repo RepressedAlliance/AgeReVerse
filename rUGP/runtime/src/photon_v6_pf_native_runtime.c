@@ -1823,21 +1823,29 @@ static int selector_string_equal(const char *left, const char *right) {
 
 static int selector_translation_provider_exact(
     const PhotonV6PfSelectorDecision *decision) {
-    int translation_role,c07_primary_identity,c07_secondary_identity;
     if (!decision ||
         decision->target_index>=PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT)
         return 0;
-    translation_role=decision->provider_role==
+#if defined(PHOTON_V6_PRODUCTION_PM) && PHOTON_V6_PRODUCTION_PM
+    const PhotonV6PmSpecialCr6Target *target =
+        &photon_v6_pm_special_cr6_targets[decision->target_index];
+    return decision->provider_role ==
+            PHOTON_V6_PF_SELECTOR_PROVIDER_TRANSLATION_PRIMARY &&
+        decision->raw_handle == target->stable_identity &&
+        selector_string_equal(decision->special_source_asset_id, target->source_asset_id) &&
+        selector_string_equal(decision->special_context_identity_key, target->context_identity_key);
+#else
+    int translation_role=decision->provider_role==
             PHOTON_V6_PF_SELECTOR_PROVIDER_TRANSLATION_PRIMARY ||
         decision->provider_role==
             PHOTON_V6_PF_SELECTOR_PROVIDER_TRANSLATION_SECONDARY;
     if (!translation_role) return 0;
-    c07_primary_identity=decision->raw_handle==UINT32_C(0x0E6B0654) &&
+    int c07_primary_identity=decision->raw_handle==UINT32_C(0x0E6B0654) &&
         selector_string_equal(decision->special_source_asset_id,
             "pf:rio000:0x1cc0ea48") &&
         selector_string_equal(decision->special_context_identity_key,
             "0x0000BCD8:0x000009D1:0x0E6B0654:OPTIONS_AUTOPLAY_VM_PRIMARY");
-    c07_secondary_identity=decision->raw_handle==UINT32_C(0x0E6B146C) &&
+    int c07_secondary_identity=decision->raw_handle==UINT32_C(0x0E6B146C) &&
         selector_string_equal(decision->special_source_asset_id,
             "pf:rio000:0x1cc1685c") &&
         selector_string_equal(decision->special_context_identity_key,
@@ -1851,6 +1859,7 @@ static int selector_translation_provider_exact(
         c07_secondary_identity;
     return decision->raw_handle!=UINT32_C(0x0E6B0654) &&
         decision->raw_handle!=UINT32_C(0x0E6B146C);
+#endif
 }
 
 static int selector_decision_is_special(
@@ -2419,6 +2428,38 @@ typedef struct PhotonV6PfPreparedDecode {
 #endif
 } PhotonV6PfPreparedDecode;
 
+#if PHOTON_NATIVE_SHARED_IMAGES && defined(PHOTON_BUILD_PF)
+static const PhotonV6ExactSourceCrop *pf_cr6ti_archive_crop(
+    const ObjectBinding *binding, uint32_t left_top, uint32_t right_bottom,
+    uint32_t clip_left_top, uint32_t clip_right_bottom) {
+    /* Direct CR6Ti script references whose archive draw excludes transparent
+     * canvas margins. The native rectangle and its clip must agree exactly. */
+    static const struct {
+        uint32_t bytes;
+        uint64_t fnv;
+        uint32_t left_top;
+        uint32_t right_bottom;
+        PhotonV6ExactSourceCrop crop;
+    } crops[] = {
+        {2416U, UINT64_C(0xB5A6B0B828A64476), 0U, 0x002C0090U, {144U, 45U, 0U, 0U}},
+        {2412U, UINT64_C(0xD626932EE9B0C8BE), 0U, 0x002C0090U, {144U, 45U, 0U, 0U}},
+        {2110U, UINT64_C(0x45DB84744EB2D9E8), 0x00030000U, 0x007900A1U, {162U, 124U, 0U, 3U}},
+        {2240U, UINT64_C(0x62D0FE82F43A6A8F), 0x00030001U, 0x007900A2U, {162U, 124U, 1U, 3U}},
+        {64258U, UINT64_C(0xF4B145C12E801429), 0x00050045U, 0x01DF0243U, {648U, 484U, 69U, 5U}},
+    };
+    if (binding->selector_special57_tracked ||
+        left_top != clip_left_top || right_bottom != clip_right_bottom)
+        return NULL;
+    for (size_t i = 0; i < sizeof(crops) / sizeof(crops[0]); ++i) {
+        if (binding->payload_bytes == crops[i].bytes &&
+            binding->payload_fnv1a64 == crops[i].fnv &&
+            left_top == crops[i].left_top && right_bottom == crops[i].right_bottom)
+            return &crops[i].crop;
+    }
+    return NULL;
+}
+#endif
+
 void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
     void *decoder, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4,
     uint32_t a5, uint32_t a6, uint32_t a7) {
@@ -2427,6 +2468,7 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
     PhotonPfDerivedSurface derived;
     PhotonV6ExactOverlayRequest request;
     PhotonV6PfPreparedDecode *prepared = NULL;
+    const PhotonV6ExactSourceCrop *crop = NULL;
     PhotonV6ExactOverlayStatus overlay_status;
     uint32_t binding_source = 0;
     uint32_t left = (uint16_t)(a3 & 0xFFFFU);
@@ -2466,7 +2508,10 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
         }
         binding_source = 2;
     }
-    if (left != 0 || top != 0 || !right || !bottom) {
+#if PHOTON_NATIVE_SHARED_IMAGES && defined(PHOTON_BUILD_PF)
+    crop = pf_cr6ti_archive_crop(&binding, a3, a4, a5, a6);
+#endif
+    if ((!crop && (left != 0 || top != 0)) || right <= left || bottom <= top) {
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
         diagnostic_trace_event(
             "decode_rect_rejected", &binding, decoder, binding_source,
@@ -2477,9 +2522,11 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
     memset(&args, 0, sizeof(args));
     args.pixel_zero_zero = (BYTE *)(uintptr_t)a1;
     args.decoder_pitch = (int32_t)a2;
-    args.target_left_top = a3;
+    /* The decoder's destination starts at canvas (0,0). Derive the bounded
+     * surface through the approved bottom/right, then write that rect only. */
+    args.target_left_top = crop ? 0U : a3;
     args.target_right_bottom = a4;
-    args.clip_left_top = a5;
+    args.clip_left_top = crop ? 0U : a5;
     args.clip_right_bottom = a6;
     args.flags = a7;
     memset(&derived, 0, sizeof(derived));
@@ -2579,8 +2626,11 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
     request.payload_bytes = binding.payload_bytes;
     request.payload_fnv1a64 = binding.payload_fnv1a64;
     request.surface = &derived.view;
-    request.expected_width = right;
-    request.expected_height = bottom;
+    request.rect_x = left;
+    request.rect_y = top;
+    request.expected_width = right - left;
+    request.expected_height = bottom - top;
+    request.source_crop = crop;
     request.decoder_flags = a7;
     prepared = (PhotonV6PfPreparedDecode *)HeapAlloc(
         GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(*prepared));
@@ -2601,7 +2651,8 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
      * They are never authorized by their ordinary PNG identity alone. */
 #if PHOTON_NATIVE_SHARED_IMAGES && defined(PHOTON_BUILD_PF)
     if (!shared_language_acquire((const BYTE *)binding.payload,
-            binding.payload_bytes, 1, &prepared->shared_lease)) {
+            binding.payload_bytes, 1, &prepared->shared_lease) ||
+        (crop && !prepared->shared_lease.identity)) {
         HeapFree(GetProcessHeap(), 0, prepared);
         telemetry_increment(&untargeted_decodes);
         return NULL;

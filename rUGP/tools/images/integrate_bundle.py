@@ -21,7 +21,7 @@ from rUGP.runtime.build import validate_exact_rgba_tables
 
 
 SCHEMA = "photon-image-integration/v1"
-BLOCK = re.compile(r"    \{\n.*?\n    \},", re.S)
+BLOCK = re.compile(r"    \{(?:\n.*?\n    \},|[^\n]*\},)", re.S)
 ARRAY = re.compile(r"\{\s*(?:0x[0-9A-Fa-f]{2}\s*,?\s*){32}\}")
 ORDINARY = re.compile(
     r"UINT32_C\((\d+)\),\s*UINT64_C\(0x([0-9A-Fa-f]+)\),\s*"
