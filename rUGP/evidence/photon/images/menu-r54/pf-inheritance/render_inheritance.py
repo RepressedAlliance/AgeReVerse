@@ -34,7 +34,7 @@ def with_rgb(original, pixels):
     return result
 
 
-def blend_plate(original, patch, vertices, feather):
+def blend_plate(original, patch, vertices, feather, *, opaque_neighbors=False):
     """Carry the generated repair's texture in, and solve color continuity at the edge."""
     source = np.asarray(original, dtype=np.float64)[..., :3]
     generated = np.asarray(patch.convert("RGB"), dtype=np.float64)
@@ -43,6 +43,7 @@ def blend_plate(original, patch, vertices, feather):
     index = np.full(mask.shape, -1)
     index[y, x] = np.arange(len(y))
     rhs = np.zeros((len(y), 3))
+    opaque = np.asarray(original.getchannel("A")) == 255
     rows = [index[y, x]]
     cols = [index[y, x]]
     values = [np.full(len(y), 4.0)]
@@ -54,7 +55,10 @@ def blend_plate(original, patch, vertices, feather):
         cols.append(other[inside])
         values.append(np.full(np.count_nonzero(inside), -1.0))
         boundary = ~inside
-        rhs[boundary] += source[ny[boundary], nx[boundary]] - generated[ny[boundary], nx[boundary]]
+        # The thumbnail's translucent white frame is outside the painting.
+        # Exclude it from the color solve so it cannot brighten the repaired illustration.
+        matches = boundary & opaque[ny, nx] if opaque_neighbors else boundary
+        rhs[matches] += source[ny[matches], nx[matches]] - generated[ny[matches], nx[matches]]
     matrix = coo_matrix((np.concatenate(values), (np.concatenate(rows), np.concatenate(cols))),
                         shape=(len(y), len(y))).tocsc()
     correction = spsolve(matrix, rhs)
@@ -147,7 +151,8 @@ def verify(original, output, permits):
         raise ValueError("Pixels changed outside the authorized masks")
 
 
-def make_review(full, thumb, out, font_path, font_weight):
+def make_review(full, thumb, out, font_path, font_weight,
+                filename="继承-原版与新版.png", headings=("日文原版", "简体中文新版")):
     pairs = [
         ("全屏标题 · 原尺寸", full),
         ("全屏标题 · 标题局部 3 倍", [im.crop((68, 404, 369, 529)).resize(
@@ -162,7 +167,7 @@ def make_review(full, thumb, out, font_path, font_weight):
     draw = ImageDraw.Draw(sheet)
     font = make_font(font_path, 27, font_weight)
     midpoint = width // 2
-    for center, title in ((midpoint // 2, "日文原版"), (midpoint * 3 // 2, "简体中文新版")):
+    for center, title in zip((midpoint // 2, midpoint * 3 // 2), headings):
         draw.text((center, margin), title, fill="#f3f5fb", font=font, anchor="mt")
     y = margin + row_label
     for title, images in pairs:
@@ -171,7 +176,22 @@ def make_review(full, thumb, out, font_path, font_weight):
         for center, im in zip((midpoint // 2, midpoint * 3 // 2), images):
             sheet.paste(im, (center - im.width // 2, y), im.getchannel("A"))
         y += images[0].height + 18
-    sheet.save(out / "继承-原版与新版.png")
+    sheet.save(out / filename)
+
+
+def draw_title_pair(full_plate, thumb_plate, cfg, font):
+    full_mask = cfg["full"]["mask"]
+    big_mask = cfg["thumbnail_large"]["mask"]
+    small_mask = cfg["thumbnail_small"]["mask"]
+    full_new = draw_title(full_plate, cfg["full"], font, cfg["weight"], full_mask)
+    thumb_new = draw_title(thumb_plate, cfg["thumbnail_large"], font, cfg["weight"], big_mask)
+    small_clean = np.asarray(project_small(full_plate, thumb_plate.size, cfg["thumbnail_small"]), dtype=float)
+    small_new = np.asarray(project_small(full_new, thumb_plate.size, cfg["thumbnail_small"]), dtype=float)
+    pixels = np.asarray(thumb_new.convert("RGB"), dtype=float).copy()
+    sel = polygon_mask(thumb_plate.size, small_mask)
+    pixels[sel] += (small_new - small_clean)[sel]
+    thumb_new = with_rgb(thumb_plate, pixels)
+    return full_new, thumb_new
 
 
 def render(source, plates, out, params, font):
@@ -187,14 +207,7 @@ def render(source, plates, out, params, font):
     small_mask = cfg["thumbnail_small"]["mask"]
     full_plate = load_rgba(plates / "G1277-textless.png", full.size)
     thumb_plate = load_rgba(plates / "G458-textless.png", thumb.size)
-    full_new = draw_title(full_plate, cfg["full"], font, cfg["weight"], full_mask)
-    thumb_new = draw_title(thumb_plate, cfg["thumbnail_large"], font, cfg["weight"], big_mask)
-    small_clean = np.asarray(project_small(full_plate, thumb.size, cfg["thumbnail_small"]), dtype=float)
-    small_new = np.asarray(project_small(full_new, thumb.size, cfg["thumbnail_small"]), dtype=float)
-    pixels = np.asarray(thumb_new.convert("RGB"), dtype=float).copy()
-    sel = polygon_mask(thumb.size, small_mask)
-    pixels[sel] += (small_new - small_clean)[sel]
-    thumb_new = with_rgb(thumb, pixels)
+    full_new, thumb_new = draw_title_pair(full_plate, thumb_plate, cfg, font)
 
     for name, original, plate, finished, masks in (
         ("G1277", full, full_plate, full_new, [full_mask]),
