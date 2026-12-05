@@ -1,9 +1,11 @@
 """Verify native title-table selection in an isolated process using Frida on Windows."""
 
+import argparse
 import json
 from pathlib import Path
 import subprocess
 import sys
+from zipfile import ZipFile
 
 import frida
 
@@ -11,28 +13,41 @@ from AGE2.tools.runtime.build_script import WINDOW_TITLES
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--candidate-dir', type=Path)
+    args = parser.parse_args()
     hooks = Path(__file__).resolve().parents[2] / 'runtime/hooks'
+    hook = (hooks / 'window_title.js').read_text(encoding='utf-8')
     source = '''
 const keep = [];
 let arena;
 const p = rva => arena.add(rva);
 '''
-    source += (hooks / 'window_title.js').read_text(encoding='utf-8')
-    source += '''
+    fixture_code = '''
 rpc.exports = {
-  check(name, rva, validKey, chineseAliasesJapanese) {
-    const key = Memory.allocUtf8String(validKey ? 'appdispname' : 'other');
+  check(mode) {
+    const key = Memory.allocUtf8String(mode === 'key' ? 'other' : 'appdispname');
     const jp = Memory.allocUtf8String('日本語');
     const en = Memory.allocUtf8String('English');
-    const cn = chineseAliasesJapanese ? jp : Memory.allocUtf8String('现有名称');
-    const row = Memory.alloc(13 * Process.pointerSize);
+    const other = Memory.allocUtf8String('现有名称');
+    const next = Memory.allocUtf8String('下一行');
+    const locales = Array.from({length: localeCount}, (_, i) => i === 2 ? en : jp);
+    if (mode === 'chinese') locales[9] = other;
+    if (mode === 'last') locales[localeCount - 1] = other;
+    if (mode === 'english') locales[2] = jp;
+    const row = Memory.alloc((localeCount + 2) * Process.pointerSize);
     arena = row.sub(rva);
-    [key, jp, jp, en, jp, jp, jp, jp, jp, jp, cn, jp, jp].forEach((value, i) => {
+    const before = [key, ...locales, next];
+    before.forEach((value, i) => {
       row.add(i * Process.pointerSize).writePointer(value);
     });
-    keep.push(key, jp, en, cn);
-    installChineseWindowTitle(name, rva);
-    return [0, 2, 9, 0].map(lang => row.add((lang + 1) * Process.pointerSize).readPointer().readUtf8String());
+    runTitleHook();
+    const after = before.map((_, i) => row.add(i * Process.pointerSize).readPointer());
+    return {
+      names: after.slice(1, -1).map(value => value.readUtf8String()),
+      boundaries: after[0].equals(key) && after[after.length - 1].equals(next),
+      tableUnchanged: after.every((value, i) => value.equals(before[i])),
+    };
   }
 };
 '''
@@ -41,17 +56,31 @@ rpc.exports = {
         try:
             session = frida.attach(fixture.pid)
             try:
-                script = session.create_script(source)
-                script.load()
                 results = {}
-                for game, (name, rva) in WINDOW_TITLES.items():
-                    names = script.exports_sync.check(name, rva, True, True)
-                    assert names == ['日本語', 'English', name, '日本語'], names
-                    wrong_key = script.exports_sync.check(name, rva, False, True)
-                    assert wrong_key == ['日本語', 'English', '日本語', '日本語'], wrong_key
-                    changed_slot = script.exports_sync.check(name, rva, True, False)
-                    assert changed_slot == ['日本語', 'English', '现有名称', '日本語'], changed_slot
-                    results[game] = {'chinese': name, 'other_locales_and_guard': 'pass'}
+                for game, (name, rva, count) in WINDOW_TITLES.items():
+                    call = 'installChineseWindowTitle(...' + json.dumps(
+                        WINDOW_TITLES[game], ensure_ascii=False) + ');'
+                    actual_hook = hook + call
+                    if args.candidate_dir:
+                        installer, = args.candidate_dir.glob(f'{game}-*-window-title-rc3-Setup.exe')
+                        with ZipFile(installer) as package:
+                            runtime = package.read('game/age2-cn.js').decode().replace('\r\n', '\n')
+                        start = runtime.index('function installChineseWindowTitle(')
+                        actual_hook = runtime[start:runtime.index('\n\nInterceptor.flush()', start)]
+                        assert actual_hook == hook + call
+                    module, invocation = actual_hook.rsplit('\n', 1)
+                    setup = f'const rva = {rva}, localeCount = {count};\n'
+                    entry = 'function runTitleHook() { ' + invocation + ' }\n'
+                    script = session.create_script(source + setup + module + '\n' + entry + fixture_code)
+                    script.load()
+                    correct = script.exports_sync.check('valid')
+                    assert correct['boundaries'] and correct['names'] == [name] * count, correct
+                    for fault in ('key', 'chinese', 'last', 'english'):
+                        guarded = script.exports_sync.check(fault)
+                        assert guarded['tableUnchanged'], (fault, guarded)
+                    script.unload()
+                    results[game] = {'name': name, 'language_slots_verified': count,
+                                     'abnormal_table_and_bounds': 'pass'}
                 print(json.dumps(results, indent=2))
             finally:
                 session.detach()

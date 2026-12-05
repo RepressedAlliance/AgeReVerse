@@ -75,7 +75,7 @@ def build_candidate(game, published_zip, output, csc):
     spec = read_inputs()['games'][game]
     if file_sha(published_zip) != spec['archive_sha256']:
         raise ValueError('Published archive SHA-256 does not match the release input')
-    suffix = '-window-title-rc2' if game.startswith('tda') else '-window-title-rc1'
+    suffix = '-window-title-rc3'
     filename = spec['installer'].replace('-Setup.exe', suffix + '-Setup.exe')
     installer = output / filename
     verify = output / f'{game}-verify.json'
