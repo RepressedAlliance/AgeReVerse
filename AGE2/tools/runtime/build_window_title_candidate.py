@@ -35,7 +35,7 @@ def recognize_sealed_release(raw, manifest, runtime_sha):
     return json.dumps(history, ensure_ascii=False, indent=2).encode()
 
 
-def write_candidate_payload(source, payload, game, spec):
+def write_candidate_payload(source, payload, game, spec, suffix):
     for name, digest in spec['source_member_sha256'].items():
         if member_sha(source, name) != digest:
             raise ValueError(f'Unexpected sealed installer member: {name}')
@@ -57,7 +57,7 @@ def write_candidate_payload(source, payload, game, spec):
     entry = next(row for row in manifest['files'] if row['path'] == RUNTIME)
     history = recognize_sealed_release(source.read(HISTORY), manifest, entry['sha256'])
     entry.update(size=len(runtime), sha256=sha256(runtime).hexdigest())
-    manifest['version'] += '-window-title-rc1'
+    manifest['version'] += suffix
     manifest['status'] = 'candidate'
     replacements = {RUNTIME: runtime, HISTORY: history,
                     'manifest.json': json.dumps(manifest, ensure_ascii=False, indent=2).encode()}
@@ -75,7 +75,8 @@ def build_candidate(game, published_zip, output, csc):
     spec = read_inputs()['games'][game]
     if file_sha(published_zip) != spec['archive_sha256']:
         raise ValueError('Published archive SHA-256 does not match the release input')
-    filename = spec['installer'].replace('-Setup.exe', '-window-title-rc1-Setup.exe')
+    suffix = '-window-title-rc2' if game.startswith('tda') else '-window-title-rc1'
+    filename = spec['installer'].replace('-Setup.exe', suffix + '-Setup.exe')
     installer = output / filename
     verify = output / f'{game}-verify.json'
     if installer.exists() or verify.exists():
@@ -89,7 +90,7 @@ def build_candidate(game, published_zip, output, csc):
         if sha256(sealed).hexdigest() != spec['installer_sha256']:
             raise ValueError('Sealed installer SHA-256 does not match the release input')
         with ZipFile(BytesIO(sealed)) as source:
-            changed = write_candidate_payload(source, payload, game, spec)
+            changed = write_candidate_payload(source, payload, game, spec, suffix)
             compile_installer(payload, installer.resolve(), csc)
             with ZipFile(installer) as built:
                 if built.namelist() != source.namelist():

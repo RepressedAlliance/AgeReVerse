@@ -3,10 +3,10 @@ from pathlib import Path
 import json
 
 WINDOW_TITLES = {
-    'tda00': ('TDA 第00话', 0x8b4030),
-    'tda01': ('TDA 第01话', 0x8b4030),
-    'tda02': ('TDA 第02话', 0x8b4030),
-    'tda03': ('TDA 第03话', 0x8b4030),
+    'tda00': ('Muv-Luv Unlimited: THE DAY AFTER 第00话', 0x8b4030),
+    'tda01': ('Muv-Luv Unlimited: THE DAY AFTER 第01话', 0x8b4030),
+    'tda02': ('Muv-Luv Unlimited: THE DAY AFTER 第02话', 0x8b4030),
+    'tda03': ('Muv-Luv Unlimited: THE DAY AFTER 第03话', 0x8b4030),
     'tm': ('帝都燃烧篇', 0x979c50),
 }
 
