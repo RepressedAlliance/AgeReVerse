@@ -67,12 +67,60 @@ def finalize_runtime(linked, release):
     return image
 
 
+def finalize_slot_runtime(linked, baseline, release):
+    """Carry the approved image digests forward when the new code moves .rdata."""
+    if sha256(baseline) != release["sha256"]:
+        raise ValueError("Baseline runtime SHA-256 mismatch")
+    baseline_start, baseline_end = read_only_data_range(baseline)
+    start, end = read_only_data_range(linked)
+    records = release["image_digests"]
+    reference = bytearray(baseline)
+    for record in records:
+        offset = record["offset"]
+        stop = offset + DIGEST_PAIR_SIZE
+        before = bytes.fromhex(record["before"])
+        after = bytes.fromhex(record["after"])
+        if not (baseline_start <= offset < stop <= baseline_end) or baseline[offset:stop] != after:
+            raise ValueError(f"Unexpected baseline image digest pair at {offset}")
+        if len(before) != DIGEST_PAIR_SIZE or len(after) != DIGEST_PAIR_SIZE:
+            raise ValueError("Invalid image digest pair length")
+        reference[offset:stop] = before
+
+    # All approved tables move by the same distance in these builds. Anchor
+    # the first digest by its full surroundings, then check every relocation.
+    context = 32
+    anchor = records[0]["offset"] - context
+    window = reference[anchor:anchor + DIGEST_PAIR_SIZE + 2 * context]
+    match = linked.find(window, start, end)
+    if match == -1 or linked.find(window, match + 1, end) != -1:
+        raise ValueError("Cannot uniquely locate the linked image digest anchor")
+    delta = match - anchor
+    image = bytearray(linked)
+    last_end = start
+    for record in records:
+        offset = record["offset"] + delta
+        stop = offset + DIGEST_PAIR_SIZE
+        if not (last_end <= offset < stop <= end):
+            raise ValueError(f"Invalid relocated digest offset: {offset}")
+        if linked[offset:stop] != bytes.fromhex(record["before"]):
+            raise ValueError(f"Unexpected relocated digest pair at {offset}")
+        last_end = stop
+        image[offset:stop] = bytes.fromhex(record["after"])
+    return image
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", choices=("pf", "pm"), required=True)
     parser.add_argument("--zig", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--slot-chapter-names", action="store_true",
+                        help="Build the slot title fix with the baseline's approved image routes")
+    parser.add_argument("--baseline-runtime", type=Path,
+                        help="Exact baseline DLL for the slot title build")
     args = parser.parse_args()
+    if args.slot_chapter_names != bool(args.baseline_runtime):
+        parser.error("--slot-chapter-names and --baseline-runtime must be supplied together")
     pins = json.loads((HERE / "pins.json").read_text(encoding="utf-8"))
     release = pins[args.game]
     zig = args.zig.resolve(strict=True)
@@ -83,7 +131,10 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix=f"photon-{args.game}-") as temp:
         source = Path(temp)
-        for filename in release["inputs"]:
+        inputs = list(release["inputs"])
+        if args.slot_chapter_names:
+            inputs.extend(("include/photon_slot_chapter_names.h", "include/photon_slot_chapter_hook.h"))
+        for filename in inputs:
             target = source / filename
             original = RUNTIME / filename
             if original.is_file():
@@ -99,11 +150,15 @@ def main():
             [
                 sys.executable, str(source / "build.py"), "--game", args.game,
                 "--zig", str(zig), "--output", str(linked), "--authorize-pinned-build",
+                *(["--slot-chapter-names"] if args.slot_chapter_names else []),
             ],
             cwd=source,
             check=True,
         )
-        image = finalize_runtime(linked.read_bytes(), release)
+        if args.slot_chapter_names:
+            image = finalize_slot_runtime(linked.read_bytes(), args.baseline_runtime.read_bytes(), release)
+        else:
+            image = finalize_runtime(linked.read_bytes(), release)
         output = args.output.resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=output.parent, delete_on_close=False) as staged:
@@ -112,8 +167,11 @@ def main():
             Path(staged.name).replace(output)
         shutil.copyfile(linked.with_suffix(".build.json"), output.with_suffix(".linked.build.json"))
 
-    print(f"{release['revision']} linked SHA-256 {release['linked_sha256']}")
-    print(f"{release['revision']} release SHA-256 {release['sha256']}")
+    if args.slot_chapter_names:
+        print(f"{release['revision']} slot names SHA-256 {sha256(image)}")
+    else:
+        print(f"{release['revision']} linked SHA-256 {release['linked_sha256']}")
+        print(f"{release['revision']} release SHA-256 {release['sha256']}")
 
 
 if __name__ == "__main__":

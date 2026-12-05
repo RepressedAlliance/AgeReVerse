@@ -1,6 +1,6 @@
 # Photon BETA 0.1.3 运行库复现
 
-本目录固定 PF r52、PM r51 随安装器分发的 `Ages3ResT.dll`。在 Windows 上准备 Python 3.12、Git 和 Zig 0.16.0（Windows x86-64 版），从仓库根目录执行：
+本目录固定 PF r52、PM r53 随安装器分发的 `Ages3ResT.dll`。在 Windows 上准备 Python 3.12、Git 和 Zig 0.16.0（Windows x86-64 版），从仓库根目录执行：
 
 ```powershell
 python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.exe的路径> --output <DLL输出路径>
@@ -12,7 +12,7 @@ python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pm --zig <zig.e
 | 作品 | 成品运行库 SHA-256 |
 | --- | --- |
 | 光子之花 PF r52 | `91c28f6c17d2385f43a849f215ae82f86752db2d5f129ca4feb551ab78be5ee3` |
-| 光子旋律 PM r51 | `d995c1012195a247ecf4d248492fb73b5a416df6c5e050ffe0aa5d079d1d9de1` |
+| 光子旋律 PM r53 | `af59aba7c16565242ec7af6b485884f589040d07926946ef671f61a2f3b87b43` |
 
 复现运行库无需游戏原卷或发行版的图片、视频等载荷。正式安装器源码和升级归属清单见 [Windows 安装器目录](../../../packaging/windows/photon-beta-0.1.3/README.md)。
 
@@ -26,3 +26,17 @@ python rUGP/runtime/releases/photon-beta-0.1.3/pm_information_return.py --origin
 ```
 
 生成的 RUO SHA-256 为 `b8aba308a5953f894e3fe04493221ea6be1c5bfe625e7f777be714af2e842c0e`。
+
+## BETA 0.2.0 存档栏篇章名候选
+
+篇章脚本用 `OM_SetUucNavigateString` 写入日文和第二语言组成的字符串。早期 UUC 的第二语言是英文，旧档恢复后又可被写入新快存。修复在两作已校验的 Steam 主程序中连接 UUC 头读、写各一个调用点，用现行中日篇名替换完整匹配的旧串。游戏继续按正文语言选择字符串的一半。原有控制字符、当前版标题和未知文本沿用原值。旧档在显示时即可使用现行篇名，新存时写入中日串。
+
+从对应的 BETA 0.1.3 安装包取出表中的基线 DLL，再使用下列方式构建。PM 将参数中的 `pf` 换成 `pm`，并传入 PM r53 的基线 DLL。
+
+```powershell
+python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.exe> --output <新版Ages3ResT.dll> --slot-chapter-names --baseline-runtime <基线Ages3ResT.dll>
+```
+
+重链接会移动只读图像摘要表。构建先验证基线 DLL 的 SHA-256，按上下文定位摘要表，再逐项校验原字节并写回基线已批准的摘要。PF 的读档首句脚本由另一分支维护，合包时可将其资源变动与此 DLL 一起使用。
+
+离线回放先用 Zig 编译 `rUGP/tests/runtime/photon_slot_chapter_replay.c`，设置 `-target x86-windows-gnu`、`-IrUGP/runtime/include` 和对应的 `-DPHOTON_BUILD_PF=1` 或 `-DPHOTON_BUILD_PM=1`。然后用 `python -m rUGP.tests.runtime.replay_photon_slot_saves --help` 查看旧档副本输入格式。回放用与运行库共用的 x86 读写函数、模拟档案对象和实际存档头，覆盖旧档、新档和旧档重存。
