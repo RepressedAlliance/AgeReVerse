@@ -9,7 +9,7 @@ terminology_authority = "../../../Localization-MakeGamesSpeak/Glossaries-KeepItC
 terminology_baseline = "terminology/baseline.ja-zh-Hans.csv"
 terminology_evidence = "terminology/history/evidence-20261009.csv"
 development_status = "published-beta"
-player_release_tag = "pm-BETA-0.1.2"
+player_release_tag = "pm-BETA-0.2.0"
 translation_authorities = [
   "translations/时空的欠片/01_序章实验.csv",
   "translations/憧憬.csv",

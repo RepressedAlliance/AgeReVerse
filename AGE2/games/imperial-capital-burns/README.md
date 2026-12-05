@@ -7,7 +7,7 @@
 - Steam App ID：`2630300`
 - 容器：FPD v2 `obb/pack.bin`
 - 历史 beta0.1 补丁路线：LocalAppData 松散覆盖，不修改原始 `pack.bin`、EXE 或存档；当前版本安装方式以玩家指南为准。
-- 当前玩家包：[BETA 0.2.1](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.2.1)；安装与恢复见[玩家指南](../../../docs/player/README.md)。
+- 当前玩家包：[BETA 0.3.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0)；安装与恢复见[玩家指南](../../../docs/player/README.md)。
 - 历史 Release 图片：315 个 WebP 路径、232 份唯一内容
 
 ## 可维护汉化源
