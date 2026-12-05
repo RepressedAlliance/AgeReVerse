@@ -65,7 +65,10 @@ def pixels(raw):
 
 
 def pinned_baseline(root, folder, pin):
-    for base in (root / folder / '_rc11', root / folder):
+    backup_dir = pin.get('backup_dir', '_rc11')
+    if not re.fullmatch(r'_rc[0-9]+', backup_dir):
+        raise ValueError(f'Invalid baseline backup directory: {backup_dir}')
+    for base in (root / folder / backup_dir, root / folder):
         if (base / pin['installer']).is_file() and file_sha(base / pin['installer']) == pin['installer_sha256']:
             if file_sha(base / pin['archive']) != pin['archive_sha256']:
                 raise ValueError(f'Baseline ZIP SHA-256 differs: {base}')
@@ -164,7 +167,13 @@ def build_game(game, plan, baseline, output, deliveries, csc):
     with TemporaryDirectory(prefix='age2-rc12-', dir=output) as temp:
         with ZipFile(base / installer.name) as old, ZipFile(base / complete.name) as old_outer:
             changes, choices = selected_members(plan, game, old, deliveries, image_root)
-            manual_note, summary = add_player_summary((base / readme.name).read_bytes(), choices)
+            manual_note = (base / readme.name).read_bytes()
+            summary = pin.get('player_summary')
+            if summary is None:
+                manual_note, summary = add_player_summary(manual_note, choices)
+            else:
+                first, rest = manual_note.decode('utf-8-sig').replace('\r\n', '\n').split('\n', 1)
+                manual_note = replace_text(manual_note, f'{first}\n{summary}\n{rest}')
             readme.write_bytes(manual_note)
             payload = Path(temp) / 'payload.zip'
             manifest = write_payload(payload, old, changes)

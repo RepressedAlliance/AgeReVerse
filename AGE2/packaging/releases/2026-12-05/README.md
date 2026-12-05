@@ -64,3 +64,14 @@ B 线接手的标题、新闻图和 TM-18 保留原选择表中的 D 套件键�
 ```text
 python -m AGE2.tools.runtime.plan_image_revision --baseline BASELINE --deliveries DELIVERIES --notice-dir APPROVED_PNGS --plan NEW_PLAN
 ```
+
+## AGE2 rc13 图片载荷
+
+[rc13 更换清单](rc13-images.json)锁定五部 rc12 底包和本轮通过复核的图片。总计 208 个批准输入，
+其中 200 个更新字节，8 个提示或字幕与底包一致。目录内保留本轮点名延后的完整套件。
+
+```powershell
+python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases/2026-12-05/rc13-images.json --baseline <包含五作目录的rc12交付根> --output <新目录>
+```
+
+复现时留空 `--deliveries`，由仓库读取已登记图片；底包可位于各作目录或其 `_rc12` 子目录。
