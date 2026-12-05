@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+from shutil import copyfile
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -175,17 +176,27 @@ def build_game(game, plan, baseline, output, deliveries, csc):
                 first, rest = manual_note.decode('utf-8-sig').replace('\r\n', '\n').split('\n', 1)
                 manual_note = replace_text(manual_note, f'{first}\n{summary}\n{rest}')
             readme.write_bytes(manual_note)
-            payload = Path(temp) / 'payload.zip'
-            manifest = write_payload(payload, old, changes)
+            reuse_package = plan.get('preserve_unchanged_packages', False) and not changes and not summary
+            manifest = json.loads(old.read('manifest.json'))
             stock_patched = old_outer.read('game/' + manifest['exe'])
             if raw_sha(stock_patched) != manifest['native']['patched_sha256']:
                 raise ValueError(f'Baseline patched EXE hash differs: {game}')
-            compile_installer(payload, installer, csc)
+            if reuse_package:
+                copyfile(base / installer.name, installer)
+                copyfile(base / complete.name, complete)
+                archive_sha = file_sha(complete)
+                if archive_sha != pin['archive_sha256'] or file_sha(installer) != pin['installer_sha256']:
+                    raise ValueError(f'Reused package differs from its baseline: {game}')
+            else:
+                payload = Path(temp) / 'payload.zip'
+                manifest = write_payload(payload, old, changes)
+                compile_installer(payload, installer, csc)
             subprocess.run([installer, '--verify', receipt], timeout=360, check=True)
             verified = read_json(receipt)
             if not verified['verified'] or Path(verified['temporaryRoot']).exists():
                 raise ValueError(f'Installer verification failed: {game}')
-            archive_sha = build_complete(complete, payload, installer, manifest, stock_patched, readme)
+            if not reuse_package:
+                archive_sha = build_complete(complete, payload, installer, manifest, stock_patched, readme)
             replaced, notices = verify_built(old, installer, complete, changes, manifest, plan['boot_notice'])
             with ZipFile(complete) as z:
                 outer_files = {name: member_sha(z, name) for name in z.namelist()}

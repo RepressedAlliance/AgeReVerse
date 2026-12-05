@@ -85,3 +85,13 @@ python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases
 ```
 
 底包可位于各作目录或其 `_rc13` 子目录。默认读取仓库里的 16 张图。五部保留原有包名和版本号。
+
+## AGE2 rc15 图片载荷
+
+[rc15 更换清单](rc15-images.json)锁定五部 rc14 底包，只换入 TDA03 NORAD 轨道作战示意图 #058–062 的 A 线第五轮定稿。其余四部沿用 rc14 的安装器和补丁 ZIP，逐字节一致。五部继续使用开机声明 v3 定稿。
+
+```powershell
+python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases/2026-12-05/rc15-images.json --baseline <包含五作目录的rc14交付根> --output <新目录>
+```
+
+底包可位于各作目录或其 `_rc14` 子目录。默认读取仓库里的五张定稿图。
