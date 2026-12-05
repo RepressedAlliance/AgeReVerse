@@ -7,74 +7,126 @@
 
 **AgeReVerse · RepressedAlliance / 压抑同盟**
 
-Steam Simplified Chinese patches for Muv-Luv UNLIMITED: The Day After (TDA00–03), The Imperial Capital Burns, Muv-Luv photonflowers* (PF), and Muv-Luv photonmelodies♮ (PM). Kimi ga Nozomu Eien: Enhanced Edition (Kiminozo), optional community EER 1.0 compatibility and Another Episode Collection+ are available in unified 1.0.0「再会」.
-
 Reverse engineering, tooling, and Chinese localization for âge games.
 
-This is an unofficial, non-commercial localization project for selected Steam
-Muv-Luv titles. It preserves Simplified Chinese test patches and publishes the
-translation, terminology, image, font, format-tooling, and reverse-engineering
-work needed by other language teams.
+[Downloads](#downloads) · [Install, upgrade and restore](#install-upgrade-and-restore) · [Examples](#localization-examples) · [Feedback](#feedback) · [Localization and research](#localization-and-research)
 
-You must own the matching game. This repository does not provide the games,
-cracks, complete original assets, or an original Steam `pack.bin`.
+The âge Games Chinese Localization Project makes Steam Simplified Chinese patches for âge games in two parts:
 
-## Choose one entry
+- **[Muv-Luv Chinese Localization Project (Muv-Luv汉化补完计划)](#muv-luv-chinese-localization-project)**: seven Muv-Luv titles, all BETA releases: TDA00, TDA01, TDA02 and TDA03 (Muv-Luv UNLIMITED: The Day After), The Imperial Capital Burns, Muv-Luv photonflowers* (PF) and Muv-Luv photonmelodies♮ (PM).
+- **[Kiminozo](#kiminozo)** (Kimi ga Nozomu Eien, 君が望む永遠): Enhanced Edition, optional community EER 1.0 compatibility and Another Episode Collection+, in the unified 1.0.0「再会」 release.
 
-| **Players** | **Localizers and researchers** |
-| --- | --- |
-| **[Download, install, restore, and troubleshoot](player-guide.md)** | **[Texts, images, fonts, tools, and research](research-index.md)** |
-| Only the package status, links, and safety information players need. | The asset map, multilingual workflow, AGE2, rUGP, and incident records. |
+Story text, menus, settings, subtitles and in-image text are localized together with Chinese fonts, line breaking and layout.
 
-## Current status
+> The patches are free, unofficial and non-commercial. You must own the matching game. This repository does not provide the games, cracks, complete original assets, or an original Steam `pack.bin`.
 
-| Scope | Player status | Public production/research material |
+## Downloads
+
+Pick the patch that exactly matches the game you own. Each row shows the Chinese community name first and the full Steam title, linked to its store page, below it. Do not download GitHub's automatic Source code ZIP.
+
+### Muv-Luv Chinese Localization Project
+
+| Game | Version | Download |
 | --- | --- | --- |
-| TDA00–03 and The Imperial Capital Burns | Current BETA installers, with upgrade cleanup and uninstall; see the [player guide](player-guide.md) for per-game versions and installation | Maintained text, inventories for 730 historical WebP paths, Imperial image copy, FPD/EGPACK tools, and loose-overlay findings |
-| 光子之花 / Muv-Luv photonflowers* (PF) and 光子旋律 / Muv-Luv photonmelodies♮ (PM) | **BETA 0.2.0** ordinary releases, separate installers; see the [player guide](player-guide.md) | Maintained text, a 1,490-image PF/PM authority and route map, ICI/RIO/CRsa/RUO/Cr6Ti/CRip tools, guarded runtime components, and postmortems |
-| Kimi ga Nozomu Eien: Enhanced Edition and Another Episode Collection+ | **[1.0.0「再会」](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0)** | [Project structure, text review, terminology and UI/image work](../../AGE2/games/kiminozo/README.md) |
+| **TDA00**<br><sub>[\[TDA00\] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED](https://store.steampowered.com/app/1407100/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.3.0/TDA00-CN-BETA-0.3.0-Complete.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.3.0) |
+| **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.4.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.4.0/TDA01-CN-BETA-0.4.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.4.0) |
+| **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.3.0/TDA02-CN-BETA-0.3.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.3.0) |
+| **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.3.0/TDA03-CN-BETA-0.3.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.3.0) |
+| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.0/TM-CN-BETA-0.3.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0) |
+| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
+| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 
-Use the current packages linked in the [player guide](player-guide.md).
-Older AGE2 packages and their limitations are retained as historical records. The 1,490-image Photon Release is a research and
-localization asset, not an installer.
+### Kiminozo
 
-## Repository map
+| Game | Version | Download |
+| --- | --- | --- |
+| **君望／愿此刻永恒／你所期望的永远 + AEC+**<br><sub>[Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/)<br>[Kimi ga Nozomu Eien Enhanced Edition another episode collection+](https://store.steampowered.com/app/3112140/)</sub> | **1.0.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
-| Directory | Responsibility |
+Ordinary Kiminozo EE installs the Chinese patch directly. Only players who want the restored cut content first install the optional [community EER Patch from Muv-Luv Verse](https://kiminozo.life/), then run the same Chinese installer. See the [game-name and edition guide (Chinese)](../player/game-names.md) for aliases.
+
+## Install, upgrade and restore
+
+Close the game and extract the whole ZIP before running an installer. Each title has its own patch; do not mix them.
+
+**TDA00–03 and The Imperial Capital Burns**
+
+- Install: run the installer, select the game folder and install. Launch from Steam and select Chinese in the in-game settings. Manual copying is possible for first installations only; see the [player guide](player-guide.md#tda0003-and-the-imperial-capital-burns-age2-beta).
+- Upgrade: run the new installer over any earlier version; it removes Chinese patch files left by older versions.
+- Restore: switch the game back to English or Japanese, exit, run the installer and choose “卸载汉化” (uninstall). Saves, settings and the language choice are kept.
+
+**photonflowers* (PF) and photonmelodies♮ (PM)**
+
+- Install: set the Steam game language to **English**, wait for downloads to finish and close the game. Run the patch EXE and click “安装汉化” (install).
+- Upgrade: stock Steam installations and intact BETA 0.1.2 installations can install directly; the installer removes retired files that match the old patch.
+- Restore: run the patch installer, click “移除汉化文件” (remove patch files), then verify the game files in Steam. The installer creates no backups; personal saves are kept.
+
+**Kiminozo**
+
+- Install: run `KimiNozo-CN-1.0.0-Setup.exe` and choose “安装汉化”. It detects EE or the complete EER 1.0 and includes installed AEC+.
+- Restore: follow the [Kiminozo steps in the player guide](player-guide.md#kiminozo-steam-edition).
+
+Manual paths, historical packages and troubleshooting are in the **[player guide](player-guide.md)**.
+
+## Localization examples
+
+Text inside images is localized too: map labels, handwritten props, status text in animated scenes, menus and settings.
+
+<table>
+  <tr><th width="50%">TDA00 · Title menu</th><th width="50%">TDA03 · Tactical map labels</th></tr>
+  <tr>
+    <td width="50%"><a href="../player/screenshots/tda00/title.jpg"><img src="../player/screenshots/tda00/title.jpg" alt="TDA00 title screen with Chinese menu descriptions" width="100%"></a></td>
+    <td width="50%"><a href="../player/screenshots/tda03/tactical-map.jpg"><img src="../player/screenshots/tda03/tactical-map.jpg" alt="TDA03 tactical map with Chinese labels and NORAD notes, original Japanese retained" width="100%"></a></td>
+  </tr>
+  <tr><th width="50%">photonflowers* · Cockpit animation text</th><th width="50%">photonmelodies♮ · Handwritten prop</th></tr>
+  <tr>
+    <td width="50%"><a href="../player/screenshots/photonflowers/cockpit-hud.jpg"><img src="../player/screenshots/photonflowers/cockpit-hud.jpg" alt="photonflowers* cockpit animation with Chinese communication and status labels" width="100%"></a></td>
+    <td width="50%"><a href="../player/screenshots/photonmelodies/handwritten-note.jpg"><img src="../player/screenshots/photonmelodies/handwritten-note.jpg" alt="photonmelodies♮ paper prop with Chinese name, rank and handwritten notes" width="100%"></a></td>
+  </tr>
+</table>
+
+Steam in-game captures taken on **2026-09-30**. The patches are close to complete; untranslated remnants or display issues may remain and are fixed as they are found. See [all twenty-three captures, the Kiminozo image previews and known limitations (Chinese)](../player/screenshots.md).
+
+## Feedback
+
+[Report a patch/runtime problem](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=bug-report.yml)
+· [Suggest a translation correction](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=translation-review.yml)
+· [Ask a question](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml)
+· QQ group 273626767. Include the game, patch version, a screenshot and the surrounding dialogue.
+
+## Translation sources and human review
+
+- **Kiminozo:** the main Chinese text carries forward Muzhi's human LE translation. AI-assisted corrections to the legacy text were reviewed and revised by Muzhi; the limited new/adjusted material went through the GPT-6 Sol / GPT-6 Astra translation and independent-review workflow, followed by Muzhi's full human proofreading of that material.
+- **TDA00–03, The Imperial Capital Burns, PF and PM:** primarily AI-first translation and review, with the maintainer's terminology decisions, corrections and final review, plus later community proofreading.
+
+See [translation sources, image production and human review](translation-and-review.md) for the full process.
+
+Proofreading continues on ParaTranz after release: [TDA00–03](https://paratranz.cn/projects/19505) · [The Imperial Capital Burns](https://paratranz.cn/projects/20659) · [photonflowers*](https://paratranz.cn/projects/20660) · [photonmelodies♮](https://paratranz.cn/projects/20661). Accepted edits reach players only in a later published package.
+
+## Other translators' patches
+
+The Steam Chinese patch for **Muv-Luv Alternative Total Eclipse Remastered (ATE/TE)** is made and published by **主任保护协会**, not by this project: [original release page](https://www.moyu.moe/galgame/5364?tab=resource). The Imperial Capital Burns and the ATE main game are different titles; their patches cannot be mixed.
+
+<a name="localization-and-research"></a>
+
+## Localization and research
+
+The repository also publishes reusable translation, terminology, image, font, tooling and reverse-engineering work for other localizers and language teams.
+
+| Topic | Starting point |
 | --- | --- |
-| **[Game Localization — Make Games Speak Your Language](../../Localization-MakeGamesSpeak/README.md)** | Practical text, image, typography, consistency and community-proofreading guides, plus reusable tools and their tests |
-| [`AGE2/`](../../AGE2/README.md) | TDA/Imperial game-bound text and image identities, plus the released Kiminozo EE / optional EER / AEC+ project, FPD, EGPACK, WebP, loose overlays, tests, and postmortems |
-| [`rUGP/`](../../rUGP/README.md) | Photon game-bound text and image identities, ICI, RIO, CRsa, RUO, Cr6Ti, CRip, runtime, and postmortems |
-| [`docs/`](../README.md) | Player, research, maintenance, legal, and English documentation |
+| Try a public tool without game files | [First ten minutes: look up a term and understand the result](../research/quick-start.md) |
+| All public results and research | **[Research index](research-index.md)** |
+| Learn and adapt the localization method | **[Game Localization — Make Games Speak Your Language](../../Localization-MakeGamesSpeak/README.md)** |
+| Text, image, font and tool locations | [Asset map](asset-map.md) |
+| Translation and independent review | [Complete English workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md) |
+| Korean, Russian or another target language | [Starting a new language](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md) |
+| TDA / Imperial: FPD, EGPACK and loose overlays; Kiminozo project | [`AGE2/`](../../AGE2/README.md) · [Kiminozo](../../AGE2/games/kiminozo/README.md) |
+| Photon: ICI, RIO, CRsa, RUO, Cr6Ti, CRip and runtime | [`rUGP/`](../../rUGP/README.md) |
+| Postmortems and current limitations | [AGE2 limits](../../AGE2/docs/limitations.md) · [Photon limits](../../rUGP/docs/limitations.md) |
 
-See the **[text, terminology, image, and font asset map](asset-map.md)** for
-actual counts and placement rules. Engine-neutral methods live in
-`Localization-MakeGamesSpeak/`; anything bound to a game resource ID, locale slot, path, or
-codec lives under that game's `AGE2/games/` or `rUGP/games/` directory. Complete
-official source assets are extracted locally from a contributor's lawful copy
-and are never committed.
+Engine-neutral methods live in `Localization-MakeGamesSpeak/`; anything bound to a game resource ID, locale slot, path or codec lives under that game's `AGE2/games/` or `rUGP/games/` directory. Complete official source assets are extracted locally from a contributor's lawful copy and are never committed. Older AGE2 packages are kept as historical records, and the 1,490-image Photon Release is a research asset, not an installer.
 
-## Localization workflow
-
-Kiminozo primarily carries forward Muzhi's human LE translation. AI-assisted
-corrections to that legacy text were reviewed and revised by Muzhi. Only the
-limited new/adjusted material uses the GPT-6 Sol / GPT-6 Astra translation and
-independent-review workflow, followed by Muzhi's full human proofreading of that
-material. The other seven patches primarily use AI-first translation and review,
-with the maintainer's human decisions and subsequent community corrections;
-separately supplied human translations are credited where applicable.
-
-For text requiring an AI-first translation, the maintained process is: establish story context and terminology; produce a
-first translation; independently classify every row as
-`keep`/`revise`/`question`; resolve questions; bind through the correct engine;
-run in-game QA; and feed player reports back into maintained source.
-
-- [Complete English workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md)
-- [Start Korean, Russian, or another locale](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md)
-- [Localized image and Image 2 workflow](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/tools.md)
-- [Chinese workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md)
-
-## Credits and participation
+## Credits
 
 The project warmly thanks 主任保护协会 for the loose-file resource overlay method
 that started our localization journey. Subsequent extraction, translation, tool development
@@ -84,11 +136,9 @@ FatePackageManager, and mature patch projects supplied narrowly attributed
 technical precedents. See [contributors and acknowledgments](../project/CONTRIBUTORS.md)
 and the [reference comparison](../research/references.md).
 
-[Report a patch/runtime problem](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=bug-report.yml)
-· [Suggest a translation correction](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=translation-review.yml)
-· [Contribute](../project/CONTRIBUTING.md)
+Human proofreading and feedback credits include ScRm, 骁飞, Tsubaki-G, 柚子コショウ and 子冰; ParaTranz records also credit ScRemilia and X1AOFEI. 红桃皇后假说 provided part of the text for *Before the Cherry Blossoms Bloom*, and 木之 provided the Kiminozo LE translation, reviewed legacy-translation corrections and proofread the new/adjusted text; 压抑同盟 handled revision, porting, localized images and coordination; Muv-Luv Verse Team, Lemonov and TotSamiyMisha created the optional community EER Patch. Kiminozo testing and feedback: 垃圾站麻婆 and 一般路过咖喱. See the [contributor list](../project/CONTRIBUTORS.md) for scope and sources. [How to contribute](../project/CONTRIBUTING.md).
 
-Human proofreading and feedback credits include ScRm, 骁飞, Tsubaki-G, 柚子コショウ and 子冰; ParaTranz records also credit ScRemilia and X1AOFEI. 红桃皇后假说 provided part of the text for *Before the Cherry Blossoms Bloom*, and 木之 provided the Kiminozo LE translation, reviewed legacy-translation corrections and proofread the new/adjusted text; 压抑同盟 handled revision, porting, localized images and coordination; Muv-Luv Verse Team, Lemonov and TotSamiyMisha created the optional community EER Patch. Kiminozo testing and feedback: 垃圾站麻婆 and 一般路过咖喱. See the [contributor list](../project/CONTRIBUTORS.md) for scope and sources.
+## License
 
 Original code is under the [MIT License](../../LICENSE). MIT does not
 automatically license game content, translation text, fonts, derivative images,

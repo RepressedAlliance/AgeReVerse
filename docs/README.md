@@ -8,6 +8,7 @@
 
 - [安装、卸载与排错](player/README.md)
 - [汉化范围与中文实机截图](player/screenshots.md)
+- [译文来源、图片汉化与人工审核](project/translation-and-review.md)
 - [君望 EE／可选 EER／AEC+ 正式版](../AGE2/games/kiminozo/README.md)：1.0.0「再会」与安装说明
 - [机器可读的当前版本与历史包身份索引](player/release-index.json)
 - [GitHub Releases](https://github.com/RepressedAlliance/AgeReVerse/releases)
@@ -52,5 +53,6 @@
 
 - [Project overview](en/README.md)
 - [Player guide](en/player-guide.md)
+- [Translation sources and human review](en/translation-and-review.md)
 - [Research index](en/research-index.md)
 - [Asset map](en/asset-map.md)

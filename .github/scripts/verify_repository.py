@@ -366,7 +366,7 @@ def check_release_index(errors: list[str]) -> None:
         fail(errors, f"{relative}: release-index scope is missing or ambiguous")
     current_guides = {
         name: (ROOT / name).read_text(encoding="utf-8-sig")
-        for name in ("README.md", "docs/player/README.md", "docs/en/player-guide.md", "docs/project/CHANGELOG.md")
+        for name in ("README.md", "docs/en/README.md", "docs/player/README.md", "docs/en/player-guide.md", "docs/project/CHANGELOG.md")
     }
     check_current_player_releases(document, current_guides, errors)
     distribution_review = document.get("distribution_review")
