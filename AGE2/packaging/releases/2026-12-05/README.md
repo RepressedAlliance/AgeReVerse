@@ -75,3 +75,13 @@ python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases
 ```
 
 复现时留空 `--deliveries`，由仓库读取已登记图片；底包可位于各作目录或其 `_rc12` 子目录。
+
+## AGE2 rc14 图片载荷
+
+[rc14 更换清单](rc14-images.json)锁定五部 rc13 底包。换入 B 线第二轮 12 张、帝都夜景门头旧译 2 张和 TDA03 OSP-1400 地点字卡 2 张。NORAD #058–062 延用 rc13，开机声明延用 v3 定稿，帝都旧画廊按钮 TM-18 沿用「尊人」。
+
+```powershell
+python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases/2026-12-05/rc14-images.json --baseline <包含五作目录的rc13交付根> --output <新目录>
+```
+
+底包可位于各作目录或其 `_rc13` 子目录。默认读取仓库里的 16 张图。五部保留原有包名和版本号。

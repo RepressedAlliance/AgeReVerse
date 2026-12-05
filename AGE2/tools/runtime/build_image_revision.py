@@ -171,7 +171,7 @@ def build_game(game, plan, baseline, output, deliveries, csc):
             summary = pin.get('player_summary')
             if summary is None:
                 manual_note, summary = add_player_summary(manual_note, choices)
-            else:
+            elif summary:
                 first, rest = manual_note.decode('utf-8-sig').replace('\r\n', '\n').split('\n', 1)
                 manual_note = replace_text(manual_note, f'{first}\n{summary}\n{rest}')
             readme.write_bytes(manual_note)
