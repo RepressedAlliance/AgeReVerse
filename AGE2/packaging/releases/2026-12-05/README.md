@@ -45,3 +45,22 @@ TDA01、TDA02、TDA03 的鉴赏回放使用限定路径的中文路由，TDA00 �
 运行脚本。帝都中文片尾最后的制作／版权图绑定通过
 `python -m AGE2.tools.runtime.route_tm_credits <旧中文片尾XML> <新中文片尾XML>`
 从 rc12 的汉化数据重生。
+## AGE2 rc12 图片改版
+
+`rc12-images.json` 锁定五部 rc11 安装器和手动包的 SHA-256，按设计套件记录采用版本。横竖声明沿用 rc11 中的 v3 定稿。待 A、B 重做的套件仍用 rc11，见清单中的 `pending_line`。帝都画廊角色按钮按复核结论回退七张，TM-18 先用 rc11。历史归属表和运行时脚本与 rc11 一致。
+
+从仓库根目录运行。`BASELINE` 指向存放五部发布目录的位置，归档后的 `_rc11` 也可以直接读取。`OUT` 必须是新目录。
+
+```text
+python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases/2026-12-05/rc12-images.json --baseline BASELINE --output OUT
+```
+
+默认从本仓库各作 `images/zh-Hans` 读取已入库图。需要直接对照 A、B、D 工位交付时，加 `--deliveries DELIVERIES`。程序校验每张输入的 SHA-256，再从独立安装器和手动 ZIP 分别读回并比较 RGBA 像素。构建需要 Windows .NET Framework 的 C# 编译器与支持 AVIF 的 Pillow。输出包含逐图和声明页验证回执。
+
+从三线清单重新生成整个选择表时运行以下命令。`--keep-set "B:西雅图战术地图"` 会把该套整体留在 rc11。替换待重做的 NORAD 时，用 `--adopt-set "A:NORAD 轨道作战示意图=RELATIVE-DIRECTORY"` 指定 A 线新交付目录，目录的清单必须列齐原套件的作品和路径。用生成的清单和 `--deliveries` 重建，核对后同步图片目录。
+
+B 线接手的标题、新闻图和 TM-18 保留原选择表中的 D 套件键。使用 `--adopt-set` 时，交付目录使用 B 线的清单列和 `替换图` 子目录，套件名分别为「标题按钮」「帝都新闻画面」「画廊按钮 TM-18」。
+
+```text
+python -m AGE2.tools.runtime.plan_image_revision --baseline BASELINE --deliveries DELIVERIES --notice-dir APPROVED_PNGS --plan NEW_PLAN
+```

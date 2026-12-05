@@ -78,7 +78,7 @@ AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブ�
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_16 人類の前に再び_ck.webp,2252650b6ddfbc2aa0004e165d89b03b6ca8c0ebed6a396dd5e7419f68573c81,1024,200,剧情字幕,AGE2/games/tda03/images/copy/story-cards.zh-Hans.tsv | AGE2/games/tda03/images/release-inventory.json
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_17 必ずや緑の地球を_ck.webp,40db1a6ae31325b330d2a019b239c334f4ddd8564eef3cfe84a7e1bbcf43e45d,1024,200,剧情字幕,AGE2/games/tda03/images/copy/story-cards.zh-Hans.tsv | AGE2/games/tda03/images/release-inventory.json
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_18 ――宇宙に発った者達_ck.webp,42361d8a3db97c42ad6bf3b69ca900b9f80eaed179d5bbf87ed3018afa0b2d4f,1024,200,剧情字幕,AGE2/games/tda03/images/copy/story-cards.zh-Hans.tsv | AGE2/games/tda03/images/release-inventory.json
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_19 ――そして、生存可能な_ck.webp,8f25b2dec736fbdfda55ab87d6333171c1daf93073c647cbe37068f2a58f5e62,1024,200,剧情字幕,AGE2/games/tda03/images/copy/story-cards.zh-Hans.tsv | AGE2/games/tda03/images/release-inventory.json
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_19 ――そして、生存可能な_ck.webp,4da2f02e14d67b3f490d7dc94a320bf3612b439810b849b045578da1ca3e8d24,1024,200,剧情字幕,AGE2/games/tda03/images/copy/story-cards.zh-Hans.tsv | AGE2/games/tda03/images/release-inventory.json
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C2_H0258_ck.webp,6c99f4d98fea45cbe3b820b6f97ff70cafda458ad6036b87e7841eb1defeded9,819,128,剧情字幕,AGE2/games/tda03/images/copy/additional-captions.zh-Hans.tsv
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0001_ck.webp,83244c8b64b751a354f5b528fe5a124215373ce16914b2e1b0a5e9fd8cdd7121,819,128,剧情字幕,AGE2/games/tda03/images/copy/additional-captions.zh-Hans.tsv
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0002_ck.webp,9167cf3813bdb3c04e4b1a87097b9beaf563b5ed154d8e582b86cc2d2abec7ad,819,128,剧情字幕,AGE2/games/tda03/images/copy/additional-captions.zh-Hans.tsv
@@ -88,29 +88,29 @@ AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブ�
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA03C_J0006_ck.webp,191bee4823d2ee9753edcda2f2f6a792b5b6313afa2028f352a452d2f81f83bd,819,128,剧情字幕,AGE2/games/tda03/images/copy/additional-captions.zh-Hans.tsv
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話テロップ_/TDA3話テロップ_国連宇宙総軍宇宙港“ＯＳＰ－１４００”_ck.webp,947f1cae1758b4f1dea055e0dec01eb8899e6986fdad49e53e6738f606098e4c,780,135,剧情字幕,AGE2/games/tda03/images/copy/native-card-decisions.json
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話テロップ_/TDA3話テロップ_地球低軌道１４００Ｋｍ　 _ck.webp,bc9ec0e8928a025442c85335f55d86e1a566a41bf1f58277a8ed47eef8558d30,552,57,剧情字幕,AGE2/games/tda03/images/copy/native-card-decisions.json
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/status/HUD_状況解析JPN_AUTO_ck.png,2517590a2c973d21a2f88fe7d23b2c39c76135332ff8136fc1f074d3bbe08371,108,46,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_00短刀_ck.png,a56a848d5072782f6b4ae9d24f6960da215c9481938dfb9f2c329633f994b591,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_00短刀弾切_ck.png,4172bcfddb117f416ad1f2cf51db11e2e267dca1144c4cee10bcb8e36551183e,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_120mm_ck.png,112999893d1c6dd3a56ff9dfa6ec2490bdee24c3e826f6193827fa9755e8ae55,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_120mm弾切_ck.png,693203d7ef47397d9394e0209185fa7d5883758b066042835215a8b2a1df6b0d,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_36mm_ck.png,1ab568d2943a6874db0c88b14fc259b7bce7cbb3283879792fb1868763471c41,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_36mm弾切_ck.png,4bc04fb3571af2dcb5e98b091900b984f312ec00099bd9216b954a9fdca1a76c,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_65短刀_ck.png,f332d43c61b1a6ce62aba4d5458668fed4e27c46c45f8b577e716cd614706007,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_65短刀弾切_ck.png,f3291cc6bfe1aeaca9c87ca7aea88eb64835a4f5ac03c89942c8eadce41a4742,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_74長刀_ck.png,58ae65a742daacadb2e3a87ce33c49b360078d049189b0fe7dcac9f2faf84d70,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_74長刀弾切_ck.png,e6202aa12857f784ca4fa32ce35a19130abd21904480173c68e5771d6833c94c,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_00短刀_ck.png,837be3631ab30c02d75389e779e1c23a403d4d5a56195d57a16a9bd6b628ef4f,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_00短刀弾切_ck.png,39b5e6248bccbc5cad4dc45812cd4f21644013f89080385ede2307bbf186438e,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_120mm_ck.png,3ebf87714e5b78db2e2b776863039f335f3779da196ef7fcfeda4b0e63dadafe,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_120mm弾切_ck.png,df05cfc62188bb73596356d4feef788b70dcd8294ff1900dca1629143d0a4a34,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_36mm_ck.png,7448fa5ceaf40d99615f8d7426990fcc3ca0e45671eea31978023e72ec49a5bc,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_36mm弾切_ck.png,db390c8e0fc95a5391e131c2facee8ea5d33f183f51fb8e54616c3b30fd603d6,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_65短刀_ck.png,9a33395b46d82f112557cac697cfd2fe3f980c90978ad38a139392052e179bf7,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_65短刀弾切_ck.png,1ab648c206860730e041af75cfa3e73ebba29827fddb6a16886ecdd7fd44b063,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_74長刀_ck.png,a6e6aa20cbff19b09a3c743ef303ec4b1b663e963d699cd561d958882392279a,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_74長刀弾切_ck.png,a65d5400de15e41347c75edc6b81c9f075cbb8758ebcb819da224d0b330571d4,280,60,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装選択JPN_右_ck.png,98a7be122326f6edfbbcb5f73534c2d97219d6a8d11a4e8d25b09cdaa758c9ed,164,124,HUD,
-AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装選択JPN_左_ck.png,86447f6fa80be0204787bd7c5fc5302d3bd758b31442ade2e4f531d7b18759fc,164,124,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/status/HUD_状況解析JPN_AUTO_ck.png,d08696b9c19bac8d1212de46a12a2f6931327a848d3d02dc8d81ef0ee6ce7bc9,108,46,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_00短刀_ck.png,187b6935f219aca915e36b3bfca18c54dcd9f8ce81073e1e83844538016f6e74,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_00短刀弾切_ck.png,912a33c375f74114d874791d9eb1a9dedfb9873031d9f8038cc9877ee4d026f9,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_120mm_ck.png,499ccdb77549f7fbeebb7922e27ac288f0bfef2233f59a14e531872cdceef0b8,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_120mm弾切_ck.png,a14a823664fedf10f1a929cc45b1e563309252bd1793d129853329f7e335359a,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_36mm_ck.png,b1bb76528655da3d5df13988b284c6bfad6ba5f7836a101937f04c6dc9a86cf8,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_36mm弾切_ck.png,4a15822ad5ed15141b2d0effb8d4fc5c748efb7ef1b4abcea9c7c44750409519,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_65短刀_ck.png,3b825696c53d06ac84ba4921781b28f5e99772dd34acf70f0950ef7e30f5eab5,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_65短刀弾切_ck.png,3187e13ef9f4b7d339d7c79f6e65c0a94d9620b540df9bb9a16735800265f8a1,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_74長刀_ck.png,d225034cd99944b5a90e985315f9fa632c2dbf2dd155c549501df291adff0ba9,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_右_74長刀弾切_ck.png,77b1389a7d998a2c305366cfadd2e53581b63895b95906f3f1a3bf8fb0454d20,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_00短刀_ck.png,c2aeff6acbee75a3178af2d4f802d7ae9e343ee941627fdd912829f26192e851,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_00短刀弾切_ck.png,df8464a69528f0ea41619827f4d8e2399a7493a2b21d854a53c6d4b3fa216964,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_120mm_ck.png,952ac61fb4c037287a25caf67df15b1a15fca52f87314d9d9275e62f8c353296,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_120mm弾切_ck.png,393fd62719c15d519d9242729b9b933c15e9bddd097ea114ad5c2e2d95cfc6f9,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_36mm_ck.png,3a7957928d2d568cbbf95461bff45f260ba31bf46602bff3ef1de009e790a11e,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_36mm弾切_ck.png,96594f4a8f8b35352f696fef3a6cf33fe857cdeb06c1ef701396b2491eace439,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_65短刀_ck.png,1eb2fe3cb2786dbf9a3ba871845ceea1a44c637a0506400748b2dcc174ca6aef,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_65短刀弾切_ck.png,a171109218c5aaad78cd31b5aea09e2ad8d9910926126f04c52894c7b1533257,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_74長刀_ck.png,c4be6dff0ef4a424663a69bf8de2a53337f81e6e451fcfc4ddf6c9ad5499aabb,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装JPN_左_74長刀弾切_ck.png,a112c76fcc45bf6f0256bab3c552f8128eeb52e328dc003bea1919e3cafc2998,280,60,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装選択JPN_右_ck.png,a8703b4bb6a5d56d937242efcf1d1174bcf243e9c3d62fe6771ee2fb115856db,164,124,HUD,
+AGE2/games/tda03/images/zh-Hans/assets/data_spec/adv/game/hud/weapon/HUD_兵装選択JPN_左_ck.png,8f0d4e265afc6b3a8dcd80f08860615ec02b55cace3e39e82ad9afb9d4602eba,164,124,HUD,
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/gui/textures/option/11_name00_zh.webp,eb226e55f138f5b5cd7e7cdd5f6881607befcd0bdc9fbdc591b43cc373542daa,224,96,菜单按钮,AGE2/games/tda03/images/release-inventory.json
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/gui/textures/option/11_name01_zh.webp,1f981acc627159eb377dbb48bfdc85302f6db34a3da057c473e5d850942f9dd0,224,96,菜单按钮,AGE2/games/tda03/images/release-inventory.json
 AGE2/games/tda03/images/zh-Hans/assets/data_spec/gui/textures/option/11_name02_zh.webp,9de7214cc418a113bdf073cdda3932f26a931da0964251b58eec2b4d83c7f7e2,224,96,菜单按钮,AGE2/games/tda03/images/release-inventory.json
