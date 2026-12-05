@@ -98,6 +98,28 @@ shared/common 端点和光子之花/光子旋律 1,490 图闭环均由本项目�
 
 测试与反馈：**垃圾站麻婆、一般路过咖喱**。
 
+## 玩家测试与反馈（âgeReVerse 反馈交流群）
+
+感谢反馈群里的玩家。下面只列能在群聊记录里核实到具体内容、并得到开发回复或进入更新公告的贡献，统计范围为 2026 年 6 月 17 日至 12 月 6 日。名字用群内显示名，不据相似名字和上文的署名合并身份。
+
+| 群内显示名 | 贡献 |
+| --- | --- |
+| olivie | 指出君望 EE／EER 片尾职员表遗漏和 CG 鉴赏异常，自行测试、校对开场并提供对照 |
+| 网格 | 实测四条线，报告后日谈显示问题和贴图异常 |
+| 本堂沙也加 | 早期试跑补丁；报告君望 EER 萤结局图片漏读，已修复 |
+| 丶ScRemilia | 参与 TDA00 多处校对和修改 |
+| Koko1010 | 协助选定正文和角色名字体，参与修正错误 |
+| 椿 | 参与 TDA00 错误修订 |
+| Azathoth | 指出 tama 人名应译为「小珠」 |
+| 栩 | 反馈帝都燃烧篇全屏问题，并实测从 Steam 大屏幕模式进入可以规避 |
+| 优优123 | 截图指出对白断行异常（人名中的〈2060〉被拆行） |
+| chang | 反馈光子之花正文和注音缺字，已补齐 11 个字 |
+| 一碗酒 | 报告光子之花《樱花盛开之前》通关后重选章节汉化失效 |
+| 子水 | 询问动画字幕，帮助确认字幕嵌在动画画面里 |
+| Konia1234 | 建议在安装说明里写明安装前应选日文还是英文 |
+
+希望修改显示名、加链接或不公开名字，请在 Issue 里说明。
+
 ## 待维护者补充的人类贡献
 
 下列名单由项目维护者核对本人希望公开的名字和链接后继续补充：
@@ -124,4 +146,6 @@ OpenAI Codex work is disclosed with the GitHub-recognized
 `Co-authored-by: Codex <codex@openai.com>` trailer. The project warmly thanks
 主任保护协会 for the AGE2 loose-file overlay approach that began this patch-making
 journey, and credits the listed upstream tools for their narrowly described
-technical precedents.
+technical precedents. Players in the âgeReVerse QQ feedback group who reported
+bugs, tested builds or proofread text are listed above under their group
+display names.
