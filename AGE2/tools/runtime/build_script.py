@@ -2,6 +2,14 @@
 from pathlib import Path
 import json
 
+WINDOW_TITLES = {
+    'tda00': ('TDA 第00话', 0x8b4030),
+    'tda01': ('TDA 第01话', 0x8b4030),
+    'tda02': ('TDA 第02话', 0x8b4030),
+    'tda03': ('TDA 第03话', 0x8b4030),
+    'tm': ('帝都燃烧篇', 0x979c50),
+}
+
 HEADER=r'''
 'use strict';
 const exe=Process.mainModule, base=exe.base, p=r=>base.add(r);
@@ -62,7 +70,8 @@ def with_gallery_routes(header: str, hooks: Path, game: str) -> str:
             '    const dest=gallery||' + replacement)
 
 
-def build_script(game: str, ready_rva: int, hooks: Path, *, gallery_routes: bool = False) -> str:
+def build_script(game: str, ready_rva: int, hooks: Path, *, gallery_routes: bool = False,
+                 window_title: bool = False) -> str:
     if game not in ('tm','tda00','tda01','tda02','tda03'):
         raise ValueError('Unknown AGE2 game')
     body=(hooks/(game+'.js')).read_text(encoding='utf-8')
@@ -74,6 +83,9 @@ def build_script(game: str, ready_rva: int, hooks: Path, *, gallery_routes: bool
     layout=hooks/'body_layout'/(game+'.js')
     if layout.exists():
         body+='\n'+layout.read_text(encoding='utf-8')
+    if window_title:
+        body += '\n' + (hooks / 'window_title.js').read_text(encoding='utf-8')
+        body += 'installChineseWindowTitle(...' + json.dumps(WINDOW_TITLES[game], ensure_ascii=False) + ');\n'
     # Release code must never inherit the research profile, Steam isolation,
     # console attachment, or externally callable language mutation helpers.
     forbidden=('SteamInternal_FindOrCreateUserInterface','steam-isolation','no_load_from_cloud',

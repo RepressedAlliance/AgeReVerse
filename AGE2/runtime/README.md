@@ -29,6 +29,10 @@
 仅放置文件不会自动创建上述语言通道。`build_script.py` 组合基础模块、各作挂钩、
 存档摘要、TDA GUI 字体缓存以及正文排版模块。
 
+`build_script(..., window_title=True)` 启用中文窗口标题。`window_title.js` 在启动时只替换
+原生 `appdispname` 表的中文项，游戏仍按当前语言读取名称、拼接原版版本号并设置窗口标题。
+在游戏内改变语言后，完整退出再启动即可看到对应语言的标题。
+
 ## 正文与字体
 
 - 正文自动换行仍使用引擎显示链路，在其基础上调整中文分片与分行选择。
@@ -63,6 +67,8 @@
 - `../tools/runtime/build_script.py`：`build_script(game, ready_rva, hooks)`，其中
   `ready_rva` 来自 `embed_runtime` 的返回元数据，不能任意填写。
 - `../tools/runtime/build_installers.py`：从已有、已审定 staging 构建安装器。
+- `python -m AGE2.tools.runtime.build_window_title_candidate --help`：从固定的正式发布 ZIP
+  构建窗口标题候选安装器，并校验原包和候选的载荷。
 - `../tools/runtime/verify_release_resources.py --help`：按提取的原版检查语言隔离。
 - `../packaging/windows/README.md`：安装器布局、备份与失败恢复。
 - `../tools/images/`：保留原英文主体的 UI 副标题、字幕、说明与语音标签绘制。
