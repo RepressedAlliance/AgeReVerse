@@ -19,13 +19,11 @@ TRANSFORMS = {
     1272: (2.28663553, 476.28952713, 20.09397173),
     1273: (2.29016282, 472.73815075, 17.50477202),
 }
-# The older banner renderer fits some retail faces to wider slots. Place the
-# undistorted large contours to match its visible inter-glyph spacing (~5,
-# 8, 8, 8.5 banner pixels), then centre the line over the same native area.
-OPTICAL_X = {
-    1272: (-1.0, 0.0, 2.6, 1.0),
-    1273: (15.5, -11.0, -24.5, -20.5, -15.5),
-}
+G1272_OPTICAL_X = (-1.0, 0.0, 2.6, 1.0)
+G1273_NATIVE_IDS = ((1, 2), (4,), (3, 14, 15), (5, 6, 7))
+# Offsets from 我, in banner units, fitted against the visible G452 lettering
+# including its pink border. The large white contours keep their native width.
+G1273_BANNER_OFFSETS = (0.0, 59.55, 101.1, 126.35, 179.45)
 NEIGHBORS = np.ones((3, 3), dtype=bool)
 WHITE = (254, 254, 254)
 KEYLINE = (124, 200, 254)
@@ -161,39 +159,52 @@ def plate_from_imagegen(original, labels, full_path, crop_path, chapter):
     return Image.fromarray(result), edit_mask
 
 
-def glyphs_for(chapter, original, labels, font):
+def glyphs_for(chapter, original, labels, font, alignment="left"):
+    transform, tx, ty = TRANSFORMS[chapter]
     if chapter == 1272:
         specs = G449_LAYOUTS[G449_DEFAULT]
         masks = [glyph_from_native(original, labels, ids) for ids in ((1, 10), (3,))]
         masks.extend(chinese_glyph(letter, font) for letter in "为武")
-        return [(mask, left / SCALE, top, height) for mask, (top, height, left) in zip(masks, specs)]
+        return [(mask, left / SCALE * transform + tx + adjust, top * transform + ty,
+                 height * transform) for mask, (top, height, left), adjust in
+                zip(masks, specs, G1272_OPTICAL_X)]
 
-    glyphs = []
-    for ids, (_, box) in zip(((1, 2), (4,), (3, 14, 15), (5, 6, 7)), G452_EXISTING):
-        left, top, right, bottom = box
-        glyphs.append((glyph_from_native(original, labels, ids), (left + right) / 2, top, bottom - top))
-    glyphs.insert(2, (chinese_glyph("为", font), 211.5, 89, 28))
-    # G452 stores the centres of the approved face slots. The native contour
-    # supplies each glyph's proportions, so only one uniform scale is applied.
-    return [(mask, center - mask.width * height / mask.height / 2, top, height)
-            for mask, center, top, height in glyphs]
+    masks = [glyph_from_native(original, labels, ids) for ids in G1273_NATIVE_IDS]
+    tops = [box[1] for _, box in G452_EXISTING]
+    heights = [mask.height for mask in masks]
+    masks.insert(2, chinese_glyph("为", font))
+    tops.insert(2, 89)
+    heights.insert(2, 28 * transform)
+    japanese = np.nonzero(labels)[1]
+    native_left = japanese.min() - 1
+    native_right = japanese.max() + 2
+    offset = native_left
+    if alignment == "center":
+        width = G1273_BANNER_OFFSETS[-1] * transform + masks[-1].width
+        offset = (native_left + native_right - width) / 2
+    return [(mask, offset + x * transform, top * transform + ty, height)
+            for mask, x, top, height in zip(masks, G1273_BANNER_OFFSETS, tops, heights)]
 
 
-def finish(chapter, original, plate, labels, erased_mask, font):
+def title_face(chapter, original, labels, font, alignment="left"):
     left, top, right, bottom = EDIT_CROP
-    size = (right - left, bottom - top)
-    high = (size[0] * SCALE, size[1] * SCALE)
-    face = np.zeros(high[::-1], dtype=np.uint8)
-    transform, tx, ty = TRANSFORMS[chapter]
-    for index, (glyph, x, y, height) in enumerate(glyphs_for(chapter, original, labels, font)):
-        optical_x = OPTICAL_X[chapter][index]
-        h = round(height * transform * SCALE)
-        w = round(glyph.width * height * transform * SCALE / glyph.height)
-        x = round((x * transform + tx + optical_x - left) * SCALE)
-        y = round((y * transform + ty - top) * SCALE)
+    face = np.zeros(((bottom - top) * SCALE, (right - left) * SCALE), dtype=np.uint8)
+    for glyph, x, y, height in glyphs_for(chapter, original, labels, font, alignment):
+        h = round(height * SCALE)
+        w = round(glyph.width * height * SCALE / glyph.height)
+        x = round((x - left) * SCALE)
+        y = round((y - top) * SCALE)
         scaled = np.asarray(glyph.resize((w, h), Image.Resampling.LANCZOS))
         view = face[y:y+h, x:x+w]
         np.maximum(view, scaled, out=view)
+    return face
+
+
+def finish(chapter, original, plate, labels, erased_mask, font, alignment="left"):
+    left, top, right, bottom = EDIT_CROP
+    size = (right - left, bottom - top)
+    face = title_face(chapter, original, labels, font, alignment)
+    high = face.shape[::-1]
     # One keyline and one shadow for the entire line at supersampled resolution.
     distance = ndi.distance_transform_edt(face < 128)
     outline = Image.fromarray(np.uint8(np.clip(0.5 + OUTLINE * SCALE - distance, 0, 1) * 255))
