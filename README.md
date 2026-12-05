@@ -78,13 +78,18 @@
 
 ## 汉化效果
 
-图片里的文字也一并汉化：地图标注、手写道具、演出画面中的状态说明，以及菜单和设置。
+剧情正文和字幕之外，图片里的文字也一并汉化：地图标注、地点提示、手写道具、演出画面中的状态说明，以及菜单和设置。
 
 <table>
-  <tr><th width="50%">TDA00 · 主界面中文菜单说明</th><th width="50%">TDA03 · 战术图中文标注与说明</th></tr>
+  <tr><th width="50%">TDA00 · 中文正文与说话人</th><th width="50%">光子之花 · 中文正文与多行排版</th></tr>
   <tr>
-    <td width="50%"><a href="docs/player/screenshots/tda00/title.jpg"><img src="docs/player/screenshots/tda00/title.jpg" alt="TDA00 主界面及操作的中文说明" width="100%"></a></td>
+    <td width="50%"><a href="docs/player/screenshots/tda00/dialogue.jpg"><img src="docs/player/screenshots/tda00/dialogue.jpg" alt="TDA00 指挥中心场景中的中文正文与说话人名称" width="100%"></a></td>
+    <td width="50%"><a href="docs/player/screenshots/photonflowers/dialogue.jpg"><img src="docs/player/screenshots/photonflowers/dialogue.jpg" alt="光子之花中文正文与多行排版" width="100%"></a></td>
+  </tr>
+  <tr><th width="50%">TDA03 · 战术图中文标注与说明</th><th width="50%">TDA03 · 场景地点提示</th></tr>
+  <tr>
     <td width="50%"><a href="docs/player/screenshots/tda03/tactical-map.jpg"><img src="docs/player/screenshots/tda03/tactical-map.jpg" alt="TDA03 战术图的核攻击、基地名称与 NORAD 中文说明，保留原日文" width="100%"></a></td>
+    <td width="50%"><a href="docs/player/screenshots/tda03/location-card.jpg"><img src="docs/player/screenshots/tda03/location-card.jpg" alt="TDA03 中文场景地点提示：联合国宇宙总军轨道港“OSP-1400”" width="100%"></a></td>
   </tr>
   <tr><th width="50%">光子之花 · 驾驶舱演出文字</th><th width="50%">光子旋律 · 手写道具图片文字</th></tr>
   <tr>
@@ -94,12 +99,12 @@
 </table>
 
 以上为 **2026-09-30** 采集的 Steam 实机画面，点击可放大。**接近完整汉化，持续补完遗漏**：各作仍可能有原文残留或显示问题，发现后继续修正。
+
 **[查看全部二十三张实机截图、君望图片成品预览与各作已知限制](docs/player/screenshots.md)**。
 
 ## 问题反馈
 
-安装遇到问题、发现错字或想交流，欢迎加入 **QQ 交流群：273626767**。
-不熟悉 GitHub 也可以直接进群反馈，尽量附上游戏名、补丁版本、截图和前后台词。
+安装遇到问题、发现错字或想交流，欢迎加入 **QQ 交流群：273626767**。不熟悉 GitHub 也可以直接进群反馈，尽量附上游戏名、补丁版本、截图和前后台词。
 
 - [报告安装、启动、文本、图片或字体问题](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=bug-report.yml)
 - [问题咨询、研究交流或文档建议](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml)
@@ -111,8 +116,8 @@
 
 ## 译文来源与人工审核
 
-- **君望 EE／可选社区 EER／AEC+：**中文主体承接木之的 LE 人工原译。旧译由 AI 协助核查错字、错译与表达，再由木之审核修订；少量新增／调整文本经过 GPT-6 Sol × GPT-6 Astra 翻译与独立复核工作流，随后由木之全文校对这批文本。
-- **TDA00—03、帝都燃烧篇、光子之花／光子旋律：**主要以 AI 初译与复核为基础，制作阶段包含维护者的术语确认、纠错、翻译取舍与结果审核；后续按各作实际情况纳入社区校对和修订。
+- **君望 EE／可选社区 EER／AEC+**：中文主体承接木之的 LE 人工原译。旧译由 AI 协助核查错字、错译与表达，再由木之审核修订；少量新增／调整文本经过 GPT-6 Sol × GPT-6 Astra 翻译与独立复核工作流，随后由木之全文校对这批文本。
+- **TDA00—03、帝都燃烧篇、光子之花／光子旋律**：主要以 AI 初译与复核为基础，制作阶段包含维护者的术语确认、纠错、翻译取舍与结果审核；后续按各作实际情况纳入社区校对和修订。
 
 AI 协助分析与执行，具体取舍和最终发布由我负责。文本与图片从制作到发布的步骤、人工审核与已校对范围见 **[译文来源、图片汉化与人工审核](docs/project/translation-and-review.md)**。
 
@@ -157,22 +162,17 @@ ParaTranz 用于发布后的协作校对：看得懂日语的朋友可以对照�
 ## 贡献者与致谢
 
 项目由 [RepressedAlliance](https://github.com/RepressedAlliance) / 压抑同盟 发起和维护。
-我们从“主任保护协会”那里学到了 **通过松散文件结构覆盖游戏资源的方法**。
-正是这份启发，让我们迈出了汉化的第一步，对此我们由衷感谢。
-后续资源提取、翻译、工具开发与补丁制作由本项目自行完成；具体技术参考与历史对照记录另行列明。
-感谢 GARbro、AFHook／AFEditor、rugptools、alterdec、RioX、FatePackageManager
-及其他成熟补丁项目提供公开技术先例。OpenAI Codex 和图像模型
-在维护者指挥与审核下参与了部分代码、文档、分析、检查和图片工作。
+
+我们从“主任保护协会”那里学到了**通过松散文件结构覆盖游戏资源的方法**。正是这份启发，让我们迈出了汉化的第一步，对此我们由衷感谢。后续资源提取、翻译、工具开发与补丁制作由本项目自行完成；具体技术参考与历史对照记录另行列明。
+
+感谢 GARbro、AFHook／AFEditor、rugptools、alterdec、RioX、FatePackageManager 及其他成熟补丁项目提供公开技术先例。OpenAI Codex 和图像模型在维护者指挥与审核下参与了部分代码、文档、分析、检查和图片工作。
 
 感谢 **ScRm** 对 TDA00 的审核与校对，以及 **ScRm、骁飞、Tsubaki-G** 对各篇文本的纠错与修订；感谢 **柚子コショウ** 参与 PF／PM 校对并提供修正建议，**红桃皇后假说** 提供《樱花盛开之前》的部分文本，**子冰** 对 TDA01 提供反馈，以及 **木之** 提供君望 LE 原译并审核旧译修正、全文校对新增／调整文本，以及 **Muv-Luv Verse Team · Lemonov · TotSamiyMisha** 制作社区 EER Patch，并支持中文适配。ParaTranz 记录中的 ScRemilia、Tsubaki-G、X1AOFEI 也在[贡献者总表](docs/project/CONTRIBUTORS.md)中保留署名。
 
 《君望》测试与反馈：**垃圾站麻婆、一般路过咖喱**。
 
-完整贡献范围、责任边界与参考项目见 **[贡献者与致谢](docs/project/CONTRIBUTORS.md)** 和
-[研究参考](docs/research/references.md)。
+完整贡献范围、责任边界与参考项目见 **[贡献者与致谢](docs/project/CONTRIBUTORS.md)** 和[研究参考](docs/research/references.md)。
 
 ## 许可与内容边界
 
-自写代码采用 [MIT License](LICENSE)。MIT 不自动覆盖游戏内容、翻译文本、字体、衍生图片、
-发布包或第三方组件；详见[内容与发布政策](docs/project/asset-and-release-policy.md)、
-[第三方来源](docs/legal/THIRD_PARTY.md)与[法律说明](docs/legal/NOTICE.md)。
+自写代码采用 [MIT License](LICENSE)。MIT 不自动覆盖游戏内容、翻译文本、字体、衍生图片、发布包或第三方组件；详见[内容与发布政策](docs/project/asset-and-release-policy.md)、[第三方来源](docs/legal/THIRD_PARTY.md)与[法律说明](docs/legal/NOTICE.md)。

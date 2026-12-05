@@ -25,7 +25,7 @@
 | **君望／愿此刻永恒／你所期望的永远 + AEC+**<br><sub>[Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/)<br>[Kimi ga Nozomu Eien Enhanced Edition another episode collection+](https://store.steampowered.com/app/3112140/)</sub> | **1.0.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
 1. 在 Steam 安装本篇及你拥有的 AEC+，等待更新完成并退出游戏。
-2. **普通 EE 跳过此步。**想补全 EE 删减内容时，从 [Muv-Luv Verse 上游主页](https://kiminozo.life/) 或[上游 Steam EER 1.0 ZIP](https://files.kiminozo.life/Patches/Kiminozo_EER_Patch_EN_Steam_1.0.zip) 获取可选 EER。按上游说明，将 ZIP 中的 `obb` 合并至本篇 `kiminozs` 目录。
+2. **普通 EE 跳过此步**。想补全 EE 删减内容时，从 [Muv-Luv Verse 上游主页](https://kiminozo.life/) 或[上游 Steam EER 1.0 ZIP](https://files.kiminozo.life/Patches/Kiminozo_EER_Patch_EN_Steam_1.0.zip) 获取可选 EER。按上游说明，将 ZIP 中的 `obb` 合并至本篇 `kiminozs` 目录。
 3. 解压 `KimiNozo-CN-1.0.0.zip`，运行 `KimiNozo-CN-1.0.0-Setup.exe`。安装器自动查找游戏根目录；未找到时，可选择含 `kiminozs` 的游戏根目录，或含 `kiminozs-win64vc14-release.exe` 的本篇目录。不要选择 `obb` 或整个 Steam 安装目录。
 4. 点击“安装汉化”。安装器自动识别 EE／完整 EER 1.0，并检测相邻的已安装 AEC+；部分或未知版本的 EER 会被拒绝。安装完成后，从 Steam 启动，在游戏设置中选择中文。
 
@@ -47,9 +47,9 @@ LE 原译及校对：**木之**；修订、移植、图片制作与统筹：**�
 
 五部作品都提供一键安装和手动复制。解压后有 `安装说明.txt`、`root`、`game` 和安装器四项，TDA00 另有 `.locale`。
 
-**一键安装：**退出游戏 → 运行安装器 → 选择本作目录 → 安装。
+**一键安装**：退出游戏 → 运行安装器 → 选择本作目录 → 安装。
 
-**手动安装（适用于首次安装）：**退出游戏并备份原 EXE，将 `game` 里的五个文件复制到本作游戏目录，同名覆盖；将整个 `root` 复制到下表位置。复制前确认没有旧版补丁，**不要动 `user`**。无需运行生成工具。TDA00 首次启动前检查 `data\.locale`：已有就保留，缺少时把压缩包顶层的 `.locale` 复制到 `data`，与 `root` 同级。
+**手动安装（适用于首次安装）**：退出游戏并备份原 EXE，将 `game` 里的五个文件复制到本作游戏目录，同名覆盖；将整个 `root` 复制到下表位置。复制前确认没有旧版补丁，**不要动 `user`**。无需运行生成工具。TDA00 首次启动前检查 `data\.locale`：已有就保留，缺少时把压缩包顶层的 `.locale` 复制到 `data`，与 `root` 同级。
 
 | 游戏 | root 放到这里 |
 | --- | --- |
