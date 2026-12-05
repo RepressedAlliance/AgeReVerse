@@ -245,8 +245,8 @@
     ]
   },
   "pm": {
-    "revision": "PM-r50",
-    "sha256": "d995c1012195a247ecf4d248492fb73b5a416df6c5e050ffe0aa5d079d1d9de1",
+    "revision": "PM-r53",
+    "sha256": "af59aba7c16565242ec7af6b485884f589040d07926946ef671f61a2f3b87b43",
     "inputs": [
       "build.py",
       "generated/photon_combined_pf.generated.h",
@@ -293,7 +293,7 @@
       "src/photon_v6_special57_sidecar_loader.c",
       "src/photon_v6_surface_transaction.c"
     ],
-    "linked_sha256": "edc629dcf470371624e577821e69b3041adb9a81cc58486fa53e94224d9702e5",
+    "linked_sha256": "bead6bb62fb2222b2ef3efd73e2096ce9fa05a10b368b2b0c3a35947e74c7912",
     "image_digests": [
       {
         "offset": 370320,
