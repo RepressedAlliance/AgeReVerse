@@ -95,3 +95,13 @@ python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases
 ```
 
 底包可位于各作目录或其 `_rc14` 子目录。默认读取仓库里的五张定稿图。
+
+## AGE2 rc16 图片载荷
+
+[rc16 更换清单](rc16-images.json)锁定五部 rc15 底包。TDA03 采用 A 线第六轮 NORAD #058–062，帝都换入新闻图、两个标题按钮和两张便利店夜景。帝都横竖标题布局的 `_01_bt080_zh` 和 `01_bt080_zh` 分别引用 `data_spec02` 和 `data_spec`，两处同步使用同一张定稿图。其他三部沿用 rc15 安装器和补丁 ZIP。五部保留开机声明 v3。
+
+```powershell
+python -m AGE2.tools.runtime.build_image_revision --plan AGE2/packaging/releases/2026-12-05/rc16-images.json --baseline <包含五作目录的rc15交付根> --output <新目录>
+```
+
+底包可位于各作目录或其 `_rc15` 子目录。默认读取仓库中已核验的定稿图。

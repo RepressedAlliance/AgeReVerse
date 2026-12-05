@@ -1,0 +1,225 @@
+{
+  "games": {
+    "TDA00": {
+      "installer": "tda00-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "a0ba5e1e8a65fe2c7ff93de3304284f9dcfd16867cc2e390edd97b22f78900cb",
+      "archive": "TDA00-CN-BETA-0.3.0-Complete.zip",
+      "archive_sha256": "4c46a52e6cf521985ae441ef42fe3607aae424c2d40eff5ced7542631d18ed54",
+      "previous_public_archive": "TDA00-CN-BETA-0.2.2-Complete.zip",
+      "previous_public_archive_sha256": "6f1b00e8bd3129823e9fa16706d04822f3a1452745b23de5eb5bcf98638fec1d",
+      "source_commit": "0eaae29e4d2eb6b10d75420a0d12c1bc432fa1ce",
+      "backup_dir": "_rc15",
+      "player_summary": ""
+    },
+    "TDA01": {
+      "installer": "tda01-CN-BETA-0.4.0-Setup.exe",
+      "installer_sha256": "77c7a2966ec7a31913f3277bfa9abe22595edbf76c2c5ccf1b2f21da8246dd46",
+      "archive": "TDA01-CN-BETA-0.4.0-Patch.zip",
+      "archive_sha256": "e5b44463c3ed4f91d853f088b1aaa401995c5c04c56cbe173bb5250e5a0f4da0",
+      "previous_public_archive": "TDA01-CN-BETA-0.3.4-Patch.zip",
+      "previous_public_archive_sha256": "dff50eefffb513975de3f693c3707db4241f88285a0b6a742277d285a223bac3",
+      "source_commit": "0eaae29e4d2eb6b10d75420a0d12c1bc432fa1ce",
+      "backup_dir": "_rc15",
+      "player_summary": ""
+    },
+    "TDA02": {
+      "installer": "tda02-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "96adf083eccbead955ccd365a28344550cd788df197df56cec232bb106cbc7a7",
+      "archive": "TDA02-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "764748f320cbcfcc1d15d5cb473cc9fa637e8e8ea66fc0934fa4a00f6b9ef619",
+      "previous_public_archive": "TDA02-CN-BETA-0.2.2-Patch.zip",
+      "previous_public_archive_sha256": "7e37ff80bbbd2b81c88175483de615a66e541bd3aa1636c85519f0115b79a14c",
+      "source_commit": "0eaae29e4d2eb6b10d75420a0d12c1bc432fa1ce",
+      "backup_dir": "_rc15",
+      "player_summary": ""
+    },
+    "TDA03": {
+      "installer": "tda03-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "ece1f4032c5a1be86789a103d0c45d5c2a31d49f07bbd45bf93e30ced258eb3d",
+      "archive": "TDA03-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "951588ed0136ad32ccef73f3ca7b5fb2b909a6fcfc5abd7ff93e39beff9826a1",
+      "previous_public_archive": "TDA03-CN-BETA-0.2.8-Patch.zip",
+      "previous_public_archive_sha256": "f4111bf0d8e04462eb5a424f7d02a87ca14ca1f85f2ba13cd00bc8102d18be08",
+      "source_commit": "0eaae29e4d2eb6b10d75420a0d12c1bc432fa1ce",
+      "backup_dir": "_rc15",
+      "player_summary": "恢复了 NORAD 轨道作战示意图中被文字遮住的圆形标记、路线和岸线。"
+    },
+    "TM": {
+      "installer": "tm-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "e3a0a2e13300c4b7a8cc7064be43ed5875605121836632fe4702e71ad4af0b7a",
+      "archive": "TM-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "0c089f68ee4fb1790cf485f53f217c3943c8bb170db375d8b3c1bc80b42eddb0",
+      "previous_public_archive": "TM-CN-BETA-0.2.2-Patch.zip",
+      "previous_public_archive_sha256": "4c7887bf4d118a643c5accd72e85649b73774875c753559de2c2e3c94afa27b9",
+      "source_commit": "0eaae29e4d2eb6b10d75420a0d12c1bc432fa1ce",
+      "backup_dir": "_rc15",
+      "player_summary": "补全了新闻图解里被文字遮住的图形，修好了两个标题按钮的边缘，并更新了两张夜景的星云连锁招牌。"
+    }
+  },
+  "preserve_unchanged_packages": true,
+  "sets": {
+    "A:NORAD 轨道作战示意图": {
+      "selected": true,
+      "pending_line": null,
+      "choice": "采用 A 线第六轮定稿",
+      "listed": 5,
+      "cohort": [
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp",
+          "before": "839f81ec18cae8344b4cdf4e57a279b757a88ac44af051cf0d951ba95d326c41",
+          "after": "ac039cb28b8a76dfe3c4d8de9ad156d3485bb2e075837a70cd42139bf2446f83",
+          "source": "A线/整行重排-1205/第六轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp",
+          "csv_number": "058",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp"
+          ]
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp",
+          "before": "8bfb9adadd94a522b9a479a49f35c58bfbb9e8e56e14fd62fa489f61eba99942",
+          "after": "ac90ffada410d2aa8da4b049e7c7d38b25e52b3e983f789b22ac6b1b5f404ee9",
+          "source": "A线/整行重排-1205/第六轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp",
+          "csv_number": "059",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp"
+          ]
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp",
+          "before": "b4f10d336f2ca18365260f329ee42d2e3321b6cb49ec76ab26bd0e0eead1605e",
+          "after": "0a0c9ceeeeb0b07287838289da493fc5ca193b58c0005c5cb01007acd1252dd3",
+          "source": "A线/整行重排-1205/第六轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp",
+          "csv_number": "060",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp"
+          ]
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp",
+          "before": "eced7407bae1e27746782e7596ed5d2dfe86b394fb01ce872af6cea4bd039f74",
+          "after": "22aa1edf009a1ecd71575c7e6c055554ddc896317edf47749668499516224cea",
+          "source": "A线/整行重排-1205/第六轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp",
+          "csv_number": "061",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp"
+          ]
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp",
+          "before": "c777b6e1b4065c01655c7c48a2b2f591fe5308426fa8474581aae5019d8f6af9",
+          "after": "6ca540d3a827778f6a45da6bdb37324879efd99c6f66f48fafac6938889dcf81",
+          "source": "A线/整行重排-1205/第六轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp",
+          "csv_number": "062",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp"
+          ]
+        }
+      ]
+    },
+    "B:帝都新闻及标题框内图形": {
+      "selected": true,
+      "pending_line": null,
+      "choice": "采用 B 线清单最新定稿",
+      "listed": 4,
+      "cohort": [
+        {
+          "game": "TM",
+          "path": "assets/data_spec/adv/game/bg/30イベント絵/010_TEイベント絵/050_帝都燃ゆ/130_MAP/図解素材_34：近づく戦場　ニュース番組画面_ck.avif",
+          "before": "c3f25fb0df16715c688bfbf07805421af1e37007e1d487a2f3d13584ffe92cfa",
+          "after": "0b32bde62da05720b3e714ba05392ecd05f3d1d3370b62fe1aa4a3b4ff32d3c8",
+          "source": "B线/框内图形修复-1206/替换图/assets/data_spec/adv/game/bg/30イベント絵/010_TEイベント絵/050_帝都燃ゆ/130_MAP/図解素材_34：近づく戦場　ニュース番組画面_ck.avif",
+          "csv_number": "TM-016",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/30イベント絵/010_TEイベント絵/050_帝都燃ゆ/130_MAP/図解素材_34：近づく戦場　ニュース番組画面_ck.avif"
+          ]
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt080_zh.webp",
+          "before": "8301b481ecdf3508c132603bc58f6a1e95c4bb962d9a179b06987ac9dc9b09d8",
+          "after": "a0785219b82ccc1fe878d1f5a9a18b8e25bff6a982397e441f37d32f5d9c852e",
+          "source": "B线/框内图形修复-1206/替换图/assets/data_spec/gui/textures/title/01_bt080_zh.webp",
+          "csv_number": "TM-37",
+          "rc15_matches": [
+            "root/assets/data_spec/gui/textures/title/01_bt080_zh.webp",
+            "root/assets/data_spec02/gui/textures/title/01_bt080_zh.webp"
+          ]
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt081_zh.webp",
+          "before": "a4c9f0706bf442d64efe0c57359e5043c06501be48f9fb99bcf175b89653ff7a",
+          "after": "d446607a58b473c263395afdd7b4c2e6438c02b4ba11b9b227a16a41988b3688",
+          "source": "B线/框内图形修复-1206/替换图/assets/data_spec/gui/textures/title/01_bt081_zh.webp",
+          "csv_number": "TM-38",
+          "rc15_matches": [
+            "root/assets/data_spec/gui/textures/title/01_bt081_zh.webp"
+          ]
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt080_zh.webp",
+          "before": "9ea0fb88e29973884eaa28d7ba9269b16974dfbe43bd006c868d1b2df6a5c569",
+          "after": "a0785219b82ccc1fe878d1f5a9a18b8e25bff6a982397e441f37d32f5d9c852e",
+          "source": "B线/框内图形修复-1206/替换图/assets/data_spec/gui/textures/title/01_bt080_zh.webp",
+          "csv_number": "TM-37 同步副本"
+        }
+      ]
+    },
+    "D:帝都星云连锁夜景": {
+      "selected": true,
+      "pending_line": null,
+      "choice": "采用 D 线第二步定稿",
+      "listed": 2,
+      "cohort": [
+        {
+          "game": "TM",
+          "path": "assets/data_spec/adv/game/bg/20背景/010_TE背景/005_帝都燃ゆ/030_屋外/BG【コンビニ夜】185_R_TE01_ck.avif",
+          "source": "D线/星云连锁字标-1206/第二步/替换图/assets/data_spec/adv/game/bg/20背景/010_TE背景/005_帝都燃ゆ/030_屋外/BG【コンビニ夜】185_R_TE01_ck.avif",
+          "before": "e6ba55e196c63dcc74b07ba02c6e9969f6777fe9e9ac7e6483bd64d951233928",
+          "after": "b4182956d55b5be02c1f9d643f2e8b7d1af977241b50ee24131b8b2b2df50b2f",
+          "csv_number": "TM-0062",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/20背景/010_TE背景/005_帝都燃ゆ/030_屋外/BG【コンビニ夜】185_R_TE01_ck.avif"
+          ]
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/adv/game/bg/20背景/010_TE背景/005_帝都燃ゆ/030_屋外/BG【コンビニ夜】185_R_TE01モブ_ck.avif",
+          "source": "D线/星云连锁字标-1206/第二步/替换图/assets/data_spec/adv/game/bg/20背景/010_TE背景/005_帝都燃ゆ/030_屋外/BG【コンビニ夜】185_R_TE01モブ_ck.avif",
+          "before": "23b71b29fd96cf91057deb2157e586ed459d7bd67f3a7fa926f01320bd974167",
+          "after": "ebab3eb186678061da12db5f099de56e7314b649120ca50346529b0e1dbec0a7",
+          "csv_number": "TM-0063",
+          "rc15_matches": [
+            "root/assets/data_spec/adv/game/bg/20背景/010_TE背景/005_帝都燃ゆ/030_屋外/BG【コンビニ夜】185_R_TE01モブ_ck.avif"
+          ]
+        }
+      ]
+    }
+  },
+  "boot_notice": {
+    "00_note000_zh.webp": {
+      "png": "AGE2-横版-1920x1440.png",
+      "png_sha256": "22f87ca072d5cce12176e2d64e15fb22b0c8fdb25d1d8a38b5750a8de3e3fe8c",
+      "size": [
+        1920,
+        1440
+      ],
+      "rgba_sha256": "d21968863fed3394e3bed72d7f9861c688b5c7da51861dfa39ae76c84293ecd0"
+    },
+    "00_v_note000_zh.webp": {
+      "png": "AGE2-竖版-1440x1920.png",
+      "png_sha256": "1c41c0b0f009486cfff176f580cf1d1447cb557e7f5182b36ed7e88dc09fb13b",
+      "size": [
+        1440,
+        1920
+      ],
+      "rgba_sha256": "038c615f3692fcf66eb3f0a2a72858d425572ce22dda6b1ceefa09e377ceceba"
+    }
+  }
+}
