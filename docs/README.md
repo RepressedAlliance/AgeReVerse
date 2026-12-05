@@ -15,6 +15,9 @@
 
 ## 本地化制作者
 
+- [开机声明页 v3 · AGE2 横版与竖版](../AGE2/tools/images/boot-notice-v3.md) · [光子之花与光子旋律](../rUGP/tools/images/boot-notice-v3.md)
+- [PF 篇章标题配方](../rUGP/tools/images/photon_chapter_titles/README.md) · 从日文原图与无字底复现四篇的八张成稿。
+- [TDA 驾驶舱 HUD 配方](../AGE2/tools/images/tda-hud.md) · TDA01–03 与《帝都燃烧》的状态栏、武器栏和挂架标注。
 - [第一次使用公开工具：查术语并看懂结果](research/quick-start.md)
 
 - [通用本地化工作区](../Localization-MakeGamesSpeak/README.md)：文本、术语、图片、字体与审核
