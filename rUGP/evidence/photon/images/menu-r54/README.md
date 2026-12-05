@@ -31,3 +31,9 @@ The receipt lists every changed member, matching image aliases in both games, an
 Run `build_pf_chapter_r57.py --revision r58` with the PF r57 EXE as `--baseline`, PM r56 as `--pm`, and the same integrated installer source. The inputs are defined in `PF-sakura-logo.json`. When available, point `--approved-dir` at the B-line folder containing the approved `G449.png` and `G452.png`.
 
 The receipt checks the new banners against the approved artwork and records the eight Inheritance and Atonement members retained from r57. The native runtime changes only the image integrity entries. The new lettering uses Glow Sans SC v0.93 under SIL OFL 1.1. See the font files, roles, and fingerprints in [the Sakura banner handoff](pf-sakura-logo/README.md) for the next font registry update.
+
+## Apply the Sakura full-screen titles on top of r58
+
+Run `build_pf_chapter_r57.py --revision r59` with PF r58 as `--baseline`, PM r56 as `--pm`, and the same installer source. `PF-sakura-full-titles.json` lists the four members. Point `--approved-dir` at the B-line folder containing the approved `G1272.png` and `G1273.png` to compare the handoff files with the repository.
+
+The builder verifies all four readbacks and records that both Sakura selection banners and the eight Inheritance and Atonement members retain their r58 bytes. See [the full-screen title handoff](pf-sakura-logo/full-titles.md) for the artwork provenance.

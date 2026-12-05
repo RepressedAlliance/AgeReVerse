@@ -17,6 +17,7 @@ from build_menu_merge import prepare_payload
 
 PF_R56_SHA = "43F0FF1A5C47CBEAFF57D224403C5AF9640B46C259B41D5987E6BD2FAADE2D6B"
 PF_R57_SHA = "B6C19BB5452727B4D255C9E674113C17BE6609B2509ED58161DFC15C058FF712"
+PF_R58_SHA = "24D35A57681A87ED23F5B86F9F25139E70D20866B6B3E9604A48CC9C896F1CA6"
 PM_R56_SHA = "C3FA738C8B3770A869EF300159171CB1C9B74A56B57AEDA56FE471388446EACB"
 MEMBER_PREFIX = "files/PhotonR2Assets/v6/sidecars/PF/"
 
@@ -39,8 +40,6 @@ def load_images(manifest, expected_ids, approved_dir):
         images[name] = dict(row, data=raw)
     fail({row["id"] for row in images.values()} == expected_ids,
          ("Unexpected image IDs", manifest))
-    if manifest == "PF-chapter-r57.json":
-        fail(len(images) == 8, "Expected eight chapter-title members")
     return images
 
 
@@ -72,19 +71,26 @@ def audit_aliases(package, old_images, images, *, expected):
 
 
 def build(base, pm, source, output, evidence, csc, approved_dir, revision="r57"):
-    if revision == "r58":
+    chapter_titles = ("PF-chapter-r57.json", "unchanged_r57_chapter_title_members",
+                      {"G1277", "G458", "G1274", "G454"})
+    sakura_banners = ("PF-sakura-logo.json", "unchanged_sakura_banner_members", {"G449", "G452"})
+    if revision == "r59":
+        baseline_revision, baseline_sha = "r58", PF_R58_SHA
+        manifest, expected_ids, expected_count = "PF-sakura-full-titles.json", {"G1272", "G1273"}, 4
+        protected_groups = [chapter_titles, sakura_banners]
+    elif revision == "r58":
         baseline_revision, baseline_sha = "r57", PF_R57_SHA
-        manifest, expected_ids = "PF-sakura-logo.json", {"G449", "G452"}
-        protected_manifest, protected_key = "PF-chapter-r57.json", "unchanged_r57_chapter_title_members"
-        protected_ids = {"G1277", "G458", "G1274", "G454"}
+        manifest, expected_ids, expected_count = "PF-sakura-logo.json", {"G449", "G452"}, 2
+        protected_groups = [chapter_titles]
     else:
         baseline_revision, baseline_sha = "r56", PF_R56_SHA
-        manifest, expected_ids = "PF-chapter-r57.json", {"G1277", "G458", "G1274", "G454"}
-        protected_manifest, protected_key = "PF.json", "unchanged_sakura_banner_members"
-        protected_ids = {"G449", "G452"}
+        manifest, expected_ids, expected_count = chapter_titles[0], chapter_titles[2], 8
+        # r56 is protected against its own banner mappings, before the r58 art changes.
+        protected_groups = [("PF.json", sakura_banners[1], sakura_banners[2])]
     fail(digest_file(base) == baseline_sha, f"Unexpected PF {baseline_revision} fingerprint")
     fail(digest_file(pm) == PM_R56_SHA, "Unexpected PM r56 fingerprint")
     images = load_images(manifest, expected_ids, approved_dir)
+    fail(len(images) == expected_count, ("Unexpected member count", manifest, len(images)))
     with ZipFile(base) as prior:
         old_images = {name: prior.read(name) for name in images}
     aliases = {
@@ -134,22 +140,26 @@ def build(base, pm, source, output, evidence, csc, approved_dir, revision="r57")
                     recovered[start:end] = before
             fail(recovered == old_runtime, "DLL differs outside PNG/decoded-pixel hash pairs")
 
-            protected_delta = Path(__file__).with_name(protected_manifest)
-            protected = []
-            for row in json.loads(protected_delta.read_bytes())["images"]:
-                if row["id"] in protected_ids:
+            protected = {}
+            for protected_manifest, protected_key, protected_ids in protected_groups:
+                protected_delta = Path(__file__).with_name(protected_manifest)
+                group = []
+                for row in json.loads(protected_delta.read_bytes())["images"]:
+                    if row["id"] not in protected_ids:
+                        continue
                     name = row["member"]
                     raw = final.read(name)
                     fail(raw == prior.read(name), ("Unexpected protected title change", name))
-                    protected.append({"id": row["id"], **describe(name, raw)})
-            fail({row["id"] for row in protected} == protected_ids, "Missing protected title members")
+                    group.append({"id": row["id"], **describe(name, raw)})
+                fail({row["id"] for row in group} == protected_ids, "Missing protected title members")
+                protected[protected_key] = group
 
         receipt = {
             "package": destination.name, "sha256": digest_file(exe),
             f"baseline_pf_{baseline_revision}_sha256": baseline_sha, "baseline_pm_r56_sha256": PM_R56_SHA,
             "changed_members": changed, "unchanged_member_count": unchanged,
             "approved_handoff_byte_comparison": approved_dir is not None,
-            "image_alias_audit": aliases, protected_key: protected,
+            "image_alias_audit": aliases, **protected,
             "managed_installer_methods_unchanged": True,
             f"reversed_image_hash_pairs_recover_entire_{baseline_revision}_dll": True,
             "runtime_image_checksum_fields": fields, "offline_installer_verify": True,
@@ -166,7 +176,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("baseline", "pm", "source", "output", "evidence"):
         parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("--revision", choices=("r57", "r58"), default="r57")
+    parser.add_argument("--revision", choices=("r57", "r58", "r59"), default="r57")
     parser.add_argument("--approved-dir", type=Path)
     parser.add_argument("--csc", type=Path,
                         default=Path("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe"))
