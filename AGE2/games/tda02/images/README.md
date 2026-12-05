@@ -1,5 +1,7 @@
 # TDA02 图片
 
+[本版简体中文图片](zh-Hans/README.md) · [逐图索引](zh-Hans/images-index.csv)
+
 [返回 TDA02](../README.md) · [逐项 Release 清单](release-inventory.json) · [历史补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-beta0.1)
 
 TDA02 beta0.1 ZIP 中有 **100 个 WebP 路径、80 份唯一字节内容**。文件名提示分布为：
