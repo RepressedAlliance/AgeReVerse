@@ -1,4 +1,4 @@
-"""Render the PF sakura chapter banners using the retail glyph contours and Heavy SC glyphs."""
+"""Render the PF sakura chapter banners using retail contours and Glow Sans SC."""
 
 import argparse
 from pathlib import Path
@@ -13,23 +13,23 @@ INTERIOR = (62, 44, 331, 131)
 SCALE = 6
 NEIGHBORS = np.ones((3, 3), dtype=bool)
 
-# White-face component numbers in the original inner frame. Each destination
-# is (left, top, right, bottom). The smaller connector sits near the bottom.
-LAYOUT = {
-    "G449": [
-        ((1, 10, 11), (65, 53, 127, 115)),
-        ((3,), (126, 63, 181, 112)),
-        ("为", (181, 91, 208, 119)),
-        ("武", (208, 54, 327, 118)),
-    ],
-    "G452": [
-        ((2, 3), (68, 53, 137, 117)),
-        ((7,), (137, 69, 195, 115)),
-        ("为", (197, 89, 226, 117)),
-        ((4, 20, 21), (229, 58, 279, 113)),
-        ((8, 12, 13), (281, 70, 325, 117)),
-    ],
+# G449 uses three sets of placements. Scale retail contours uniformly;
+# fit new type to an ink height and retain the exact font proportions.
+G449_LAYOUTS = {
+    "高位": ((68, 51, 27, 70), (51, 64, 92, 49), (15, 14, 17)),
+    "齐底": ((67, 50, 27, 63), (51, 68, 91, 55), (13, 14, 17)),
+    "舒展": ((70, 51, 27, 68), (50, 66, 93, 51), (18, 15, 20)),
 }
+G449_DEFAULT = "高位"
+
+# Freeze the four approved G452 letter masks at their original positions and
+# sizes. Only the connector is drawn from the new font and scaled uniformly.
+G452_EXISTING = (
+    ((2, 3), (68, 53, 137, 117)),
+    ((7,), (137, 69, 195, 115)),
+    ((4, 20, 21), (229, 58, 279, 113)),
+    ((8, 12, 13), (281, 70, 325, 117)),
+)
 
 
 def retail_faces(original):
@@ -61,13 +61,6 @@ def chinese_glyph(letter, font):
     ImageDraw.Draw(glyph).text(
         (48, 44), letter, fill=255, font=font, anchor="lt", language="zh"
     )
-    if letter == "武":
-        # Match the rightward thrust of the three original katakana without
-        # tilting the horizontal crossbars.
-        glyph = glyph.transform(
-            glyph.size, Image.Transform.AFFINE, (1, 0.17, -31, 0, 1, 0),
-            resample=Image.Resampling.BICUBIC,
-        )
     return glyph.crop(glyph.getbbox())
 
 
@@ -101,32 +94,72 @@ def compose(original, plate, face):
     return result
 
 
-def render(image_id, original, plate, font):
+def scaled_glyph(mask, native_height):
+    height = native_height * SCALE
+    width = round(mask.width * height / mask.height)
+    return mask.resize((width, height), Image.Resampling.LANCZOS)
+
+
+def render_g449(original, plate, font, layout=G449_DEFAULT):
+    regions, coverage = retail_faces(original)
+    contours = (
+        retail_glyph(regions, coverage, (1, 10, 11)),
+        retail_glyph(regions, coverage, (3,)),
+        chinese_glyph("为", font),
+        chinese_glyph("武", font),
+    )
+    heights, tops, gaps = G449_LAYOUTS[layout]
+    glyphs = [scaled_glyph(mask, height) for mask, height in zip(contours, heights)]
+    advances = (0, *gaps)
+    total_width = sum(mask.width for mask in glyphs) + sum(gaps) * SCALE
+    center = (INTERIOR[0] + INTERIOR[2]) / 2
+    left = round(center * SCALE - total_width / 2)
+
+    face = Image.new("L", scaled_box(SIZE))
+    for glyph, top, gap in zip(glyphs, tops, advances):
+        left += gap * SCALE
+        face.paste(glyph, (left, top * SCALE))
+        left += glyph.width
+    return compose(original, plate, face)
+
+
+def render_g452(original, plate, font):
     regions, coverage = retail_faces(original)
     face = Image.new("L", scaled_box(SIZE))
-    for glyph, (left, top, right, bottom) in LAYOUT[image_id]:
-        sample = (
-            chinese_glyph(glyph, font)
-            if isinstance(glyph, str)
-            else retail_glyph(regions, coverage, glyph)
-        )
-        sample = sample.resize(
+    for ids, (left, top, right, bottom) in G452_EXISTING:
+        approved_mask = retail_glyph(regions, coverage, ids)
+        approved_mask = approved_mask.resize(
             scaled_box((right - left, bottom - top)), Image.Resampling.LANCZOS
         )
-        face.paste(sample, scaled_box((left, top)))
+        face.paste(approved_mask, scaled_box((left, top)))
+    connector = scaled_glyph(chinese_glyph("为", font), 28)
+    center = (197 + 226) * SCALE / 2
+    face.paste(connector, (round(center - connector.width / 2), 89 * SCALE))
     return compose(original, plate, face)
+
+
+def read_inputs(folder, image_id):
+    return (
+        Image.open(folder / f"{image_id}-ja.png"),
+        Image.open(folder / f"{image_id}-plate.png"),
+    )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path, help="Directory containing G449/G452-ja.png and -plate.png")
     parser.add_argument("output", type=Path)
-    parser.add_argument("--font", type=Path, required=True, help="Noto Sans SC variable font")
+    parser.add_argument("--g449-font", type=Path, required=True, help="GlowSansSC-Normal-ExtraBold.otf")
+    parser.add_argument("--g452-font", type=Path, required=True, help="GlowSansSC-Normal-Heavy.otf")
+    parser.add_argument("--all-layouts", action="store_true", help="Also export each G449 layout")
     args = parser.parse_args()
-    font = ImageFont.truetype(str(args.font), 280, layout_engine=ImageFont.Layout.RAQM)
-    font.set_variation_by_axes([900])
+    g449_font = ImageFont.truetype(str(args.g449_font), 280, layout_engine=ImageFont.Layout.RAQM)
+    g452_font = ImageFont.truetype(str(args.g452_font), 280, layout_engine=ImageFont.Layout.RAQM)
     args.output.mkdir(parents=True, exist_ok=True)
-    for image_id in LAYOUT:
-        original = Image.open(args.inputs / f"{image_id}-ja.png")
-        plate = Image.open(args.inputs / f"{image_id}-plate.png")
-        render(image_id, original, plate, font).save(args.output / f"{image_id}.png")
+    original, plate = read_inputs(args.inputs, "G449")
+    render_g449(original, plate, g449_font).save(args.output / "G449.png")
+    if args.all_layouts:
+        for layout in G449_LAYOUTS:
+            render_g449(original, plate, g449_font, layout).save(args.output / f"G449-{layout}.png")
+    original, plate = read_inputs(args.inputs, "G452")
+    render_g452(original, plate, g452_font).save(args.output / "G452.png")
