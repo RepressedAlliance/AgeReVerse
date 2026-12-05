@@ -91,4 +91,4 @@ The font license/notice must travel with any redistributed font binary.
 
 ## 5. Test and release
 
-Test clean install, update over the exact prior release, rollback/Steam restore, title/settings/first dialogue, every changed image family, full-route text, font coverage, and achievements. Publish the generated payload through Releases, not Git.
+Test clean install, update over the exact prior release, rollback/Steam restore, title/settings/first dialogue, every changed image family, full-route text, font coverage, and achievements. Publish the player installer through Releases. Keep approved Chinese image files, their original encodings, and their per-file index in the game's `images/zh-Hans/`.

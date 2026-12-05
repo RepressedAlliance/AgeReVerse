@@ -1,5 +1,7 @@
 # TDA03 图片
 
+[本版简体中文图片](zh-Hans/README.md) · [逐图索引](zh-Hans/images-index.csv)
+
 [返回 TDA03](../README.md) · [逐项 Release 清单](release-inventory.json) · [历史补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-beta0.1.6)
 
 TDA03 beta0.1.6 ZIP 中有 **152 个 WebP 路径、90 份唯一字节内容**。文件名提示分布为：
@@ -9,4 +11,4 @@ TDA03 beta0.1.6 ZIP 中有 **152 个 WebP 路径、90 份唯一字节内容**。
 历史问题，因此“文件可以打开”或“另一作使用相同名称”都不能作为正确性的证明；每张图
 仍要按 TDA03 实际调用与路线验证。
 
-历史 WebP 二进制留在 Release，新版本应从锁定源图和可维护图片文案重新构建。
+上方清单对应 beta0.1.6。重做图片时应使用锁定源图和可维护图片文案。

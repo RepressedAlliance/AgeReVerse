@@ -15,7 +15,8 @@
 | 某作正文、选项、说话人、UI 译文和作内术语 | `AGE2/games/<game>/` 或 `rUGP/games/<game>/` | 稳定 ID、源哈希、场景、语言槽和写回契约都绑定具体游戏 |
 | 某作图片文案、路径、尺寸、源图锁和成品身份 | 对应游戏的 `images/`；跨光子之花/光子旋律的联合权威放 `rUGP/evidence/photon/` | 图片是否显示由游戏路径、父对象、语言端点和编码共同决定，不能脱离引擎保存 |
 | FPD、EGPACK、ICI、RIO、CRsa、RUO、Cr6Ti、CRip 和 Hook | 对应的 `AGE2/` 或 `rUGP/` | 这些是完全不同的格式与运行时体系 |
-| 大型、已审核且允许分发的成品图片或玩家包 | 同一 GitHub 仓库的 Releases，并在 Git 中保存 manifest、哈希和来源说明 | 避免数千个二进制膨胀 Git 历史，同时保持版本、下载和源码集中在一个仓库 |
+| 七作已审定的中文成品图 | 各作 `images/zh-Hans/` 和 `images-index.csv` | 在 GitHub 逐张查看、查历史和提交修订 |
+| 玩家安装包 | GitHub Releases | 按版本下载安装 |
 | 完整官方原文、原始图片、游戏容器、临时候选、失败批次、模型原始响应 | 贡献者本地、受 `.gitignore` 保护的 `work/` 等目录 | 合法输入和制作中间物不是公开项目资产；可复现结论应提升为工具、清单、配方或复盘 |
 
 因此，**原始日文文本和原始图片不应搬进 `Localization-MakeGamesSpeak/`**。公开表使用稳定 ID 和源字段
@@ -45,21 +46,20 @@ SHA-256；制作者从自己合法拥有的游戏重新提取日文/源图，在
 
 ## 当前公开图片资料
 
-| 游戏/集合 | 公开身份 | 二进制位置 | 说明 |
-| --- | ---: | --- | --- |
-| TDA00 | 70 个 WebP 路径、59 份唯一内容 | 历史玩家 Release | [逐项清单](../../AGE2/games/tda00/images/) |
-| TDA01 | 93 个路径、71 份唯一内容 | 历史玩家 Release | [逐项清单](../../AGE2/games/tda01/images/) |
-| TDA02 | 100 个路径、80 份唯一内容 | 历史玩家 Release | [逐项清单](../../AGE2/games/tda02/images/) |
-| TDA03 | 152 个路径、90 份唯一内容 | 历史玩家 Release | [逐项清单](../../AGE2/games/tda03/images/) |
-| 帝都燃烧篇 | 315 个路径、232 份唯一内容 | 历史玩家 Release | [逐项清单与可维护文案](../../AGE2/games/imperial-capital-burns/images/) |
-| 光子之花 | 636 项权威 | Photon V6 研究 Release | [图片权威](../../rUGP/evidence/photon/images/)与[游戏入口](../../rUGP/games/photonflowers/images/) |
-| 光子旋律 | 854 项权威 | Photon V6 研究 Release | [图片权威](../../rUGP/evidence/photon/images/)与[游戏入口](../../rUGP/games/photonmelodies/images/) |
-| 君望 EE／可选 EER／AEC+ | 逐项输出随 Release 清单交付 | 1.0.0「再会」玩家 Release | [UI、图片与字体维护位置](../../AGE2/games/kiminozo/images/README.md) |
+| 游戏 | 图片基线 | 中文成品目录 |
+| --- | --- | --- |
+| TDA00 | BETA 0.3.0 · 61 张 | [浏览图片和逐图索引](../../AGE2/games/tda00/images/zh-Hans/README.md) |
+| TDA01 | BETA 0.4.0 · 136 张 | [浏览图片和逐图索引](../../AGE2/games/tda01/images/zh-Hans/README.md) |
+| TDA02 | BETA 0.3.0 · 121 张 | [浏览图片和逐图索引](../../AGE2/games/tda02/images/zh-Hans/README.md) |
+| TDA03 | BETA 0.3.0 · 140 张 | [浏览图片和逐图索引](../../AGE2/games/tda03/images/zh-Hans/README.md) |
+| 帝都燃烧篇 | BETA 0.3.0 · 2,675 张 | [浏览图片和逐图索引](../../AGE2/games/imperial-capital-burns/images/zh-Hans/README.md) |
+| 光子之花 | BETA 0.2.0 · 1,303 张 | [浏览图片和逐图索引](../../rUGP/games/photonflowers/images/zh-Hans/README.md) |
+| 光子旋律 | BETA 0.2.0 · 1,772 张 | [浏览图片和逐图索引](../../rUGP/games/photonmelodies/images/zh-Hans/README.md) |
+| 君望 EE／可选 EER／AEC+ | 1.0.0「再会」 | [UI、图片与字体维护说明](../../AGE2/games/kiminozo/images/README.md) |
 
-五个 AGE2 历史包合计 **730 个 WebP 路径**；光子之花/光子旋律合计 **1,490 项**。路径数不等于
-独立绘制数：同一内容可能服务多个语言后缀或状态，也可能是官方 fallback。Photon V6
-目前还包含 19 张与官方源文件字节完全相同的 PNG，因此保持“研究资产、整改中”，不能
-当成可自由镜像的玩家补丁。
+七作合计 6,208 个现行中文成品路径。成品沿用游戏内相对路径和补丁编码。换图的 PR 请列出图片路径、修改原因、字体并更新逐图索引，检验格式、大小及 SHA-256 的规则见 [CI 检查](../project/ci-checks.md)。
+
+五个 AGE2 历史包另有 730 个 WebP 路径。Photon V6 的 1,490 项是[历史研究清单](../../rUGP/evidence/photon/images/README.md)，其中仍有 19 项官方来源同字节图待整改。
 
 图片制作的长期可维护内容不是某次批次目录，而是：资源身份、源哈希、中文文案、无字底
 权威、字体和排版参数、允许变化区域、输出哈希与审核结论。完整方法见
