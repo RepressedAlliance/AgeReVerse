@@ -14,8 +14,23 @@ from AGE2.tools.runtime.build_script import WINDOW_TITLES
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--candidate-dir', type=Path)
+    packages = parser.add_mutually_exclusive_group()
+    packages.add_argument('--candidate-dir', type=Path)
+    packages.add_argument('--installer', type=Path, nargs='+', help='One built installer per AGE2 game')
     args = parser.parse_args()
+    installers = {}
+    if args.installer:
+        for installer in args.installer:
+            with ZipFile(installer) as package:
+                game = json.loads(package.read('manifest.json'))['game']
+            if game not in WINDOW_TITLES or game in installers:
+                parser.error(f'Unexpected or duplicate installer: {installer}')
+            installers[game] = installer
+        if installers.keys() != WINDOW_TITLES.keys():
+            parser.error('--installer requires all five AGE2 installers')
+    elif args.candidate_dir:
+        for game in WINDOW_TITLES:
+            installers[game], = args.candidate_dir.glob(f'{game}-*-window-title-rc3-Setup.exe')
     hooks = Path(__file__).resolve().parents[2] / 'runtime/hooks'
     hook = (hooks / 'window_title.js').read_text(encoding='utf-8')
     source = '''
@@ -61,9 +76,8 @@ rpc.exports = {
                     call = 'installChineseWindowTitle(...' + json.dumps(
                         WINDOW_TITLES[game], ensure_ascii=False) + ');'
                     actual_hook = hook + call
-                    if args.candidate_dir:
-                        installer, = args.candidate_dir.glob(f'{game}-*-window-title-rc3-Setup.exe')
-                        with ZipFile(installer) as package:
+                    if installers:
+                        with ZipFile(installers[game]) as package:
                             runtime = package.read('game/age2-cn.js').decode().replace('\r\n', '\n')
                         start = runtime.index('function installChineseWindowTitle(')
                         actual_hook = runtime[start:runtime.index('\n\nInterceptor.flush()', start)]
