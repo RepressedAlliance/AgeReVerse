@@ -67,7 +67,7 @@ def finalize_runtime(linked, release):
     return image
 
 
-def finalize_save_dialogue_runtime(linked, release, previous):
+def finalize_candidate_runtime(linked, release, previous):
     """Apply pinned digest replacements after the candidate changes PE layout."""
     if sha256(previous) != release["sha256"]:
         raise ValueError("Previous release DLL must match the pinned hash")
@@ -124,10 +124,13 @@ def main():
     parser.add_argument("--zig", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--save-dialogue", type=Path, metavar="THREE_SLOT_JSON")
-    parser.add_argument("--previous-dll", type=Path)
+    parser.add_argument("--slot-chapter-names", action="store_true")
+    parser.add_argument("--previous-dll", "--baseline-runtime", type=Path,
+                        help="Exact baseline DLL for a candidate build")
     args = parser.parse_args()
-    if bool(args.save_dialogue) != bool(args.previous_dll):
-        parser.error("--save-dialogue and --previous-dll must be used together")
+    is_candidate = bool(args.save_dialogue or args.slot_chapter_names)
+    if is_candidate != bool(args.previous_dll):
+        parser.error("Supply --previous-dll with either or both candidate features")
     pins = json.loads((HERE / "pins.json").read_text(encoding="utf-8"))
     release = pins[args.game]
     zig = args.zig.resolve(strict=True)
@@ -138,7 +141,10 @@ def main():
 
     with tempfile.TemporaryDirectory(prefix=f"photon-{args.game}-") as temp:
         source = Path(temp)
-        for filename in release["inputs"]:
+        inputs = list(release["inputs"])
+        if args.slot_chapter_names:
+            inputs.extend(("include/photon_slot_chapter_names.h", "include/photon_slot_chapter_hook.h"))
+        for filename in inputs:
             target = source / filename
             original = RUNTIME / filename
             if original.is_file():
@@ -159,15 +165,16 @@ def main():
             [
                 sys.executable, str(source / "build.py"), "--game", args.game,
                 "--zig", str(zig), "--output", str(linked), "--authorize-pinned-build",
+                *(["--slot-chapter-names"] if args.slot_chapter_names else []),
             ],
             cwd=source,
             check=True,
         )
         linked_bytes = linked.read_bytes()
-        if candidate is None:
-            image = finalize_runtime(linked_bytes, release)
+        if is_candidate:
+            image = finalize_candidate_runtime(linked_bytes, release, args.previous_dll.read_bytes())
         else:
-            image = finalize_save_dialogue_runtime(linked_bytes, release, args.previous_dll.read_bytes())
+            image = finalize_runtime(linked_bytes, release)
         output = args.output.resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=output.parent, delete_on_close=False) as staged:
@@ -180,10 +187,13 @@ def main():
             output.with_suffix(".save-dialogue.json").write_text(
                 json.dumps(candidate, indent=2) + "\n", encoding="utf-8")
 
-    build = candidate if candidate is not None else release
-    label = f"{release['revision']} + saved dialogue" if candidate is not None else release["revision"]
-    print(f"{label} linked SHA-256 {build['linked_sha256']}")
-    print(f"{label} release SHA-256 {build['sha256']}")
+    label = release["revision"]
+    if args.save_dialogue:
+        label += " + saved dialogue"
+    if args.slot_chapter_names:
+        label += " + slot chapter names"
+    print(f"{label} linked SHA-256 {sha256(linked_bytes)}")
+    print(f"{label} release SHA-256 {sha256(image)}")
 
 
 if __name__ == "__main__":

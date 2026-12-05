@@ -537,6 +537,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--authorize-pinned-build", action="store_true")
+    parser.add_argument("--slot-chapter-names", action="store_true",
+                        help="Normalize historical PF/PM UUC chapter titles on the pinned Steam hosts")
     parser.add_argument("--speaker-color-candidate", action="store_true",
                         help="Opt in to the unapproved speaker-name lookup candidate for live sampling")
     parser.add_argument('--pm-font-candidate', action='store_true',
@@ -554,6 +556,10 @@ def main() -> int:
     INCLUDE = args.include_root.resolve(strict=True)
     GENERATED = args.generated_root.resolve(strict=True)
     ROOT = SRC.parent
+    if args.slot_chapter_names:
+        if not args.authorize_pinned_build or args.verify_release_code:
+            raise BuildError("slot chapter names require a new authorized pinned build")
+        COMPILE_FLAGS = (*COMPILE_FLAGS[:-1], "-DPHOTON_SLOT_CHAPTER_NAMES=1", COMPILE_FLAGS[-1])
     if args.diagnostic_native_trace:
         if args.verify_release_code:
             raise BuildError("diagnostic build cannot verify as an approved release")
