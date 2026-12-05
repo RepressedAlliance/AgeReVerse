@@ -2,12 +2,13 @@
 
 [返回中文首页](../README.md) · [English documentation](en/README.md)
 
-这里不存放汉化资产本身，而是按读者用途收纳说明。台词、术语、图片文案和工具仍在各自的引擎或本地化目录中。
+这里不存放汉化资产本身，而是按读者用途收纳说明。台词、术语、图片文案、成品图和工具仍在各自的引擎或本地化目录中。
 
 ## 玩家
 
 - [安装、卸载与排错](player/README.md)
 - [汉化范围与中文实机截图](player/screenshots.md)
+- [七作的简体中文成品图](research/asset-map.md#当前公开图片资料)
 - [译文来源、图片汉化与人工审核](project/translation-and-review.md)
 - [君望 EE／可选 EER／AEC+ 正式版](../AGE2/games/kiminozo/README.md)：1.0.0「再会」与安装说明
 - [机器可读的当前版本与历史包身份索引](player/release-index.json)
@@ -25,6 +26,7 @@
 - [Complete English localization workflow](../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md)
 - [制作新语言版本](../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md)
 - [文本、术语、图片与字体资产地图](research/asset-map.md)
+- [从审定图片包同步仓库图片](../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/images/sync-localized-images.md)
 - [AGE2 工作流](../AGE2/docs/workflow.md)
 - [rUGP 工作流](../rUGP/docs/workflow.md)
 

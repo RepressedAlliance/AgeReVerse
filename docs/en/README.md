@@ -124,7 +124,7 @@ The repository also publishes reusable translation, terminology, image, font, to
 | Photon: ICI, RIO, CRsa, RUO, Cr6Ti, CRip and runtime | [`rUGP/`](../../rUGP/README.md) |
 | Postmortems and current limitations | [AGE2 limits](../../AGE2/docs/limitations.md) · [Photon limits](../../rUGP/docs/limitations.md) |
 
-Engine-neutral methods live in `Localization-MakeGamesSpeak/`; anything bound to a game resource ID, locale slot, path or codec lives under that game's `AGE2/games/` or `rUGP/games/` directory. Complete official source assets are extracted locally from a contributor's lawful copy and are never committed. Older AGE2 packages are kept as historical records, and the 1,490-image Photon Release is a research asset, not an installer.
+Engine-neutral methods live in `Localization-MakeGamesSpeak/`; anything bound to a game resource ID, locale slot, path or codec lives under that game's `AGE2/games/` or `rUGP/games/` directory. Contributors extract original game assets locally from lawful copies. Browse the [seven sets of finished Simplified Chinese images](asset-map.md#image-material) in the corresponding game directories. Older AGE2 packages and the 1,490-image Photon V6 Release document historical snapshots.
 
 ## Credits
 

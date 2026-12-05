@@ -19,7 +19,7 @@ Those materials remain subject to their respective authors' and rights holders' 
 
 ## Distribution boundary
 
-The Git tree contains source code, localization data, documentation, synthetic fixtures, and narrow provenance records. It intentionally excludes complete original archives and resources capable of replacing the games. Generated player packages and approved derived-image bundles are distributed separately through GitHub Releases when appropriate.
+The Git tree contains source code, localization data, documentation, synthetic fixtures, narrow provenance records, and [approved Simplified Chinese images for seven games](../en/asset-map.md#image-material). Original game archives and unmodified original images remain outside these collections. Player installers are distributed through GitHub Releases.
 
 When redistributing a modified patch, verify the rights for every non-code component, preserve relevant notices, do not bundle the game, and clearly identify the supported game version. See [`THIRD_PARTY.md`](THIRD_PARTY.md) and [the asset/release policy](../project/asset-and-release-policy.md).
 

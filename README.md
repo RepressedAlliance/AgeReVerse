@@ -156,7 +156,7 @@ ParaTranz 用于发布后的协作校对：看得懂日语的朋友可以对照�
 | TDA／帝都的 AGE2、FPD、EGPACK 与松散覆盖 | [AGE2 工作区](AGE2/README.md) |
 | 君望本篇与附加篇的文本、术语和 UI 图片制作 | [君望项目与正式版](AGE2/games/kiminozo/README.md) |
 | Photon 的 RIO、RUO、CRsa、图片和运行时 | [rUGP 工作区](rUGP/README.md) · [技术来源分类与完整蓝图](docs/research/photon/README.md) |
-| 文本、图片、字体和工具的具体位置 | [资产地图](docs/research/asset-map.md) |
+| 文本、图片、字体和工具的具体位置 | [资产地图](docs/research/asset-map.md) · [浏览七作简体中文成品图](docs/research/asset-map.md#当前公开图片资料) |
 | 实用技术案例与未解决事项 | [AGE2 案例](AGE2/docs/postmortems/README.md) · [AGE2 限制](AGE2/docs/limitations.md) · [Photon 案例](rUGP/docs/postmortems/README.md) · [Photon 限制](rUGP/docs/limitations.md) |
 
 ## 贡献者与致谢
