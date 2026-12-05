@@ -40,7 +40,7 @@ def read_delta(game):
     return images
 
 
-def prepare_payload(base, game, images, payload, *, baseline_revision="r55", revision="r56"):
+def prepare_payload(base, game, images, payload, *, baseline_revision="r55", revision="r56", formal=False):
     with ZipFile(base) as old:
         names = old.namelist()
         fail(len(names) == len(set(names)), "Duplicate baseline package members")
@@ -100,10 +100,12 @@ def prepare_payload(base, game, images, payload, *, baseline_revision="r55", rev
             "updated_members": [rows[name]["payload"] for name in sorted(images)],
         }
         manifest["resource_manifest_sha256"] = sha(json_bytes(resource_index))
+        if formal:
+            manifest["version"] = "BETA 0.2.0"
         for key in ("build_id", "package_id"):
             suffix = "-" + baseline_revision
             fail(manifest[key].endswith(suffix), ("Unexpected build suffix", key))
-            manifest[key] = manifest[key].removesuffix(suffix) + "-" + revision
+            manifest[key] = manifest[key].removesuffix(suffix) + ("" if formal else "-" + revision)
         replacements[MANIFEST] = json_bytes(manifest)
         seal["package_id"] = manifest["package_id"]
         seal["manifest"] = describe(MANIFEST, replacements[MANIFEST])
