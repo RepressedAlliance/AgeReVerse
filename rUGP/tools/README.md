@@ -12,6 +12,7 @@ Only portable, supported commands live here. Format implementations live in `rUG
 - [`images/decode_record.py`](images/README.md): turn one exact catalogued Cr6Ti/CRip007/CRip008 extent into a review PNG and portable metadata report without writing the archive.
 - `images/verify_route_closure.py`: prove that all 1,490 approved Photon image identities have an authenticated translation-peer or shared/common semantic endpoint.
 - [`fonts/repair_pm_vertical_metrics.py`](fonts/README.md): reproduce the fix for the known PM font's vertical metrics, pinned to its historical input/output digests; not a general font repair tool.
+- `runtime/rebind_photon_font.py`: replace the one pinned font SHA-256 inside a known Photon runtime's read-only data and write a new candidate; runtime checks stay enabled and nothing is installed. See the [PF font coverage postmortem](../docs/postmortems/pf-font-coverage-20260914.md).
 - [`video/`](video/README.md): offline CRsi tools to extract, losslessly export, edit, encode and verify story videos from locally held resources.
 
 Historical probes, per-image candidate builders, runtime bisects and developer-machine installers were deliberately not promoted. Their lasting conclusions are in docs, production code, manifests, and tests.

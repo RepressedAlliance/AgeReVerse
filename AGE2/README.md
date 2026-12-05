@@ -49,6 +49,10 @@ FPD 与 EGPACK 是两层不同格式：先从 `pack.bin` 的 FPD 目录找到文
 - [`tools/text/`](tools/text/)：把私有原文审校表导出为以哈希绑定的公开翻译表；它不是 EGPACK 写入器。
 - [`tools/uistring/`](tools/uistring/)：修改已经解密的 UI 数据；不负责 FSNr EPK 解密。
 - [`tools/font/`](tools/font/)：记录已淘汰的字形替换方案，并连接到通用字体覆盖检查。
+- [`tools/images/`](tools/README.md#images图片排字)：UI 副标题、操作说明、剧情字卡、开场声明页等图片排字。
+- [`tools/runtime/`](tools/README.md#runtime运行时与打包)：运行时脚本组装、程序差分、候选包整理和安装器打包。
+
+其余目录：[`localization/`](localization/README.md) 保存 TDA00—03 的界面文字表，[`packaging/`](packaging/README.md) 保存安装器源码和各批发布的版本号配置，[`evidence/`](evidence/README.md) 保存译文快照和复核清单，[`docs/`](docs/README.md) 是技术文档索引，[`tests/`](tests/README.md) 说明各组测试覆盖什么。
 
 完整步骤、质量门与依据分别见[工作流](docs/workflow.md)、[架构](docs/architecture.md)、[质量检查](docs/quality.md)和[来源说明](docs/provenance.md)。
 
