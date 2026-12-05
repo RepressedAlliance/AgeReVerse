@@ -32,8 +32,8 @@ review attachments remain outside the public repository.
 
 - Resolve the [AGE2](../../AGE2/docs/limitations.md) and
   [Photon](../../rUGP/docs/limitations.md) issues with affected game, version and
-  scene information. Priorities include PF's intermittent English pages and
-  untranslated embedded English in PM's *Rebirth* ending animation.
+  scene information. A priority is PF's intermittent English pages: BETA 0.2.0
+  fixes the located language mismatches, but full resolution is unconfirmed.
 - Check unclear voice lines, ruby/emphasis, language switching, old saves and
   remaining image routes in their actual contexts. A fixed sample does not
   establish full-route coverage.

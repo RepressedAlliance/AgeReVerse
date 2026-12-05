@@ -1,6 +1,6 @@
 # rUGP quality gates
 
-光子之花/光子旋律 have published BETA 0.1.2 player packages; see the [player guide](../../docs/player/README.md) for installation and known limitations. The requirements below guide subsequent candidates and component checks. Publication does not imply that every route has been manually traversed or that every requirement below has been demonstrated for every build.
+光子之花/光子旋律 have published BETA 0.2.0 player packages; see the [player guide](../../docs/player/README.md) for installation and known limitations. The requirements below guide subsequent candidates and component checks. Publication does not imply that every route has been manually traversed or that every requirement below has been demonstrated for every build.
 
 ## Static structure
 

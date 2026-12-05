@@ -1011,7 +1011,7 @@
       "games": [
         "photonmelodies"
       ],
-      "usage": "Current PM BETA 0.1.2 countdown G1294–G1304 and embedded tutorials G2990–G2999; 21 unique PNG contents. The old not-installed review flag is not the final release state.",
+      "usage": "PM BETA 0.1.2 countdown G1294–G1304 and embedded tutorials G2990–G2999; 21 unique PNG contents. The old not-installed review flag is not the final release state.",
       "license": "OFL-1.1",
       "identity_basis": "inspected font bytes match individual-audit-progress.json recorded font_sha256",
       "upstream_url": "https://github.com/lxgw/kose-font",

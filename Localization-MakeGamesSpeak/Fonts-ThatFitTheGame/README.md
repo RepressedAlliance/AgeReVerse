@@ -15,7 +15,9 @@ This guide separates runtime text fonts from lettering baked into images. The re
 
 </details>
 
-## 当前发布版使用什么
+## 已登记发布版使用什么
+
+下表是本目录逐项核对过的版本。TDA00—03、帝都燃烧篇的 BETA 0.3.0（TDA01 为 0.4.0）与 PF／PM BETA 0.2.0 尚未补登，最新下载见[玩家指南](../../docs/player/README.md)。
 
 | 游戏 | 对应版本 | 中文运行时方案 |
 | --- | --- | --- |
