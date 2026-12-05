@@ -1,0 +1,69 @@
+{
+  "game": "PF",
+  "images": [
+    {
+      "id": "G458",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000027184_210FB211A8FF98EA.png",
+      "file": "pf/G458.png",
+      "before_sha256": "B470E72E07E6C4EC3F47C3E5890F2951651ADA7B1BED80901C450C1859836055",
+      "after_sha256": "631C2AE738A6BBAE37A826FDFC79627711085DD1A18B430C970FE19DD6733741"
+    },
+    {
+      "id": "G458",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000028662_8CC10D25E80E3A9B.png",
+      "file": "pf/G458.png",
+      "before_sha256": "B470E72E07E6C4EC3F47C3E5890F2951651ADA7B1BED80901C450C1859836055",
+      "after_sha256": "631C2AE738A6BBAE37A826FDFC79627711085DD1A18B430C970FE19DD6733741"
+    },
+    {
+      "id": "G1277",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000551210_2025E918FAC566CD.png",
+      "file": "pf/G1277.png",
+      "before_sha256": "4C8A13A42764B179EBA221D0CF7AFC1CBDA5DB6E394F01965E2C39BFA8A4AAC9",
+      "after_sha256": "690D8C1B7DBF5884D0B4EE8C19F6D1B5E9BD057A7E54AAE00B525B0265A97260"
+    },
+    {
+      "id": "G1277",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000559824_A1ECAB9E013040FC.png",
+      "file": "pf/G1277.png",
+      "before_sha256": "4C8A13A42764B179EBA221D0CF7AFC1CBDA5DB6E394F01965E2C39BFA8A4AAC9",
+      "after_sha256": "690D8C1B7DBF5884D0B4EE8C19F6D1B5E9BD057A7E54AAE00B525B0265A97260"
+    },
+    {
+      "id": "G1274",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000318524_214A2F1D8CE272A4.png",
+      "file": "pf/G1274.png",
+      "before_sha256": "83E40E8EE701221E42B01EC955B7D883B7132FB91DD41483112D381B717A1C92",
+      "after_sha256": "A4FC9A8F28DBC2067E34EEEA7CDCA3E70AB34E5EFCCE80FDDB4608A067C01D9D"
+    },
+    {
+      "id": "G1274",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000324234_FC8DA790E0EA73FF.png",
+      "file": "pf/G1274.png",
+      "before_sha256": "83E40E8EE701221E42B01EC955B7D883B7132FB91DD41483112D381B717A1C92",
+      "after_sha256": "A4FC9A8F28DBC2067E34EEEA7CDCA3E70AB34E5EFCCE80FDDB4608A067C01D9D"
+    },
+    {
+      "id": "G454",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000019152_451311ED304B40C5.png",
+      "file": "pf/G454.png",
+      "before_sha256": "82A56E4680237B3999E4D04C08EF83F423A2A681A2400627F64716BA43DDCB86",
+      "after_sha256": "DE72CA482E6A5EAA034671174723AC5E2EED7D8E0B8C810A1CB9346A9417EA20"
+    },
+    {
+      "id": "G454",
+      "group": "篇章标题光影",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000019298_BDA760869457A7B3.png",
+      "file": "pf/G454.png",
+      "before_sha256": "82A56E4680237B3999E4D04C08EF83F423A2A681A2400627F64716BA43DDCB86",
+      "after_sha256": "DE72CA482E6A5EAA034671174723AC5E2EED7D8E0B8C810A1CB9346A9417EA20"
+    }
+  ]
+}

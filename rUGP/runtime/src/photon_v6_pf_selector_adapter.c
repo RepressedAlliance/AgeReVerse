@@ -66,8 +66,7 @@ enum {
     ROUTE_TRANSLATION_PRIMARY = 1,
     ROUTE_TRANSLATION_SECONDARY = 2,
     ROUTE_JAPANESE_PRIMARY = 3,
-    ROUTE_JAPANESE_SECONDARY = 4,
-    ROUTE_C07_FORBIDDEN = 5
+    ROUTE_JAPANESE_SECONDARY = 4
 };
 
 enum {
@@ -290,7 +289,8 @@ static const RouteDef routes[] = {
     {0x0E6B0654,0xBCD8,0x09D1,5,5,ROUTE_TRANSLATION_PRIMARY,
      "pf:rio000:0x1cc0ea48","0x0000BCD8:0x000009D1:0x0E6B0654:OPTIONS_AUTOPLAY_VM_PRIMARY"},
     {0x0E6AF710,0xBDD4,0x09D8,-1,5,ROUTE_JAPANESE_SECONDARY,NULL,NULL},
-    {0x0E6B146C,0xBE30,0x09D9,5,5,ROUTE_C07_FORBIDDEN,NULL,NULL},
+    {0x0E6B146C,0xBE30,0x09D9,6,5,ROUTE_TRANSLATION_SECONDARY,
+     "pf:rio000:0x1cc1685c","0x0000BDD4:0x000009D8:0x0000BE30:0x000009D9:0x0E6B146C:OPTIONS_AUTOPLAY_VM_SECONDARY"},
     {0x0E6ADA30,0x069C,0x012D,-1,0,ROUTE_JAPANESE_PRIMARY,NULL,NULL},
     {0x0E6AD7C8,0x07EC,0x014C,-1,1,ROUTE_JAPANESE_PRIMARY,NULL,NULL},
     {0x0E6ADCC4,0x3604,0x0276,-1,2,ROUTE_JAPANESE_PRIMARY,NULL,NULL},
@@ -305,8 +305,14 @@ static const TargetDef targets[] = {
     {200680,UINT64_C(0x241021254568B28B),"pf:rio000:0x1c72e1c0","C1B4E99136E900B7D94DEC1D6A0078CD2A966795B501DD9A6DF3789857BEAC3B"},
     {155020,UINT64_C(0x45369E26D50A1DD4),"pf:rio000:0x1c7847f8","0B50C4B49D2DCA138EC25549D31DB939450FF8B42F34ACB70AC93DECCDE7F5D9"},
     {146600,UINT64_C(0x19F740FDA7919E34),"pf:rio000:0x1c7c93c8","2EB021A2CCD57D8383349E0B574A8CBF6C55BFFC4352B3749EE1057CDEF612ED"},
-    {17108,UINT64_C(0xBE9B8D604DE639FC),"pf:rio000:0x1cc12558","EF0806FE035A350919E4F5F8DC9ED9197EE9D17F546D232B0E5A4A5DD8A58F0E"}
+    {17108,UINT64_C(0xBE9B8D604DE639FC),"pf:rio000:0x1cc12558","EF0806FE035A350919E4F5F8DC9ED9197EE9D17F546D232B0E5A4A5DD8A58F0E"},
+    {19532,UINT64_C(0x559CBE33945D2775),"pf:rio000:0x1cc09dcc","EBF6793D733D44F717FD4A95EDC5E56E3FE1F3824280866F7728913DD7A83627"}
 };
+
+_Static_assert(sizeof(targets)/sizeof(targets[0])==
+    PHOTON_V6_PF_SELECTOR_SPECIAL_TARGET_COUNT,
+    "PF selector and native special target counts must agree");
+enum { PF_SPECIAL_TARGET_COUNT = PHOTON_V6_PF_SELECTOR_SPECIAL_TARGET_COUNT };
 
 static BYTE *main_base;
 static CRefReadFn real_cref_read;
@@ -441,6 +447,9 @@ static volatile LONG fatal_latch;
 static volatile LONG telemetry_generation;
 static volatile LONG language_state = PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
 static volatile LONG language_state_sequence;
+static volatile LONG image_language_initialized_by_game;
+static volatile LONG story_graph_loaded;
+static volatile LONG resume_language_pending;
 static volatile LONG graph_epoch_sequence;
 static volatile LONG graph_enter_sequence;
 static volatile LONG cref_identity_sequence;
@@ -776,7 +785,7 @@ static void diagnostic_persist_materializer_failure(
     if (completed && completed->pending.exact)
         conditions|=UINT32_C(0x0800);
     if (completed && completed->pending.target_index>=0 &&
-        completed->pending.target_index<6)
+        completed->pending.target_index<PF_SPECIAL_TARGET_COUNT)
         conditions|=UINT32_C(0x1000);
     if (identity_exact) conditions|=UINT32_C(0x2000);
     record.magic=UINT32_C(0x50464D46);
@@ -1013,7 +1022,7 @@ static int route_table_unique(void) {
         if (!routes[left].raw_handle || !routes[left].static_object_handle ||
             !routes[left].static_archive_ordinal ||
             routes[left].group_target_index<0 ||
-            routes[left].group_target_index>=6) return 0;
+            routes[left].group_target_index>=PF_SPECIAL_TARGET_COUNT) return 0;
         for (right=left+1;right<sizeof(routes)/sizeof(routes[0]);++right)
             if (routes[left].raw_handle==routes[right].raw_handle) return 0;
     }
@@ -1035,7 +1044,7 @@ static int find_target_exact(uint32_t bytes, uint64_t hash,
     if (test_target_override && bytes==3 &&
         hash==UINT64_C(0xE71FA2190541574B) &&
         memcmp(digest,abc_sha,32)==0 && test_target_index>=0 &&
-        test_target_index<6) return test_target_index;
+        test_target_index<PF_SPECIAL_TARGET_COUNT) return test_target_index;
 #endif
     for (index=0;index<sizeof(targets)/sizeof(targets[0]);++index)
         if (targets[index].payload_bytes==bytes &&
@@ -1055,7 +1064,7 @@ static int find_target_deny_tombstone(uint32_t bytes, uint64_t hash) {
 #ifdef PHOTON_V6_PF_SELECTOR_TEST_HOOKS
     if (test_target_override && bytes==3 &&
         hash==UINT64_C(0xE71FA2190541574B) && test_target_index>=0 &&
-        test_target_index<6) return test_target_index;
+        test_target_index<PF_SPECIAL_TARGET_COUNT) return test_target_index;
 #endif
     for (index=0;index<sizeof(targets)/sizeof(targets[0]);++index) {
         if (targets[index].payload_bytes!=bytes ||
@@ -1066,20 +1075,27 @@ static int find_target_deny_tombstone(uint32_t bytes, uint64_t hash) {
     return found;
 }
 
+static int is_c07_target(int target_index) {
+    return target_index==5 || target_index==6;
+}
+
 static int route_is_translation_provider(const RouteDef *route,
     int target_index) {
     int translation_role;
-    if (!route || target_index<0 || target_index>=6 ||
+    if (!route || target_index<0 || target_index>=PF_SPECIAL_TARGET_COUNT ||
         route->target_index!=target_index || !route->source_asset_id ||
         !route->context_identity_key) return 0;
     translation_role=route->role==ROUTE_TRANSLATION_PRIMARY ||
         route->role==ROUTE_TRANSLATION_SECONDARY;
     if (!translation_role) return 0;
-    if (target_index!=5) return 1;
-    /* Collision-07 is not a generally shareable target.  Runtime evidence
-     * proves only the exact Translation primary materializer used by the
-     * inactive selected Auto-Read button.  Keep the alias and both Japanese
-     * providers fail-closed even though they reach the same physical payload. */
+    if (!is_c07_target(target_index)) return 1;
+    /* Each Auto-Read image needs its own provider and exact payload. Raw
+     * 0E6B146C stays denied for the primary payload in target 5. */
+    if (target_index==6) return route->role==ROUTE_TRANSLATION_SECONDARY &&
+        route->raw_handle==UINT32_C(0x0E6B146C) &&
+        strcmp(route->source_asset_id,"pf:rio000:0x1cc1685c")==0 &&
+        strcmp(route->context_identity_key,
+            "0x0000BDD4:0x000009D8:0x0000BE30:0x000009D9:0x0E6B146C:OPTIONS_AUTOPLAY_VM_SECONDARY")==0;
     return route->role==ROUTE_TRANSLATION_PRIMARY &&
         route->raw_handle==UINT32_C(0x0E6B0654) &&
         strcmp(route->source_asset_id,"pf:rio000:0x1cc0ea48")==0 &&
@@ -1097,8 +1113,6 @@ static uint32_t route_provider_role(const RouteDef *route) {
         return PHOTON_V6_PF_SELECTOR_PROVIDER_JAPANESE_PRIMARY;
     if (route->role==ROUTE_JAPANESE_SECONDARY)
         return PHOTON_V6_PF_SELECTOR_PROVIDER_JAPANESE_SECONDARY;
-    if (route->role==ROUTE_C07_FORBIDDEN)
-        return PHOTON_V6_PF_SELECTOR_PROVIDER_C07_FORBIDDEN;
     return PHOTON_V6_PF_SELECTOR_PROVIDER_NONE;
 }
 
@@ -1673,7 +1687,7 @@ static void clear_object_binding_locked(void *object, void *node,
              (node && object_bindings[index].resource_node==node))) {
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
             if (object_bindings[index].target_index>=0 &&
-                object_bindings[index].target_index<6) {
+                object_bindings[index].target_index<PF_SPECIAL_TARGET_COUNT) {
                 InterlockedExchange(&diagnostic_last_special_clear_reason,
                     (LONG)clear_reason);
                 InterlockedExchange(&diagnostic_last_special_clear_object,
@@ -2213,7 +2227,7 @@ static int binding_revalidate_mode(const ObjectBinding *binding,
     if (!(payload==binding->payload && bytes==binding->payload_bytes &&
         hash==binding->payload_fnv1a64 &&
         memcmp(digest,binding->payload_sha256,32)==0 &&
-        target==binding->target_index && target>=0 && target<6 &&
+        target==binding->target_index && target>=0 && target<PF_SPECIAL_TARGET_COUNT &&
         state==PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION &&
         state==binding->language_state &&
         sequence==binding->language_sequence &&
@@ -2272,7 +2286,7 @@ static void diagnostic_surface_binding_ladder(void *object,
     if (payload!=binding->payload || bytes!=binding->payload_bytes ||
         hash!=binding->payload_fnv1a64 ||
         memcmp(digest,binding->payload_sha256,32)!=0 ||
-        target!=binding->target_index || target<0 || target>=6 ||
+        target!=binding->target_index || target<0 || target>=PF_SPECIAL_TARGET_COUNT ||
         state!=PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION ||
         state!=binding->language_state || sequence!=binding->language_sequence ||
         InterlockedCompareExchange(&language_transition_inflight,0,0)!=0 ||
@@ -2375,7 +2389,7 @@ static void diagnostic_persist_surface_failure(void *object,
         conditions|=UINT32_C(0x00004000);
     if (binding && target==binding->target_index)
         conditions|=UINT32_C(0x00008000);
-    if (target>=0 && target<6) conditions|=UINT32_C(0x00010000);
+    if (target>=0 && target<PF_SPECIAL_TARGET_COUNT) conditions|=UINT32_C(0x00010000);
     if (InterlockedCompareExchange(&language_state,0,0)==
             PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION)
         conditions|=UINT32_C(0x00020000);
@@ -2408,8 +2422,8 @@ static void diagnostic_persist_surface_failure(void *object,
     if (binding_exact) conditions|=UINT32_C(0x04000000);
     if (push_result>0) conditions|=UINT32_C(0x08000000);
     if (!((binding && binding->active && binding->target_index>=0 &&
-           binding->target_index<6) ||
-          (target>=0 && target<6))) return;
+           binding->target_index<PF_SPECIAL_TARGET_COUNT) ||
+          (target>=0 && target<PF_SPECIAL_TARGET_COUNT))) return;
     record.magic=UINT32_C(0x50465346);
     record.version=4;
     record.process_id=GetCurrentProcessId();
@@ -2574,7 +2588,7 @@ static int bind_committed_object(const ActiveMaterialization *materializer,
         telemetry_increment(&stale_generation_rejects);
         return 0;
     }
-    if ((target==5 || (route && route->group_target_index==5)) &&
+    if ((is_c07_target(target) || (route && route->group_target_index==5)) &&
         !route_is_translation_provider(route,target)) {
         telemetry_increment(&c07_all_provider_rejects);
         return 0;
@@ -2758,11 +2772,14 @@ static int purge_all_runtime_identity(LONG new_state) {
     return !active_seen;
 }
 
-static int begin_language_transition(LONG expected_previous) {
+static int begin_language_transition_checked(LONG expected_previous,
+    int only_before_game_initialization) {
     int census_exact=0;
     int claimed=0;
     AcquireSRWLockExclusive(&state_lock);
     if (!InterlockedCompareExchange(&lifecycle_admission_revoked,0,0) &&
+        !(only_before_game_initialization &&
+            InterlockedCompareExchange(&image_language_initialized_by_game,0,0)) &&
         InterlockedCompareExchange(&language_transition_inflight,1,0)==0) {
         InterlockedExchange(&language_transition_owner_tid,
             (LONG)GetCurrentThreadId());
@@ -2826,6 +2843,10 @@ static int begin_language_transition(LONG expected_previous) {
         return 0;
     }
     return 1;
+}
+
+static int begin_language_transition(LONG expected_previous) {
+    return begin_language_transition_checked(expected_previous, 0);
 }
 
 static int begin_language_bootstrap(void) {
@@ -2954,6 +2975,13 @@ static int image_language_live_candidate_exact(void *object, void **owner_out,
     return 1;
 }
 
+int photon_v6_saved_image_language(const void *object) {
+    LONG value;
+    return selector_semantics_enabled() &&
+        image_language_live_candidate_exact((void *)object, NULL, &value)
+        ? (int)value : -1;
+}
+
 static int scan_unique_live_image_language(void **object_out,
     void **owner_out, LONG *value_out) {
     SYSTEM_INFO system_info;
@@ -2999,10 +3027,26 @@ static int scan_unique_live_image_language(void **object_out,
         if (matches>1U) break;
         cursor=next;
     }
-    if (matches!=1U) return 0;
+    if (matches!=1U) return matches ? -1 : 0;
     *object_out=matched_object;
     *owner_out=matched_owner;
     *value_out=matched_value;
+    return 1;
+}
+
+static int apply_resume_image_default(void *object, void *owner, LONG *value) {
+    if (!InterlockedCompareExchange(&resume_language_pending,0,0)) return 1;
+    if (*value == PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE) {
+        void *actual_owner;
+        LONG actual;
+        if (!image_language_live_candidate_exact(object,&actual_owner,&actual) ||
+            actual_owner!=owner || actual!=*value) return 0;
+        real_cint_setter(object,PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
+        if (!image_language_live_candidate_exact(object,&actual_owner,&actual) ||
+            actual_owner!=owner || actual!=PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION) return 0;
+        *value=actual;
+    }
+    InterlockedExchange(&resume_language_pending,0);
     return 1;
 }
 
@@ -3011,6 +3055,7 @@ static int refresh_live_image_language(int force_scan) {
     LONG current,value=PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
     DWORD now;
     int exact=0;
+    int resume=InterlockedCompareExchange(&resume_language_pending,0,0)!=0;
     if (!InterlockedCompareExchange(&initialized,0,0) ||
         InterlockedCompareExchange(&shutting_down,0,0) ||
         InterlockedCompareExchange(&fatal_latch,0,0) ||
@@ -3029,10 +3074,11 @@ static int refresh_live_image_language(int force_scan) {
             set_fatal();
             return 0;
         }
-        if (value==current) return 1;
-        if (!begin_language_transition(current)) return 0;
+        if (value==current && !resume) return 1;
+        if (!begin_language_transition_checked(current,resume)) return 0;
+        exact=apply_resume_image_default(known_this,known_owner,&value);
         return finish_language_transition(
-            value,1,0,known_this,known_owner);
+            value,exact,0,known_this,known_owner);
     }
     if (current!=PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN) {
         telemetry_increment(&language_bootstrap_conflict_rejects);
@@ -3040,7 +3086,7 @@ static int refresh_live_image_language(int force_scan) {
         return 0;
     }
     now=GetTickCount();
-    if (!force_scan) {
+    if (!force_scan && !resume) {
         DWORD previous=(DWORD)InterlockedCompareExchange(
             &language_scan_last_tick,0,0);
         if (previous && (DWORD)(now-previous)<250U) return 0;
@@ -3049,11 +3095,15 @@ static int refresh_live_image_language(int force_scan) {
     InterlockedExchange(&language_scan_last_tick,(LONG)now);
     exact=scan_unique_live_image_language(
         &found_this,&found_owner,&value);
-    if (exact && begin_language_bootstrap())
+    if (exact==1 && begin_language_bootstrap()) {
+        exact=apply_resume_image_default(found_this,found_owner,&value);
         exact=finish_language_transition(
-            value,1,1,found_this,found_owner);
-    else if (!exact)
+            value,exact,1,found_this,found_owner);
+    } else {
+        if (exact<0) InterlockedExchange(&resume_language_pending,0);
+        exact=0;
         telemetry_increment(&language_bootstrap_conflict_rejects);
+    }
     InterlockedExchange(&language_scan_inflight,0);
     return exact;
 }
@@ -3079,7 +3129,7 @@ static void decision_initialize(PhotonV6PfSelectorDecision *decision,
 static void decision_set_deny_tombstone(
     PhotonV6PfSelectorDecision *decision, uint32_t code, int target,
     uint32_t bytes, uint64_t hash, const BYTE digest[32]) {
-    if (!decision || target<0 || target>=6) return;
+    if (!decision || target<0 || target>=PF_SPECIAL_TARGET_COUNT) return;
     decision->decision=code;
     decision->target_index=(uint32_t)target;
     decision->payload_bytes=bytes;
@@ -4101,6 +4151,9 @@ static void reset_runtime_state(void) {
     InterlockedExchange(&language_state,
         PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN);
     InterlockedExchange(&language_state_sequence,0);
+    InterlockedExchange(&image_language_initialized_by_game,0);
+    InterlockedExchange(&story_graph_loaded,0);
+    InterlockedExchange(&resume_language_pending,0);
     InterlockedExchange(&graph_epoch_sequence,0);
     InterlockedExchange(&graph_enter_sequence,0);
     InterlockedExchange(&cref_identity_sequence,0);
@@ -4306,7 +4359,7 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_note_load(
     decision->selected_resource_node=(uintptr_t)active.resource_node;
     decision->selected_cr6_object=(uintptr_t)cr6_object;
     decision->target_payload_exact=recorded&&pending.exact?1U:0U;
-    if ((target==5 ||
+    if ((is_c07_target(target) ||
          routes[active.route.route_index].group_target_index==5) &&
         !route_is_translation_provider(selected_route,target)) {
         decision->decision=PHOTON_V6_PF_SELECTOR_REJECT_C07_ALL_PROVIDERS;
@@ -4377,7 +4430,7 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_surface_enter(
             decision->payload_bytes=bytes;
             decision->payload_fnv1a64=hash;
             memcpy(decision->payload_sha256,digest,32);
-            if (target==5) {
+            if (is_c07_target(target)) {
                 decision->decision=
                     PHOTON_V6_PF_SELECTOR_REJECT_C07_ALL_PROVIDERS;
                 telemetry_increment(&c07_all_provider_rejects);
@@ -4535,6 +4588,29 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_language_query(
     *allow_translation=allowed?1U:0U;
     ReleaseSRWLockShared(&state_lock);
     return allowed;
+}
+
+int photon_v6_saved_route_language(void) {
+    int first_load = InterlockedExchange(&story_graph_loaded, 1) == 0;
+    /* Auto resume skips the title's Translation default. The image CInt can
+     * be created by the saved graph itself. Prepare its locale addresses now
+     * and apply the same default when that exact CInt becomes live. */
+    if (first_load && !InterlockedCompareExchange(&image_language_initialized_by_game,0,0))
+        InterlockedExchange(&resume_language_pending,1);
+    (void)refresh_live_image_language(first_load);
+    AcquireSRWLockShared(&state_lock);
+    int value = -1;
+    if (!InterlockedCompareExchange(&language_transition_inflight, 0, 0)) {
+        void *object = InterlockedCompareExchangePointer(&language_cint_this, NULL, NULL);
+        value = photon_v6_saved_image_language(object);
+        if (value != InterlockedCompareExchange(&language_state, 0, 0))
+            value = -1;
+        if (value < 0 && first_load && selector_semantics_enabled() &&
+            InterlockedCompareExchange(&resume_language_pending,0,0))
+            value = PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION;
+    }
+    ReleaseSRWLockShared(&state_lock);
+    return value;
 }
 
 int __attribute__((cdecl)) photon_v6_pf_selector_adapter_ordinary_lease_acquire(
@@ -5598,7 +5674,7 @@ int photon_v6_pf_selector_test_run_causal_scenario(
     uint64_t scenario_hash;
     BYTE scenario_digest[32];
     int route_index,committed=0,note_load_exact=0;
-    if (!test_image || target_index>=6 || !decision) return 0;
+    if (!test_image || target_index>=PF_SPECIAL_TARGET_COUNT || !decision) return 0;
     scenario_payload=(const void *)safe_pointer(test_object,0x18);
     scenario_bytes=safe_u32(test_object,0x58);
     if (!scenario_payload || !scenario_bytes ||
@@ -5615,7 +5691,9 @@ int photon_v6_pf_selector_test_run_causal_scenario(
     if (target_index<5) {
         route_index=(int)(target_index*2U+(secondary_provider?1U:0U));
         if (secondary_provider==2) route_index=13+(int)target_index;
-    } else route_index=secondary_provider==2?18:
+    } else if (target_index==6) route_index=secondary_provider==2?11:
+        secondary_provider==1?12:10;
+    else route_index=secondary_provider==2?18:
         secondary_provider==1?12:10;
     epoch=graph_root_begin(graph_root,archive);
     if (epoch<=0 ||
@@ -5730,7 +5808,7 @@ int photon_v6_pf_selector_test_run_causal_scenario(
         return 1;
     }
     decision_initialize(decision,
-        target_index==5 && !route_is_translation_provider(
+        is_c07_target((int)target_index) && !route_is_translation_provider(
             &routes[route_index],(int)target_index)?
             PHOTON_V6_PF_SELECTOR_REJECT_C07_ALL_PROVIDERS:
         state==PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE?
@@ -6795,6 +6873,10 @@ hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
              (action_candidate && known_this==self && known_owner==
                 (void *)(uintptr_t)cint_owner));
         if (known_anomaly) exact=0;
+        if (exact) {
+            InterlockedExchange(&image_language_initialized_by_game,1);
+            InterlockedExchange(&resume_language_pending,0);
+        }
         if (!finish_language_transition((LONG)value,exact,
                 bootstrap_candidate,self,(void *)(uintptr_t)cint_owner))
             return relevant_setter_hard_failure(previous);

@@ -41,31 +41,34 @@ void photon_v6_special57_image_free(PhotonV6Special57Image *image) {
     image_zero(image);
 }
 
-static const PhotonV6Special57Entry *find_entry(
-    PhotonV6Special57Game game, const char *source_asset_id,
-    PhotonV6Special57LoadStatus *failure) {
-    size_t i;
-    if (game != PHOTON_V6_SPECIAL57_GAME_PF &&
-        game != PHOTON_V6_SPECIAL57_GAME_PM) {
-        *failure = PHOTON_V6_SPECIAL57_LOAD_UNKNOWN_GAME;
-        return NULL;
-    }
-    for (i = 0; i < PHOTON_V6_SPECIAL57_ENTRY_COUNT; ++i) {
-        const PhotonV6Special57Entry *entry = &photon_v6_special57_entries[i];
-        if (entry->game == (uint32_t)game &&
-            strcmp(entry->source_asset_id, source_asset_id) == 0)
-            return entry;
-    }
-    *failure = PHOTON_V6_SPECIAL57_LOAD_UNKNOWN_SOURCE;
-    return NULL;
-}
-
 static int context_exact(const PhotonV6Special57Entry *entry,
                          const char *context_identity_key) {
     if (entry->context_route)
         return context_identity_key && context_identity_key[0] &&
                strcmp(entry->context_identity_key, context_identity_key) == 0;
     return !context_identity_key || !context_identity_key[0];
+}
+
+static const PhotonV6Special57Entry *find_entry(
+    PhotonV6Special57Game game, const char *source_asset_id,
+    const char *context_identity_key, PhotonV6Special57LoadStatus *failure) {
+    size_t i;
+    if (game != PHOTON_V6_SPECIAL57_GAME_PF &&
+        game != PHOTON_V6_SPECIAL57_GAME_PM) {
+        *failure = PHOTON_V6_SPECIAL57_LOAD_UNKNOWN_GAME;
+        return NULL;
+    }
+    *failure = PHOTON_V6_SPECIAL57_LOAD_UNKNOWN_SOURCE;
+    for (i = 0; i < PHOTON_V6_SPECIAL57_ENTRY_COUNT; ++i) {
+        const PhotonV6Special57Entry *entry = &photon_v6_special57_entries[i];
+        if (entry->game == (uint32_t)game &&
+            strcmp(entry->source_asset_id, source_asset_id) == 0) {
+            if (context_exact(entry, context_identity_key))
+                return entry;
+            *failure = PHOTON_V6_SPECIAL57_LOAD_CONTEXT_MISMATCH;
+        }
+    }
+    return NULL;
 }
 
 static int sha256_bytes(const BYTE *data, DWORD bytes, BYTE output[32]) {
@@ -391,10 +394,8 @@ PhotonV6Special57LoadStatus photon_v6_special57_sidecar_load(
     image_zero(output);
     if (!bundle_root || !bundle_root[0] || !source_asset_id || !source_asset_id[0])
         return PHOTON_V6_SPECIAL57_LOAD_INVALID_ARGUMENT;
-    entry = find_entry(game, source_asset_id, &status);
+    entry = find_entry(game, source_asset_id, context_identity_key, &status);
     if (!entry) return status;
-    if (!context_exact(entry, context_identity_key))
-        return PHOTON_V6_SPECIAL57_LOAD_CONTEXT_MISMATCH;
     if (entry->payload_bytes != physical_payload_bytes ||
         entry->payload_fnv1a64 != physical_payload_fnv1a64)
         return PHOTON_V6_SPECIAL57_LOAD_PHYSICAL_IDENTITY_MISMATCH;

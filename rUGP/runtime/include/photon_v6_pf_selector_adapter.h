@@ -1,6 +1,11 @@
 #ifndef PHOTON_V6_PF_SELECTOR_ADAPTER_H
 #define PHOTON_V6_PF_SELECTOR_ADAPTER_H
 
+/* The current menu preference is carried into story saves by the game.
+ * Only the exact live Image Language CInt can supply that preference. */
+int photon_v6_saved_image_language(const void *object);
+int photon_v6_saved_route_language(void);
+
 #include <windows.h>
 #include <stdint.h>
 
@@ -16,6 +21,7 @@ extern "C" {
 #define PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE INT32_C(0)
 #define PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION INT32_C(1)
 #define PHOTON_V6_PF_SELECTOR_NO_TARGET UINT32_MAX
+#define PHOTON_V6_PF_SELECTOR_SPECIAL_TARGET_COUNT UINT32_C(7)
 
 typedef enum PhotonV6PfSelectorDecisionCode {
     PHOTON_V6_PF_SELECTOR_NOT_SPECIAL = 0,
