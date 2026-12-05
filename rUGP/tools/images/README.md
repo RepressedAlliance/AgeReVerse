@@ -1,6 +1,7 @@
 # rUGP image tools
 
 - [光子开机声明页 v3](boot-notice-v3.md) · 用审核底图复现 PF／PM 底部署名。
+- [PF 篇章标题配方](photon_chapter_titles/README.md) · 《继承》《赎罪》与樱花篇的横幅、缩略图和全屏标题。
 
 ## Current static review
 
