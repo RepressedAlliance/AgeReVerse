@@ -13,12 +13,12 @@ INTERIOR = (62, 44, 331, 131)
 SCALE = 6
 NEIGHBORS = np.ones((3, 3), dtype=bool)
 
-# G449 uses three sets of placements. Scale retail contours uniformly;
-# fit new type to an ink height and retain the exact font proportions.
+# (Top, height, left) for each glyph. The left value is on the 6x canvas,
+# where the adjacent faces sit about 1.7 native pixels apart at their nearest
+# point. This lets the 1.35 px keylines meet without merging the white faces.
 G449_LAYOUTS = {
-    "高位": ((68, 51, 27, 70), (51, 64, 92, 49), (15, 14, 17)),
-    "齐底": ((67, 50, 27, 63), (51, 68, 91, 55), (13, 14, 17)),
-    "舒展": ((70, 51, 27, 68), (50, 66, 93, 51), (18, 15, 20)),
+    "高位": ((52, 73, 521), (49, 69, 871), (89, 35, 1199), (49, 76, 1388)),
+    "齐底": ((53, 72, 533), (50, 69, 883), (90, 34, 1211), (52, 73, 1394)),
 }
 G449_DEFAULT = "高位"
 
@@ -108,19 +108,13 @@ def render_g449(original, plate, font, layout=G449_DEFAULT):
         chinese_glyph("为", font),
         chinese_glyph("武", font),
     )
-    heights, tops, gaps = G449_LAYOUTS[layout]
-    glyphs = [scaled_glyph(mask, height) for mask, height in zip(contours, heights)]
-    advances = (0, *gaps)
-    total_width = sum(mask.width for mask in glyphs) + sum(gaps) * SCALE
-    center = (INTERIOR[0] + INTERIOR[2]) / 2
-    left = round(center * SCALE - total_width / 2)
-
-    face = Image.new("L", scaled_box(SIZE))
-    for glyph, top, gap in zip(glyphs, tops, advances):
-        left += gap * SCALE
-        face.paste(glyph, (left, top * SCALE))
-        left += glyph.width
-    return compose(original, plate, face)
+    face = np.zeros((SIZE[1] * SCALE, SIZE[0] * SCALE), dtype=np.uint8)
+    for contour, (top, height, left) in zip(contours, G449_LAYOUTS[layout]):
+        glyph = np.asarray(scaled_glyph(contour, height))
+        y = top * SCALE
+        region = face[y:y + glyph.shape[0], left:left + glyph.shape[1]]
+        np.maximum(region, glyph, out=region)
+    return compose(original, plate, Image.fromarray(face))
 
 
 def render_g452(original, plate, font):
