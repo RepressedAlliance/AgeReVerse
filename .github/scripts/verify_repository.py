@@ -7,12 +7,17 @@ import csv
 import io
 import json
 import re
+import runpy
 import subprocess
 from pathlib import Path
 from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[2]
+IMAGE_POLICY = runpy.run_path(str(
+    ROOT / "Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/images/sync_localized_images.py"
+))
+MAX_PUBLIC_FILE_BYTES = IMAGE_POLICY["MAX_FILE_BYTES"]
 FORBIDDEN_TOP_LEVEL = (
     ".codex-trash/",
     ".imagegen-venv/",
@@ -248,11 +253,24 @@ def check_player_screenshot(path: Path, relative: str, errors: list[str]) -> Non
         fail(errors, f"invalid player screenshot: {relative}: {exc}")
 
 
+def is_localized_image(path: Path) -> bool:
+    if path.is_absolute():
+        try:
+            path = path.relative_to(ROOT)
+        except ValueError:
+            return False
+    return (
+        path.suffix.casefold() in IMAGE_POLICY["FORMATS"]
+        and IMAGE_POLICY["image_scope"](path.as_posix()) is not None
+    )
+
+
 def is_allowed_public_path(path: Path) -> bool:
     return (
         path.suffix.casefold() in TEXT_SUFFIXES
         or path.name in ALLOWED_EXTENSIONLESS
         or is_approved_player_screenshot(path)
+        or is_localized_image(path)
     )
 
 
@@ -577,6 +595,7 @@ def main() -> int:
     errors: list[str] = []
 
     check_release_index(errors)
+    IMAGE_POLICY["check_indexed_images"](ROOT, present, errors)
 
     for required in sorted(REQUIRED - present):
         fail(errors, f"missing required public file: {required}")
@@ -587,17 +606,19 @@ def main() -> int:
         path = ROOT / relative
         if path.is_symlink():
             fail(errors, f"symbolic link is not allowed in the public tree: {relative}")
+            continue
         suffix = path.suffix.casefold()
-        if not is_allowed_public_path(path):
+        allowed = is_allowed_public_path(path)
+        if not allowed:
             fail(errors, f"unapproved public file type: {relative}")
         if path.name.casefold() == "pack.bin" or re.search(
             r"(?i)\.rio\.\d{3}\Z", path.name
         ):
             fail(errors, f"original game container is tracked: {relative}")
-        if path.is_file() and path.stat().st_size > 10 * 1024 * 1024:
+        if path.is_file() and path.stat().st_size > MAX_PUBLIC_FILE_BYTES:
             fail(errors, f"tracked file exceeds 10 MiB policy: {relative}")
 
-        if not is_allowed_public_path(path):
+        if not allowed or is_localized_image(path):
             continue
         if is_approved_player_screenshot(path):
             check_player_screenshot(path, relative, errors)
