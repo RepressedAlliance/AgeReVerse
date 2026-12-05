@@ -67,12 +67,67 @@ def finalize_runtime(linked, release):
     return image
 
 
+def finalize_save_dialogue_runtime(linked, release, previous):
+    """Apply pinned digest replacements after the candidate changes PE layout."""
+    if sha256(previous) != release["sha256"]:
+        raise ValueError("Previous release DLL must match the pinned hash")
+    baseline = bytearray(previous)
+    for record in release["image_digests"]:
+        offset = record["offset"]
+        baseline[offset:offset + DIGEST_PAIR_SIZE] = bytes.fromhex(record["before"])
+    if sha256(baseline) != release["linked_sha256"]:
+        raise ValueError("Cannot recover the original linked digest table")
+
+    start, end = read_only_data_range(linked)
+    image = bytearray(linked)
+    replacements = {}
+    for record in release["image_digests"]:
+        before, after = (bytes.fromhex(record[field]) for field in ("before", "after"))
+        if len(before) != DIGEST_PAIR_SIZE or len(after) != DIGEST_PAIR_SIZE:
+            raise ValueError("Invalid image digest pair")
+        replacements.setdefault(before, []).append((record["offset"], after))
+    claimed = set()
+    for before, values in replacements.items():
+        offsets = []
+        offset = linked.find(before, start, end)
+        while offset != -1:
+            offsets.append(offset)
+            offset = linked.find(before, offset + 1, end)
+        if len(offsets) == len(values) and len({after for _, after in values}) == 1:
+            relocated = zip(offsets, (after for _, after in values))
+        else:
+            relocated = []
+            for old_offset, after in values:
+                matches = []
+                for offset in offsets:
+                    left = baseline[old_offset - 12:old_offset] == linked[offset - 12:offset]
+                    a, b = old_offset + DIGEST_PAIR_SIZE, offset + DIGEST_PAIR_SIZE
+                    right = baseline[a:a + 12] == linked[b:b + 12]
+                    if left or right:
+                        matches.append(offset)
+                if len(matches) != 1:
+                    raise ValueError(
+                        f"Ambiguous image digest relocation at {old_offset}: {offsets} / {matches}")
+                relocated.append((matches[0], after))
+        for offset, after in relocated:
+            span = set(range(offset, offset + DIGEST_PAIR_SIZE))
+            if claimed & span:
+                raise ValueError(f"Overlapping relocated image digest at {offset}")
+            claimed.update(span)
+            image[offset:offset + DIGEST_PAIR_SIZE] = after
+    return image
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--game", choices=("pf", "pm"), required=True)
     parser.add_argument("--zig", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--save-dialogue", type=Path, metavar="THREE_SLOT_JSON")
+    parser.add_argument("--previous-dll", type=Path)
     args = parser.parse_args()
+    if bool(args.save_dialogue) != bool(args.previous_dll):
+        parser.error("--save-dialogue and --previous-dll must be used together")
     pins = json.loads((HERE / "pins.json").read_text(encoding="utf-8"))
     release = pins[args.game]
     zig = args.zig.resolve(strict=True)
@@ -94,6 +149,11 @@ def main():
             cwd=source,
             check=True,
         )
+        candidate = None
+        if args.save_dialogue:
+            from save_dialogue import enable
+
+            candidate = enable(source, args.game, args.save_dialogue.resolve(strict=True))
         linked = source / "build-output" / "Ages3ResT.dll"
         subprocess.run(
             [
@@ -103,7 +163,11 @@ def main():
             cwd=source,
             check=True,
         )
-        image = finalize_runtime(linked.read_bytes(), release)
+        linked_bytes = linked.read_bytes()
+        if candidate is None:
+            image = finalize_runtime(linked_bytes, release)
+        else:
+            image = finalize_save_dialogue_runtime(linked_bytes, release, args.previous_dll.read_bytes())
         output = args.output.resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=output.parent, delete_on_close=False) as staged:
@@ -111,9 +175,15 @@ def main():
             staged.close()
             Path(staged.name).replace(output)
         shutil.copyfile(linked.with_suffix(".build.json"), output.with_suffix(".linked.build.json"))
+        if candidate is not None:
+            candidate.update(linked_sha256=sha256(linked_bytes), sha256=sha256(image))
+            output.with_suffix(".save-dialogue.json").write_text(
+                json.dumps(candidate, indent=2) + "\n", encoding="utf-8")
 
-    print(f"{release['revision']} linked SHA-256 {release['linked_sha256']}")
-    print(f"{release['revision']} release SHA-256 {release['sha256']}")
+    build = candidate if candidate is not None else release
+    label = f"{release['revision']} + saved dialogue" if candidate is not None else release["revision"]
+    print(f"{label} linked SHA-256 {build['linked_sha256']}")
+    print(f"{label} release SHA-256 {build['sha256']}")
 
 
 if __name__ == "__main__":

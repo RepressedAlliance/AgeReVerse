@@ -26,3 +26,9 @@ python rUGP/runtime/releases/photon-beta-0.1.3/pm_information_return.py --origin
 ```
 
 生成的 RUO SHA-256 为 `b8aba308a5953f894e3fe04493221ea6be1c5bfe625e7f777be714af2e842c0e`。
+
+## PF r53／PM r54 候选的旧档首句
+
+游戏读档时先恢复存档中的文字缓存，再刷新文字框。候选运行库在首次刷新前检查活动台词的日文和 Translation 缓存。两者与同一句原版脚本吻合时，用补丁脚本中的中文替换旧英文。遇到已是中文、日文模式、无法确定唯一对应或不支持的文字格式时，保留原缓存。
+
+增加 `--save-dialogue <三槽 JSON>` 和 `--previous-dll <上一版 DLL>` 可构建候选运行库。输入取自两作日版原卷和随 PF r52／PM r53 分发的实际 Translation 脚本。UTF-8 JSON 顶层是数组，每行依次为日文、原版 Translation、补丁 Translation、脚本位置列表。上一版 DLL 必须与 `pins.json` 的 SHA-256 一致。输出旁的 `*.save-dialogue.json` 记录生成表统计和 DLL 哈希。
