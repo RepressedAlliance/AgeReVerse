@@ -62,7 +62,26 @@ def json_bytes(value):
     return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()
 
 
-def write_payload(source, output, game, spec, notices):
+def localized_images(game, paths):
+    game_id = 'imperial-capital-burns' if game == 'tm' else game
+    root = (AGE2 / 'games' / game_id / 'images/zh-Hans').resolve()
+    replacements = {}
+    for raw_path in paths:
+        path = Path(raw_path)
+        if (path.is_absolute() or not path.parts or path.parts[0] != 'assets' or
+                '..' in path.parts or path.suffix.lower() not in {'.avif', '.webp', '.png'}):
+            raise ValueError(f'Expected a game-relative localized image path: {raw_path}')
+        source = (root / path).resolve(strict=True)
+        if not source.is_relative_to(root):
+            raise ValueError(f'Image resolves outside the localized image directory: {raw_path}')
+        member = f'root/{path.as_posix()}'
+        if member in replacements:
+            raise ValueError(f'Duplicate localized image: {raw_path}')
+        replacements[member] = source.read_bytes()
+    return replacements
+
+
+def write_payload(source, output, game, spec, notices, images=None):
     for name, digest in spec['source_member_sha256'].items():
         if member_sha(source, name) != digest:
             raise ValueError(f'Unexpected baseline installer member: {name}')
@@ -70,16 +89,19 @@ def write_payload(source, output, game, spec, notices):
     if (previous['game'], previous['version'], previous['status']) != (game, spec['version'], 'BETA'):
         raise ValueError('Unexpected baseline manifest')
     paths = {row['path'] for row in previous['files']}
+    images = images or {}
     if (set(source.namelist()) != paths | {'manifest.json', 'exe.delta.json', HISTORY} or
-            len(source.namelist()) != len(paths) + 3 or not set(notices) <= paths):
+            len(source.namelist()) != len(paths) + 3 or not (set(notices) | set(images)) <= paths):
         raise ValueError('Baseline installer has unexpected resources')
+    if set(notices) & set(images):
+        raise ValueError('Boot notices have their own pixel-verified inputs')
     hooks = AGE2 / 'runtime/hooks'
     ready = previous['native']['ready_rva']
     baseline = build_script(game, ready, hooks, gallery_routes=True).replace('\n', '\r\n').encode()
     if baseline != source.read(RUNTIME):
         raise ValueError('The runtime with window titles disabled differs from the baseline')
     runtime = build_script(game, ready, hooks, gallery_routes=True, window_title=True)
-    resources = {RUNTIME: runtime.replace('\n', '\r\n').encode(), **notices}
+    resources = {RUNTIME: runtime.replace('\n', '\r\n').encode(), **notices, **images}
     changed = {name: sha256(raw).hexdigest() for name, raw in resources.items()}
     history = extend_history(json.loads(source.read(HISTORY)), previous)
     manifest = {**previous, 'version': f'BETA {VERSIONS[game]}',
@@ -95,7 +117,7 @@ def write_payload(source, output, game, spec, notices):
     return manifest, history, replacements
 
 
-def build_release(game, published, original, output, notices, canvases, csc):
+def build_release(game, published, original, output, notices, canvases, csc, images=None):
     spec = read_inputs()['games'][game]
     if file_sha(published) != spec['archive_sha256']:
         raise ValueError('Published ZIP SHA-256 does not match the pinned baseline')
@@ -114,7 +136,7 @@ def build_release(game, published, original, output, notices, canvases, csc):
                            .replace(spec['installer'].encode(), installer.name.encode()))
         with ZipFile(BytesIO(sealed)) as source, TemporaryDirectory(prefix='age2-beta03-payload-') as tmp:
             payload = Path(tmp) / 'payload.zip'
-            manifest, history, replacements = write_payload(source, payload, game, spec, notices)
+            manifest, history, replacements = write_payload(source, payload, game, spec, notices, images)
             patched = apply_delta(original.read_bytes(), json.loads(source.read('exe.delta.json')))
             if sha256(patched).hexdigest() != manifest['native']['patched_sha256']:
                 raise ValueError('Patched executable does not match the release manifest')
@@ -159,9 +181,12 @@ def main():
     for option in ('published', 'original', 'output', 'landscape', 'portrait'):
         parser.add_argument('--' + option, type=Path, required=True)
     parser.add_argument('--csc', type=Path, default=compiler())
+    parser.add_argument('--localized-image', action='append', default=[], metavar='ASSETS_PATH',
+                        help='Replace one existing payload image from this game’s tracked zh-Hans directory')
     args = parser.parse_args()
     notices, canvases = notice_members(args.landscape, args.portrait)
-    result = build_release(args.game, args.published, args.original, args.output, notices, canvases, args.csc)
+    images = localized_images(args.game, args.localized_image)
+    result = build_release(args.game, args.published, args.original, args.output, notices, canvases, args.csc, images)
     result.pop('package')
     print(json_bytes(result).decode(), end='')
 
