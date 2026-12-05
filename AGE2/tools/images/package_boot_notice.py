@@ -1,30 +1,56 @@
-"""Place an approved 1920x1080 notice on the native AGE2 texture canvases."""
+"""Encode the two approved native AGE2 boot-notice canvases as lossless WebP."""
+
 import argparse
+from io import BytesIO
 from pathlib import Path
+
 from PIL import Image
+
+
+NOTICE_DIR = Path('assets/data/gui/textures/boot')
+NOTICE_CANVASES = {
+    '00_note000_zh.webp': (1920, 1440),
+    '00_v_note000_zh.webp': (1440, 1920),
+}
+
+
+def load_canvas(path, size):
+    with Image.open(path) as source:
+        if source.format != 'PNG' or source.size != size or source.mode not in ('RGB', 'RGBA'):
+            raise ValueError(f'Expected a {size[0]}x{size[1]} RGB or RGBA PNG: {path}')
+        return source.copy()
+
+
+def verify_pixels(raw, canvas):
+    with Image.open(BytesIO(raw)) as decoded:
+        if (decoded.format != 'WEBP' or decoded.size != canvas.size or
+                decoded.convert(canvas.mode).tobytes() != canvas.tobytes()):
+            raise ValueError('WebP pixels differ from the approved canvas')
+
+
+def encode_notices(landscape, portrait):
+    notices = {}
+    for path, (name, size) in zip((landscape, portrait), NOTICE_CANVASES.items(), strict=True):
+        canvas = load_canvas(path, size)
+        stream = BytesIO()
+        canvas.save(stream, format='WEBP', lossless=True, exact=True, method=6)
+        raw = stream.getvalue()
+        verify_pixels(raw, canvas)
+        notices[name] = raw
+    return notices
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--preview', type=Path, required=True)
+    parser.add_argument('--landscape', type=Path, required=True)
+    parser.add_argument('--portrait', type=Path, required=True)
     parser.add_argument('--root', type=Path, required=True)
     args = parser.parse_args()
-    image = Image.open(args.preview).convert('RGB')
-    if image.size != (1920, 1080):
-        raise ValueError('Expected the approved 1920x1080 page')
-    folder = args.root / 'assets/data/gui/textures/boot'
+    notices = encode_notices(args.landscape, args.portrait)
+    folder = args.root / NOTICE_DIR
     folder.mkdir(parents=True, exist_ok=True)
-    # Native landscape textures extend 180 px beyond the 16:9 safe area.
-    # Pad rather than stretch the approved glyphs and spacing.
-    for name, canvas, content in [
-        ('00_note000_zh.webp', (1920, 1440), image),
-        ('00_v_note000_zh.webp', (1440, 1920), image.resize((1080, 608), Image.Resampling.LANCZOS)),
-    ]:
-        result = Image.new('RGB', canvas, image.getpixel((0, 0)))
-        result.paste(content, ((canvas[0]-content.width)//2, (canvas[1]-content.height)//2))
-        result.save(folder / name, lossless=True, method=6)
-        assert Image.open(folder / name).size == canvas
-    assert Image.open(folder / '00_note000_zh.webp').crop((0,180,1920,1260)).tobytes() == image.tobytes()
+    for name, raw in notices.items():
+        (folder / name).write_bytes(raw)
 
 
 if __name__ == '__main__':

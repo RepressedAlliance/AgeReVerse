@@ -24,7 +24,7 @@ python AGE2/tools/runtime/build_installers.py --staging <五部候选包目录> 
 
 私有合法资源工作区的整理入口已公开为 `AGE2/tools/runtime/stage_packages.py --workspace <研究资源根目录> --versions AGE2/packaging/releases/2026-09-20.json`。它读取每部现有运行配置、候选资源和合法提取的原程序，在新的 staging 目录创建清单、程序差分及资源副本；公开仓库不包含原游戏资源或研究工作区。
 
-开场单页源模板见 `AGE2/tools/images/boot_notice_template.py`。用 Noto Sans SC 在 Chrome 的 1920×1080 视口渲染后，`package_boot_notice.py` 保持横屏文字像素不变，居中放入原生 1920×1440 画布；竖屏资源保持完整页面和原生画布尺寸。
+用 `package_boot_notice.py --landscape <横版PNG> --portrait <竖版PNG> --root <覆盖根目录>` 将两张定稿分别转为无损 WebP。横版输入为原生 1920×1440 画布（可见区 y=180 至 1259），竖版输入为独立排版的原生 1440×1920 画布。工具逐像素核对解码结果，直接保留两张完整画布。
 
 ## 君望 EE／社区 EER／AEC+ 统一安装器
 
