@@ -8,6 +8,7 @@ import io
 import json
 import re
 import subprocess
+from hashlib import file_digest
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -44,6 +45,17 @@ TEXT_SUFFIXES = {
     ".toml", ".tsv", ".txt", ".yaml", ".yml",
 }
 ALLOWED_EXTENSIONLESS = {".gitattributes", ".gitignore", "LICENSE"}
+PHOTON_SOURCE_PATCHES = {
+    f"rUGP/runtime/releases/photon-beta-0.1.3/{game}.sources.patch"
+    for game in ("pf", "pm")
+}
+PHOTON_BUILD_IMAGES = "rUGP/evidence/photon/images/menu-r54/"
+PHOTON_BUILD_IMAGE_MANIFESTS = (
+    "PF.json", "PM.json", "PF-atonement.json", "PF-chapter-r57.json",
+    "PF-sakura-logo.json", "PF-sakura-full-titles.json",
+)
+# Shared by the PF/PM BETA 0.2.0 build, which also pins these exact bytes.
+PHOTON_BOOT_NOTICE_SHA256 = "7A3E5CD6F01D9EE751E3575CAA5DFD7902FEFB6EFDBC223098AEB1F9F25E56B9"
 # Selected player-facing captures and labeled static previews; not a general image allowance.
 APPROVED_PLAYER_SCREENSHOTS = {
     "docs/player/previews/kiminozo/festival-localized.jpg",
@@ -248,9 +260,62 @@ def check_player_screenshot(path: Path, relative: str, errors: list[str]) -> Non
         fail(errors, f"invalid player screenshot: {relative}: {exc}")
 
 
+def check_photon_build_images(root: Path, present: set[str], errors: list[str]) -> set[str]:
+    approved = {
+        PHOTON_BUILD_IMAGES + "photon-beta-0.2.0-disclaimer.png": {PHOTON_BOOT_NOTICE_SHA256}
+    }
+    for name in PHOTON_BUILD_IMAGE_MANIFESTS:
+        relative = PHOTON_BUILD_IMAGES + name
+        if relative not in present:
+            fail(errors, f"missing Photon image build manifest: {relative}")
+            continue
+        try:
+            manifest = json.loads((root / relative).read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as exc:
+            fail(errors, f"invalid Photon image build manifest: {relative}: {exc}")
+            continue
+        game = name[:2]
+        if (not isinstance(manifest, dict) or manifest.get("game") != game
+                or not isinstance(manifest.get("images"), list) or not manifest["images"]):
+            fail(errors, f"invalid Photon image build manifest: {relative}")
+            continue
+        for row in manifest["images"]:
+            row = row if isinstance(row, dict) else {}
+            filename = row.get("file", "")
+            before = row.get("before_sha256", "")
+            after = row.get("after_sha256", "")
+            if (not isinstance(filename, str)
+                    or not re.fullmatch(rf"{game.lower()}/G[0-9]+(?:-[0-9]+)?\.png", filename)
+                    or not isinstance(before, str) or not SHA256.fullmatch(before)
+                    or not isinstance(after, str) or not SHA256.fullmatch(after)
+                    or before == after):
+                fail(errors, f"invalid Photon image replacement in {relative}: {filename}")
+                continue
+            approved.setdefault(PHOTON_BUILD_IMAGES + filename, set()).add(after)
+
+    for relative in sorted(approved):
+        path = root / relative
+        if relative not in present or path.is_symlink():
+            fail(errors, f"missing or symbolic Photon image build input: {relative}")
+            continue
+        try:
+            with path.open("rb") as image:
+                signature = image.read(8)
+                image.seek(0)
+                digest = file_digest(image, "sha256").hexdigest().upper()
+        except OSError as exc:
+            fail(errors, f"unreadable Photon image build input: {relative}: {exc}")
+            continue
+        if signature != b"\x89PNG\r\n\x1a\n" or digest not in approved[relative]:
+            fail(errors, f"Photon image build input differs from approved PNG: {relative}")
+    return set(approved)
+
+
 def is_allowed_public_path(path: Path) -> bool:
+    relative = path.relative_to(ROOT) if path.is_absolute() and path.is_relative_to(ROOT) else path
     return (
-        path.suffix.casefold() in TEXT_SUFFIXES
+        relative.as_posix() in PHOTON_SOURCE_PATCHES
+        or path.suffix.casefold() in TEXT_SUFFIXES
         or path.name in ALLOWED_EXTENSIONLESS
         or is_approved_player_screenshot(path)
     )
@@ -577,6 +642,7 @@ def main() -> int:
     errors: list[str] = []
 
     check_release_index(errors)
+    photon_build_images = check_photon_build_images(ROOT, present, errors)
 
     for required in sorted(REQUIRED - present):
         fail(errors, f"missing required public file: {required}")
@@ -588,7 +654,8 @@ def main() -> int:
         if path.is_symlink():
             fail(errors, f"symbolic link is not allowed in the public tree: {relative}")
         suffix = path.suffix.casefold()
-        if not is_allowed_public_path(path):
+        allowed = is_allowed_public_path(path) or relative in photon_build_images
+        if not allowed:
             fail(errors, f"unapproved public file type: {relative}")
         if path.name.casefold() == "pack.bin" or re.search(
             r"(?i)\.rio\.\d{3}\Z", path.name
@@ -597,7 +664,7 @@ def main() -> int:
         if path.is_file() and path.stat().st_size > 10 * 1024 * 1024:
             fail(errors, f"tracked file exceeds 10 MiB policy: {relative}")
 
-        if not is_allowed_public_path(path):
+        if not allowed or relative in photon_build_images:
             continue
         if is_approved_player_screenshot(path):
             check_player_screenshot(path, relative, errors)

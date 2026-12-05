@@ -12,6 +12,12 @@ The builder reuses the original package member list and validates the new PNGs, 
 
 `render_menu_families.py` regenerates the shared-baseline footer and in-game button artwork from the original registration data, clean plates, and the package member index. The external workbench with those inputs, the chapter and shadow source material, and the three-way review sheets is under the local `PFPM-r54-menu` handoff folder.
 
+The repository check uses these production manifests to validate the tracked
+replacement PNGs. The shared BETA 0.2.0 boot notice is pinned by its build SHA-256.
+This scope contains the localized build inputs. Rights in the original and
+derived artwork remain with the original rights holders. See the
+[project notice](../../../../../docs/legal/NOTICE.md).
+
 ## Apply the approved delta on top of r55
 
 Use `build_menu_merge.py` from commit `e2324a2` to make r56. Pass `--game PF` or `--game PM`, the matching r55 EXE to `--baseline`, and the reviewed B menu EXE to `--approved`. For both games, pass `rUGP/packaging/windows/photon-beta-0.1.3/PhotonInstaller.cs` to `--source`. Use an existing `--output` directory and a new `--evidence` directory.
