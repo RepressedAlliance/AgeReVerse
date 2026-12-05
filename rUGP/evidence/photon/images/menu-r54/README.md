@@ -25,3 +25,9 @@ The builder verifies the final menu members byte-for-byte against the reviewed c
 `PF-chapter-r57.json` records the four Inheritance and four Atonement members against their PF r56 hashes. Run `build_pf_chapter_r57.py` with the PF r56 EXE as `--baseline`, PM r56 as `--pm`, and the integrated installer C# source above as `--source`. Use an existing `--output` directory and a new `--evidence` directory. When the local B-line handoff is available, pass its root to `--approved-dir` to check the handed-off PNG bytes against the tracked images as well.
 
 The receipt lists every changed member, matching image aliases in both games, and the checksum-only runtime changes. The builder verifies the installer offline and reads back all eight images before handing off PF r57.
+
+## Apply the Sakura selection banners on top of r57
+
+Run `build_pf_chapter_r57.py --revision r58` with the PF r57 EXE as `--baseline`, PM r56 as `--pm`, and the same integrated installer source. The inputs are defined in `PF-sakura-logo.json`. When available, point `--approved-dir` at the B-line folder containing the approved `G449.png` and `G452.png`.
+
+The receipt checks the new banners against the approved artwork and records the eight Inheritance and Atonement members retained from r57. The native runtime changes only the image integrity entries. The new lettering uses Glow Sans SC v0.93 under SIL OFL 1.1. See the font files, roles, and fingerprints in [the Sakura banner handoff](pf-sakura-logo/README.md) for the next font registry update.

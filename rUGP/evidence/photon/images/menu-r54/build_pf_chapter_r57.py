@@ -1,4 +1,4 @@
-"""Integrate the eight approved Photonflowers chapter-title members into PF r56."""
+"""Integrate an approved Photonflowers chapter-title delta."""
 
 import argparse
 import json
@@ -16,12 +16,13 @@ from build_menu_merge import prepare_payload
 
 
 PF_R56_SHA = "43F0FF1A5C47CBEAFF57D224403C5AF9640B46C259B41D5987E6BD2FAADE2D6B"
+PF_R57_SHA = "B6C19BB5452727B4D255C9E674113C17BE6609B2509ED58161DFC15C058FF712"
 PM_R56_SHA = "C3FA738C8B3770A869EF300159171CB1C9B74A56B57AEDA56FE471388446EACB"
 MEMBER_PREFIX = "files/PhotonR2Assets/v6/sidecars/PF/"
 
 
-def load_images(approved_dir):
-    delta = Path(__file__).with_name("PF-chapter-r57.json")
+def load_images(manifest, expected_ids, approved_dir):
+    delta = Path(__file__).with_name(manifest)
     rows = json.loads(delta.read_bytes())
     fail(rows["game"] == "PF", "Expected PF delta")
     images = {}
@@ -36,7 +37,10 @@ def load_images(approved_dir):
             source_dir = approved_dir / "赎罪" if row["id"] in {"G1274", "G454"} else approved_dir
             fail((source_dir / path.name).read_bytes() == raw, ("B-line handoff differs", path.name))
         images[name] = dict(row, data=raw)
-    fail(len(images) == 8, "Expected eight chapter-title members")
+    fail({row["id"] for row in images.values()} == expected_ids,
+         ("Unexpected image IDs", manifest))
+    if manifest == "PF-chapter-r57.json":
+        fail(len(images) == 8, "Expected eight chapter-title members")
     return images
 
 
@@ -67,41 +71,53 @@ def audit_aliases(package, old_images, images, *, expected):
     }
 
 
-def build(base, pm, source, output, evidence, csc, approved_dir):
-    fail(digest_file(base) == PF_R56_SHA, "Unexpected PF r56 fingerprint")
+def build(base, pm, source, output, evidence, csc, approved_dir, revision="r57"):
+    if revision == "r58":
+        baseline_revision, baseline_sha = "r57", PF_R57_SHA
+        manifest, expected_ids = "PF-sakura-logo.json", {"G449", "G452"}
+        protected_manifest, protected_key = "PF-chapter-r57.json", "unchanged_r57_chapter_title_members"
+        protected_ids = {"G1277", "G458", "G1274", "G454"}
+    else:
+        baseline_revision, baseline_sha = "r56", PF_R56_SHA
+        manifest, expected_ids = "PF-chapter-r57.json", {"G1277", "G458", "G1274", "G454"}
+        protected_manifest, protected_key = "PF.json", "unchanged_sakura_banner_members"
+        protected_ids = {"G449", "G452"}
+    fail(digest_file(base) == baseline_sha, f"Unexpected PF {baseline_revision} fingerprint")
     fail(digest_file(pm) == PM_R56_SHA, "Unexpected PM r56 fingerprint")
-    images = load_images(approved_dir)
+    images = load_images(manifest, expected_ids, approved_dir)
     with ZipFile(base) as prior:
         old_images = {name: prior.read(name) for name in images}
     aliases = {
-        "PF_r56": audit_aliases(base, old_images, images, expected=set(images)),
+        f"PF_{baseline_revision}": audit_aliases(base, old_images, images, expected=set(images)),
         "PM_r56": audit_aliases(pm, old_images, images, expected=set()),
     }
     with base.open("rb") as handle, mmap.mmap(handle.fileno(), 0, access=mmap.ACCESS_READ) as data:
         strings = executable_parts(data)[3][b"#Strings"]
     modules = [item.decode("utf-8") for item in strings.split(b"\0") if item.endswith(b".exe")]
     fail(len(modules) == 1 and Path(modules[0]).name == modules[0], "Unexpected installer module")
-    destination = output / f"{TITLES['PF']}_汉化补丁_BETA_0.2.0_候选_r57.exe"
+    destination = output / f"{TITLES['PF']}_汉化补丁_BETA_0.2.0_候选_{revision}.exe"
     fail(not destination.exists(), ("Output exists", str(destination)))
     evidence.mkdir(parents=True, exist_ok=False)
     with TemporaryDirectory(prefix="PF-", dir=evidence) as scratch:
         work = Path(scratch)
         payload, exe = work / "payload.zip", work / modules[0]
         replacements, fields, old_runtime, index = prepare_payload(
-            base, "PF", images, payload, baseline_revision="r56", revision="r57",
+            base, "PF", images, payload, baseline_revision=baseline_revision, revision=revision,
         )
-        fail(len(fields) == 4 and len(replacements) == 12, "Unexpected image/checksum change count")
-        print("PF prepared: 8 title members and 4 PNG/pixel hash pairs", flush=True)
+        checksum_pairs = {row["before_sha256"] for row in images.values()}
+        fail(len(fields) == len(checksum_pairs) and len(replacements) == len(images) + 4,
+             "Unexpected image/checksum change count")
+        print(f"PF prepared: {len(images)} title members and {len(fields)} PNG/pixel hash pairs", flush=True)
         compile_installer(csc, source, work, payload, exe)
         unchanged = verify(base, exe, replacements, work)
-        aliases["PF_r57"] = audit_aliases(exe, old_images, images, expected=set(images))
+        aliases[f"PF_{revision}"] = audit_aliases(exe, old_images, images, expected=set(images))
 
         with ZipFile(base) as prior, ZipFile(exe) as final:
             changed = []
             for name in sorted(replacements):
                 previous, current = prior.read(name), final.read(name)
                 fail(previous != current, ("Expected member changed", name))
-                record = {"path": name, "r56": describe(name, previous), "r57": describe(name, current)}
+                record = {"path": name, baseline_revision: describe(name, previous), revision: describe(name, current)}
                 if name in images:
                     fail(current == images[name]["data"], ("Final PNG differs from approved art", name))
                     record["id"] = images[name]["id"]
@@ -116,36 +132,33 @@ def build(base, pm, source, output, evidence, csc, approved_dir):
                     end = start + len(after)
                     fail(recovered[start:end] == after, ("Wrong final checksum pair", start))
                     recovered[start:end] = before
-            fail(recovered == old_runtime, "DLL differs outside four PNG/decoded-pixel hash pairs")
+            fail(recovered == old_runtime, "DLL differs outside PNG/decoded-pixel hash pairs")
 
-            menu_delta = Path(__file__).with_name("PF.json")
-            banner_members = [
-                row for row in json.loads(menu_delta.read_bytes())["images"]
-                if row["id"] in {"G449", "G452"}
-            ]
-            fail({row["id"] for row in banner_members} == {"G449", "G452"}, "Missing Sakura banner members")
-            banners = []
-            for row in banner_members:
-                name = row["member"]
-                raw = final.read(name)
-                fail(raw == prior.read(name), ("Unexpected Sakura banner change", name))
-                banners.append({"id": row["id"], **describe(name, raw)})
+            protected_delta = Path(__file__).with_name(protected_manifest)
+            protected = []
+            for row in json.loads(protected_delta.read_bytes())["images"]:
+                if row["id"] in protected_ids:
+                    name = row["member"]
+                    raw = final.read(name)
+                    fail(raw == prior.read(name), ("Unexpected protected title change", name))
+                    protected.append({"id": row["id"], **describe(name, raw)})
+            fail({row["id"] for row in protected} == protected_ids, "Missing protected title members")
 
         receipt = {
             "package": destination.name, "sha256": digest_file(exe),
-            "baseline_pf_r56_sha256": PF_R56_SHA, "baseline_pm_r56_sha256": PM_R56_SHA,
+            f"baseline_pf_{baseline_revision}_sha256": baseline_sha, "baseline_pm_r56_sha256": PM_R56_SHA,
             "changed_members": changed, "unchanged_member_count": unchanged,
             "approved_handoff_byte_comparison": approved_dir is not None,
-            "image_alias_audit": aliases, "unchanged_sakura_banner_members": banners,
+            "image_alias_audit": aliases, protected_key: protected,
             "managed_installer_methods_unchanged": True,
-            "reversed_image_hash_pairs_recover_entire_r56_dll": True,
+            f"reversed_image_hash_pairs_recover_entire_{baseline_revision}_dll": True,
             "runtime_image_checksum_fields": fields, "offline_installer_verify": True,
         }
         (evidence / "候选回执.json").write_bytes(json_bytes(receipt))
         (evidence / "资源增量索引.json").write_bytes(json_bytes(index))
         (evidence / "安装器离线验证.json").write_bytes((work / "安装器离线验证.json").read_bytes())
         exe.rename(destination)
-        print("PF PASS: 8 approved PNG readbacks;", unchanged,
+        print(f"PF PASS: {len(images)} approved PNG readbacks;", unchanged,
               "unchanged members; SHA-256", receipt["sha256"], flush=True)
 
 
@@ -153,12 +166,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("baseline", "pm", "source", "output", "evidence"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--revision", choices=("r57", "r58"), default="r57")
     parser.add_argument("--approved-dir", type=Path)
     parser.add_argument("--csc", type=Path,
                         default=Path("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe"))
     args = parser.parse_args()
     build(args.baseline.resolve(strict=True), args.pm.resolve(strict=True), args.source.resolve(strict=True),
-          args.output.resolve(strict=True), args.evidence.resolve(), args.csc, args.approved_dir)
+          args.output.resolve(strict=True), args.evidence.resolve(), args.csc, args.approved_dir, args.revision)
 
 
 if __name__ == "__main__":
