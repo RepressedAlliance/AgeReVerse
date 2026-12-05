@@ -212,6 +212,47 @@ def render_tracking_mask(
     )
 
 
+def render_coverage_line(
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    canvas_size: tuple[int, int],
+    *,
+    origin_x: float,
+    baseline_y: float,
+    horizontal_scale: float,
+    tracking_px: float = 0.0,
+    supersample: int = 8,
+) -> np.ndarray:
+    """Rasterize a fixed-baseline line as coverage for small, palette-based text.
+
+    The font is already sized at the supersampled scale. Native-pixel origin,
+    baseline and tracking may be fractional. The wide canvas is compressed
+    in one pass, and each native pixel averages a supersample square. This
+    returns unquantized coverage without applying any colors or effects.
+    """
+    width, height = canvas_size
+    if min(width, height, supersample) < 1 or not np.isfinite(horizontal_scale) or horizontal_scale <= 0:
+        raise ValueError("Canvas, supersample and horizontal scale must be positive")
+    high_width = width * supersample
+    high_height = height * supersample
+    # Extra columns keep the right-edge resampling taps outside the native frame.
+    canvas_width = int(np.ceil(high_width / horizontal_scale)) + 8
+    canvas = Image.new("L", (canvas_width, high_height), 0)
+    draw = ImageDraw.Draw(canvas)
+    x = origin_x * supersample / horizontal_scale
+    tracking = tracking_px * supersample / horizontal_scale
+    for char in text:
+        if char != " ":
+            draw.text((x, baseline_y * supersample), char, font=font, fill=255, anchor="ls")
+        x += font.getlength(char) + tracking
+    scaled_width = max(1, round(canvas_width * horizontal_scale))
+    canvas = canvas.resize((scaled_width, high_height), Image.Resampling.LANCZOS)
+    coverage = np.asarray(canvas, dtype=np.float64)[:, :high_width] / 255.0
+    if coverage.shape[1] < high_width:
+        coverage = np.pad(coverage, ((0, 0), (0, high_width - coverage.shape[1])))
+    return coverage.reshape(height, supersample, width, supersample).mean(axis=(1, 3))
+
+
 def resize_horizontal(mask: Image.Image, scale_x: float) -> Image.Image:
     width = max(1, round(mask.width * scale_x))
     if width == mask.width:

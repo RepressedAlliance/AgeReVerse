@@ -73,3 +73,4 @@ python -m Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.terminology
 制作方可以使用适合的模型或编辑器完成翻译与视觉工作。这些工具处理明确的制作和校验环节；译文含义、视觉融合与实机表现仍按相应工作流判断。
 
 - [Chrome 开机声明共用栅格化](images/chrome_notice.py) · 输入本地 HTML、Chrome 路径和画布尺寸，返回超采样后缩回的图像。命令见 [AGE2](../../AGE2/tools/images/boot-notice-v3.md) 和 [rUGP](../../rUGP/tools/images/boot-notice-v3.md)。需要 Pillow，像素结果依赖 Chrome、字体和平台。
+- `render_deterministic_localized_text.py` 的 `render_coverage_line()` 可按指定原点和基线生成整行像素覆盖率，供 [TDA 驾驶舱 HUD](../../AGE2/tools/images/tda-hud.md) 保留原图的 HUD 色板与透明层。

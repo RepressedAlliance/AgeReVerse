@@ -24,6 +24,7 @@
 - `story_caption.py`、`voice_label.py`：剧情纯文字字卡、语音选项标签；同一类 UI 用同一套字号。
 - `boot_notice_template.py`、`package_boot_notice.py`：开场声明页的 HTML 模板（Chrome 1920×1080 渲染），以及把渲染结果放进原生 1920×1440 画布的打包步骤。这是已发布版本使用的模板，字体登记里也引用它。
 - [开机声明页 v3](images/boot-notice-v3.md) · 用 Chrome 复现 AGE2 横版、竖版定稿。
+- [TDA 驾驶舱 HUD](images/tda-hud.md) · 四作日文资源索引与定稿排字配方。
 - `kiminozo_title_layout.py`、`kiminozo_title_layout.cjs`：君望标题菜单整行排版和悬停状态效果，见[君望标题菜单说明](../games/kiminozo/images/title-menu-layout.md)。
 
 图片的制作与审核流程见[图片本地化](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)，实际用字见[字体目录](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)。

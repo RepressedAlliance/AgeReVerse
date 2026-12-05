@@ -82,6 +82,39 @@ def render_shared_baseline_reference(
     return image.crop(crop), baseline_y - crop[1]
 
 
+class CoverageLineTest(unittest.TestCase):
+    def test_fractional_baseline_uses_native_pixel_average(self) -> None:
+        width, height, scale = 48, 24, 8
+        font = ImageFont.load_default(size=11 * scale)
+        options = {"horizontal_scale": 1.0, "supersample": scale}
+        actual = MODULE.render_coverage_line(
+            "I A", font, (width, height), origin_x=2.25, baseline_y=14.5, **options
+        )
+        expected = Image.new("L", (width * scale, height * scale))
+        ImageDraw.Draw(expected).text((18, 116), "I A", fill=255, font=font, anchor="ls")
+        samples = np.asarray(expected, dtype=float) / 255.0
+        np.testing.assert_array_equal(
+            actual, samples.reshape(height, scale, width, scale).mean(axis=(1, 3))
+        )
+        shifted = MODULE.render_coverage_line(
+            "I A", font, (width, height), origin_x=4.25, baseline_y=17.5, **options
+        )
+        np.testing.assert_array_equal(shifted[3:, 2:], actual[:-3, :-2])
+        self.assertTrue(((0.0 < actual) & (actual < 1.0)).any())
+
+    def test_horizontal_shrink_preserves_vertical_extent(self) -> None:
+        font = ImageFont.load_default(size=72)
+        origin = {"origin_x": 4.0, "baseline_y": 13.0, "supersample": 8}
+        wide = MODULE.render_coverage_line(
+            "AAAA", font, (48, 22), horizontal_scale=1.0, **origin
+        )
+        narrow = MODULE.render_coverage_line(
+            "AAAA", font, (48, 22), horizontal_scale=0.5, **origin
+        )
+        np.testing.assert_array_equal(np.any(wide > 0, axis=1), np.any(narrow > 0, axis=1))
+        self.assertAlmostEqual(narrow.sum() / wide.sum(), 0.5, delta=0.025)
+
+
 class DeterministicLocalizedTextTest(unittest.TestCase):
     def profile(self, directory: Path) -> Path:
         data = {
