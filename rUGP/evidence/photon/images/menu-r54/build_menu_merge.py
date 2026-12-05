@@ -40,7 +40,7 @@ def read_delta(game):
     return images
 
 
-def prepare_payload(base, game, images, payload):
+def prepare_payload(base, game, images, payload, *, baseline_revision="r55", revision="r56"):
     with ZipFile(base) as old:
         names = old.namelist()
         fail(len(names) == len(set(names)), "Duplicate baseline package members")
@@ -76,6 +76,9 @@ def prepare_payload(base, game, images, payload):
         for name, raw in replacements.items():
             row = rows[name]
             old_payload = row["payload"]
+            if name in images:
+                fail(old_payload["sha256"].upper() == images[name]["before_sha256"].upper(),
+                     ("Wrong baseline manifest SHA", name))
             fingerprint = {"bytes": old_payload["bytes"], "sha256": old_payload["sha256"]}
             accepted = dict(exists=True, **fingerprint)
             if accepted not in row["accepted_bases"]:
@@ -98,8 +101,9 @@ def prepare_payload(base, game, images, payload):
         }
         manifest["resource_manifest_sha256"] = sha(json_bytes(resource_index))
         for key in ("build_id", "package_id"):
-            fail(manifest[key].endswith("-r55"), ("Unexpected build suffix", key))
-            manifest[key] = manifest[key].removesuffix("-r55") + "-r56"
+            suffix = "-" + baseline_revision
+            fail(manifest[key].endswith(suffix), ("Unexpected build suffix", key))
+            manifest[key] = manifest[key].removesuffix(suffix) + "-" + revision
         replacements[MANIFEST] = json_bytes(manifest)
         seal["package_id"] = manifest["package_id"]
         seal["manifest"] = describe(MANIFEST, replacements[MANIFEST])

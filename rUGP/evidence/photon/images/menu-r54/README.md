@@ -14,6 +14,14 @@ The builder reuses the original package member list and validates the new PNGs, 
 
 ## Apply the approved delta on top of r55
 
-Use `build_menu_merge.py` to make r56. Pass `--game PF` or `--game PM`, the matching r55 EXE to `--baseline`, and the reviewed B menu EXE to `--approved`. For both games, pass `rUGP/packaging/windows/photon-beta-0.1.3/PhotonInstaller.cs` to `--source`. Use an existing `--output` directory and a new `--evidence` directory.
+Use `build_menu_merge.py` from commit `e2324a2` to make r56. Pass `--game PF` or `--game PM`, the matching r55 EXE to `--baseline`, and the reviewed B menu EXE to `--approved`. For both games, pass `rUGP/packaging/windows/photon-beta-0.1.3/PhotonInstaller.cs` to `--source`. Use an existing `--output` directory and a new `--evidence` directory.
 
 The builder verifies the final menu members byte-for-byte against the reviewed candidate and the delta. It updates the affected PNG and decoded-pixel checksums in the r55 runtime, verifies that reversing these edits recovers the original DLL, and retains the existing package members and ownership history. The receipt includes these checks and the installer's offline verification.
+
+## Apply the Inheritance and Atonement title revisions on top of r56
+
+`PF-atonement.json` lists the four member replacements for the Atonement title and thumbnail. It is an asset handoff for the integrated PF package. Verify each current member against its recorded PNG hash before replacing it, then regenerate the PF runtime integrity table for the integrated payload. `pf-inheritance/render_atonement.py` uses the same title compositor and font settings as Inheritance.
+
+`PF-chapter-r57.json` records the four Inheritance and four Atonement members against their PF r56 hashes. Run `build_pf_chapter_r57.py` with the PF r56 EXE as `--baseline`, PM r56 as `--pm`, and the integrated installer C# source above as `--source`. Use an existing `--output` directory and a new `--evidence` directory. When the local B-line handoff is available, pass its root to `--approved-dir` to check the handed-off PNG bytes against the tracked images as well.
+
+The receipt lists every changed member, matching image aliases in both games, and the checksum-only runtime changes. The builder verifies the installer offline and reads back all eight images before handing off PF r57.
