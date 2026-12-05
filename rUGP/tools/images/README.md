@@ -1,5 +1,7 @@
 # rUGP image tools
 
+- [光子开机声明页 v3](boot-notice-v3.md) · 用审核底图复现 PF／PM 底部署名。
+
 ## Current static review
 
 ```powershell

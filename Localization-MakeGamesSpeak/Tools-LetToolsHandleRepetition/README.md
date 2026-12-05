@@ -71,3 +71,5 @@ python -m Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.terminology
 引擎提取、解码、写回、运行时和安装构建放在 [AGE2](../../AGE2/README.md)／[rUGP](../../rUGP/tools/README.md)。PM 字体度量修复放在 [rUGP/fonts](../../rUGP/tools/fonts/README.md)；历史 ZIP 清单、Steam 来源核验、旧术语研究导出放在[研究工具](../../docs/research/localization/README.md)。
 
 制作方可以使用适合的模型或编辑器完成翻译与视觉工作。这些工具处理明确的制作和校验环节；译文含义、视觉融合与实机表现仍按相应工作流判断。
+
+- [Chrome 开机声明共用栅格化](images/chrome_notice.py) · 输入本地 HTML、Chrome 路径和画布尺寸，返回超采样后缩回的图像。命令见 [AGE2](../../AGE2/tools/images/boot-notice-v3.md) 和 [rUGP](../../rUGP/tools/images/boot-notice-v3.md)。需要 Pillow，像素结果依赖 Chrome、字体和平台。
