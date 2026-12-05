@@ -13,13 +13,13 @@ def units_for_script(text):
         return None
     if text.endswith("\x01"):
         text = text[:-1] + "\x02"
-    # The message VM materializes script line breaks as cache soft wraps.
-    text = text.replace("\n", "\x05").replace("\x03", "\x05")
+    # CMessBox compiles authored line breaks and optional wraps separately.
+    text = text.replace("\n", "\x01").replace("\x03", "\x05")
     return units_for_vector(text)
 
 
 def units_for_vector(text):
-    if not text or any(ord(c) < 32 and c != "\x05" and
+    if not text or any(ord(c) < 32 and c not in "\x01\x05" and
                        (c != "\x02" or i + 1 != len(text)) for i, c in enumerate(text)):
         return None
     raw = text.encode("utf-16-le")
@@ -27,7 +27,7 @@ def units_for_vector(text):
 
 
 def identity(units):
-    return tuple(c for c in units if c != 5)
+    return tuple(c for c in units if c not in (1, 5))
 
 
 def key(units):
@@ -49,7 +49,7 @@ def make_table(rows):
         if pair in digests and digests[pair] != exact:
             raise ValueError("Save cache text identity collision")
         digests[pair] = exact
-        # A native or already-translated value must never be remapped.
+        # A key shared by conflicting variants cannot identify a replacement.
         if pair in translations and translations[pair] != new:
             conflicts.add(pair)
         translations[pair] = new
@@ -60,8 +60,10 @@ def make_table(rows):
         if jp is None or en is None or cn is None or not 4 < len(cn) < 65530:
             stats["unsupported_or_short"] += 1
             continue
-        register(jp, cn, None)
-        register(jp, en, cn if identity(en) != identity(cn) and
+        # Earlier patches could serialize the Chinese text with every hard
+        # break converted to a soft wrap. The runtime checks that exact form.
+        register(jp, cn, (cn, True) if 1 in cn else None)
+        register(jp, en, (cn, False) if identity(en) != identity(cn) and
                  identity(jp) != identity(en) else None)
     selected = {pair: cn for pair, cn in sorted(translations.items())
                 if cn is not None and pair not in conflicts}
@@ -74,11 +76,12 @@ def make_table(rows):
 
 def write_table(path, selection):
     pool, offsets, entries = [], {}, []
-    for (jp, en), cn in selection.items():
+    for (jp, en), (cn, legacy_wraps) in selection.items():
         if cn not in offsets:
             offsets[cn] = len(pool)
             pool.extend(cn)
-        entries.append(f"    {{UINT64_C(0x{jp:016x}),UINT64_C(0x{en:016x}),{offsets[cn]},{len(cn)}}},")
+        entries.append(f"    {{UINT64_C(0x{jp:016x}),UINT64_C(0x{en:016x}),"
+                       f"{offsets[cn]},{len(cn)},{int(legacy_wraps)}}},")
     chunks = ["    " + ",".join(map(str, pool[i:i+16])) + "," for i in range(0, len(pool), 16)]
     lines = ["static const SavedDialogueEntry photon_saved_dialogue_entries[] = {",
              *entries, "};", "static const uint16_t photon_saved_dialogue_text[] = {",
@@ -130,9 +133,13 @@ def enable(source, game, rows_path):
     selected, stats = make_table(json.loads(rows_path.read_text(encoding="utf8")))
     native = source / "src/photon_v6_pf_native_runtime.c"
     s = native.read_text(encoding="utf8")
-    load_rva, realloc_rva = {"pf": (0xae117, 0x2163c8), "pm": (0xafdc7, 0x2183cc)}[game]
+    load_rva, realloc_rva, speaker_rva = {
+        "pf": (0xae117, 0x2163c8, 0xb4f70),
+        "pm": (0xafdc7, 0x2183cc, 0xb6c10),
+    }[game]
     definitions = (f"\n#define PHOTON_SAVE_DIALOGUE_RVA 0x{load_rva:x}\n"
-                   f"#define PHOTON_SAVE_DIALOGUE_REALLOC_RVA 0x{realloc_rva:x}\n")
+                   f"#define PHOTON_SAVE_DIALOGUE_REALLOC_RVA 0x{realloc_rva:x}\n"
+                   f"#define PHOTON_SAVE_DIALOGUE_SPEAKER_RVA 0x{speaker_rva:x}\n")
     s = _insert(s, "static CallHook save_language_hook, save_graph_hook;\n",
                 "static CallHook saved_dialogue_hook;\n" + definitions, after=True)
     s = _insert(s, "static int prepare_save_hook(", ABI)
