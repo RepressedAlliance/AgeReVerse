@@ -685,7 +685,7 @@
         "photonflowers",
         "photonmelodies"
       ],
-      "usage": "used-in-image-production",
+      "usage": "Used in image production, including TDA HUD weapon, external mount, selection and status labels",
       "license": "OFL-1.1",
       "upstream_url": "https://github.com/notofonts/noto-cjk",
       "license_url": "https://openfontlicense.org/open-font-license-official-text/",
@@ -993,9 +993,15 @@
         "© 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'."
       ],
       "games": [
-        "tda02"
+        "tda00",
+        "tda01",
+        "tda02",
+        "tda03",
+        "imperial-capital-burns",
+        "photonflowers",
+        "photonmelodies"
       ],
-      "usage": "additional introduction-card production",
+      "usage": "Additional TDA introduction cards and AGE2/PF/PM boot notice v3 secondary credit lines",
       "license": "OFL-1.1",
       "identity_basis": "font bytes inspected on 2026-10-11; historical filename-only references do not prove these exact bytes",
       "upstream_url": "https://github.com/adobe-fonts/source-han-serif",
@@ -1023,10 +1029,15 @@
         "© 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'."
       ],
       "games": [
+        "tda00",
+        "tda01",
         "tda02",
-        "tda03"
+        "tda03",
+        "imperial-capital-burns",
+        "photonflowers",
+        "photonmelodies"
       ],
-      "usage": "additional introduction-card production",
+      "usage": "Additional TDA introduction cards and AGE2/PF/PM boot notice v3 main credit lines",
       "license": "OFL-1.1",
       "identity_basis": "font bytes inspected on 2026-10-11; historical filename-only references do not prove these exact bytes",
       "upstream_url": "https://github.com/adobe-fonts/source-han-serif",
@@ -1580,6 +1591,30 @@
       "upstream_url": "https://github.com/max32002/swei-sugar",
       "license_url": "https://openfontlicense.org/open-font-license-official-text/",
       "identity_basis": "Selected retained font bytes match the SHA-256 recorded in mentaiko-box-v2/render-report.json."
+    },
+    "image:resource-han-rounded-bold": {
+      "file": "ResourceHanRoundedCN-Bold.ttf",
+      "sha256": "f713907a21a10701cd68a7ce3e345ccdce46c789e1809d65ace54e095d7107c3",
+      "family": [
+        "Resource Han Rounded CN"
+      ],
+      "version": [
+        "0.990"
+      ],
+      "authors": "Cyano Hao / Adobe",
+      "weight_class": 700,
+      "games": [
+        "tda00",
+        "tda01",
+        "tda02",
+        "tda03",
+        "imperial-capital-burns"
+      ],
+      "usage": "AGE2 boot notice v3 body and warning text, baked into the horizontal and vertical images",
+      "license": "OFL-1.1",
+      "upstream_url": "https://github.com/CyanoHao/Resource-Han-Rounded",
+      "license_url": "https://github.com/CyanoHao/Resource-Han-Rounded/blob/master/OFL-License.txt",
+      "identity_basis": "Exact input SHA-256 recorded for the boot notice v3 production recipe."
     },
     "image:resource-han-rounded-medium-trial": {
       "file": "ResourceHanRoundedCN-Medium.ttf",

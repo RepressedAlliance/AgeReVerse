@@ -18,8 +18,8 @@
     "photon_unique_image_contents": 1562,
     "unreleased_image_registry": "unreleased-image-fonts.json",
     "selected_local_candidate_files": 365,
-    "registered_font_input_records": 39,
-    "material_font_input_records": 38,
+    "registered_font_input_records": 40,
+    "material_font_input_records": 39,
     "comparison_only_font_inputs": [
       "image:ms-gothic-trial"
     ],
@@ -338,6 +338,24 @@
       "record": "prepare_counter_hud.py",
       "sha256": "90a31948efb3822eb2552f58e65e0c4b00a06e99e58c91328b6de4fd1ffbf503",
       "availability": "maintainer-held production record; sanitized attribution summary published here"
+    },
+    "e-age2-boot-notice-v3": {
+      "batch": "release-2026-12-05",
+      "record": "AGE2/tools/images/boot-notice-v3.md",
+      "sha256": "31860ae2e8d473ad1a273771412a7c416812061160b272a6de176d2bc6a05bc2",
+      "availability": "tracked repository record"
+    },
+    "e-photon-boot-notice-v3": {
+      "batch": "release-2026-12-05",
+      "record": "rUGP/tools/images/boot-notice-v3.md",
+      "sha256": "720e3a952980ce7b385909ff6682490168cf579829774026bbc522cbbaef6489",
+      "availability": "tracked repository record"
+    },
+    "e-tda-hud-production-recipe": {
+      "batch": "release-2026-12-05",
+      "record": "AGE2/tools/images/tda-hud.json",
+      "sha256": "eae108dbaccac77ce4a23910976c00c37ee9cb360b9d4c1f2e1756e1ac713da7",
+      "availability": "tracked repository record"
     }
   },
   "usages": [
@@ -1259,6 +1277,108 @@
       "state": "historical-font-rendered-designs; later-versions-separately-recorded",
       "detail_registry": "historical-crmt-image-fonts.json",
       "evidence": []
+    },
+    {
+      "id": "age2-boot-notice-v3",
+      "games": [
+        "tda00",
+        "tda01",
+        "tda02",
+        "tda03",
+        "imperial-capital-burns"
+      ],
+      "materials": [
+        "00_note000_zh.webp",
+        "00_v_note000_zh.webp"
+      ],
+      "font_ids": [
+        "image:resource-han-rounded-bold",
+        "image:source-han-serif-bold",
+        "image:source-han-serif-heavy"
+      ],
+      "recipe": "AGE2/tools/images/render_boot_notice_v3.py",
+      "typography": {
+        "body_and_warning": {
+          "font_id": "image:resource-han-rounded-bold",
+          "weight": 700
+        },
+        "secondary_credits": {
+          "font_id": "image:source-han-serif-bold",
+          "weight": 700
+        },
+        "main_credits": {
+          "font_id": "image:source-han-serif-heavy",
+          "weight": 900
+        }
+      },
+      "method": "Browser typesetting on the native horizontal and vertical canvases, then lossless WebP packaging.",
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-TDA00-02-03-and-Imperial-Capital-Burns-BETA-0.3.0-and-TDA01-BETA-0.4.0-builds",
+      "evidence": [
+        "e-age2-boot-notice-v3"
+      ]
+    },
+    {
+      "id": "photon-boot-notice-v3-credits",
+      "games": [
+        "photonflowers",
+        "photonmelodies"
+      ],
+      "materials": [
+        "0000101980_CA269F5FA246F17A.png"
+      ],
+      "font_ids": [
+        "image:source-han-serif-bold",
+        "image:source-han-serif-heavy"
+      ],
+      "recipe": "rUGP/tools/images/render_boot_notice_v3.py",
+      "typography": {
+        "secondary_credits": {
+          "font_id": "image:source-han-serif-bold",
+          "weight": 700
+        },
+        "main_credits": {
+          "font_id": "image:source-han-serif-heavy",
+          "weight": 900
+        }
+      },
+      "method": "Browser typesetting composited into the credit strip of each approved notice background.",
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-PF-and-PM-BETA-0.2.0-builds",
+      "evidence": [
+        "e-photon-boot-notice-v3"
+      ]
+    },
+    {
+      "id": "tda-hud-production-labels",
+      "games": [
+        "tda01",
+        "tda02",
+        "tda03"
+      ],
+      "materials": [
+        "weapon",
+        "external mount",
+        "selection",
+        "status"
+      ],
+      "font_ids": [
+        "image:noto-sans-sc-vf"
+      ],
+      "recipe": "AGE2/tools/images/tda-hud.json",
+      "typography": {
+        "wght_by_group": {
+          "weapon": 370,
+          "external": 450,
+          "select": 340,
+          "status": 900
+        }
+      },
+      "method": "Variable-font typesetting using the per-group recipe.",
+      "production_state": "production-recipe-recorded",
+      "evidence": [
+        "e-tda-hud-production-recipe"
+      ]
     }
   ],
   "video_material_groups": [

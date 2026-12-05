@@ -6,7 +6,9 @@
     "section": "video_material_groups",
     "groups": 3,
     "candidate_crsi_resources": 5,
-    "font_ids": ["image:noto-sans-sc-vf"],
+    "font_ids": [
+      "image:noto-sans-sc-vf"
+    ],
     "release_adoption": "not-released",
     "counting": "Video groups and frames are separate from standalone image-file counts."
   },
@@ -21,8 +23,8 @@
   ],
   "scope": "Current patch image manifests, retained old production batches and revisions, selected and partial local work, supplied text layers, and typography prototypes used as generation inputs. Untouched original-game lettering is recorded as original rather than assigned an invented font.",
   "font_inputs": {
-    "registered_inputs_faces_and_versions": 39,
-    "with_material_typography_or_prototype_use": 38,
+    "registered_inputs_faces_and_versions": 40,
+    "with_material_typography_or_prototype_use": 39,
     "comparison_only": [
       "image:ms-gothic-trial"
     ],
@@ -34,6 +36,7 @@
         "image-font-usage.json"
       ],
       "image:noto-sans-sc-vf": [
+        "image-font-usage.json",
         "age2-released-image-fonts.json",
         "historical-git-image-fonts.json",
         "historical-image-variants.json",
@@ -76,9 +79,11 @@
         "historical-image-fonts.json"
       ],
       "image:source-han-serif-bold": [
+        "image-font-usage.json",
         "age2-released-image-fonts.json"
       ],
       "image:source-han-serif-heavy": [
+        "image-font-usage.json",
         "age2-released-image-fonts.json"
       ],
       "image:xiaolai": [
@@ -164,6 +169,9 @@
       ],
       "image:dengxian-bold-history": [
         "historical-git-image-fonts.json"
+      ],
+      "image:resource-han-rounded-bold": [
+        "image-font-usage.json"
       ]
     },
     "note": "Input count is not a family count or a count of fonts shipped in the present release. Mixed, inherited and generated layers retain their own methods."
