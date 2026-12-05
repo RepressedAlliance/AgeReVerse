@@ -102,12 +102,13 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 python -m unittest discover -s Localization-MakeGamesSpeak/Tests-CatchProblemsBeforePlayers -p "test_*.py" -v
+python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
 python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
-python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak .github/scripts
+python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak docs/research/localization .github/scripts
 python .github/scripts/verify_repository.py
 ```
 
-Native Photon runtime reproduction additionally requires Zig 0.16.0 and the commands in [`rUGP/runtime/README.md`](../../rUGP/runtime/README.md). These four test suites require no copyrighted game archives. Conversely, passing them does not constitute player-package or in-game approval.
+Native Photon runtime reproduction additionally requires Zig 0.16.0 and the commands in [`rUGP/runtime/README.md`](../../rUGP/runtime/README.md). These five test suites require no copyrighted game archives. Conversely, passing them does not constitute player-package or in-game approval.
 
 For a legally held installation and a separately obtained clear-name Steam
 depot manifest, [`verify_steam_depot_manifest.py`](../research/localization/tools/verify_steam_depot_manifest.py)

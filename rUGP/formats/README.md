@@ -1,6 +1,6 @@
 # rUGP format libraries
 
-`images/` contains record-level image codecs; `rio/` contains archive encryption/reference/RUO and CRsa/CVM structures. They are libraries used by tests and production builders, not a single command that blindly unpacks every RIO.
+`images/` contains record-level image codecs; `rio/` contains archive encryption/reference/RUO and CRsa/CVM structures; [`video/`](video/README.md) contains the CRsi C codec core and Python record helpers used by the offline video tools. They are libraries used by tests and production builders, not a single command that blindly unpacks every RIO.
 
 Supported scope is intentionally narrower than every historical rUGP variant. Unsupported flags, legacy headers, ambiguous extents, malformed checksums, unrepresentable alpha, or an encoder outside its tested subset raise an error.
 

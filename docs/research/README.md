@@ -95,8 +95,9 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 python -m unittest discover -s Localization-MakeGamesSpeak/Tests-CatchProblemsBeforePlayers -p "test_*.py" -v
+python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
 python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
-python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak .github/scripts
+python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak docs/research/localization .github/scripts
 python .github/scripts/verify_repository.py
 ```
 

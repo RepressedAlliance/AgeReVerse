@@ -129,7 +129,7 @@ Compare the complete hexadecimal value with the release's checksum file. A match
 
 ## Restore and rollback
 
-The present beta packages do not all contain a complete per-file install manifest, so a universal precise uninstaller cannot be promised retroactively.
+This section covers the historical AGE2 beta packages listed above. They do not all contain a complete per-file install manifest, so a universal precise uninstaller cannot be promised retroactively. Current packages are restored with their own installers as described at the top of this page.
 
 1. Close the game.
 2. Treat package rollback notes as historical. Never follow an instruction to delete the whole `%LOCALAPPDATA%\ancr\<game>\data` directory: TDA01 beta0.2.2 contains such obsolete advice. Do not delete `data\user`, saves or progress data.
@@ -137,7 +137,7 @@ The present beta packages do not all contain a complete per-file install manifes
 4. If no backup or complete manifest exists, do not guess at individual files and do not delete broad directories such as `%LOCALAPPDATA%\ancr`, a whole Proton prefix, `data\user`, or save/progress folders. Ask for title-specific help in a [bug report](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=bug-report.yml).
 5. Steam **Verify integrity of game files** can repair files managed inside the Steam installation. It does **not** inspect or remove this patch's LocalAppData loose overlay, so verification is not a substitute for steps 2–4.
 
-Future packages are expected to carry a complete install manifest and tested rollback path under the current [release process](../project/release-process.md).
+Current packages are built under the [release process](../project/release-process.md) and include their own restore steps.
 
 ## Compatibility
 
