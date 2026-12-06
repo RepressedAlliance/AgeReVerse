@@ -50,7 +50,7 @@ ParaTranz 校对内容按 CC BY-NC 4.0 使用，本补丁对其进行了简体�
 
 | 附件 | 大小 | SHA-256 |
 | --- | ---: | --- |
-| MuvLuv_PM_CN_Patch_BETA_0.2.0.zip | 484,310,599 字节（461.87 MiB） | 130E0BDAB967DC67DD4A34BF66F57CC719D3594F9288298D6EAEBF4210F37DB3 |
+| MuvLuv_PM_CN_Patch_BETA_0.2.0.zip | 484,312,135 字节（461.88 MiB） | 858CEF7A2E0AB8513683E5B1E1F386FA071FCB6DADC6F3F405AB3B3B5B416B77 |
 
 校验值和详细文件清单随附件 `SHA256SUMS` 和 `pm-release-manifest.json` 提供。
 
