@@ -23,6 +23,7 @@ class Age2Installer : Form {
     readonly Label status = new Label();
     readonly Button install = new Button(), uninstall = new Button(), browse = new Button();
     readonly ProgressBar progress = new ProgressBar();
+    readonly Panel body = new Panel();
     bool busy;
     static string Engine(string package, string action, string root, Action<string> report) {
         if(action == "VerifyPackage") { Age2InstallEngine.VerifyRelease(package); return "verified"; }
@@ -37,19 +38,38 @@ class Age2Installer : Form {
         title=(string)doc["title"];directory=(string)doc["game"];exe=(string)doc["exe"];
         string version=(string)doc["version"];
         if(!version.StartsWith("BETA ",StringComparison.Ordinal))version+=" 验收版";
-        Text=title+" 汉化补丁 · "+version;ClientSize=new Size(590,275);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+        SuspendLayout();
+        Text=title+" 汉化补丁 · "+version;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
         Font=new Font("Microsoft YaHei UI",10);BackColor=Color.FromArgb(248,249,251);
-        var heading=new Label{Text=title+"\n汉化补丁 "+version,Location=new Point(25,20),Size=new Size(535,58),Font=new Font(Font.FontFamily,15,FontStyle.Bold)};Controls.Add(heading);
-        var label=new Label{Text="游戏目录",Location=new Point(25,92),Size=new Size(90,25)};Controls.Add(label);
-        path.SetBounds(25,122,443,29);Controls.Add(path);
-        browse.Text="选择…";browse.SetBounds(480,120,83,32);browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择 "+title+" 的安装目录";if(Directory.Exists(path.Text))d.SelectedPath=path.Text;if(d.ShowDialog(this)==DialogResult.OK)path.Text=d.SelectedPath;}};Controls.Add(browse);
-        status.SetBounds(25,163,538,27);status.Text="支持覆盖升级，按补丁清单归档旧文件，保留存档。";Controls.Add(status);
-        progress.SetBounds(25,195,538,5);progress.Visible=false;progress.Style=ProgressBarStyle.Marquee;Controls.Add(progress);
-        install.Text="安装汉化";install.SetBounds(430,218,133,37);install.BackColor=Color.FromArgb(37,99,235);install.ForeColor=Color.White;install.FlatStyle=FlatStyle.Flat;install.Click+=async(s,e)=>await Run("Install");Controls.Add(install);
-        uninstall.Text="卸载汉化";uninstall.SetBounds(283,218,133,37);uninstall.Click+=async(s,e)=>await Run("Uninstall");Controls.Add(uninstall);
+        var layout=new FlowLayoutPanel {
+            FlowDirection=FlowDirection.TopDown, WrapContents=false,
+            AutoSize=true, AutoSizeMode=AutoSizeMode.GrowAndShrink
+        };
+        var heading=new FlowLayoutPanel {
+            FlowDirection=FlowDirection.TopDown, WrapContents=false,
+            AutoSize=true, AutoSizeMode=AutoSizeMode.GrowAndShrink,
+            Margin=new Padding(25,20,25,12), Font=new Font(Font.FontFamily,15,FontStyle.Bold)
+        };
+        heading.Controls.Add(new Label { Text=title, AutoSize=true, Margin=Padding.Empty });
+        heading.Controls.Add(new Label { Text="汉化补丁 "+version, AutoSize=true, Margin=Padding.Empty });
+        layout.Controls.Add(heading);
+        // Keep the controls below the title together and let the measured title push them down.
+        body.Size=new Size(590,183);body.Margin=Padding.Empty;
+        var label=new Label{Text="游戏目录",Location=new Point(25,0),Size=new Size(90,25)};body.Controls.Add(label);
+        path.SetBounds(25,30,443,29);body.Controls.Add(path);
+        browse.Text="选择…";browse.SetBounds(480,28,83,32);browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择 "+title+" 的安装目录";if(Directory.Exists(path.Text))d.SelectedPath=path.Text;if(d.ShowDialog(this)==DialogResult.OK)path.Text=d.SelectedPath;}};body.Controls.Add(browse);
+        status.SetBounds(25,71,538,27);status.Text="支持覆盖升级，按补丁清单归档旧文件，保留存档。";body.Controls.Add(status);
+        progress.SetBounds(25,103,538,5);progress.Visible=false;progress.Style=ProgressBarStyle.Marquee;body.Controls.Add(progress);
+        install.Text="安装汉化";install.SetBounds(430,126,133,37);install.BackColor=Color.FromArgb(37,99,235);install.ForeColor=Color.White;install.FlatStyle=FlatStyle.Flat;install.Click+=async(s,e)=>await Run("Install");body.Controls.Add(install);
+        uninstall.Text="卸载汉化";uninstall.SetBounds(283,126,133,37);uninstall.Click+=async(s,e)=>await Run("Uninstall");body.Controls.Add(uninstall);
+        layout.Controls.Add(body);
+        Controls.Add(layout);
+        AutoSize=true;AutoSizeMode=AutoSizeMode.GrowAndShrink;
+        AutoScaleDimensions=new SizeF(96,96);AutoScaleMode=AutoScaleMode.Dpi;
         FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
         path.Text=FindGame();
         if(path.Text.Length==0)status.Text="请选择游戏目录，然后点击安装汉化。";
+        ResumeLayout();
     }
     string FindGame() {
         var roots=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -150,7 +170,7 @@ class Age2Installer : Form {
             if(args.Length==2 && args[0]=="--inspect") {
                 Age2InstallEngine.VerifyRelease(content);
                 using(var form=new Age2Installer(content)) {
-                    File.WriteAllText(args[1],new JavaScriptSerializer().Serialize(new {title=form.Text,detectedRoot=form.path.Text,controls=form.Controls.Count,package=content}),Encoding.UTF8);
+                    File.WriteAllText(args[1],new JavaScriptSerializer().Serialize(new {title=form.Text,detectedRoot=form.path.Text,controls=form.body.Controls.Count+1,package=content}),Encoding.UTF8);
                 }
                 return 0;
             }
