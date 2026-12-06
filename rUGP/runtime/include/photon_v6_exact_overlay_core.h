@@ -24,6 +24,13 @@ typedef enum PhotonV6ExactOverlayStatus {
     PHOTON_V6_EXACT_OVERLAY_COMPOSITION_FAILED = 8
 } PhotonV6ExactOverlayStatus;
 
+typedef struct PhotonV6ExactSourceCrop {
+    uint32_t canvas_width;
+    uint32_t canvas_height;
+    uint32_t left;
+    uint32_t top;
+} PhotonV6ExactSourceCrop;
+
 typedef struct PhotonV6ExactOverlayRequest {
     uint32_t struct_size;
     uint32_t game;
@@ -40,6 +47,8 @@ typedef struct PhotonV6ExactOverlayRequest {
     uint32_t rect_y;
     uint32_t expected_width;
     uint32_t expected_height;
+    /* Optional exact archive draw rectangle on a larger approved PNG. */
+    const PhotonV6ExactSourceCrop *source_crop;
     /* Low byte of the retail Cr6Ti decoder's seventh argument.  A non-zero
      * value selects its direct-copy path; zero selects source-over. */
     uint32_t decoder_flags;

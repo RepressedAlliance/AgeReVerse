@@ -14,6 +14,12 @@
 源记录哈希用于发现原文错配、同步双边哈希用于冲突判断，不是禁止中文改动的批准名单。
 导出清单随正文自动更新，只说明当前导出身份，不能用来证明译文正确或代码安全。
 
+## 简体中文图片
+
+TDA00–03、帝都燃烧篇、光子之花与光子旋律的成品放在各作的 `images/zh-Hans/`。仓库检查允许 PNG、WebP、JPEG 与 AVIF，单文件上限 10 MiB。每张必须在本作 `images-index.csv` 里恰好登记一次，仓库相对路径、真实格式、尺寸和 SHA-256 都要对上。多出来的图片、缺失的图片和错误的索引都会使检查失败。其它目录仍按原有的二进制文件限制和截图白名单执行。
+
+哈希用于核对文件。PR 审查需另外确认图是简体中文成品、符合收录范围且未夹带原版日文图。正式快照的导入和复核见[图片同步工具](../../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/images/sync-localized-images.md)。
+
 ## 安全边界
 
 - Quality 使用 pull_request、GitHub 托管临时 runner 和只读 contents 权限。

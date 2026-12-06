@@ -6,7 +6,7 @@
 
 - Steam App ID：`1407100`
 - 目标语言：简体中文（`zh-Hans`）
-- 当前玩家包：[BETA 0.2.1](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.2.1)；安装与恢复见[玩家指南](../../../docs/player/README.md)。
+- 当前玩家包：[BETA 0.3.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.3.0)；安装与恢复见[玩家指南](../../../docs/player/README.md)。
 - 可维护文本：3,713 行
 - 历史 Release 图片：70 个 WebP 路径、59 份唯一内容
 

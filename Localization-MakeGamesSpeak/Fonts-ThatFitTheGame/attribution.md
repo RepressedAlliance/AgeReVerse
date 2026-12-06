@@ -10,18 +10,19 @@
 
 | 字体 | 作者／维护项目与上游 | 许可与本项目用途 |
 | --- | --- | --- |
-| Noto Sans SC、Noto Serif SC | [Noto CJK](https://github.com/notofonts/noto-cjk)，Adobe／Google 及项目贡献者 | OFL 1.1；七作 UI、卡片、说明、地图和场景排字；Noto Sans SC 2.04 另用于 PM／PF 剧情视频候选的旁白、回顾标题和仪表标签；另有从可变字体导出的静态 700，用于 PM 日历缩略图字幕 |
+| Noto Sans SC、Noto Serif SC | [Noto CJK](https://github.com/notofonts/noto-cjk)，Adobe／Google 及项目贡献者 | OFL 1.1；七作 UI、卡片、说明、地图和场景排字；Noto Sans SC 2.04 另用于 PM／PF 剧情视频候选的旁白、回顾标题和仪表标签；另有从可变字体导出的静态 700，用于 PM 日历缩略图字幕。TDA HUD 的武器、挂架、选择、状态栏分别使用 Noto Sans SC VF 的字重 370、450、340、900；Noto Serif SC VF 900 用于 PF《继承》《赎罪》全屏标题与选篇小图 |
+| 未来荧黑 Glow Sans SC | [welai/glow-sans v0.93](https://github.com/welai/glow-sans/releases/tag/v0.93)，welai 及项目贡献者 | [OFL 1.1](https://openfontlicense.org/open-font-license-official-text/)。PF《其名为武》选篇横幅与全屏标题的「为」「武」用 Normal ExtraBold，《我名为冥夜》两种图的「为」用 Normal Heavy |
 | Noto Sans JP | [Noto CJK](https://github.com/notofonts/noto-cjk)，Adobe／Google 及项目贡献者 | OFL 1.1；PM 早期设置页“画面模式”排字试稿；历史输入，与当前发布选型分开 |
 | 思源黑体 Source Han Sans SC | [Adobe Fonts](https://github.com/adobe-fonts/source-han-sans)，Adobe 及项目贡献者 | OFL 1.1；AGE2 发布说明页、部分 HUD／字幕及历史制作方案，以及 PhotonCN／PhotonR2 的派生基础 |
 | PhotonCN／PhotonR2 图片排字输入 | 本项目基于 [Adobe 思源黑体](https://github.com/adobe-fonts/source-han-sans)维护的派生字体 | OFL 1.1；PhotonCN 用于 PF／PM 早期 56 张 CRmt 设计稿和 PM 地图旧稿，其中 U0483 排字稿也作为后续修图输入；旧 PhotonR2 用于 PF 28 种烘焙字幕，与当前运行时文件分别登记 |
-| 思源宋体 Source Han Serif CN | [Adobe Fonts](https://github.com/adobe-fonts/source-han-serif)，Adobe 及项目贡献者 | OFL 1.1；TDA02／03 四张介绍卡的 Bold／Heavy |
+| 思源宋体 Source Han Serif CN | [Adobe Fonts](https://github.com/adobe-fonts/source-han-serif)，Adobe 及项目贡献者 | OFL 1.1；TDA02／03 四张介绍卡的 Bold／Heavy；AGE2 五部及 PF／PM 开机声明页 v3 的次署名用 Bold 700，主署名用 Heavy 900 |
 | 狮尾加糖宋体 Swei Sugar | [max32002](https://github.com/max32002/swei-sugar)，基于思源／Noto 宋体的衍生项目 | OFL 1.1；五作日期、地点和剧情卡 Medium；TDA01 在制明太子纸箱中文括注 SemiBold |
 | 霞鹜文楷 GB LXGW WenKai GB | [LXGW](https://github.com/lxgw/LxgwWenkaiGB)，基于 FONTWORKS Klee One | OFL 1.1；PF EX 标题、PM 标题与手写指示历史制作 |
 | 得意黑 Smiley Sans | [atelierAnchor](https://github.com/atelier-anchor/smiley-sans) | OFL 1.1；PF EX 标题历史试稿 |
 | 小赖 Xiaolai | [LXGW](https://github.com/lxgw/kose-font)，瀬戸のぞみ及上游衍生贡献者 | OFL 1.1；PM 当前发布版的 11 个计时状态及 10 张内嵌教程文字 |
 | 马善政 Ma Shan Zheng | [The MaShanZheng Project Authors](https://github.com/googlefonts/mashanzheng) | OFL 1.1；毛笔标题、指示、颁发式及蛋糕文字制作 |
 | 站酷快乐体 ZCOOL KuaiLe | [The ZCOOL KuaiLe Project Authors](https://github.com/googlefonts/zcool-kuaile) | OFL 1.1；PM 倒计时教程字体试样，最终采用小赖 |
-| 资源圆体 Resource Han Rounded CN | [Cyano Hao](https://github.com/CyanoHao/Resource-Han-Rounded)，基于 Adobe 思源黑体 | OFL 1.1；PM 倒计时教程 Medium 历史试样，非当前发布选型 |
+| 资源圆体 Resource Han Rounded CN | [Cyano Hao](https://github.com/CyanoHao/Resource-Han-Rounded)，基于 Adobe 思源黑体 | OFL 1.1；AGE2 五部开机声明页 v3 的正文和警告用 Bold 700；PM 倒计时教程 Medium 为历史试样 |
 | 寒蝉圆黑 Chill Round Gothic | [ChillType／Warren2060](https://github.com/Warren2060/ChillRoundGothic)，基于 Adobe 思源黑体 | OFL 1.1；PM 倒计时教程 Medium 历史试样；与寒蝉全圆体区分 |
 | 源泉圆体丹 GenSenRounded2 TC H | [ButTaiwan](https://github.com/ButTaiwan/gensen-font)，基于 Adobe 思源黑体 | OFL 1.1；PM 倒计时教程 Heavy 历史试样；保留字库包内许可身份 |
 | 霞鹜 975 圆体 SC 700W | [LXGW](https://github.com/lxgw/975Yuan)，及思源、狮尾圆体、昭源环方、文渊圆体与 Ek Type 贡献者 | OFL 1.1；PM 倒计时教程历史试样；按实际 700W 输入登记 |

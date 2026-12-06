@@ -80,11 +80,11 @@ ICI 目录元数据
 
 尚未解决的问题集中在 [AGE2](../../AGE2/docs/limitations.md) 与 [Photon](../../rUGP/docs/limitations.md)；已处理案例保留其受影响版本。下面几种检查回答的问题不同：
 
-- **合成测试通过：**证明代码处理了明确构造的分支。
-- **独立解码/往返通过：**证明编码结果可由第二实现还原。
-- **哈希与清单闭环：**证明输入、输出和资源身份没有漂移。
-- **锁定版本实机通过：**才证明目标游戏在该版本、路线和环境下接受结果。
-- **可发布：**还需安装、卸载、字体许可、内容权利和完整路线 QA；技术成功不自动等于可分发。
+- **合成测试通过**：证明代码处理了明确构造的分支。
+- **独立解码/往返通过**：证明编码结果可由第二实现还原。
+- **哈希与清单闭环**：证明输入、输出和资源身份没有漂移。
+- **锁定版本实机通过**：才证明目标游戏在该版本、路线和环境下接受结果。
+- **可发布**：还需安装、卸载、字体许可、内容权利和完整路线 QA；技术成功不自动等于可分发。
 
 ## 运行公开工具检查
 
@@ -95,8 +95,9 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 python -m unittest discover -s Localization-MakeGamesSpeak/Tests-CatchProblemsBeforePlayers -p "test_*.py" -v
+python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
 python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
-python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak .github/scripts
+python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak docs/research/localization .github/scripts
 python .github/scripts/verify_repository.py
 ```
 

@@ -7,11 +7,11 @@
 
 ## 项目维护与协助
 
-- **[RepressedAlliance](https://github.com/RepressedAlliance) / 压抑同盟：**项目发起、翻译与术语
+- **[RepressedAlliance](https://github.com/RepressedAlliance) / 压抑同盟**：项目发起、翻译与术语
   决策、实机验证、资源整理、Release 发布，以及公开内容的最终审核与责任。
-- **[OpenAI Codex](https://openai.com/codex)：**在维护者指挥下协助代码、格式分析、翻译复核、
+- **[OpenAI Codex](https://openai.com/codex)**：在维护者指挥下协助代码、格式分析、翻译复核、
   术语整理、测试、文档和故障复盘。
-- **OpenAI 图像模型／GPT Image 系列：**协助部分图片的无字底和候选视觉制作，成品仍由
+- **OpenAI 图像模型／GPT Image 系列**：协助部分图片的无字底和候选视觉制作，成品仍由
   维护者审核。
 
 ## 特别感谢

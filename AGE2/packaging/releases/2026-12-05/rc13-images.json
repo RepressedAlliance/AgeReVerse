@@ -1,0 +1,1873 @@
+{
+  "games": {
+    "TDA00": {
+      "installer": "tda00-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "797ae4ffaa0b94c39c67905c1a154401141693eb2ad46862d7125f5ce18e4498",
+      "archive": "TDA00-CN-BETA-0.3.0-Complete.zip",
+      "archive_sha256": "139c8a533e69c6abf9982e8b60778604180d5cf3cead6b10261bf1e0cb58376e",
+      "previous_public_archive": "TDA00-CN-BETA-0.2.2-Complete.zip",
+      "previous_public_archive_sha256": "6f1b00e8bd3129823e9fa16706d04822f3a1452745b23de5eb5bcf98638fec1d",
+      "source_commit": "c3658cba72ab8de648b2cd8affb39796a97d1980",
+      "backup_dir": "_rc12",
+      "player_summary": "用统一的字体和字号重排了设置里的人名，调整了标题菜单按钮的字距和光效，修正了部分画面提示和字幕的排版。"
+    },
+    "TDA01": {
+      "installer": "tda01-CN-BETA-0.4.0-Setup.exe",
+      "installer_sha256": "f0052f6876f5dba8dcb9509bc430925d250ae9f39ed4864a74bef5292225d2fe",
+      "archive": "TDA01-CN-BETA-0.4.0-Patch.zip",
+      "archive_sha256": "edf552ee37fdc31ea9defa0c8c54836bb2890bc5cef4b5aee5a88306fbf8bc0b",
+      "previous_public_archive": "TDA01-CN-BETA-0.3.4-Patch.zip",
+      "previous_public_archive_sha256": "dff50eefffb513975de3f693c3707db4241f88285a0b6a742277d285a223bac3",
+      "source_commit": "c3658cba72ab8de648b2cd8affb39796a97d1980",
+      "backup_dir": "_rc12",
+      "player_summary": "用统一的字体和字号重排了设置里的人名，调整了标题菜单按钮的字距和光效，修正了部分画面提示和字幕的排版。"
+    },
+    "TDA02": {
+      "installer": "tda02-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "b22b4c54fa3e15be15d449861e329ec5634bbbd2b2f43799a5509b12bc98b727",
+      "archive": "TDA02-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "430ba628302451d7a18830234c4bfcedbcb280e710bf2944447673265bb2926c",
+      "previous_public_archive": "TDA02-CN-BETA-0.2.2-Patch.zip",
+      "previous_public_archive_sha256": "7e37ff80bbbd2b81c88175483de615a66e541bd3aa1636c85519f0115b79a14c",
+      "source_commit": "c3658cba72ab8de648b2cd8affb39796a97d1980",
+      "backup_dir": "_rc12",
+      "player_summary": "用统一的字体和字号重排了设置里的人名，调整了标题菜单按钮的字距和光效，修正了部分画面提示和字幕的排版。"
+    },
+    "TDA03": {
+      "installer": "tda03-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "fe410e3e0a9fd5de9c114c9c86a11cf00311b9ff899a68e5bd5e08e10675a7f5",
+      "archive": "TDA03-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "06be57d511d773acec6d80059a58d4d54e6e6c1f8bf3d732f174553fb98cd742",
+      "previous_public_archive": "TDA03-CN-BETA-0.2.8-Patch.zip",
+      "previous_public_archive_sha256": "f4111bf0d8e04462eb5a424f7d02a87ca14ca1f85f2ba13cd00bc8102d18be08",
+      "source_commit": "c3658cba72ab8de648b2cd8affb39796a97d1980",
+      "backup_dir": "_rc12",
+      "player_summary": "用统一的字体和字号重排了设置里的人名，调整了标题菜单按钮的字距和光效，修正了部分画面提示和字幕的排版。"
+    },
+    "TM": {
+      "installer": "tm-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "b0195d96b6f597601e29ef9717d7ee7039bcbf10408e9614d4e137ebacacb741",
+      "archive": "TM-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "403c685e1f767e0ef2e38b408b56996984f57f6797ec4b42c8909f5681c12f48",
+      "previous_public_archive": "TM-CN-BETA-0.2.2-Patch.zip",
+      "previous_public_archive_sha256": "4c7887bf4d118a643c5accd72e85649b73774875c753559de2c2e3c94afa27b9",
+      "source_commit": "c3658cba72ab8de648b2cd8affb39796a97d1980",
+      "backup_dir": "_rc12",
+      "player_summary": "用统一的字体和字号重排了设置里的人名，调整了标题菜单按钮的字距和光效，重排了新闻画面的中文标注。"
+    }
+  },
+  "sets": {
+    "A:NORAD 轨道作战示意图": {
+      "choice": "整套沿用 rc12",
+      "selected": false,
+      "pending_line": "A",
+      "listed": 5,
+      "cohort": [
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp",
+          "before": "3f13dce661bd5442bcc6d311d900e0002310192909004f58f9548b3491681406",
+          "after": "3f13dce661bd5442bcc6d311d900e0002310192909004f58f9548b3491681406",
+          "source": "",
+          "csv_number": "058"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp",
+          "before": "41be6fccc01a85a11392fe3bd7f1532ac3adeb18c9bc8ce3197f402916fe9c20",
+          "after": "41be6fccc01a85a11392fe3bd7f1532ac3adeb18c9bc8ce3197f402916fe9c20",
+          "source": "",
+          "csv_number": "059"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp",
+          "before": "6f365046b13e90dfb8be9dac1703d74686d6211dd9840307a16d3a7b04c9ffe2",
+          "after": "6f365046b13e90dfb8be9dac1703d74686d6211dd9840307a16d3a7b04c9ffe2",
+          "source": "",
+          "csv_number": "060"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp",
+          "before": "304209e14608321a9f95667fb494c97ab6c8cb2f23ac1b6ffa533d8691142ad8",
+          "after": "304209e14608321a9f95667fb494c97ab6c8cb2f23ac1b6ffa533d8691142ad8",
+          "source": "",
+          "csv_number": "061"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp",
+          "before": "43da41d133ac6b53a865f0e11f332738459d396017b3661b43d2b76967ed48ca",
+          "after": "43da41d133ac6b53a865f0e11f332738459d396017b3661b43d2b76967ed48ca",
+          "source": "",
+          "csv_number": "062"
+        }
+      ]
+    },
+    "A:OSP-1400 地点字卡": {
+      "choice": "整套沿用 rc12",
+      "selected": false,
+      "pending_line": "A",
+      "listed": 2,
+      "cohort": [
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話テロップ_/TDA3話テロップ_国連宇宙総軍宇宙港“ＯＳＰ－１４００”_ck.webp",
+          "before": "947f1cae1758b4f1dea055e0dec01eb8899e6986fdad49e53e6738f606098e4c",
+          "after": "947f1cae1758b4f1dea055e0dec01eb8899e6986fdad49e53e6738f606098e4c",
+          "source": "",
+          "csv_number": "088"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/TDA3話テロップ_/TDA3話テロップ_地球低軌道１４００Ｋｍ　 _ck.webp",
+          "before": "bc9ec0e8928a025442c85335f55d86e1a566a41bf1f58277a8ed47eef8558d30",
+          "after": "bc9ec0e8928a025442c85335f55d86e1a566a41bf1f58277a8ed47eef8558d30",
+          "source": "",
+          "csv_number": "089"
+        }
+      ]
+    },
+    "A:传输完成提示条": {
+      "choice": "整套用上一版",
+      "selected": true,
+      "pending_line": null,
+      "listed": 3,
+      "cohort": [
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/adv/game/chr/920オブジェクト/テロップ類大縦半分_/テロップ類大縦半分_転送完了_ck.webp",
+          "before": "a3179097b62cde72650755c6f4ae608ccfede8773775bcd1239520797d5edb4a",
+          "after": "a3179097b62cde72650755c6f4ae608ccfede8773775bcd1239520797d5edb4a",
+          "source": "",
+          "csv_number": "055"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/adv/game/chr/900_戦術機コクピットオブジェクト/テロップ類大縦半分_/テロップ類大縦半分_転送完了_ck.webp",
+          "before": "a3179097b62cde72650755c6f4ae608ccfede8773775bcd1239520797d5edb4a",
+          "after": "a3179097b62cde72650755c6f4ae608ccfede8773775bcd1239520797d5edb4a",
+          "source": "",
+          "csv_number": "112"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/adv/game/chr/900_戦術機コクピットオブジェクト/テロップ類大縦半分_/テロップ類大縦半分_転送完了_ck.webp",
+          "before": "a3179097b62cde72650755c6f4ae608ccfede8773775bcd1239520797d5edb4a",
+          "after": "a3179097b62cde72650755c6f4ae608ccfede8773775bcd1239520797d5edb4a",
+          "source": "",
+          "csv_number": "086"
+        }
+      ]
+    },
+    "A:英文版专用字幕": {
+      "choice": "整套用上一版",
+      "selected": true,
+      "pending_line": null,
+      "listed": 5,
+      "cohort": [
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA01_020_起_第６次シアトル防衛線01_1_ck.webp",
+          "before": "9f9f5bd4f9d82dff492aaa420a82b5ec3747b9449c678515c398d153914a22dd",
+          "after": "9f9f5bd4f9d82dff492aaa420a82b5ec3747b9449c678515c398d153914a22dd",
+          "source": "",
+          "csv_number": "087"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA01_020_起_第６次シアトル防衛線01_2_ck.webp",
+          "before": "52b31081183fa6bbb513a488cee9e4accbb7bcdc6f7a90a55b7b60b10e522aeb",
+          "after": "52b31081183fa6bbb513a488cee9e4accbb7bcdc6f7a90a55b7b60b10e522aeb",
+          "source": "",
+          "csv_number": "088"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA01_020_起_第６次シアトル防衛線01_3_ck.webp",
+          "before": "9aab1f09c3c16e5b7c035d520c7238dae2785be2859be2daa4dbefc6e2d8fdb2",
+          "after": "9aab1f09c3c16e5b7c035d520c7238dae2785be2859be2daa4dbefc6e2d8fdb2",
+          "source": "",
+          "csv_number": "089"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/991_201008追加英文テロップ/TDA01_020_起_第６次シアトル防衛線01_4_ck.webp",
+          "before": "e1abc90275fe09472f34b852b082c5d6ed2328e6f95ea041096f1442437f62e1",
+          "after": "e1abc90275fe09472f34b852b082c5d6ed2328e6f95ea041096f1442437f62e1",
+          "source": "",
+          "csv_number": "090"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/chr/01TDA_710_オブジェクト/990_プレストーリーテロップ/TDA_１話プレストーリーテロップ_19 ――そして、生存可能な_ck.webp",
+          "before": "4da2f02e14d67b3f490d7dc94a320bf3612b439810b849b045578da1ca3e8d24",
+          "after": "4da2f02e14d67b3f490d7dc94a320bf3612b439810b849b045578da1ca3e8d24",
+          "source": "",
+          "csv_number": "080"
+        }
+      ]
+    },
+    "A:设置人名牌": {
+      "choice": "整套重排",
+      "selected": true,
+      "pending_line": null,
+      "listed": 121,
+      "cohort": [
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "before": "5860aa0c2e1719996ade20d25c0f06f3db508a4d56fc354058981adfe9de4570",
+          "after": "af943765de8246ab20d16b1eb38454acc67159c4f44007d2ce4b87737f02ec79",
+          "source": "A线/整行重排-1205/改图/TDA00/assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "csv_number": "056"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "before": "4003a1b8f28d249c70a6f790f16d2462b2185511a02a5126ed68c5d13545968f",
+          "after": "4715f0d3121da5adadc921b6f02ee17f8e8a54936e48b701d875d39af55a8721",
+          "source": "A线/整行重排-1205/改图/TDA00/assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "csv_number": "057"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "before": "f399794da971361bb352ffe1001f02fa9e3f5da2eee5bc5bb64fca0d6d24988f",
+          "after": "c60d3c5d161c3ff7e5cabf95532f78883ea244bb6210686645edfc75214904bc",
+          "source": "A线/整行重排-1205/改图/TDA00/assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "csv_number": "058"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "before": "31a818cde070cd196adf9c8acba4cac06323222167e22464b77b618e492f0758",
+          "after": "a2d149e44b9d58d1fa6424f6411af7bddbc760c81a15ed3a3bf03710de1dd7c9",
+          "source": "A线/整行重排-1205/改图/TDA00/assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "csv_number": "059"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "before": "642293e7895cc6f864a5a92445b6720085601e81c502aa6347e20e77b85b07d5",
+          "after": "7fbdac5e589d74e77919ea9a9b8af771a978fa3b75623aa9e94c53aee37ab9b7",
+          "source": "A线/整行重排-1205/改图/TDA00/assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "csv_number": "060"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "before": "dd52b36a499a34aba5786bfd6251aa0a6cb049deaa8ddaf0dbe675de56299344",
+          "after": "a3d8433024e09127e8c62c046b590f40cc262aa5cc72274065790adea0c5e832",
+          "source": "A线/整行重排-1205/改图/TDA00/assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "csv_number": "061"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "before": "eb226e55f138f5b5cd7e7cdd5f6881607befcd0bdc9fbdc591b43cc373542daa",
+          "after": "c324ed2eb056b096dfcf0d18966dd26fb0405a38cf5afe3e98f9dc0200fd02d3",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "csv_number": "114"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "before": "1f981acc627159eb377dbb48bfdc85302f6db34a3da057c473e5d850942f9dd0",
+          "after": "bd39533812a2f2e41614bfacde6a678ad26f0b20717e5794b2bbd2f155b80c84",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "csv_number": "115"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "before": "9de7214cc418a113bdf073cdda3932f26a931da0964251b58eec2b4d83c7f7e2",
+          "after": "02155d61e8fdb923022bbeb32dabbe48206b23a77525ee2e2865e2e60eb87876",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "csv_number": "116"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "before": "c883fdeb5aaeccdbca652653fbd58ea998a5e03b5017f2bde2d919f7bbf66251",
+          "after": "97011e0ceb715c0f80615204b4b63ab00e235198a2da5957aef7959cded9bf74",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "csv_number": "117"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "before": "e3b79c0e41c904308faa3e750c1078e6833b9e578282cb2f6c80cd4302e7c725",
+          "after": "1c848d94c51fb4274e02fdfa1e8a17f8bcc6e6e310ad20cf3006aec06de40346",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "csv_number": "118"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "before": "0e18a0c6e8d5bfe55061bba467132bcf8f0c8c0161652797dfa3cce9b02551f7",
+          "after": "d399c3420d7bcc1e4f0bd71132e2d49fceccf6c83c583db4a7ed4191a76bf1ff",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "csv_number": "119"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "before": "fb4d3933aecc49dd56a0803bbf296b12d8cab37272595326ee22d50caefa84ce",
+          "after": "4c556472e7eb963c8259542288c6626365b8ca37d0bdb3ee3c04c3a7e3b18b7c",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "csv_number": "120"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "before": "e118f8d69b06b630ac222507d682f22b8ae92a7ffc947eab9e6ea29397202f6a",
+          "after": "16665637615006dc4e50b4c1913fe2919e267b4ed31f62b7a2967a35918f64e4",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "csv_number": "121"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "before": "5cdef8c9aa82ab18b47565d78609812be4ef0b0457c7007be592497509281f98",
+          "after": "c24e8545ae4c42092de44b455e0f785774e3a1cabb0d6878f1330ed60945f79a",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "csv_number": "122"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "before": "dd52b36a499a34aba5786bfd6251aa0a6cb049deaa8ddaf0dbe675de56299344",
+          "after": "a3d8433024e09127e8c62c046b590f40cc262aa5cc72274065790adea0c5e832",
+          "source": "A线/整行重排-1205/改图/TDA01/assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "csv_number": "123"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "before": "eb226e55f138f5b5cd7e7cdd5f6881607befcd0bdc9fbdc591b43cc373542daa",
+          "after": "c324ed2eb056b096dfcf0d18966dd26fb0405a38cf5afe3e98f9dc0200fd02d3",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "csv_number": "089"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "before": "1f981acc627159eb377dbb48bfdc85302f6db34a3da057c473e5d850942f9dd0",
+          "after": "bd39533812a2f2e41614bfacde6a678ad26f0b20717e5794b2bbd2f155b80c84",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "csv_number": "090"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "before": "9de7214cc418a113bdf073cdda3932f26a931da0964251b58eec2b4d83c7f7e2",
+          "after": "02155d61e8fdb923022bbeb32dabbe48206b23a77525ee2e2865e2e60eb87876",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "csv_number": "091"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "before": "c883fdeb5aaeccdbca652653fbd58ea998a5e03b5017f2bde2d919f7bbf66251",
+          "after": "97011e0ceb715c0f80615204b4b63ab00e235198a2da5957aef7959cded9bf74",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "csv_number": "092"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "before": "e3b79c0e41c904308faa3e750c1078e6833b9e578282cb2f6c80cd4302e7c725",
+          "after": "1c848d94c51fb4274e02fdfa1e8a17f8bcc6e6e310ad20cf3006aec06de40346",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "csv_number": "093"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "before": "0e18a0c6e8d5bfe55061bba467132bcf8f0c8c0161652797dfa3cce9b02551f7",
+          "after": "d399c3420d7bcc1e4f0bd71132e2d49fceccf6c83c583db4a7ed4191a76bf1ff",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "csv_number": "094"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "before": "fb4d3933aecc49dd56a0803bbf296b12d8cab37272595326ee22d50caefa84ce",
+          "after": "4c556472e7eb963c8259542288c6626365b8ca37d0bdb3ee3c04c3a7e3b18b7c",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "csv_number": "095"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "before": "7c1df064a76df0dac34000dd8d3400718f91ac8a3441e638ace1074b9ff33a85",
+          "after": "11b7097b37cfbd5c93d6e06201ad7d0d8c50d7b106d349f7d4046d51c75feffd",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "csv_number": "096"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "before": "4912d4ebac25e7a752bef88ed13fd87ae6fc96055e6f1f187b9c4ca304f10cc3",
+          "after": "185e24ec36ed1a1d76687458ea87f03dc91794a9737f35c9d6330092f8f6a546",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "csv_number": "097"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "before": "e118f8d69b06b630ac222507d682f22b8ae92a7ffc947eab9e6ea29397202f6a",
+          "after": "16665637615006dc4e50b4c1913fe2919e267b4ed31f62b7a2967a35918f64e4",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "csv_number": "098"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name10_zh.webp",
+          "before": "4003a1b8f28d249c70a6f790f16d2462b2185511a02a5126ed68c5d13545968f",
+          "after": "4715f0d3121da5adadc921b6f02ee17f8e8a54936e48b701d875d39af55a8721",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name10_zh.webp",
+          "csv_number": "099"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name11_zh.webp",
+          "before": "c653c851a58a49f7e5857c0fc1f51dc21c1a2b7f9361aa74192ea0db96a53d97",
+          "after": "d90a6a29a639612cd0468cb8d5fb592910711e59a72136f9a37b1e6110051647",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name11_zh.webp",
+          "csv_number": "100"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name12_zh.webp",
+          "before": "e1401bc15521fa9715fdf988c6f5dc11b1a60ddcab7d47037758704f1970a278",
+          "after": "fbac03d00ec7530a390e0d5dd1b478b3b456eb8730a825a4e87cf8fb65ef7fce",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name12_zh.webp",
+          "csv_number": "101"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name13_zh.webp",
+          "before": "3df0c02703b664bb10b37a297c3dfc8331138caba896b2b25effb64e88c68971",
+          "after": "b1580bac871ae222db1be356e96b1f5ed068c2dd0cbca5e4e231c5d9d6bc38be",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name13_zh.webp",
+          "csv_number": "102"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name14_zh.webp",
+          "before": "9d2ddbd678a0904729531205fecae73c5acaec68f93626a64f1c23198eceda88",
+          "after": "a44200ae9f02765edac453175605995b475038c79f90bbc02135e690c9c862ca",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name14_zh.webp",
+          "csv_number": "103"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name15_zh.webp",
+          "before": "ffac66f6e81d5fea8bcd15c293e345df5458c41bf766b6faaa0f3dec77a55f66",
+          "after": "f0c0c713a9fb1b3fae6171f156cbc0718a487664b2ddfd6389c82b0ab7cc1c8a",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name15_zh.webp",
+          "csv_number": "104"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name16_zh.webp",
+          "before": "a6e0bcd2f57f41e8e4ec65f2c4a6b442c86f6474215d9599d9c408505b4353d7",
+          "after": "ec79baaf83f9f340ab936353e47458d1c860d01065c588e4dc6fafe658ac3794",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name16_zh.webp",
+          "csv_number": "105"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name17_zh.webp",
+          "before": "86aef3051e7f81d48428de00af7be44ddcd60cd49111445829e3ca6eac6901e4",
+          "after": "4c9d2ef31ab542429a09b26cc412616a5bf876bcb00100dbe25afed4778beab1",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name17_zh.webp",
+          "csv_number": "106"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name18_zh.webp",
+          "before": "9d7830a515460786042773aeea0dd40cab1fd81cc869c8af878738c55296574c",
+          "after": "881ada58aa556f3d0b3fb08744ce10d9514e9f7dbf07072b88d34d6251ce07e1",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name18_zh.webp",
+          "csv_number": "107"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data_spec/gui/textures/option/11_name19_zh.webp",
+          "before": "dd52b36a499a34aba5786bfd6251aa0a6cb049deaa8ddaf0dbe675de56299344",
+          "after": "a3d8433024e09127e8c62c046b590f40cc262aa5cc72274065790adea0c5e832",
+          "source": "A线/整行重排-1205/改图/TDA02/assets/data_spec/gui/textures/option/11_name19_zh.webp",
+          "csv_number": "108"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "before": "eb226e55f138f5b5cd7e7cdd5f6881607befcd0bdc9fbdc591b43cc373542daa",
+          "after": "c324ed2eb056b096dfcf0d18966dd26fb0405a38cf5afe3e98f9dc0200fd02d3",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "csv_number": "090"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "before": "1f981acc627159eb377dbb48bfdc85302f6db34a3da057c473e5d850942f9dd0",
+          "after": "bd39533812a2f2e41614bfacde6a678ad26f0b20717e5794b2bbd2f155b80c84",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "csv_number": "091"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "before": "9de7214cc418a113bdf073cdda3932f26a931da0964251b58eec2b4d83c7f7e2",
+          "after": "02155d61e8fdb923022bbeb32dabbe48206b23a77525ee2e2865e2e60eb87876",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "csv_number": "092"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "before": "c883fdeb5aaeccdbca652653fbd58ea998a5e03b5017f2bde2d919f7bbf66251",
+          "after": "97011e0ceb715c0f80615204b4b63ab00e235198a2da5957aef7959cded9bf74",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "csv_number": "093"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "before": "e3b79c0e41c904308faa3e750c1078e6833b9e578282cb2f6c80cd4302e7c725",
+          "after": "1c848d94c51fb4274e02fdfa1e8a17f8bcc6e6e310ad20cf3006aec06de40346",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "csv_number": "094"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "before": "0e18a0c6e8d5bfe55061bba467132bcf8f0c8c0161652797dfa3cce9b02551f7",
+          "after": "d399c3420d7bcc1e4f0bd71132e2d49fceccf6c83c583db4a7ed4191a76bf1ff",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "csv_number": "095"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "before": "fb4d3933aecc49dd56a0803bbf296b12d8cab37272595326ee22d50caefa84ce",
+          "after": "4c556472e7eb963c8259542288c6626365b8ca37d0bdb3ee3c04c3a7e3b18b7c",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "csv_number": "096"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "before": "7c1df064a76df0dac34000dd8d3400718f91ac8a3441e638ace1074b9ff33a85",
+          "after": "11b7097b37cfbd5c93d6e06201ad7d0d8c50d7b106d349f7d4046d51c75feffd",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "csv_number": "097"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "before": "4912d4ebac25e7a752bef88ed13fd87ae6fc96055e6f1f187b9c4ca304f10cc3",
+          "after": "185e24ec36ed1a1d76687458ea87f03dc91794a9737f35c9d6330092f8f6a546",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "csv_number": "098"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "before": "e118f8d69b06b630ac222507d682f22b8ae92a7ffc947eab9e6ea29397202f6a",
+          "after": "16665637615006dc4e50b4c1913fe2919e267b4ed31f62b7a2967a35918f64e4",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "csv_number": "099"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name10_zh.webp",
+          "before": "4003a1b8f28d249c70a6f790f16d2462b2185511a02a5126ed68c5d13545968f",
+          "after": "4715f0d3121da5adadc921b6f02ee17f8e8a54936e48b701d875d39af55a8721",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name10_zh.webp",
+          "csv_number": "100"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name11_zh.webp",
+          "before": "c653c851a58a49f7e5857c0fc1f51dc21c1a2b7f9361aa74192ea0db96a53d97",
+          "after": "d90a6a29a639612cd0468cb8d5fb592910711e59a72136f9a37b1e6110051647",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name11_zh.webp",
+          "csv_number": "101"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name12_zh.webp",
+          "before": "7bdd3824ffb6bdc80d241b78fb374dc53fba06a8806f3353dfc3566fb7ee216b",
+          "after": "5481b883316ea87bf7769f81f062efbf0f85d0b6e63c730683686b48476b9479",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name12_zh.webp",
+          "csv_number": "102"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name13_zh.webp",
+          "before": "8f830e87ea054fedb66b3250469dcd45b996189bf111ffc16fc28f691c47c1ce",
+          "after": "f69eecccf1d7550588d2ba22227483241b49bc669e6738794d0152f7697d8150",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name13_zh.webp",
+          "csv_number": "103"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name14_zh.webp",
+          "before": "5860aa0c2e1719996ade20d25c0f06f3db508a4d56fc354058981adfe9de4570",
+          "after": "af943765de8246ab20d16b1eb38454acc67159c4f44007d2ce4b87737f02ec79",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name14_zh.webp",
+          "csv_number": "104"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name15_zh.webp",
+          "before": "f399794da971361bb352ffe1001f02fa9e3f5da2eee5bc5bb64fca0d6d24988f",
+          "after": "c60d3c5d161c3ff7e5cabf95532f78883ea244bb6210686645edfc75214904bc",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name15_zh.webp",
+          "csv_number": "105"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name16_zh.webp",
+          "before": "31a818cde070cd196adf9c8acba4cac06323222167e22464b77b618e492f0758",
+          "after": "a2d149e44b9d58d1fa6424f6411af7bddbc760c81a15ed3a3bf03710de1dd7c9",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name16_zh.webp",
+          "csv_number": "106"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name17_zh.webp",
+          "before": "9d7830a515460786042773aeea0dd40cab1fd81cc869c8af878738c55296574c",
+          "after": "881ada58aa556f3d0b3fb08744ce10d9514e9f7dbf07072b88d34d6251ce07e1",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name17_zh.webp",
+          "csv_number": "107"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name18_zh.webp",
+          "before": "6896b6979bd407bfed9bd96f401429727aa8d208ead03e25d55607a5fa4a139a",
+          "after": "b5ebbcd272209ba5e2d5e1d2d70ed3bc781a0bd9306d5014e07268933ad8f7f3",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name18_zh.webp",
+          "csv_number": "108"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name19_zh.webp",
+          "before": "e1401bc15521fa9715fdf988c6f5dc11b1a60ddcab7d47037758704f1970a278",
+          "after": "fbac03d00ec7530a390e0d5dd1b478b3b456eb8730a825a4e87cf8fb65ef7fce",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name19_zh.webp",
+          "csv_number": "109"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name20_zh.webp",
+          "before": "3df0c02703b664bb10b37a297c3dfc8331138caba896b2b25effb64e88c68971",
+          "after": "b1580bac871ae222db1be356e96b1f5ed068c2dd0cbca5e4e231c5d9d6bc38be",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name20_zh.webp",
+          "csv_number": "110"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name21_zh.webp",
+          "before": "9d2ddbd678a0904729531205fecae73c5acaec68f93626a64f1c23198eceda88",
+          "after": "a44200ae9f02765edac453175605995b475038c79f90bbc02135e690c9c862ca",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name21_zh.webp",
+          "csv_number": "111"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name22_zh.webp",
+          "before": "ffac66f6e81d5fea8bcd15c293e345df5458c41bf766b6faaa0f3dec77a55f66",
+          "after": "f0c0c713a9fb1b3fae6171f156cbc0718a487664b2ddfd6389c82b0ab7cc1c8a",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name22_zh.webp",
+          "csv_number": "112"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name23_zh.webp",
+          "before": "a6e0bcd2f57f41e8e4ec65f2c4a6b442c86f6474215d9599d9c408505b4353d7",
+          "after": "ec79baaf83f9f340ab936353e47458d1c860d01065c588e4dc6fafe658ac3794",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name23_zh.webp",
+          "csv_number": "113"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name24_zh.webp",
+          "before": "86aef3051e7f81d48428de00af7be44ddcd60cd49111445829e3ca6eac6901e4",
+          "after": "4c9d2ef31ab542429a09b26cc412616a5bf876bcb00100dbe25afed4778beab1",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name24_zh.webp",
+          "csv_number": "114"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name25_zh.webp",
+          "before": "4805a83eb3c1c6b1be0682afcb3775681c3f9e347420e98e3bbe8e27f458d164",
+          "after": "09f54a5dfc8c70af03b471f99d14bdf119a61b1c16443c8c0c26e09786462239",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name25_zh.webp",
+          "csv_number": "115"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name26_zh.webp",
+          "before": "22ccdbabcb4d7f646330fe54223853a135b7933c701dd4ec072294248b2716b4",
+          "after": "d50b8e75b53081f4ff8d21af2caa29cc93ebd5f102daeedad0646f03a892c7e8",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name26_zh.webp",
+          "csv_number": "116"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/gui/textures/option/11_name27_zh.webp",
+          "before": "dd52b36a499a34aba5786bfd6251aa0a6cb049deaa8ddaf0dbe675de56299344",
+          "after": "a3d8433024e09127e8c62c046b590f40cc262aa5cc72274065790adea0c5e832",
+          "source": "A线/整行重排-1205/改图/TDA03/assets/data_spec/gui/textures/option/11_name27_zh.webp",
+          "csv_number": "117"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "before": "557b26f4f5a3d282009e0a82e74057b1ea595c2cef2c95b4d4a98848a764aa41",
+          "after": "cbc9b8e03cc43d86c5ccb397dd353674f8f4bc40a1c88342f218965facaa1cff",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name00_zh.webp",
+          "csv_number": "2575"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "before": "4ac9348bff1ebb71825ff1a850357d154a5a755a7823816ea05ceb3731e1e591",
+          "after": "102a2f8915bd1e7bebeadb15a6c3a27b85b1e36a1b4ba90d2dfb769772b69f3c",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name01_zh.webp",
+          "csv_number": "2576"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "before": "ed0ea401287bb8d7c3b5707567f0c680c36880de05ec8b8fafbf2c9fd159e419",
+          "after": "7ff95385f1098e8be82bc9f89f69efd023aa90bcb64dacfadde3107d06c1da47",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name02_zh.webp",
+          "csv_number": "2577"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "before": "30fa167fc33ea78d3e37cb0f19e78ba38324e8de8f2c6926ff81caba5508016a",
+          "after": "5427a24ee7757672a8e2c226ebe97d09d8228774dc0b8e4dd4f8a19404bd0cff",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name03_zh.webp",
+          "csv_number": "2578"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "before": "4f1be522123e6ef1331deacb4d120b60078726a198fecd3c272f540b7cba7071",
+          "after": "aa940d900049e016f09710a75e357ef8312a65467fc3c2f7d451b7ece3d7a5c1",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name04_zh.webp",
+          "csv_number": "2579"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "before": "fbec6892d0471cf5d5e074fee2f5460ed48c34afe67ab232d2070938fbeff2f5",
+          "after": "61f0d541fe9a08573a28ead8f7150ed4d7125a5ae2935e4100f62631f4a046fb",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name05_zh.webp",
+          "csv_number": "2580"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "before": "0ae75d623d36855b8fb517ede83e263e992b5bbe00d31636dea5f59bbc132c9c",
+          "after": "ab3bca32bb6ff94847bb5dd1f5192d7aa26661a08ee9962000d3e89dfbb9e77e",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name06_zh.webp",
+          "csv_number": "2581"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "before": "14e96cf52a30b4b1dd69eac17bbc996bbf0c3190246c875f53d0008721a5c67a",
+          "after": "12ce603f05002a8af03ec4d2f4ae97a155fd57778d5f17e30042c149e2b92d59",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name07_zh.webp",
+          "csv_number": "2582"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "before": "29fa35ef94b282fc54d434b2cd1da9bcdb36e5aa799176e595e4ecc065539bc0",
+          "after": "6d898ed3873864da53457b0695c6e9722d945af4c7c704ed530469f4ad3d7661",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name08_zh.webp",
+          "csv_number": "2583"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "before": "84549489c8b965e72131077cf9afd8be35fbd02dfaaeaba7429171d8bfeeb741",
+          "after": "c64e332716bc7e562068b4174d4855d3376e3ea14a18407df4f5a35e0590ecbc",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name09_zh.webp",
+          "csv_number": "2584"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name10_zh.webp",
+          "before": "a24d04cb38b726b26fa320b6e213a1e525a5a45da588fa71c51c7a86a9b98e00",
+          "after": "3b78360972709667743681d6a53ed250e55d736141e127475d93677c608fc877",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name10_zh.webp",
+          "csv_number": "2585"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name11_zh.webp",
+          "before": "22abdcdb66568dafae053ec598d4b3c048fb705982b17456a1a364024068d145",
+          "after": "d571f126971ce192300137d54c6c25e8ab4706bec9b1d8c4b8d58044d7a0a413",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name11_zh.webp",
+          "csv_number": "2586"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name12_zh.webp",
+          "before": "2e3459dc2867a2ac82a19584194224b565c9d097f64419276e6561339065d68d",
+          "after": "9386215f843577172ef822c0c95b5677d1c117462db3fc7b3e290a84c7b4d3c7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name12_zh.webp",
+          "csv_number": "2587"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name13_zh.webp",
+          "before": "c19a6ecf120fa826908b873054bd16ccfbba4eb412f28741152df9f9e948ca3f",
+          "after": "f79cc70b31e2ba559be5b4404d47ca84448f7f6b3517d0fa96ff2da5f6f6b4c2",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name13_zh.webp",
+          "csv_number": "2588"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name14_zh.webp",
+          "before": "b0fa43fd5bddc0e2e7b736f55c3b7eb199b1ead159fb6c00e01378b6c5749f71",
+          "after": "ebc1d4a2236c43a903964c6e417e4bbe04fb6531f358920fca1eeb2a0ecfa1af",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name14_zh.webp",
+          "csv_number": "2589"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name15_zh.webp",
+          "before": "1d1f15912a7e98baf78dc8a8613b972af4c75be4da992c76090552877ae2f5da",
+          "after": "4cb127da03a7fdec477d3bcc5c8e758bf5f70923aeb8f9afc970c4fefd7c318e",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name15_zh.webp",
+          "csv_number": "2590"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name16_zh.webp",
+          "before": "8c99f0440e6197f74b5192c539a106f7c0761168442d8c250271e8c49d05aa45",
+          "after": "9c402c638f0c4ef4a786e061143ba432c980a574e1278b76e6ead9a4c69b6a3a",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name16_zh.webp",
+          "csv_number": "2591"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name17_zh.webp",
+          "before": "86f205e811f9f9a098c0a9917a0214b047827f8d0bc0cccb833fcccf6ef140b3",
+          "after": "729ef2339468706dd341beae5586c87d462a47e131996496c8c6adb86dad3579",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name17_zh.webp",
+          "csv_number": "2592"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name18_zh.webp",
+          "before": "b4d257306f243efa6d7139bce7a024ead059d96caeadcf6d70993a1d909de609",
+          "after": "392168a89670c9e01dd57eba3c5ebf8988980300e57451c5a8009b4e04f180b8",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name18_zh.webp",
+          "csv_number": "2593"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name19_zh.webp",
+          "before": "b06d41ee923b3ef8e8c62c2ac1302411ea877db10621ccc67e70ec4177f6fe8f",
+          "after": "5ee2ccfa2f6cae634729266865c48efe1f3da0d7815d90426b1c6d471a2a5196",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name19_zh.webp",
+          "csv_number": "2594"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name20_zh.webp",
+          "before": "6eb5f7542183ca5f07b0aa3bd0710ab521e39961ab37717e9e3c355edab7f262",
+          "after": "0068d4ec4b9ec7c71cde0caab8822ee508803a5a610d31b3d714d8c4e22c295b",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name20_zh.webp",
+          "csv_number": "2595"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name21_zh.webp",
+          "before": "d15e7d571d4d7e2a31a2655981ae7cbd5dda13a401d75150930a84e9e6bfecc5",
+          "after": "9119203db79967ee76a7bfe501845fd3e94f29017707823f6c047bc1af65fa92",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name21_zh.webp",
+          "csv_number": "2596"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name22_zh.webp",
+          "before": "ed761cddaa779d104c573ce9c04483f5e819c989d1cb1e127047af0c0bc5026a",
+          "after": "d53d7c1cfe5adc7e3f2a9ae63348697e3c7d8cbb526b6dba6bb9731579bc9250",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name22_zh.webp",
+          "csv_number": "2597"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name23_zh.webp",
+          "before": "e80a68dd7082766930408c223e3fa3e291dbb894aea89f73d61d15dd92f7cfb8",
+          "after": "745519262fed7a8eb7e8decf2aa0b9db03bbe85bf1769ae982725a726daf9a48",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name23_zh.webp",
+          "csv_number": "2598"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name24_zh.webp",
+          "before": "dc82d7303dd5123c5cbb79195d25baac42e00609381b1439b579d0e8e4043a14",
+          "after": "cacd5b8526a0b0ef10bdb30ba592538e4902d380025fc872ed05f9f21c13b3e8",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name24_zh.webp",
+          "csv_number": "2599"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name25_zh.webp",
+          "before": "829a72a9b3774cf9c1ae95b8456755790fcc360dc7cd4d0f19c6e302bf254890",
+          "after": "dbfd03387193fb35d595a597f728f8fe76c679288fb07d81149c71bf63d393ed",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name25_zh.webp",
+          "csv_number": "2600"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name26_zh.webp",
+          "before": "1f6c58732b0aa632428b14cd77f08a21ee67be9d2a185657b3fecfc1cf5bda48",
+          "after": "63e8c2c1968f53c52f6dbfa9a05d5925a3f9f663052e07adbeb5119eec6bc12b",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name26_zh.webp",
+          "csv_number": "2601"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name27_zh.webp",
+          "before": "3ba307b390edc25cfcf68ba6f284e26b907c351f1db444c96b751c0c1765ea12",
+          "after": "ca57485bb27b09cfe22ec7c9cf07c4ccc9cc4978409a6513ad8a67b69843f7c7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name27_zh.webp",
+          "csv_number": "2602"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name28_zh.webp",
+          "before": "66d4ac57885e1bb6bd28ae045157eae4b25bddb71f1810633afd909b889f2b84",
+          "after": "d9b4400e75dbdfc7112c99048f0f87be503df573a0aa711cf1de1658e2cdefa7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name28_zh.webp",
+          "csv_number": "2603"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name29_zh.webp",
+          "before": "b8767217a3e1629751376f9939203365ab6683108ee50577721313f50f9d5837",
+          "after": "23769eec0ba2ed4831743d1444a0461e12bbca654c83072f4506021faeabcada",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name29_zh.webp",
+          "csv_number": "2604"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name30_zh.webp",
+          "before": "fabfec2b7d8b3ed55472cdd52f6454943109e4f3be877720517e50c102e93153",
+          "after": "46fbbee650928842370833572dbd542e64d25d1ca0b7eca2ef61b41cf499d552",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name30_zh.webp",
+          "csv_number": "2605"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name31_zh.webp",
+          "before": "7619a95cecff46f4b5a855bfebf609e836c1f6075ab978718d9ee23dd704687e",
+          "after": "3d2e3ea1cd5b9242ec6c949d97d0e7863f496e65aabda30090a820a158cd207c",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name31_zh.webp",
+          "csv_number": "2606"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name32_zh.webp",
+          "before": "41a4e0558e12194dc5e13bb4ea09320e6b698dfba63ce2457e3bdf71d34494fe",
+          "after": "c3afa80287f0f3dcc6867970b98940dd38db6bdfb7312a5753c78567bdcc4204",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name32_zh.webp",
+          "csv_number": "2607"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name33_zh.webp",
+          "before": "ab80b930b7f128cfa5246943659c18594a43db00b8246f5f2e5a6084c0baa214",
+          "after": "bb96b7b9b694c0db9dcbe7ad42131e8a7fd23b78d68a90c37908c74f05b114f8",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name33_zh.webp",
+          "csv_number": "2608"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name34_zh.webp",
+          "before": "565eca0235d55725d8b7b59ac484658e4bbf67e57b1195959d9b20da5139bde4",
+          "after": "f52573e1405fa48d16afe9c146f80b7127c99172a739cd84af60f35a3c7f343e",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name34_zh.webp",
+          "csv_number": "2609"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/option/11_name35_zh.webp",
+          "before": "4bf766535f2d7bce80560819916023caee111ac0e6e34ab7ae73ad7f4ed1e432",
+          "after": "72ae5d183f7eda3f9fee0c36024f11ea412f1738440e36b0c5bd730546220168",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec/gui/textures/option/11_name35_zh.webp",
+          "csv_number": "2610"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name00_zh.webp",
+          "before": "5bda3f537f4a3d14b9b59b7ba7049076a157b4ef23c5e02717028e95224cee15",
+          "after": "71a977b7608eb0c31854bab75c0e5b59a7adaa2a6262a69fa863fdd2498586fe",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name00_zh.webp",
+          "csv_number": "2665"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name01_zh.webp",
+          "before": "fdeb30386633ea4853adcbee684d25707ff11dadf347a929bfaf3d41972ec548",
+          "after": "7fc8e21da56046dcbf4952245ce097caa8992921607bbf5376759029e2fc2c18",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name01_zh.webp",
+          "csv_number": "2666"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name02_zh.webp",
+          "before": "5d9a432fd3afe9decafeeb88aeec03d64730199213dacf9a6aa3e9a69f974086",
+          "after": "680a52906fcddaf56d3cadca212d9f4be132159a4f118178a88f48759589ae18",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name02_zh.webp",
+          "csv_number": "2667"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name03_zh.webp",
+          "before": "75ce23e6435898f6ec6ec0a10af187603e2e4656d38327260bf0d2371ae86552",
+          "after": "81623e5cd1499866fe17a016814461d7b019c6170849c01ea47a383a13a56615",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name03_zh.webp",
+          "csv_number": "2668"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name04_zh.webp",
+          "before": "e4d5448954412e73d99413077b58c464c9b43283f8f8168cd61d0a96f442a040",
+          "after": "41caf9176cbf3f5bd96d9b3a0ddd9fbaca2ae33bffbecc96a3695fa806df61b0",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name04_zh.webp",
+          "csv_number": "2669"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name05_zh.webp",
+          "before": "6e3a1de3febcc785dd289910f37646e8ff1807ba2c693cc96d1dae7db08a04bc",
+          "after": "64a3d8179aa1bf5ef7e2e70dc95ddf1fb0ace28e8fb29f9d51a2787a61207c10",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name05_zh.webp",
+          "csv_number": "2670"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name06_zh.webp",
+          "before": "e1bcf37dc19480141ad9580502373ffa5b2296312b512a78c43d53e3a9c236f8",
+          "after": "111a41ddb20a38bd1ef60d90e73a2d55e7a144264d76f45e04c3f699649d4a4d",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name06_zh.webp",
+          "csv_number": "2671"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name07_zh.webp",
+          "before": "27582b78990c01deec1c804c3043f9b8622277e8abbcae38b3f87619d2a0400a",
+          "after": "70a7c08c3a69ed47b80f905dbdbe03d3c30335e9c3dd3ec89142b758e5e95d8c",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name07_zh.webp",
+          "csv_number": "2672"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name08_zh.webp",
+          "before": "ab6ed0fa654c4e72b2d028bbbd02b2a00d5ac69f63d582cc4b8a3e7f3eac3ce7",
+          "after": "ff535ad6ccceaf1c25f80ae0c692a8b34861f59541b89379358497edc29ef5ba",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name08_zh.webp",
+          "csv_number": "2673"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name09_zh.webp",
+          "before": "89999a74ef7eb040c2bb310f22442fc41326df3ecb305478b9bcdcc8a4a3b12b",
+          "after": "a5013b7b3a7604bd0af32b3756659c3fa8ba09fd05038a9f1a1f53eb6e199fc7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name09_zh.webp",
+          "csv_number": "2674"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name10_zh.webp",
+          "before": "d83aeec8f2452b9ed9b9d727881a06477ef326a40c83b745d28bd9a37bbdf7ae",
+          "after": "b61b2fa3a529e0984f4f0a7c83909fbd26bc15988d079e54f39ba6849aa0dcb7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name10_zh.webp",
+          "csv_number": "2675"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name11_zh.webp",
+          "before": "e918622549b72517ba6a4e435845e7809cd112c90118bcf04d8a174315a94187",
+          "after": "14c06701318f515e309ff86aa3a8210b720195c85b6834dd3f08035749e88fe7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name11_zh.webp",
+          "csv_number": "2676"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name12_zh.webp",
+          "before": "e9ed2cf5065b6e75eb967db07c5d57db0345919e0811f97e0d720814ec350fc0",
+          "after": "e461bd0016f3f3dd1ea907ec376b4eb27cca85dc2888ce50850487ad89cc78b7",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name12_zh.webp",
+          "csv_number": "2677"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name13_zh.webp",
+          "before": "0fa11225d5d03991928c30ac31fd3a1f6574a8fdba1e45119c205dcedc0b6dce",
+          "after": "4b1a80acfa9adabd545e28d8dd9fd6a5e73a7ce743e314748ab43390df776105",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name13_zh.webp",
+          "csv_number": "2678"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name14_zh.webp",
+          "before": "944d454b95f53023c5c57bad77b50b36e6ee6e044e056131aebe0ceddefd0d69",
+          "after": "cd7d249b21760ba283f925f7c987199522415b084556035b58cc658f7bb42175",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name14_zh.webp",
+          "csv_number": "2679"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name15_zh.webp",
+          "before": "0e6fba3676dbd15748acbbd0b42a56c072658a1836d09484472b3927e6a27f0d",
+          "after": "56bbb4f5a94aeb5ee0d64d22cf7a447a6cdb776fd2730a3c143da3de4de39782",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name15_zh.webp",
+          "csv_number": "2680"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name16_zh.webp",
+          "before": "036d01956fd67c891456be31bbebe24b00b3d48dcde18daa3c393c09640c9505",
+          "after": "b5ebbcd272209ba5e2d5e1d2d70ed3bc781a0bd9306d5014e07268933ad8f7f3",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name16_zh.webp",
+          "csv_number": "2681"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name17_zh.webp",
+          "before": "2b082d0e92627c483d9fd4267da6cb8632e071903d6f6c70d06fd2b58c66bacd",
+          "after": "7a8e3e24febfef549a52ac930e26cefad4982663786f8b05169854917667ee3b",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name17_zh.webp",
+          "csv_number": "2682"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name18_zh.webp",
+          "before": "fafb11ea09fd1c29a576e3bdec1d8e666c5024bbb74c6c02e110be440b970331",
+          "after": "8d4fdf6734bb19e19435a43fe8a7d45037e022db132b08f4eddc007ac299664f",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name18_zh.webp",
+          "csv_number": "2683"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name19_zh.webp",
+          "before": "4032ec59f6c7001d097a1a02916095907989616310fb879455b8d24274e6e17b",
+          "after": "3724a55a9507c94d118b1bfeb81a81dda1635e6d90b245bd3a93ef6b0da610f3",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name19_zh.webp",
+          "csv_number": "2684"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/option/11_name20_zh.webp",
+          "before": "dd52b36a499a34aba5786bfd6251aa0a6cb049deaa8ddaf0dbe675de56299344",
+          "after": "a3d8433024e09127e8c62c046b590f40cc262aa5cc72274065790adea0c5e832",
+          "source": "A线/整行重排-1205/改图/TM/assets/data_spec02/gui/textures/option/11_name20_zh.webp",
+          "csv_number": "2685"
+        }
+      ]
+    },
+    "B:五作标题按钮": {
+      "choice": "整套统一重排",
+      "selected": true,
+      "pending_line": null,
+      "listed": 78,
+      "cohort": [
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt000_zh.webp",
+          "before": "bc5f595859fc950e9e6ec4eafadb271ffc4c6cc9ec2080948ed8845fb8040cbc",
+          "after": "858c264a6501a3b15a9c53acb9115eb1b01f0b23ed51c6fc9440eeae604042ea",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt000_zh.webp",
+          "csv_number": "TDA00-02"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt001_zh.webp",
+          "before": "68a333f042b75e28058bd9c0a2fe825e209328ebf4a2c281ca847d275893bc1b",
+          "after": "ca872a5189517814075abfa152cfc0a6732a77c6cb3c0412544268aadba240d3",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt001_zh.webp",
+          "csv_number": "TDA00-03"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt010_zh.webp",
+          "before": "b1fc043bd05cfbac8e4071ab17896511e968183cc3d4226cfe6fed1a5a1835e2",
+          "after": "7b383cfd32460efa94a48966d05b23e6707f4b145d680704ef1bd4cdbc239d03",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt010_zh.webp",
+          "csv_number": "TDA00-04"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt011_zh.webp",
+          "before": "d75318f3df209887d43aa04376f2e34383e4ea59e5c99f7cb5276aca08aa24d0",
+          "after": "5559859481be2ef5490b1a497fdc273b30a1aa130b92d976e193c896195ac80f",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt011_zh.webp",
+          "csv_number": "TDA00-05"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt020_zh.webp",
+          "before": "326d97e28a7063c4da893ab852de1d5687ee4f40169278261d7f2743560745c9",
+          "after": "7f4cb38d2c303fbb5bf85ee7b4d2ed905c13002489ed0fde6bb77eb0658870eb",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt020_zh.webp",
+          "csv_number": "TDA00-06"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt021_zh.webp",
+          "before": "b517da96a8f719cd4aaf95da258dcbe9087d461bf4cdc9b3dd87a098ef7c6419",
+          "after": "f88cdba2e28f0145dd4becc50207d576a45c0be0c6587f8783083ee36c3c647f",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt021_zh.webp",
+          "csv_number": "TDA00-07"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt030_zh.webp",
+          "before": "d403c9ac18d48b95463c2c9443e38bcb549ba3a853acc02b6c99fb97c782f72d",
+          "after": "f5269cd9de5528b98aa202624836a5279494e01bbdf333d226199b6ad0238045",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt030_zh.webp",
+          "csv_number": "TDA00-08"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt031_zh.webp",
+          "before": "778264527891f4a5170c4b4196ac960696930215d9dd4a152bfbd8f9c65aa269",
+          "after": "188406e56737c668d6f2259847656865f2f6a20a6f7ac680b35c6d648f40f7f9",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt031_zh.webp",
+          "csv_number": "TDA00-09"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt040_zh.webp",
+          "before": "281ec5acea76e0ea99486b7416dd73714a6a1a652d354635d38e610ba1fe61ce",
+          "after": "b71fd9ffba1750ac1c4b2c253f76efc44325ad341d8667a3933ce90050ea825f",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt040_zh.webp",
+          "csv_number": "TDA00-10"
+        },
+        {
+          "game": "TDA00",
+          "path": "assets/data/gui/textures/title/01_bt041_zh.webp",
+          "before": "4f8e3d0d119635218df8f16bf72789f797a03a738d021e7e1172a39b94b13fa2",
+          "after": "842b9625fc89e058dade9f7201dfa32e6919b23dd264fa56a93564e9ee45cec0",
+          "source": "B线/标题与新闻-1205/替换图/TDA00/assets/data/gui/textures/title/01_bt041_zh.webp",
+          "csv_number": "TDA00-11"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt000_zh.webp",
+          "before": "bc5f595859fc950e9e6ec4eafadb271ffc4c6cc9ec2080948ed8845fb8040cbc",
+          "after": "858c264a6501a3b15a9c53acb9115eb1b01f0b23ed51c6fc9440eeae604042ea",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt000_zh.webp",
+          "csv_number": "TDA01-02"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt001_zh.webp",
+          "before": "68a333f042b75e28058bd9c0a2fe825e209328ebf4a2c281ca847d275893bc1b",
+          "after": "ca872a5189517814075abfa152cfc0a6732a77c6cb3c0412544268aadba240d3",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt001_zh.webp",
+          "csv_number": "TDA01-03"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt010_zh.webp",
+          "before": "b1fc043bd05cfbac8e4071ab17896511e968183cc3d4226cfe6fed1a5a1835e2",
+          "after": "7b383cfd32460efa94a48966d05b23e6707f4b145d680704ef1bd4cdbc239d03",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt010_zh.webp",
+          "csv_number": "TDA01-04"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt011_zh.webp",
+          "before": "d75318f3df209887d43aa04376f2e34383e4ea59e5c99f7cb5276aca08aa24d0",
+          "after": "5559859481be2ef5490b1a497fdc273b30a1aa130b92d976e193c896195ac80f",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt011_zh.webp",
+          "csv_number": "TDA01-05"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt020_zh.webp",
+          "before": "326d97e28a7063c4da893ab852de1d5687ee4f40169278261d7f2743560745c9",
+          "after": "7f4cb38d2c303fbb5bf85ee7b4d2ed905c13002489ed0fde6bb77eb0658870eb",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt020_zh.webp",
+          "csv_number": "TDA01-06"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt021_zh.webp",
+          "before": "b517da96a8f719cd4aaf95da258dcbe9087d461bf4cdc9b3dd87a098ef7c6419",
+          "after": "f88cdba2e28f0145dd4becc50207d576a45c0be0c6587f8783083ee36c3c647f",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt021_zh.webp",
+          "csv_number": "TDA01-07"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt030_zh.webp",
+          "before": "d403c9ac18d48b95463c2c9443e38bcb549ba3a853acc02b6c99fb97c782f72d",
+          "after": "f5269cd9de5528b98aa202624836a5279494e01bbdf333d226199b6ad0238045",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt030_zh.webp",
+          "csv_number": "TDA01-08"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt031_zh.webp",
+          "before": "778264527891f4a5170c4b4196ac960696930215d9dd4a152bfbd8f9c65aa269",
+          "after": "188406e56737c668d6f2259847656865f2f6a20a6f7ac680b35c6d648f40f7f9",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt031_zh.webp",
+          "csv_number": "TDA01-09"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt040_zh.webp",
+          "before": "281ec5acea76e0ea99486b7416dd73714a6a1a652d354635d38e610ba1fe61ce",
+          "after": "b71fd9ffba1750ac1c4b2c253f76efc44325ad341d8667a3933ce90050ea825f",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt040_zh.webp",
+          "csv_number": "TDA01-10"
+        },
+        {
+          "game": "TDA01",
+          "path": "assets/data/gui/textures/title/01_bt041_zh.webp",
+          "before": "4f8e3d0d119635218df8f16bf72789f797a03a738d021e7e1172a39b94b13fa2",
+          "after": "842b9625fc89e058dade9f7201dfa32e6919b23dd264fa56a93564e9ee45cec0",
+          "source": "B线/标题与新闻-1205/替换图/TDA01/assets/data/gui/textures/title/01_bt041_zh.webp",
+          "csv_number": "TDA01-11"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt000_zh.webp",
+          "before": "bc5f595859fc950e9e6ec4eafadb271ffc4c6cc9ec2080948ed8845fb8040cbc",
+          "after": "858c264a6501a3b15a9c53acb9115eb1b01f0b23ed51c6fc9440eeae604042ea",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt000_zh.webp",
+          "csv_number": "TDA02-02"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt001_zh.webp",
+          "before": "68a333f042b75e28058bd9c0a2fe825e209328ebf4a2c281ca847d275893bc1b",
+          "after": "ca872a5189517814075abfa152cfc0a6732a77c6cb3c0412544268aadba240d3",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt001_zh.webp",
+          "csv_number": "TDA02-03"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt010_zh.webp",
+          "before": "b1fc043bd05cfbac8e4071ab17896511e968183cc3d4226cfe6fed1a5a1835e2",
+          "after": "7b383cfd32460efa94a48966d05b23e6707f4b145d680704ef1bd4cdbc239d03",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt010_zh.webp",
+          "csv_number": "TDA02-04"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt011_zh.webp",
+          "before": "d75318f3df209887d43aa04376f2e34383e4ea59e5c99f7cb5276aca08aa24d0",
+          "after": "5559859481be2ef5490b1a497fdc273b30a1aa130b92d976e193c896195ac80f",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt011_zh.webp",
+          "csv_number": "TDA02-05"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt020_zh.webp",
+          "before": "326d97e28a7063c4da893ab852de1d5687ee4f40169278261d7f2743560745c9",
+          "after": "7f4cb38d2c303fbb5bf85ee7b4d2ed905c13002489ed0fde6bb77eb0658870eb",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt020_zh.webp",
+          "csv_number": "TDA02-06"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt021_zh.webp",
+          "before": "b517da96a8f719cd4aaf95da258dcbe9087d461bf4cdc9b3dd87a098ef7c6419",
+          "after": "f88cdba2e28f0145dd4becc50207d576a45c0be0c6587f8783083ee36c3c647f",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt021_zh.webp",
+          "csv_number": "TDA02-07"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt030_zh.webp",
+          "before": "d403c9ac18d48b95463c2c9443e38bcb549ba3a853acc02b6c99fb97c782f72d",
+          "after": "f5269cd9de5528b98aa202624836a5279494e01bbdf333d226199b6ad0238045",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt030_zh.webp",
+          "csv_number": "TDA02-08"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt031_zh.webp",
+          "before": "778264527891f4a5170c4b4196ac960696930215d9dd4a152bfbd8f9c65aa269",
+          "after": "188406e56737c668d6f2259847656865f2f6a20a6f7ac680b35c6d648f40f7f9",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt031_zh.webp",
+          "csv_number": "TDA02-09"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt040_zh.webp",
+          "before": "281ec5acea76e0ea99486b7416dd73714a6a1a652d354635d38e610ba1fe61ce",
+          "after": "b71fd9ffba1750ac1c4b2c253f76efc44325ad341d8667a3933ce90050ea825f",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt040_zh.webp",
+          "csv_number": "TDA02-10"
+        },
+        {
+          "game": "TDA02",
+          "path": "assets/data/gui/textures/title/01_bt041_zh.webp",
+          "before": "4f8e3d0d119635218df8f16bf72789f797a03a738d021e7e1172a39b94b13fa2",
+          "after": "842b9625fc89e058dade9f7201dfa32e6919b23dd264fa56a93564e9ee45cec0",
+          "source": "B线/标题与新闻-1205/替换图/TDA02/assets/data/gui/textures/title/01_bt041_zh.webp",
+          "csv_number": "TDA02-11"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt000_zh.webp",
+          "before": "bc5f595859fc950e9e6ec4eafadb271ffc4c6cc9ec2080948ed8845fb8040cbc",
+          "after": "858c264a6501a3b15a9c53acb9115eb1b01f0b23ed51c6fc9440eeae604042ea",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt000_zh.webp",
+          "csv_number": "TDA03-02"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt001_zh.webp",
+          "before": "68a333f042b75e28058bd9c0a2fe825e209328ebf4a2c281ca847d275893bc1b",
+          "after": "ca872a5189517814075abfa152cfc0a6732a77c6cb3c0412544268aadba240d3",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt001_zh.webp",
+          "csv_number": "TDA03-03"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt010_zh.webp",
+          "before": "b1fc043bd05cfbac8e4071ab17896511e968183cc3d4226cfe6fed1a5a1835e2",
+          "after": "7b383cfd32460efa94a48966d05b23e6707f4b145d680704ef1bd4cdbc239d03",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt010_zh.webp",
+          "csv_number": "TDA03-04"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt011_zh.webp",
+          "before": "d75318f3df209887d43aa04376f2e34383e4ea59e5c99f7cb5276aca08aa24d0",
+          "after": "5559859481be2ef5490b1a497fdc273b30a1aa130b92d976e193c896195ac80f",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt011_zh.webp",
+          "csv_number": "TDA03-05"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt020_zh.webp",
+          "before": "326d97e28a7063c4da893ab852de1d5687ee4f40169278261d7f2743560745c9",
+          "after": "7f4cb38d2c303fbb5bf85ee7b4d2ed905c13002489ed0fde6bb77eb0658870eb",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt020_zh.webp",
+          "csv_number": "TDA03-06"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt021_zh.webp",
+          "before": "b517da96a8f719cd4aaf95da258dcbe9087d461bf4cdc9b3dd87a098ef7c6419",
+          "after": "f88cdba2e28f0145dd4becc50207d576a45c0be0c6587f8783083ee36c3c647f",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt021_zh.webp",
+          "csv_number": "TDA03-07"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt030_zh.webp",
+          "before": "d403c9ac18d48b95463c2c9443e38bcb549ba3a853acc02b6c99fb97c782f72d",
+          "after": "f5269cd9de5528b98aa202624836a5279494e01bbdf333d226199b6ad0238045",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt030_zh.webp",
+          "csv_number": "TDA03-08"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt031_zh.webp",
+          "before": "778264527891f4a5170c4b4196ac960696930215d9dd4a152bfbd8f9c65aa269",
+          "after": "188406e56737c668d6f2259847656865f2f6a20a6f7ac680b35c6d648f40f7f9",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt031_zh.webp",
+          "csv_number": "TDA03-09"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt040_zh.webp",
+          "before": "281ec5acea76e0ea99486b7416dd73714a6a1a652d354635d38e610ba1fe61ce",
+          "after": "b71fd9ffba1750ac1c4b2c253f76efc44325ad341d8667a3933ce90050ea825f",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt040_zh.webp",
+          "csv_number": "TDA03-10"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data/gui/textures/title/01_bt041_zh.webp",
+          "before": "4f8e3d0d119635218df8f16bf72789f797a03a738d021e7e1172a39b94b13fa2",
+          "after": "842b9625fc89e058dade9f7201dfa32e6919b23dd264fa56a93564e9ee45cec0",
+          "source": "B线/标题与新闻-1205/替换图/TDA03/assets/data/gui/textures/title/01_bt041_zh.webp",
+          "csv_number": "TDA03-11"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt000_zh.webp",
+          "before": "bc5f595859fc950e9e6ec4eafadb271ffc4c6cc9ec2080948ed8845fb8040cbc",
+          "after": "858c264a6501a3b15a9c53acb9115eb1b01f0b23ed51c6fc9440eeae604042ea",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt000_zh.webp",
+          "csv_number": "TM-02"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt001_zh.webp",
+          "before": "68a333f042b75e28058bd9c0a2fe825e209328ebf4a2c281ca847d275893bc1b",
+          "after": "ca872a5189517814075abfa152cfc0a6732a77c6cb3c0412544268aadba240d3",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt001_zh.webp",
+          "csv_number": "TM-03"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt010_zh.webp",
+          "before": "b1fc043bd05cfbac8e4071ab17896511e968183cc3d4226cfe6fed1a5a1835e2",
+          "after": "7b383cfd32460efa94a48966d05b23e6707f4b145d680704ef1bd4cdbc239d03",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt010_zh.webp",
+          "csv_number": "TM-04"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt011_zh.webp",
+          "before": "d75318f3df209887d43aa04376f2e34383e4ea59e5c99f7cb5276aca08aa24d0",
+          "after": "5559859481be2ef5490b1a497fdc273b30a1aa130b92d976e193c896195ac80f",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt011_zh.webp",
+          "csv_number": "TM-05"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt020_zh.webp",
+          "before": "326d97e28a7063c4da893ab852de1d5687ee4f40169278261d7f2743560745c9",
+          "after": "7f4cb38d2c303fbb5bf85ee7b4d2ed905c13002489ed0fde6bb77eb0658870eb",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt020_zh.webp",
+          "csv_number": "TM-06"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt021_zh.webp",
+          "before": "b517da96a8f719cd4aaf95da258dcbe9087d461bf4cdc9b3dd87a098ef7c6419",
+          "after": "f88cdba2e28f0145dd4becc50207d576a45c0be0c6587f8783083ee36c3c647f",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt021_zh.webp",
+          "csv_number": "TM-07"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt030_zh.webp",
+          "before": "d403c9ac18d48b95463c2c9443e38bcb549ba3a853acc02b6c99fb97c782f72d",
+          "after": "f5269cd9de5528b98aa202624836a5279494e01bbdf333d226199b6ad0238045",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt030_zh.webp",
+          "csv_number": "TM-08"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt031_zh.webp",
+          "before": "778264527891f4a5170c4b4196ac960696930215d9dd4a152bfbd8f9c65aa269",
+          "after": "188406e56737c668d6f2259847656865f2f6a20a6f7ac680b35c6d648f40f7f9",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt031_zh.webp",
+          "csv_number": "TM-09"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt040_zh.webp",
+          "before": "281ec5acea76e0ea99486b7416dd73714a6a1a652d354635d38e610ba1fe61ce",
+          "after": "b71fd9ffba1750ac1c4b2c253f76efc44325ad341d8667a3933ce90050ea825f",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt040_zh.webp",
+          "csv_number": "TM-10"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data/gui/textures/title/01_bt041_zh.webp",
+          "before": "4f8e3d0d119635218df8f16bf72789f797a03a738d021e7e1172a39b94b13fa2",
+          "after": "842b9625fc89e058dade9f7201dfa32e6919b23dd264fa56a93564e9ee45cec0",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data/gui/textures/title/01_bt041_zh.webp",
+          "csv_number": "TM-11"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt000_zh.webp",
+          "before": "a59973cdd5686b94b3c8c0b409c8fa1662ca452ed21838e194ed8332d03e8c08",
+          "after": "6689ecc656fa2bf849e4febf1ba727c57d893b6eb6f58c6b6d88d689baa46675",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt000_zh.webp",
+          "csv_number": "TM-21"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt001_zh.webp",
+          "before": "68a333f042b75e28058bd9c0a2fe825e209328ebf4a2c281ca847d275893bc1b",
+          "after": "ca872a5189517814075abfa152cfc0a6732a77c6cb3c0412544268aadba240d3",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt001_zh.webp",
+          "csv_number": "TM-22"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt010_zh.webp",
+          "before": "426c52502b29fd3203cf0c06dd76657b697d00f850463b6056b7243d5d7c0b10",
+          "after": "046398fd3af4d15c627a9b4e3de38ffac7e2a6e9c9912bee2e97b1ea44bd7605",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt010_zh.webp",
+          "csv_number": "TM-23"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt011_zh.webp",
+          "before": "d75318f3df209887d43aa04376f2e34383e4ea59e5c99f7cb5276aca08aa24d0",
+          "after": "5559859481be2ef5490b1a497fdc273b30a1aa130b92d976e193c896195ac80f",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt011_zh.webp",
+          "csv_number": "TM-24"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt020_zh.webp",
+          "before": "ab7c5d5779f8e2cd07ca559374c58a774854917d20ff22be91179c33eb284714",
+          "after": "f11dfc7cfd450e4defa5cada731e669f5cf1d0722db2c3e3c717bf910a6323c4",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt020_zh.webp",
+          "csv_number": "TM-25"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt021_zh.webp",
+          "before": "b517da96a8f719cd4aaf95da258dcbe9087d461bf4cdc9b3dd87a098ef7c6419",
+          "after": "f88cdba2e28f0145dd4becc50207d576a45c0be0c6587f8783083ee36c3c647f",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt021_zh.webp",
+          "csv_number": "TM-26"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt030_zh.webp",
+          "before": "e095041cb1df7dd4d089445608a03f5065940748d32d6a365148a1ed3d5bc8ac",
+          "after": "fbbe945d99c3a126c1c7663da4e97e33ecdbf7a79974ba76206a4ffb882cc7c9",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt030_zh.webp",
+          "csv_number": "TM-27"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt031_zh.webp",
+          "before": "778264527891f4a5170c4b4196ac960696930215d9dd4a152bfbd8f9c65aa269",
+          "after": "188406e56737c668d6f2259847656865f2f6a20a6f7ac680b35c6d648f40f7f9",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt031_zh.webp",
+          "csv_number": "TM-28"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt040_zh.webp",
+          "before": "b2f3463b967a448a98ca244df64e51767b99465b327ebfddc690dbc02bc57ccd",
+          "after": "9cd6c1229b96a0b11313b2130cf29badb22d391f35e64d71636a8b70bd26d78f",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt040_zh.webp",
+          "csv_number": "TM-29"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt041_zh.webp",
+          "before": "4f8e3d0d119635218df8f16bf72789f797a03a738d021e7e1172a39b94b13fa2",
+          "after": "842b9625fc89e058dade9f7201dfa32e6919b23dd264fa56a93564e9ee45cec0",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt041_zh.webp",
+          "csv_number": "TM-30"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt050_zh.webp",
+          "before": "8bab88788ad84efb5da6c15fb6335df82cdc3c568a524525cdf306b0881a04d5",
+          "after": "abad549996e1a12a6374e53d5bc32a94906289d49166b99ef2dd0deca9688e39",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt050_zh.webp",
+          "csv_number": "TM-31"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt051_zh.webp",
+          "before": "7852c854092a2e662e7fa404d1c239f209f74745061ec0711da551a626f4b783",
+          "after": "0af896d38a48c585ad806edd77cee67ae79c3b3c79bb8d895b253a78b57e5d79",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt051_zh.webp",
+          "csv_number": "TM-32"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt060_zh.webp",
+          "before": "734e31a7d9de86d7215583fc36a7ed8bbdf81112e6fb89a6dcd5428e995a79ee",
+          "after": "4209fc49514ee4c066dbce7fce0218f535621015e42b4ed966dfcea1bf5ac531",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt060_zh.webp",
+          "csv_number": "TM-33"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt061_zh.webp",
+          "before": "04b2e9e6c2992fab48c6cc510c2c9c5caed5a264e1479d5e9ea268d353d815a9",
+          "after": "8b6f2e74e6c3ecb47a440d538404e0bcf36692391b29908e76f5ce32d2a5142a",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt061_zh.webp",
+          "csv_number": "TM-34"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt070_zh.webp",
+          "before": "0ea63d2a02802536933b74360b3eb3634c3328ca93d566d4fc0b81f4aac370f5",
+          "after": "ef63b534f3de9b2dd1d8fd49e5172af7d34cf99e6d384f93856a04a4bb141579",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt070_zh.webp",
+          "csv_number": "TM-35"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt071_zh.webp",
+          "before": "9185997c2239d553dd8f4738ac74da68699b626813621dfc1d92661c17a45e50",
+          "after": "997c09c6e2f3dcf85e1f53bfce0d18969344a089e8cdcb9f69e0d753b0ea0da7",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt071_zh.webp",
+          "csv_number": "TM-36"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt080_zh.webp",
+          "before": "ee4c08935b6d2ba3f351853ece7f64bfe54faa517c5f4492923f3d9c444d4e0d",
+          "after": "8301b481ecdf3508c132603bc58f6a1e95c4bb962d9a179b06987ac9dc9b09d8",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt080_zh.webp",
+          "csv_number": "TM-37"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt081_zh.webp",
+          "before": "5bc5b017289d939865bab3882379b351128b1a2bdfed66afaecc24ef8aa4d10f",
+          "after": "a4c9f0706bf442d64efe0c57359e5043c06501be48f9fb99bcf175b89653ff7a",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt081_zh.webp",
+          "csv_number": "TM-38"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt090_zh.webp",
+          "before": "3659150b167784dfa9ed7d858cb7d741b5e5a06bc141050d93dd4c4783928665",
+          "after": "e55bdc5742d0df82f41296b2cbe6881580d784f05987d544489cf699b55c3919",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt090_zh.webp",
+          "csv_number": "TM-39"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt091_zh.webp",
+          "before": "a29ce9df992ac7f8eeac58c0bb9c6775c14836610ffc096ed285a3323152e5cd",
+          "after": "3fb9b5517be5ea0d2cafdb8f1edb19e93784ba3452ec9ec28c50f11e9435e237",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt091_zh.webp",
+          "csv_number": "TM-40"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt100_zh.webp",
+          "before": "81f3c7ba08449f09c2700b7ca639de5ab1518ea8e2666957a32738b67ec59510",
+          "after": "f678b8c6d5e5ca351cfb663141fd673229c5b128d0294d628d19d212b57c3aaa",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt100_zh.webp",
+          "csv_number": "TM-41"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/title/01_bt101_zh.webp",
+          "before": "0427f226228db396dd1aea640ab2ffff28b57c8165b98564814166799a2c850f",
+          "after": "af28a20eef0b115a03dbb65527414f0de2b01a841ae30103446d3fc76af7a2a4",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/gui/textures/title/01_bt101_zh.webp",
+          "csv_number": "TM-42"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt050_zh.webp",
+          "before": "64d928a5645b0bfa2c1584c5d6809090e6c8582c980a28ba8dd79c9fb7e0c884",
+          "after": "3da8745da7a26726d14c1b993e45cebf049c4ab60f93395b12b41944588510dc",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec02/gui/textures/title/01_bt050_zh.webp",
+          "csv_number": "TM-43"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt060_zh.webp",
+          "before": "326d97e28a7063c4da893ab852de1d5687ee4f40169278261d7f2743560745c9",
+          "after": "7f4cb38d2c303fbb5bf85ee7b4d2ed905c13002489ed0fde6bb77eb0658870eb",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec02/gui/textures/title/01_bt060_zh.webp",
+          "csv_number": "TM-44"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt070_zh.webp",
+          "before": "e79791c69359edbf39b195025205f395c43088dbf9a47416be02810d63052578",
+          "after": "fe54f34bc19d063fff1d54bf43e442764e990e24e32f2edf9c0aa42262ba4f03",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec02/gui/textures/title/01_bt070_zh.webp",
+          "csv_number": "TM-45"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt080_zh.webp",
+          "before": "9e003afe1506792311327821c986477f3fb2ce6246b9c34ceadf327e1a3535a4",
+          "after": "9ea0fb88e29973884eaa28d7ba9269b16974dfbe43bd006c868d1b2df6a5c569",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec02/gui/textures/title/01_bt080_zh.webp",
+          "csv_number": "TM-46"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt090_zh.webp",
+          "before": "15fb4cfabdd7e801a5de49d014961733fd64f0330d223c80a4edc0d4e11385f1",
+          "after": "93e9bdb37a1b3bcc1be6988c88deb6723965b2db0946fe0b6201b3b5c6ea1016",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec02/gui/textures/title/01_bt090_zh.webp",
+          "csv_number": "TM-47"
+        },
+        {
+          "game": "TM",
+          "path": "assets/data_spec02/gui/textures/title/01_bt100_zh.webp",
+          "before": "581cbe8978099a45cc0f40b04dc91ae6964f64a0da9b675510da450870d9aee6",
+          "after": "c4538f0ef00e3d93af5adbc44bb4d62538b111f11905f7c5eedbae2f0a57b101",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec02/gui/textures/title/01_bt100_zh.webp",
+          "csv_number": "TM-48"
+        }
+      ]
+    },
+    "B:帝都新闻图解": {
+      "choice": "两行整排，收紧行末标点，保留 D 稿军名、地名与题头字号",
+      "selected": true,
+      "pending_line": null,
+      "listed": 1,
+      "cohort": [
+        {
+          "game": "TM",
+          "path": "assets/data_spec/adv/game/bg/30イベント絵/010_TEイベント絵/050_帝都燃ゆ/130_MAP/図解素材_34：近づく戦場　ニュース番組画面_ck.avif",
+          "before": "7f54bba18a0230178d9634b3dc6f6a1e565f87d052de7fa370b15fe6edac6641",
+          "after": "c3f25fb0df16715c688bfbf07805421af1e37007e1d487a2f3d13584ffe92cfa",
+          "source": "B线/标题与新闻-1205/替换图/TM/assets/data_spec/adv/game/bg/30イベント絵/010_TEイベント絵/050_帝都燃ゆ/130_MAP/図解素材_34：近づく戦場　ニュース番組画面_ck.avif",
+          "csv_number": "TM-016"
+        }
+      ]
+    },
+    "B:画廊角色按钮": {
+      "choice": "整套沿用 rc12",
+      "selected": false,
+      "pending_line": "B",
+      "listed": 1,
+      "cohort": [
+        {
+          "game": "TM",
+          "path": "assets/data_spec/gui/textures/gallery/09_chr_bt05_zh.webp",
+          "before": "76309d5dbba6abfed5feab5b8b6b9193e9fb425a34bffe11dcde4684310b7a82",
+          "after": "76309d5dbba6abfed5feab5b8b6b9193e9fb425a34bffe11dcde4684310b7a82",
+          "source": "",
+          "csv_number": "TM-18"
+        }
+      ]
+    }
+  },
+  "boot_notice": {
+    "00_note000_zh.webp": {
+      "png": "AGE2-横版-1920x1440.png",
+      "png_sha256": "22f87ca072d5cce12176e2d64e15fb22b0c8fdb25d1d8a38b5750a8de3e3fe8c",
+      "size": [
+        1920,
+        1440
+      ],
+      "rgba_sha256": "d21968863fed3394e3bed72d7f9861c688b5c7da51861dfa39ae76c84293ecd0"
+    },
+    "00_v_note000_zh.webp": {
+      "png": "AGE2-竖版-1440x1920.png",
+      "png_sha256": "1c41c0b0f009486cfff176f580cf1d1447cb557e7f5182b36ed7e88dc09fb13b",
+      "size": [
+        1440,
+        1920
+      ],
+      "rgba_sha256": "038c615f3692fcf66eb3f0a2a72858d425572ce22dda6b1ceefa09e377ceceba"
+    }
+  }
+}

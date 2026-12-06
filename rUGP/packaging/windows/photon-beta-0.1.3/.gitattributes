@@ -1,0 +1,2 @@
+Install-PhotonCN.ps1 text eol=crlf
+*.patch_owned_files.20260910.json -text linguist-generated=true

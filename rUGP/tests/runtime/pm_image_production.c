@@ -34,6 +34,8 @@ enum {
     CRIP008_DECODE_SITE = 0x0017B460,
     CRIP008_DIRECT_DECODE_SITE0 = 0x00179218,
     CRIP008_DIRECT_DECODE_SITE1 = 0x001792F1,
+    SAVE_LANGUAGE_SITE = 0x001E561A,
+    SAVE_GRAPH_SITE = 0x0003DEAC,
     COOKIE = 0x0026F014,
     RECORD_PAYLOAD_OFFSET = 0x29
 };
@@ -58,6 +60,10 @@ static const BYTE cr6_alt_call1[] = {0xE8,0x22,0xDA,0xFF,0xFF};
 static const BYTE crip008_call[] = {0xE8,0x2B,0x00,0x00,0x00};
 static const BYTE crip008_direct_call0[] = {0xE8,0x23,0x15,0x00,0x00};
 static const BYTE crip008_direct_call1[] = {0xE8,0x4A,0x14,0x00,0x00};
+static const BYTE save_language_bytes[] = {
+    0x8B,0x46,0x30,0x8B,0x00,0x89,0x47,0x10,0x83,0x46,0x30,0x04
+};
+static const BYTE save_graph_bytes[] = {0xE8,0xFF,0x07,0x18,0x00};
 
 
 static uint64_t fnv1a64(const BYTE *data, uint32_t bytes) {
@@ -133,6 +139,8 @@ static int synthesize(BYTE *image) {
            sizeof(crip008_direct_call0));
     memcpy(image + CRIP008_DIRECT_DECODE_SITE1, crip008_direct_call1,
            sizeof(crip008_direct_call1));
+    memcpy(image + SAVE_LANGUAGE_SITE, save_language_bytes, sizeof(save_language_bytes));
+    memcpy(image + SAVE_GRAPH_SITE, save_graph_bytes, sizeof(save_graph_bytes));
     return 1;
 }
 
@@ -233,7 +241,7 @@ int wmain(int argc, wchar_t **argv) {
     status.struct_size = sizeof(status);
     photon_v6_pm_native_runtime_query(&status);
     CHECK(!status.fatal_latch && status.overlay_commits == 4 &&
-          status.native_hooks_installed == 9);
+          status.native_hooks_installed == 11);
     photon_v6_runtime_shutdown();
     printf("{\"passed\":true,\"direct_and_indexed\":true,\"positive_and_negative_pitch\":true}\n");
     return 0;

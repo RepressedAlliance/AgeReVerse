@@ -1,0 +1,37 @@
+{
+  "game": "PF",
+  "images": [
+    {
+      "id": "G1272",
+      "group": "01 · 七个篇章入口",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000412132_A3C736EF356F5146.png",
+      "file": "pf/G1272.png",
+      "before_sha256": "2B4D297F608351EBAFEF3A7078B01F881AF38A3BB21BC2F8350CEA151174E3DE",
+      "after_sha256": "033191BEA89D85CCC1DB4608BADA3CBCB50CCA3EB473C934EF0D779D083A30AF"
+    },
+    {
+      "id": "G1272",
+      "group": "01 · 七个篇章入口",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000426722_91D1DDF435EDE428.png",
+      "file": "pf/G1272.png",
+      "before_sha256": "2B4D297F608351EBAFEF3A7078B01F881AF38A3BB21BC2F8350CEA151174E3DE",
+      "after_sha256": "033191BEA89D85CCC1DB4608BADA3CBCB50CCA3EB473C934EF0D779D083A30AF"
+    },
+    {
+      "id": "G1273",
+      "group": "01 · 七个篇章入口",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000427184_FBCE2612D5431399.png",
+      "file": "pf/G1273.png",
+      "before_sha256": "CD0F644D6FC0FF7D61CAE2CA9D7281AE03903577D2B50CD19E4BCDA131BE934D",
+      "after_sha256": "36ADB6BB81BD78DCBD831BF516ABD1ED0625FBAF5CDC67B3825C9B072D6B3E41"
+    },
+    {
+      "id": "G1273",
+      "group": "01 · 七个篇章入口",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000432230_3DD503BCCFEC7D29.png",
+      "file": "pf/G1273.png",
+      "before_sha256": "CD0F644D6FC0FF7D61CAE2CA9D7281AE03903577D2B50CD19E4BCDA131BE934D",
+      "after_sha256": "36ADB6BB81BD78DCBD831BF516ABD1ED0625FBAF5CDC67B3825C9B072D6B3E41"
+    }
+  ]
+}

@@ -1,11 +1,16 @@
 # Photon packaging
 
-剧情视频的下一次接入见[视频整合规划](video-integration-plan.md)。该规划覆盖再诞双段、
-PM 两版回顾标题及 PF 倒计时，说明如何与其他改动合并；当前没有据此制作新的玩家包。
+剧情视频的接入设计见[视频整合规划](video-integration-plan.md)。该规划覆盖再诞双段、
+PM 两版回顾标题及 PF 倒计时，说明如何与其他改动合并。光子旋律 BETA 0.2.0 已汉化
+《时空的欠片》回顾影片和《再诞》片尾动画中的说明；各版实际收录范围以发布说明为准。
 
-## Current player releases: BETA 0.1.2
+## Current player releases: BETA 0.2.0
 
-Both games have separate BETA 0.1.2 packages. This update incorporates 24 光子之花 and 23 光子旋律 proofreading entries while retaining the BETA 0.1.1 images, fonts and runtime. See the [change scope, credits and known limitations](../../docs/project/photon-beta012-proofreading.md) and [player guide](../../docs/player/README.md). The installers create no backups and include no uninstaller.
+Both games have separate BETA 0.2.0 packages; see each release page and the [player guide](../../docs/player/README.md) for what changed. Installing over an intact earlier version removes retired files that match the old patch. The installers create no backups: their remove option deletes only matching patch files, after which Steam file verification restores the original game files.
+
+## BETA 0.1.2 release history
+
+BETA 0.1.2 incorporated 24 光子之花 and 23 光子旋律 proofreading entries while retaining the BETA 0.1.1 images, fonts and runtime. See the [change scope, credits and known limitations](../../docs/project/photon-beta012-proofreading.md). Its installers created no backups and included no uninstaller.
 
 ## BETA 0.1.1 release history
 
@@ -23,6 +28,58 @@ identities are admitted for direct upgrades. See the
 `build_photon_player.py` rejects translated or rebound backlog action arguments.
 
 ## Player installer and delivery assembly
+
+`rebuild_photon_resources.py` prepares a new package directory from one sealed
+baseline package and one completed resource integration manifest. It preserves
+the baseline archive deltas and other files, then replaces only manifest-listed
+`PhotonR2Assets/` assets and the existing game DLL/RUO. Replaced payload identities
+remain in `accepted_bases`, so the preceding package remains an admitted upgrade
+base. Extra files in either input directory are never imported.
+Retained payloads are read and checked against the sealed baseline. When a file
+is fully replaced, its old hash comes from the sealed manifest and the archived
+payload itself can stay offline.
+
+The private input JSON uses schema `photon-resource-package-rebuild/v1`:
+
+```json
+{
+  "schema": "photon-resource-package-rebuild/v1",
+  "game": "pm",
+  "version": "explicit version",
+  "package_id": "explicit package identity",
+  "build_id": "explicit build identity",
+  "baseline": {
+    "root": "sealed-baseline",
+    "manifest": {"path": "package_manifest.20260910.json", "bytes": 123, "sha256": "actual SHA-256"},
+    "seal": {"path": "package_seal.20260910.json", "bytes": 123, "sha256": "actual SHA-256"}
+  },
+  "resources": {
+    "root": "verified-resource-bundle",
+    "manifest": {"path": "resource-manifest.json", "bytes": 123, "sha256": "actual SHA-256"}
+  }
+}
+```
+
+Roots are relative to the private input JSON, or explicit absolute local paths.
+Each document descriptor must contain its actual byte count and SHA-256. The
+resource document must use the successful `isolated_resource_test_bundle`
+protocol. This prepares bytes already selected and verified by the resource
+workflow; it grants no additional resource or game acceptance.
+
+```powershell
+python -m rUGP.packaging.rebuild_photon_resources --manifest private-input.json --output new-package --receipt receipts/new-package.json
+python -m unittest rUGP.tests.packaging.test_rebuild_photon_resources
+```
+
+Output and receipt paths must be new, separate from the inputs; the receipt must
+stay outside the public package. The public manifest contains no workstation
+paths. The package uses the current repository `Install-PhotonCN.ps1` and the
+installer's existing manifest/seal filenames and status protocol, with explicit
+`game_acceptance: AWAITING_USER_GAME_ACCEPTANCE`. This status does not claim game
+QA. The preparer builds no executable and performs no installation. Its tests use
+synthetic archives, DLL/RUO/asset bytes and the installer's `VerifyPackage` action.
+Implementing or testing this preparer does not itself create a current player
+release; preparing an actual package belongs to the subsequent release phase.
 
 `build_photon_player.py` consumes a separately assembled and verified 光子之花/光子旋律
 snapshot, builds the union of changes needed by stock and known previous bases,

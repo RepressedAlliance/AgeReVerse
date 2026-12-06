@@ -618,6 +618,54 @@
     }
   },
   "image_font_inputs": {
+    "image:glow-sans-sc-normal-extrabold": {
+      "file": "GlowSansSC-Normal-ExtraBold.otf",
+      "sha256": "9275b784cee7d885bdb5d9b1bf54b275de8caf79169b989b9f42aa84f20800fa",
+      "bytes": 9165648,
+      "family": [
+        "Glow Sans SC Normal"
+      ],
+      "version": [
+        "Version 0.93"
+      ],
+      "upstream_release": "v0.93",
+      "weight": "ExtraBold",
+      "games": [
+        "photonflowers"
+      ],
+      "usage": "PF BETA 0.2.0 G449 and G1272 glyphs 为 and 武, baked into PNGs",
+      "license": "OFL-1.1",
+      "upstream_url": "https://github.com/welai/glow-sans/releases/tag/v0.93",
+      "license_url": "https://openfontlicense.org/open-font-license-official-text/",
+      "copyright": [
+        "Glow Sans (c) 2021 Project Welai"
+      ],
+      "embedded_license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    },
+    "image:glow-sans-sc-normal-heavy": {
+      "file": "GlowSansSC-Normal-Heavy.otf",
+      "sha256": "6f7c4704c1ebf564cbd5fbefed3f497fc7d735521364debe2feb3b38153ec321",
+      "bytes": 9241072,
+      "family": [
+        "Glow Sans SC Normal"
+      ],
+      "version": [
+        "Version 0.93"
+      ],
+      "upstream_release": "v0.93",
+      "weight": "Heavy",
+      "games": [
+        "photonflowers"
+      ],
+      "usage": "PF BETA 0.2.0 G452 and G1273 glyph 为, baked into PNGs",
+      "license": "OFL-1.1",
+      "upstream_url": "https://github.com/welai/glow-sans/releases/tag/v0.93",
+      "license_url": "https://openfontlicense.org/open-font-license-official-text/",
+      "copyright": [
+        "Glow Sans (c) 2021 Project Welai"
+      ],
+      "embedded_license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software."
+    },
     "image:noto-sans-sc-vf": {
       "file": "NotoSansSC-VF.ttf",
       "sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
@@ -637,7 +685,7 @@
         "photonflowers",
         "photonmelodies"
       ],
-      "usage": "used-in-image-production",
+      "usage": "Used in image production, including TDA HUD weapon, external mount, selection and status labels",
       "license": "OFL-1.1",
       "upstream_url": "https://github.com/notofonts/noto-cjk",
       "license_url": "https://openfontlicense.org/open-font-license-official-text/",
@@ -945,9 +993,15 @@
         "© 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'."
       ],
       "games": [
-        "tda02"
+        "tda00",
+        "tda01",
+        "tda02",
+        "tda03",
+        "imperial-capital-burns",
+        "photonflowers",
+        "photonmelodies"
       ],
-      "usage": "additional introduction-card production",
+      "usage": "Additional TDA introduction cards and AGE2/PF/PM boot notice v3 secondary credit lines",
       "license": "OFL-1.1",
       "identity_basis": "font bytes inspected on 2026-10-11; historical filename-only references do not prove these exact bytes",
       "upstream_url": "https://github.com/adobe-fonts/source-han-serif",
@@ -975,10 +1029,15 @@
         "© 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'."
       ],
       "games": [
+        "tda00",
+        "tda01",
         "tda02",
-        "tda03"
+        "tda03",
+        "imperial-capital-burns",
+        "photonflowers",
+        "photonmelodies"
       ],
-      "usage": "additional introduction-card production",
+      "usage": "Additional TDA introduction cards and AGE2/PF/PM boot notice v3 main credit lines",
       "license": "OFL-1.1",
       "identity_basis": "font bytes inspected on 2026-10-11; historical filename-only references do not prove these exact bytes",
       "upstream_url": "https://github.com/adobe-fonts/source-han-serif",
@@ -1011,7 +1070,7 @@
       "games": [
         "photonmelodies"
       ],
-      "usage": "Current PM BETA 0.1.2 countdown G1294–G1304 and embedded tutorials G2990–G2999; 21 unique PNG contents. The old not-installed review flag is not the final release state.",
+      "usage": "PM BETA 0.1.2 countdown G1294–G1304 and embedded tutorials G2990–G2999; 21 unique PNG contents. The old not-installed review flag is not the final release state.",
       "license": "OFL-1.1",
       "identity_basis": "inspected font bytes match individual-audit-progress.json recorded font_sha256",
       "upstream_url": "https://github.com/lxgw/kose-font",
@@ -1532,6 +1591,30 @@
       "upstream_url": "https://github.com/max32002/swei-sugar",
       "license_url": "https://openfontlicense.org/open-font-license-official-text/",
       "identity_basis": "Selected retained font bytes match the SHA-256 recorded in mentaiko-box-v2/render-report.json."
+    },
+    "image:resource-han-rounded-bold": {
+      "file": "ResourceHanRoundedCN-Bold.ttf",
+      "sha256": "f713907a21a10701cd68a7ce3e345ccdce46c789e1809d65ace54e095d7107c3",
+      "family": [
+        "Resource Han Rounded CN"
+      ],
+      "version": [
+        "0.990"
+      ],
+      "authors": "Cyano Hao / Adobe",
+      "weight_class": 700,
+      "games": [
+        "tda00",
+        "tda01",
+        "tda02",
+        "tda03",
+        "imperial-capital-burns"
+      ],
+      "usage": "AGE2 boot notice v3 body and warning text, baked into the horizontal and vertical images",
+      "license": "OFL-1.1",
+      "upstream_url": "https://github.com/CyanoHao/Resource-Han-Rounded",
+      "license_url": "https://github.com/CyanoHao/Resource-Han-Rounded/blob/master/OFL-License.txt",
+      "identity_basis": "Exact input SHA-256 recorded for the boot notice v3 production recipe."
     },
     "image:resource-han-rounded-medium-trial": {
       "file": "ResourceHanRoundedCN-Medium.ttf",

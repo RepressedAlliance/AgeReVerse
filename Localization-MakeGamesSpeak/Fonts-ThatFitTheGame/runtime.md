@@ -48,6 +48,8 @@
 | PF BETA 0.1.2 | PhotonR2-Regular.ttf | PhotonR2 | 2.06，root-fix，U+2060 零 advance | 1,410,172 |
 | PM BETA 0.1.2 | PhotonR2-Regular.ttf | PhotonR2 | 2.09，PM choice W550 | 1,460,112 |
 
+BETA 0.2.0 的字体文件尚未补登。
+
 精确 SHA-256 分别是 `938a0046…1b0ec64` 与 `3d1cdf9b…4322f3b`，完整值在 [catalog.json](catalog.json)。两者以思源黑体为基础，包含项目改名、度量／字集修正；PF 后续扩字与 PM 排版修正分开维护。不要用同名、同家族或旧版源码中的字体常量判断能否互换。
 
 原生请求使用 Windows 字体路由：Standard／LowSpec 名称对应 **ＭＳ Ｐゴシック（MS PGothic）**，ANSI 为 **Arial**；PM 干净安装的 GB2312 值为空。这些是请求的家族名，实际采用哪个系统字体还取决于系统与字体回退。

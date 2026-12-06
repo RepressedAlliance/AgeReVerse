@@ -29,18 +29,16 @@ FPD 与 EGPACK 是两层不同格式：先从 `pack.bin` 的 FPD 目录找到文
 
 ## 游戏与核心汉化资产
 
-| 游戏 | 文本与术语 | 历史 Release 图片 | 历史补丁 |
+| 游戏 | 文本与术语 | 现行简体中文图片 | 历史图片清单 |
 | --- | --- | --- | --- |
-| TDA00 | [`games/tda00/translations/`](games/tda00/translations/) | [70 个 WebP 路径](games/tda00/images/) | beta0.1 |
-| TDA01 | [`games/tda01/translations/`](games/tda01/translations/) | [93 个 WebP 路径](games/tda01/images/) | beta0.2.2 |
-| TDA02 | [`games/tda02/translations/`](games/tda02/translations/) | [100 个 WebP 路径](games/tda02/images/) | beta0.1 |
-| TDA03 | [`games/tda03/translations/`](games/tda03/translations/) | [152 个 WebP 路径](games/tda03/images/) | beta0.1.6 |
-| 帝都燃烧篇 | [正文、选项、说话人、UI](games/imperial-capital-burns/translations/)与[作内术语](../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/imperial-capital-burns.ja-zh-Hans.csv) | [315 个 WebP 路径及可维护文案](games/imperial-capital-burns/images/) | beta0.1 |
+| TDA00 | [`games/tda00/translations/`](games/tda00/translations/) | [61 张](games/tda00/images/zh-Hans/README.md) | [beta0.1](games/tda00/images/release-inventory.json) |
+| TDA01 | [`games/tda01/translations/`](games/tda01/translations/) | [136 张](games/tda01/images/zh-Hans/README.md) | [beta0.2.2](games/tda01/images/release-inventory.json) |
+| TDA02 | [`games/tda02/translations/`](games/tda02/translations/) | [121 张](games/tda02/images/zh-Hans/README.md) | [beta0.1](games/tda02/images/release-inventory.json) |
+| TDA03 | [`games/tda03/translations/`](games/tda03/translations/) | [140 张](games/tda03/images/zh-Hans/README.md) | [beta0.1.6](games/tda03/images/release-inventory.json) |
+| 帝都燃烧篇 | [正文、选项、说话人、UI](games/imperial-capital-burns/translations/)与[作内术语](../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/imperial-capital-burns.ja-zh-Hans.csv) | [2,675 张](games/imperial-capital-burns/images/zh-Hans/README.md) | [beta0.1](games/imperial-capital-burns/images/release-inventory.json) |
 | 君望及附加篇 | [文本公开范围](games/kiminozo/translations/)与[术语、基线](games/kiminozo/terminology/) | [UI、图片与字体](games/kiminozo/images/) | [1.0.0「再会」](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
-这些表和图片清单是当前可维护的公开快照，不代表能够逐字节重建历史 Release。WebP
-数量表示 ZIP 中实际存在的路径，不等于全部为独立翻译图；公开表、旧分支与实际发布载荷
-之间的差异保留在[快照与发布兼容性](evidence/translations/snapshots/compatibility.md)中。
+五作的中文成品和逐图索引随游戏放在 `images/zh-Hans/`。表中按实际资源路径计数，同样的图可能出现在多个路径。君望的图片与字体另有维护说明及发布清单。公开表、旧分支与历史发布载荷之间的差异见[快照与发布兼容性](evidence/translations/snapshots/compatibility.md)。
 
 ## 工具按层分开
 
@@ -49,6 +47,10 @@ FPD 与 EGPACK 是两层不同格式：先从 `pack.bin` 的 FPD 目录找到文
 - [`tools/text/`](tools/text/)：把私有原文审校表导出为以哈希绑定的公开翻译表；它不是 EGPACK 写入器。
 - [`tools/uistring/`](tools/uistring/)：修改已经解密的 UI 数据；不负责 FSNr EPK 解密。
 - [`tools/font/`](tools/font/)：记录已淘汰的字形替换方案，并连接到通用字体覆盖检查。
+- [`tools/images/`](tools/README.md#images图片排字)：UI 副标题、操作说明、剧情字卡、开场声明页等图片排字。
+- [`tools/runtime/`](tools/README.md#runtime运行时与打包)：运行时脚本组装、程序差分、候选包整理和安装器打包。
+
+其余目录：[`localization/`](localization/README.md) 保存 TDA00—03 的界面文字表，[`packaging/`](packaging/README.md) 保存安装器源码和各批发布的版本号配置，[`evidence/`](evidence/README.md) 保存译文快照和复核清单，[`docs/`](docs/README.md) 是技术文档索引，[`tests/`](tests/README.md) 说明各组测试覆盖什么。
 
 完整步骤、质量门与依据分别见[工作流](docs/workflow.md)、[架构](docs/architecture.md)、[质量检查](docs/quality.md)和[来源说明](docs/provenance.md)。
 
@@ -65,7 +67,5 @@ python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 
 ## English summary
 
-This directory contains AGE2-specific text plus inventories for all 730 WebP
-paths found across the five historical releases, FPD/EGPACK tooling, the
-loose-overlay workflow, tests, evidence and postmortems. It is independent
+This directory contains AGE2-specific text, indexed Simplified Chinese images for five games, FPD/EGPACK tooling, the loose-overlay workflow, tests, evidence, and postmortems. Inventories for the 730 WebP paths in the five historical releases remain available. It is independent
 from `rUGP/`; start with the [game index](games/README.md).

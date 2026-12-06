@@ -1,0 +1,130 @@
+{
+  "games": {
+    "TDA00": {
+      "installer": "tda00-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "a0ba5e1e8a65fe2c7ff93de3304284f9dcfd16867cc2e390edd97b22f78900cb",
+      "archive": "TDA00-CN-BETA-0.3.0-Complete.zip",
+      "archive_sha256": "4c46a52e6cf521985ae441ef42fe3607aae424c2d40eff5ced7542631d18ed54",
+      "previous_public_archive": "TDA00-CN-BETA-0.2.2-Complete.zip",
+      "previous_public_archive_sha256": "6f1b00e8bd3129823e9fa16706d04822f3a1452745b23de5eb5bcf98638fec1d",
+      "source_commit": "b4fed6013c97bedf5e0a1b46e9ec6edd01b0cd27",
+      "backup_dir": "_rc14",
+      "player_summary": ""
+    },
+    "TDA01": {
+      "installer": "tda01-CN-BETA-0.4.0-Setup.exe",
+      "installer_sha256": "77c7a2966ec7a31913f3277bfa9abe22595edbf76c2c5ccf1b2f21da8246dd46",
+      "archive": "TDA01-CN-BETA-0.4.0-Patch.zip",
+      "archive_sha256": "e5b44463c3ed4f91d853f088b1aaa401995c5c04c56cbe173bb5250e5a0f4da0",
+      "previous_public_archive": "TDA01-CN-BETA-0.3.4-Patch.zip",
+      "previous_public_archive_sha256": "dff50eefffb513975de3f693c3707db4241f88285a0b6a742277d285a223bac3",
+      "source_commit": "b4fed6013c97bedf5e0a1b46e9ec6edd01b0cd27",
+      "backup_dir": "_rc14",
+      "player_summary": ""
+    },
+    "TDA02": {
+      "installer": "tda02-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "96adf083eccbead955ccd365a28344550cd788df197df56cec232bb106cbc7a7",
+      "archive": "TDA02-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "764748f320cbcfcc1d15d5cb473cc9fa637e8e8ea66fc0934fa4a00f6b9ef619",
+      "previous_public_archive": "TDA02-CN-BETA-0.2.2-Patch.zip",
+      "previous_public_archive_sha256": "7e37ff80bbbd2b81c88175483de615a66e541bd3aa1636c85519f0115b79a14c",
+      "source_commit": "b4fed6013c97bedf5e0a1b46e9ec6edd01b0cd27",
+      "backup_dir": "_rc14",
+      "player_summary": ""
+    },
+    "TDA03": {
+      "installer": "tda03-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "9f6b1ac3dc89788a2ae5c5b27867e44fc9cf3097f6177cb4b5e73786e9429d30",
+      "archive": "TDA03-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "218874f65cbde3128f8d8c94652feb33f62209d2c4b9061c45a8cf4a3d38a455",
+      "previous_public_archive": "TDA03-CN-BETA-0.2.8-Patch.zip",
+      "previous_public_archive_sha256": "f4111bf0d8e04462eb5a424f7d02a87ca14ca1f85f2ba13cd00bc8102d18be08",
+      "source_commit": "b4fed6013c97bedf5e0a1b46e9ec6edd01b0cd27",
+      "backup_dir": "_rc14",
+      "player_summary": "重排了 NORAD 轨道作战示意图上的中文和字母标注。"
+    },
+    "TM": {
+      "installer": "tm-CN-BETA-0.3.0-Setup.exe",
+      "installer_sha256": "e3a0a2e13300c4b7a8cc7064be43ed5875605121836632fe4702e71ad4af0b7a",
+      "archive": "TM-CN-BETA-0.3.0-Patch.zip",
+      "archive_sha256": "0c089f68ee4fb1790cf485f53f217c3943c8bb170db375d8b3c1bc80b42eddb0",
+      "previous_public_archive": "TM-CN-BETA-0.2.2-Patch.zip",
+      "previous_public_archive_sha256": "4c7887bf4d118a643c5accd72e85649b73774875c753559de2c2e3c94afa27b9",
+      "source_commit": "b4fed6013c97bedf5e0a1b46e9ec6edd01b0cd27",
+      "backup_dir": "_rc14",
+      "player_summary": ""
+    }
+  },
+  "preserve_unchanged_packages": true,
+  "sets": {
+    "A:NORAD 轨道作战示意图": {
+      "selected": true,
+      "pending_line": null,
+      "choice": "采用 A 线第五轮定稿",
+      "listed": 5,
+      "cohort": [
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp",
+          "before": "3f13dce661bd5442bcc6d311d900e0002310192909004f58f9548b3491681406",
+          "after": "839f81ec18cae8344b4cdf4e57a279b757a88ac44af051cf0d951ba95d326c41",
+          "source": "A线/整行重排-1205/第五轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：SHADOW全体の説明_ck.webp",
+          "csv_number": "058"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp",
+          "before": "41be6fccc01a85a11392fe3bd7f1532ac3adeb18c9bc8ce3197f402916fe9c20",
+          "after": "8bfb9adadd94a522b9a479a49f35c58bfbb9e8e56e14fd62fa489f61eba99942",
+          "source": "A线/整行重排-1205/第五轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：アーテミシーズ部分の説明_ck.webp",
+          "csv_number": "059"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp",
+          "before": "6f365046b13e90dfb8be9dac1703d74686d6211dd9840307a16d3a7b04c9ffe2",
+          "after": "b4f10d336f2ca18365260f329ee42d2e3321b6cb49ec76ab26bd0e0eead1605e",
+          "source": "A线/整行重排-1205/第五轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明_ck.webp",
+          "csv_number": "060"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp",
+          "before": "304209e14608321a9f95667fb494c97ab6c8cb2f23ac1b6ffa533d8691142ad8",
+          "after": "eced7407bae1e27746782e7596ed5d2dfe86b394fb01ce872af6cea4bd039f74",
+          "source": "A线/整行重排-1205/第五轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：核承認のプロセス説明b_ck.webp",
+          "csv_number": "061"
+        },
+        {
+          "game": "TDA03",
+          "path": "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp",
+          "before": "43da41d133ac6b53a865f0e11f332738459d396017b3661b43d2b76967ed48ca",
+          "after": "c777b6e1b4065c01655c7c48a2b2f591fe5308426fa8474581aae5019d8f6af9",
+          "source": "A线/整行重排-1205/第五轮/改图/TDA03/assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/225_TDA3話_Map/MAP_NORAD作戦説明：権限移譲の説明_ck.webp",
+          "csv_number": "062"
+        }
+      ]
+    }
+  },
+  "boot_notice": {
+    "00_note000_zh.webp": {
+      "png": "AGE2-横版-1920x1440.png",
+      "png_sha256": "22f87ca072d5cce12176e2d64e15fb22b0c8fdb25d1d8a38b5750a8de3e3fe8c",
+      "size": [
+        1920,
+        1440
+      ],
+      "rgba_sha256": "d21968863fed3394e3bed72d7f9861c688b5c7da51861dfa39ae76c84293ecd0"
+    },
+    "00_v_note000_zh.webp": {
+      "png": "AGE2-竖版-1440x1920.png",
+      "png_sha256": "1c41c0b0f009486cfff176f580cf1d1447cb557e7f5182b36ed7e88dc09fb13b",
+      "size": [
+        1440,
+        1920
+      ],
+      "rgba_sha256": "038c615f3692fcf66eb3f0a2a72858d425572ce22dda6b1ceefa09e377ceceba"
+    }
+  }
+}

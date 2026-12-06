@@ -25,7 +25,7 @@
 | **君望／愿此刻永恒／你所期望的永远 + AEC+**<br><sub>[Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/)<br>[Kimi ga Nozomu Eien Enhanced Edition another episode collection+](https://store.steampowered.com/app/3112140/)</sub> | **1.0.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
 1. 在 Steam 安装本篇及你拥有的 AEC+，等待更新完成并退出游戏。
-2. **普通 EE 跳过此步。**想补全 EE 删减内容时，从 [Muv-Luv Verse 上游主页](https://kiminozo.life/) 或[上游 Steam EER 1.0 ZIP](https://files.kiminozo.life/Patches/Kiminozo_EER_Patch_EN_Steam_1.0.zip) 获取可选 EER。按上游说明，将 ZIP 中的 `obb` 合并至本篇 `kiminozs` 目录。
+2. **普通 EE 跳过此步**。想补全 EE 删减内容时，从 [Muv-Luv Verse 上游主页](https://kiminozo.life/) 或[上游 Steam EER 1.0 ZIP](https://files.kiminozo.life/Patches/Kiminozo_EER_Patch_EN_Steam_1.0.zip) 获取可选 EER。按上游说明，将 ZIP 中的 `obb` 合并至本篇 `kiminozs` 目录。
 3. 解压 `KimiNozo-CN-1.0.0.zip`，运行 `KimiNozo-CN-1.0.0-Setup.exe`。安装器自动查找游戏根目录；未找到时，可选择含 `kiminozs` 的游戏根目录，或含 `kiminozs-win64vc14-release.exe` 的本篇目录。不要选择 `obb` 或整个 Steam 安装目录。
 4. 点击“安装汉化”。安装器自动识别 EE／完整 EER 1.0，并检测相邻的已安装 AEC+；部分或未知版本的 EER 会被拒绝。安装完成后，从 Steam 启动，在游戏设置中选择中文。
 
@@ -35,21 +35,21 @@
 
 LE 原译及校对：**木之**；修订、移植、图片制作与统筹：**压抑同盟**；社区 EER：**Muv-Luv Verse Team · Lemonov · TotSamiyMisha**。本次中文化承接木之的 LE 汉化，并得到木之与社区 EER 制作者的支持。测试与反馈：**垃圾站麻婆、一般路过咖喱**。详细[制作说明与公开范围](../../AGE2/games/kiminozo/README.md)。
 
-## AGE2 BETA · 安装方式更新 2026-09-21
+## TDA00—03 与帝都燃烧篇（AGE2 BETA）
 
 | 游戏 | 版本 | 下载 |
 | --- | --- | --- |
-| **TDA00**<br><sub>[\[TDA00\] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED](https://store.steampowered.com/app/1407100/)</sub> | **BETA 0.2.1** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.2.1/TDA00-CN-BETA-0.2.1-Complete.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.2.1) |
-| **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.3.3** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.3.3/TDA01-CN-BETA-0.3.3-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.3.3) |
-| **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.2.1** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.2.1/TDA02-CN-BETA-0.2.1-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.2.1) |
-| **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.2.7** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.2.7/TDA03-CN-BETA-0.2.7-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.2.7) |
-| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.2.1** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.2.1/TM-CN-BETA-0.2.1-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.2.1) |
+| **TDA00**<br><sub>[\[TDA00\] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED](https://store.steampowered.com/app/1407100/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.3.0/TDA00-CN-BETA-0.3.0-Complete.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.3.0) |
+| **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.4.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.4.0/TDA01-CN-BETA-0.4.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.4.0) |
+| **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.3.0/TDA02-CN-BETA-0.3.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.3.0) |
+| **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.3.0/TDA03-CN-BETA-0.3.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.3.0) |
+| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.0/TM-CN-BETA-0.3.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0) |
 
-五部作品都提供一键安装和手动复制。解压后只有四项：`安装说明.txt`、`root`、`game` 和安装器。
+五部作品都提供一键安装和手动复制。解压后有 `安装说明.txt`、`root`、`game` 和安装器四项，TDA00 另有 `.locale`。
 
-**一键安装：**退出游戏 → 运行安装器 → 选择本作目录 → 安装。
+**一键安装**：退出游戏 → 运行安装器 → 选择本作目录 → 安装。
 
-**手动安装：**退出游戏并备份原 EXE，将 `game` 里的五个文件复制到本作游戏目录，同名覆盖；将整个 `root` 复制到下表位置。已有 `root` 先改名保留，**不要动 `user`**。无需运行生成工具。
+**手动安装（适用于首次安装）**：退出游戏并备份原 EXE，将 `game` 里的五个文件复制到本作游戏目录，同名覆盖；将整个 `root` 复制到下表位置。复制前确认没有旧版补丁，**不要动 `user`**。无需运行生成工具。TDA00 首次启动前检查 `data\.locale`：已有就保留，缺少时把压缩包顶层的 `.locale` 复制到 `data`，与 `root` 同级。
 
 | 游戏 | root 放到这里 |
 | --- | --- |
@@ -59,9 +59,9 @@ LE 原译及校对：**木之**；修订、移植、图片制作与统筹：**�
 | TDA03 | `%LOCALAPPDATA%\ancr\tda03\data` |
 | 帝都燃烧 | `%LOCALAPPDATA%\ancr\tm\data` |
 
-安装后从 Steam 启动游戏，在设置里选择中文。2026-09-21 的安装方式更新保留上一版汉化内容，已正常安装上一版无需重装。
+安装后从 Steam 启动游戏，在设置里选择中文。已安装任一旧版的玩家请用安装器升级，安装器会清理旧版留下的汉化文件。曾手动安装且缺少原版程序备份时，先通过 Steam 验证游戏文件，再运行安装器。
 
-恢复原版：先切回英文或日文，再退出游戏。保留 `data/user`，将 `data/root` 和游戏目录中的 `FridaGadget.dll`、`FridaGadget.config`、`age2-cn.js`、`COPYING-frida.txt` 移到备份位置；恢复自行备份的原 EXE（安装器备份为 `.age2-cn/original.exe`），或用 Steam 验证恢复程序。Steam 验证不会移走 AppData 的补丁资源。
+恢复原版：先在游戏内切回英文或日文并退出，再运行本包安装器，选择“卸载汉化”。卸载会恢复经过校验的原版程序，保留存档、设置和语言选择；若提示缺少原版程序备份，先通过 Steam 验证游戏文件，再运行卸载。不用安装器时，保留 `data/user`，将 `data/root` 和游戏目录中的 `FridaGadget.dll`、`FridaGadget.config`、`age2-cn.js`、`COPYING-frida.txt` 移到备份位置；恢复自行备份的原 EXE（安装器备份为 `.age2-cn/original.exe`），或用 Steam 验证恢复程序。Steam 验证只恢复游戏目录中的原版文件，不会移走 AppData 的补丁资源。
 
 旧 ZIP 的安装与恢复说明见[历史版本说明](historical-age2.md)，不适用于新版安装器。
 
@@ -69,18 +69,18 @@ LE 原译及校对：**木之**；修订、移植、图片制作与统筹：**�
 
 ### 光子之花 / 光子旋律
 
-光子之花、光子旋律已正式公开发布，各自下载、安装，不混用。以下是 Windows / Steam 的简体中文汉化补丁，涵盖正文、界面和图片文字，仍有下述待修正内容：
+光子之花、光子旋律已正式公开发布，各自下载、安装，不混用。以下是 Windows / Steam 的简体中文汉化补丁，涵盖正文、界面和图片文字：
 
 | 游戏 | 版本 | 下载 |
 | --- | --- | --- |
-| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.1.2** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.1.2/MuvLuv_PF_CN_Patch_BETA_0.1.2.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.1.2) |
-| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.1.2** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.1.2/MuvLuv_PM_CN_Patch_BETA_0.1.2.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.1.2) |
+| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
+| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 
 Steam 语言设为 **English（英语）**，等待下载完成并退出游戏；解压 ZIP，双击 EXE，点击“安装汉化”。无需安装旧版，也无需手动运行校验脚本。安装器自动定位游戏目录，未找到时选择对应文件夹。
 
-**BETA 0.1.2** 同步最新校对：光子之花 24 条、光子旋律 23 条。校对及反馈致谢：**柚子コショウ**。两款均保留 BETA 0.1.1 修复，可从旧版直接覆盖升级。光子之花偶发英文及光子旋律《再诞》片尾动画英文尚未解决；详见[更新范围与署名](../project/photon-beta012-proofreading.md)。
+**BETA 0.2.0** 补齐剧情、相册和场景图片中的中文，修正故事简介、自动播放按钮等处的语言错配；光子旋律还汉化了《时空的欠片》回顾影片和《再诞》片尾动画中的说明。校对及反馈致谢：**柚子コショウ**。原版 Steam 或已装 BETA 0.1.2 且文件完整的玩家可直接安装，覆盖升级时安装器会移除已停用的旧补丁文件。具体变化见各自发布页；BETA 0.1.2 的校对范围见[更新范围与署名](../project/photon-beta012-proofreading.md)。
 
-采用 R2 内容，并修复回看“返回游戏”按钮。**完全不备份，不附卸载器或回滚程序。** 安装失败、中断或恢复原版时，保留存档，通过 Steam 卸载对应游戏，清除该游戏安装目录中的汉化残留，再重新下载。只处理对应游戏文件夹，不要清空 Steam 根目录、steamapps/common、userdata 或个人存档目录。仅验证完整性不能保证清除额外汉化文件。
+安装器不创建备份。恢复原版时退出游戏，运行补丁安装器，点击“移除汉化文件”，再在 Steam 验证游戏文件完整性。安装器只移除与补丁发行文件指纹一致的额外文件，个人存档保留。若游戏目录改过或安装器提示版本不匹配，先按此恢复原版再安装。
 
 ## 排错与反馈
 

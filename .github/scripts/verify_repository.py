@@ -7,12 +7,18 @@ import csv
 import io
 import json
 import re
+import runpy
 import subprocess
+from hashlib import file_digest
 from pathlib import Path
 from urllib.parse import unquote
 
 
 ROOT = Path(__file__).resolve().parents[2]
+IMAGE_POLICY = runpy.run_path(str(
+    ROOT / "Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/images/sync_localized_images.py"
+))
+MAX_PUBLIC_FILE_BYTES = IMAGE_POLICY["MAX_FILE_BYTES"]
 FORBIDDEN_TOP_LEVEL = (
     ".codex-trash/",
     ".imagegen-venv/",
@@ -44,6 +50,17 @@ TEXT_SUFFIXES = {
     ".toml", ".tsv", ".txt", ".yaml", ".yml",
 }
 ALLOWED_EXTENSIONLESS = {".gitattributes", ".gitignore", "LICENSE"}
+PHOTON_SOURCE_PATCHES = {
+    f"rUGP/runtime/releases/photon-beta-0.1.3/{game}.sources.patch"
+    for game in ("pf", "pm")
+}
+PHOTON_BUILD_IMAGES = "rUGP/evidence/photon/images/menu-r54/"
+PHOTON_BUILD_IMAGE_MANIFESTS = (
+    "PF.json", "PM.json", "PF-atonement.json", "PF-chapter-r57.json",
+    "PF-sakura-logo.json", "PF-sakura-full-titles.json",
+)
+# Shared by the PF/PM BETA 0.2.0 build, which also pins these exact bytes.
+PHOTON_BOOT_NOTICE_SHA256 = "7A3E5CD6F01D9EE751E3575CAA5DFD7902FEFB6EFDBC223098AEB1F9F25E56B9"
 # Selected player-facing captures and labeled static previews; not a general image allowance.
 APPROVED_PLAYER_SCREENSHOTS = {
     "docs/player/previews/kiminozo/festival-localized.jpg",
@@ -71,7 +88,66 @@ APPROVED_PLAYER_SCREENSHOTS = {
     "docs/player/screenshots/photonmelodies/gallery.jpg",
     "docs/player/screenshots/photonmelodies/handwritten-note.jpg",
     "docs/player/screenshots/photonmelodies/ingame-menu.jpg",
+    "docs/player/previews/kiminozo/festival-original.jpg",
+    "docs/player/previews/kiminozo/handwritten-menu-original.jpg",
+    "docs/player/screenshots/imperial-capital-burns/dialogue.jpg",
+    "docs/player/screenshots/imperial-capital-burns/shop-shelf-ja.jpg",
+    "docs/player/screenshots/imperial-capital-burns/shop-shelf.jpg",
+    "docs/player/screenshots/imperial-capital-burns/title-ja.jpg",
+    "docs/player/screenshots/imperial-capital-burns/title.jpg",
+    "docs/player/screenshots/imperial-capital-burns/tram-news-ja.jpg",
+    "docs/player/screenshots/imperial-capital-burns/tram-news.jpg",
+    "docs/player/screenshots/photonflowers/chronicles-title-ja.jpg",
+    "docs/player/screenshots/photonflowers/chronicles-title.jpg",
+    "docs/player/screenshots/photonflowers/meiya-title.jpg",
+    "docs/player/screenshots/photonflowers/newspaper-ja.jpg",
+    "docs/player/screenshots/photonflowers/newspaper.jpg",
+    "docs/player/screenshots/photonflowers/title.jpg",
+    "docs/player/screenshots/photonflowers/video-countdown-ja.jpg",
+    "docs/player/screenshots/photonflowers/video-countdown.jpg",
+    "docs/player/screenshots/photonmelodies/convenience-store-ja.jpg",
+    "docs/player/screenshots/photonmelodies/convenience-store.jpg",
+    "docs/player/screenshots/photonmelodies/dialogue.jpg",
+    "docs/player/screenshots/photonmelodies/ingame-menu-normal.jpg",
+    "docs/player/screenshots/photonmelodies/title.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-character-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-character.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-diagram-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-diagram.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth.jpg",
+    "docs/player/screenshots/photonmelodies/video-recap-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-recap.jpg",
+    "docs/player/screenshots/tda00/title-ja.jpg",
+    "docs/player/screenshots/tda01/cockpit-hud-ja.jpg",
+    "docs/player/screenshots/tda01/cockpit-hud.jpg",
+    "docs/player/screenshots/tda01/title-ja.jpg",
+    "docs/player/screenshots/tda01/title.jpg",
+    "docs/player/screenshots/tda02/border-map-ja.jpg",
+    "docs/player/screenshots/tda02/border-map.jpg",
+    "docs/player/screenshots/tda02/market-ja.jpg",
+    "docs/player/screenshots/tda02/market.jpg",
+    "docs/player/screenshots/tda02/title-ja.jpg",
+    "docs/player/screenshots/tda02/title.jpg",
+    "docs/player/screenshots/tda03/location-card-ja.jpg",
+    "docs/player/screenshots/tda03/orbit-card.jpg",
+    "docs/player/screenshots/tda03/tactical-map-ja.jpg",
+    "docs/player/screenshots/tda03/title-ja.jpg",
+    "docs/player/screenshots/tda03/title.jpg",
+    "docs/player/showcase/banner.jpg",
+    "docs/player/showcase/overview.jpg",
 }
+
+APPROVED_PLAYER_ANIMATIONS = {
+    "docs/player/screenshots/photonflowers/video-countdown.gif",
+    "docs/player/screenshots/photonmelodies/video-rebirth.webp",
+    "docs/player/screenshots/photonmelodies/video-recap.webp",
+    "docs/player/showcase/hero.webp",
+    "docs/player/showcase/hero_en.webp",
+    "docs/player/showcase/hero_ja.webp",
+    "docs/player/showcase/hero_ru.webp",
+}
+
 REQUIRED = {
     "README.md", "docs/en/README.md", "docs/project/CONTRIBUTING.md",
     "docs/project/ROADMAP.md", "LICENSE", "docs/legal/NOTICE.md",
@@ -231,6 +307,31 @@ def is_approved_player_screenshot(path: Path) -> bool:
     return path.as_posix() in APPROVED_PLAYER_SCREENSHOTS
 
 
+def is_approved_player_animation(path: Path) -> bool:
+    if path.is_absolute():
+        try:
+            path = path.relative_to(ROOT)
+        except ValueError:
+            return False
+    return path.as_posix() in APPROVED_PLAYER_ANIMATIONS
+
+
+def check_player_animation(path: Path, relative: str, errors: list[str]) -> None:
+    from PIL import Image
+
+    if path.stat().st_size > 10 * 1024 * 1024:
+        fail(errors, f"player animation exceeds 10 MiB: {relative}")
+        return
+    try:
+        with Image.open(path) as capture:
+            if capture.format not in {"WEBP", "GIF"}:
+                raise ValueError("expected WebP or GIF")
+            if not (320 <= capture.width <= 3840 and 180 <= capture.height <= 2160):
+                raise ValueError("unexpected animation dimensions")
+    except (OSError, SyntaxError, ValueError) as exc:
+        fail(errors, f"invalid player animation {relative}: {exc}")
+
+
 def check_player_screenshot(path: Path, relative: str, errors: list[str]) -> None:
     from PIL import Image
 
@@ -248,11 +349,78 @@ def check_player_screenshot(path: Path, relative: str, errors: list[str]) -> Non
         fail(errors, f"invalid player screenshot: {relative}: {exc}")
 
 
-def is_allowed_public_path(path: Path) -> bool:
+def check_photon_build_images(root: Path, present: set[str], errors: list[str]) -> set[str]:
+    approved = {
+        PHOTON_BUILD_IMAGES + "photon-beta-0.2.0-disclaimer.png": {PHOTON_BOOT_NOTICE_SHA256}
+    }
+    for name in PHOTON_BUILD_IMAGE_MANIFESTS:
+        relative = PHOTON_BUILD_IMAGES + name
+        if relative not in present:
+            fail(errors, f"missing Photon image build manifest: {relative}")
+            continue
+        try:
+            manifest = json.loads((root / relative).read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as exc:
+            fail(errors, f"invalid Photon image build manifest: {relative}: {exc}")
+            continue
+        game = name[:2]
+        if (not isinstance(manifest, dict) or manifest.get("game") != game
+                or not isinstance(manifest.get("images"), list) or not manifest["images"]):
+            fail(errors, f"invalid Photon image build manifest: {relative}")
+            continue
+        for row in manifest["images"]:
+            row = row if isinstance(row, dict) else {}
+            filename = row.get("file", "")
+            before = row.get("before_sha256", "")
+            after = row.get("after_sha256", "")
+            if (not isinstance(filename, str)
+                    or not re.fullmatch(rf"{game.lower()}/G[0-9]+(?:-[0-9]+)?\.png", filename)
+                    or not isinstance(before, str) or not SHA256.fullmatch(before)
+                    or not isinstance(after, str) or not SHA256.fullmatch(after)
+                    or before == after):
+                fail(errors, f"invalid Photon image replacement in {relative}: {filename}")
+                continue
+            approved.setdefault(PHOTON_BUILD_IMAGES + filename, set()).add(after)
+
+    for relative in sorted(approved):
+        path = root / relative
+        if relative not in present or path.is_symlink():
+            fail(errors, f"missing or symbolic Photon image build input: {relative}")
+            continue
+        try:
+            with path.open("rb") as image:
+                signature = image.read(8)
+                image.seek(0)
+                digest = file_digest(image, "sha256").hexdigest().upper()
+        except OSError as exc:
+            fail(errors, f"unreadable Photon image build input: {relative}: {exc}")
+            continue
+        if signature != b"\x89PNG\r\n\x1a\n" or digest not in approved[relative]:
+            fail(errors, f"Photon image build input differs from approved PNG: {relative}")
+    return set(approved)
+
+
+def is_localized_image(path: Path) -> bool:
+    if path.is_absolute():
+        try:
+            path = path.relative_to(ROOT)
+        except ValueError:
+            return False
     return (
-        path.suffix.casefold() in TEXT_SUFFIXES
+        path.suffix.casefold() in IMAGE_POLICY["FORMATS"]
+        and IMAGE_POLICY["image_scope"](path.as_posix()) is not None
+    )
+
+
+def is_allowed_public_path(path: Path) -> bool:
+    relative = path.relative_to(ROOT) if path.is_absolute() and path.is_relative_to(ROOT) else path
+    return (
+        relative.as_posix() in PHOTON_SOURCE_PATCHES
+        or path.suffix.casefold() in TEXT_SUFFIXES
         or path.name in ALLOWED_EXTENSIONLESS
         or is_approved_player_screenshot(path)
+        or is_approved_player_animation(path)
+        or is_localized_image(path)
     )
 
 
@@ -262,6 +430,25 @@ def is_forbidden_public_path(relative: str) -> bool:
 
 def secret_marker_labels(text: str) -> list[str]:
     return [label for label, pattern in SECRET_PATTERNS if pattern.search(text)]
+
+
+HTML_TABLE_ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S | re.I)
+HTML_TABLE_CELL = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.S | re.I)
+HTML_ANCHOR = re.compile(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+HTML_TAG = re.compile(r"<[^>]+>")
+
+
+def html_table_rows_as_markdown(text: str) -> list[str]:
+    """Render HTML table rows as pipe rows so release checks also read HTML tables."""
+    rows = []
+    for row in HTML_TABLE_ROW.finditer(text):
+        cells = []
+        for cell in HTML_TABLE_CELL.finditer(row.group(1)):
+            inner = HTML_ANCHOR.sub(lambda m: f"[{HTML_TAG.sub('', m.group(2)).strip()}]({m.group(1)})", cell.group(1))
+            cells.append(" ".join(HTML_TAG.sub("", inner).split()).replace("|", "/"))
+        if cells:
+            rows.append("| " + " | ".join(cells) + " |")
+    return rows
 
 
 def check_current_player_releases(
@@ -311,12 +498,12 @@ def check_current_player_releases(
         visible = INLINE_CODE.sub("", FENCED_CODE.sub("", HTML_COMMENT.sub("", text)))
         seen: set[str] = set()
         version_column = None
-        for line in visible.splitlines():
+        for line in visible.splitlines() + html_table_rows_as_markdown(visible):
             if not line.lstrip().startswith('|'):
                 continue
             cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
             for index, cell in enumerate(cells):
-                if cell.casefold() in ("版本", "version", "当前公开版本", "当前版本 / version"):
+                if cell.casefold() in ("版本", "version", "当前公开版本", "当前版本", "当前版本 / version", "current version", "現在のバージョン", "текущая версия"):
                     version_column = index
             targets = markdown_link_targets(line)
             tags = {
@@ -366,7 +553,7 @@ def check_release_index(errors: list[str]) -> None:
         fail(errors, f"{relative}: release-index scope is missing or ambiguous")
     current_guides = {
         name: (ROOT / name).read_text(encoding="utf-8-sig")
-        for name in ("README.md", "docs/player/README.md", "docs/en/player-guide.md", "docs/project/CHANGELOG.md")
+        for name in ("README.md", "docs/en/README.md", "docs/player/README.md", "docs/en/player-guide.md", "docs/project/CHANGELOG.md")
     }
     check_current_player_releases(document, current_guides, errors)
     distribution_review = document.get("distribution_review")
@@ -577,6 +764,8 @@ def main() -> int:
     errors: list[str] = []
 
     check_release_index(errors)
+    photon_build_images = check_photon_build_images(ROOT, present, errors)
+    IMAGE_POLICY["check_indexed_images"](ROOT, present, errors)
 
     for required in sorted(REQUIRED - present):
         fail(errors, f"missing required public file: {required}")
@@ -587,20 +776,25 @@ def main() -> int:
         path = ROOT / relative
         if path.is_symlink():
             fail(errors, f"symbolic link is not allowed in the public tree: {relative}")
+            continue
         suffix = path.suffix.casefold()
-        if not is_allowed_public_path(path):
+        allowed = is_allowed_public_path(path) or relative in photon_build_images
+        if not allowed:
             fail(errors, f"unapproved public file type: {relative}")
         if path.name.casefold() == "pack.bin" or re.search(
             r"(?i)\.rio\.\d{3}\Z", path.name
         ):
             fail(errors, f"original game container is tracked: {relative}")
-        if path.is_file() and path.stat().st_size > 10 * 1024 * 1024:
+        if path.is_file() and path.stat().st_size > MAX_PUBLIC_FILE_BYTES:
             fail(errors, f"tracked file exceeds 10 MiB policy: {relative}")
 
-        if not is_allowed_public_path(path):
+        if not allowed or is_localized_image(path) or relative in photon_build_images:
             continue
         if is_approved_player_screenshot(path):
             check_player_screenshot(path, relative, errors)
+            continue
+        if is_approved_player_animation(path):
+            check_player_animation(path, relative, errors)
             continue
         try:
             text = path.read_text(encoding="utf-8-sig")

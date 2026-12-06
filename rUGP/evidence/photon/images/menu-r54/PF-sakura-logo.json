@@ -1,0 +1,21 @@
+{
+  "game": "PF",
+  "images": [
+    {
+      "id": "G449",
+      "group": "01 · 七个篇章入口",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000029710_59FD2180EDEA6B46.png",
+      "file": "pf/G449.png",
+      "before_sha256": "41D2891DEDFE1F764E935984F4D048FB277204A3E6CB67C3E4CC660EF05DF8D8",
+      "after_sha256": "79EA56F012F7C7F174ADE8435796C538937BAC8C7F630134358FE1B0FC3E77DE"
+    },
+    {
+      "id": "G452",
+      "group": "01 · 七个篇章入口",
+      "member": "files/PhotonR2Assets/v6/sidecars/PF/0000035966_E62CA44922EADDE6.png",
+      "file": "pf/G452.png",
+      "before_sha256": "02387C3CCC95833274D60C43B355FE0778B4FFE0944BD4394E5A88522487A8B1",
+      "after_sha256": "90AC2722B44AAC6444D5769F07576DB8B1F876FA9D0A1B626A487C084F9BB40B"
+    }
+  ]
+}

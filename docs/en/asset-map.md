@@ -15,7 +15,8 @@ do not all belong in `Localization-MakeGamesSpeak/`.
 | A game's dialogue, choices, speakers, UI translation, and game-only terms | `AGE2/games/<game>/` or `rUGP/games/<game>/` | Stable IDs, hashes, scenes, locale slots, and writer contracts are game-bound |
 | Image copy, paths, dimensions, source locks, and localized identities | The game's `images/`; joint PF/PM authority under `rUGP/evidence/photon/` | Display depends on game paths, parents, locale endpoints, and codecs |
 | FPD, EGPACK, ICI, RIO, CRsa, RUO, Cr6Ti, CRip, and Hook code | The corresponding `AGE2/` or `rUGP/` tree | They are unrelated format/runtime families |
-| Large approved redistributable image bundles and player packages | This repository's Releases, with manifests/hashes in Git | Keeps versioning and downloads in one project without bloating Git history with thousands of binaries |
+| Reviewed Simplified Chinese images for seven games | Each game's `images/zh-Hans/` and `images-index.csv` | Browse individual images, inspect their history, and propose changes on GitHub |
+| Player installers | GitHub Releases | Download and install by version |
 | Complete official text/images, containers, temporary candidates, failed batches, raw model responses | Ignored local work directories | Lawful inputs and scratch output are not public project assets; durable results become tools, manifests, recipes, or postmortems |
 
 Complete Japanese scripts and original images therefore do **not** move into
@@ -46,23 +47,20 @@ Game-only terms remain with that game.
 
 ## Image material
 
-| Game/set | Public identity | Binary location |
-| --- | ---: | --- |
-| TDA00 | 70 WebP paths / 59 unique byte contents | Historical player Release and [manifest](../../AGE2/games/tda00/images/) |
-| TDA01 | 93 / 71 | Historical player Release and [manifest](../../AGE2/games/tda01/images/) |
-| TDA02 | 100 / 80 | Historical player Release and [manifest](../../AGE2/games/tda02/images/) |
-| TDA03 | 152 / 90 | Historical player Release and [manifest](../../AGE2/games/tda03/images/) |
-| The Imperial Capital Burns | 315 / 232 | Historical player Release plus [manifest and maintained copy](../../AGE2/games/imperial-capital-burns/images/) |
-| 光子之花 / Muv-Luv photonflowers* (PF) | 636 authorities | Photon V6 research Release and [manifest](../../rUGP/evidence/photon/images/) |
-| 光子旋律 / Muv-Luv photonmelodies♮ (PM) | 854 authorities | Photon V6 research Release and [manifest](../../rUGP/evidence/photon/images/) |
-| Kiminozo and Another Episode Collection+ | Per-file output manifests in the 1.0.0 release | [UI, images and fonts](../../AGE2/games/kiminozo/images/README.md); unified EE / optional EER / AEC+ player installer |
+| Game | Image baseline | Localized images |
+| --- | --- | --- |
+| TDA00 | BETA 0.3.0 · 61 files | [Images and per-file index](../../AGE2/games/tda00/images/zh-Hans/README.md) |
+| TDA01 | BETA 0.4.0 · 136 files | [Images and per-file index](../../AGE2/games/tda01/images/zh-Hans/README.md) |
+| TDA02 | BETA 0.3.0 · 121 files | [Images and per-file index](../../AGE2/games/tda02/images/zh-Hans/README.md) |
+| TDA03 | BETA 0.3.0 · 140 files | [Images and per-file index](../../AGE2/games/tda03/images/zh-Hans/README.md) |
+| The Imperial Capital Burns | BETA 0.3.0 · 2,675 files | [Images and per-file index](../../AGE2/games/imperial-capital-burns/images/zh-Hans/README.md) |
+| Muv-Luv photonflowers (PF) | BETA 0.2.0 · 1,303 files | [Images and per-file index](../../rUGP/games/photonflowers/images/zh-Hans/README.md) |
+| Muv-Luv photonmelodies (PM) | BETA 0.2.0 · 1,772 files | [Images and per-file index](../../rUGP/games/photonmelodies/images/zh-Hans/README.md) |
+| Kiminozo and Another Episode Collection+ | 1.0.0 | [UI, images and fonts](../../AGE2/games/kiminozo/images/README.md) |
 
-The five AGE2 packages contain 730 historical WebP paths; PF/PM contain 1,490
-image authorities. A path count is not a count of independently redrawn images:
-multiple locale suffixes or states may share content, and some entries are
-official fallbacks. Photon V6 still contains 19 PNGs byte-identical to official
-source files, so it remains a remediation-pending research asset, not a freely
-mirrorable player patch.
+The seven games have 6,208 current localized image paths. Each image retains its game-relative path and patch encoding. For a replacement PR, list the path, reason, and font and update the per-file index. See the [CI rules](../project/ci-checks.md) for format, size, and SHA-256 requirements.
+
+The five historical AGE2 packages have 730 WebP paths. The 1,490 Photon V6 records form a [historical research catalog](../../rUGP/evidence/photon/images/README.md). Its 19 entries byte-identical to official files remain pending remediation.
 
 A maintainable image record consists of resource identity, source hash,
 localized copy, approved textless authority, font/layout parameters,

@@ -25,19 +25,19 @@ To restore, select English/Japanese, exit, preserve `data/user`, move aside each
 
 Credits: **木之** — LE translation and proofreading; **压抑同盟** — revision, porting, localized images and coordination; **Muv-Luv Verse Team · Lemonov · TotSamiyMisha** — community EER Patch. Legacy translation reuse and community EER Chinese adaptation have the relevant permissions; no official IP authorization is implied. Complete dialogue tables and private correspondence are not published in Git.
 
-## AGE2 BETA · 2026-09-20
+## TDA00–03 and The Imperial Capital Burns (AGE2 BETA)
 
 | Game / Steam title | Version | Download |
 | --- | --- | --- |
-| **TDA00**<br><sub>[\[TDA00\] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED](https://store.steampowered.com/app/1407100/)</sub> | **BETA 0.2.1** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.2.1/TDA00-CN-BETA-0.2.1-Complete.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.2.1) |
-| **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.3.3** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.3.3/TDA01-CN-BETA-0.3.3-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.3.3) |
-| **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.2.1** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.2.1/TDA02-CN-BETA-0.2.1-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.2.1) |
-| **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.2.7** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.2.7/TDA03-CN-BETA-0.2.7-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.2.7) |
-| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.2.1** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.2.1/TM-CN-BETA-0.2.1-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.2.1) |
+| **TDA00**<br><sub>[\[TDA00\] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED](https://store.steampowered.com/app/1407100/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.3.0/TDA00-CN-BETA-0.3.0-Complete.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.3.0) |
+| **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.4.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.4.0/TDA01-CN-BETA-0.4.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.4.0) |
+| **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.3.0/TDA02-CN-BETA-0.3.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.3.0) |
+| **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.3.0/TDA03-CN-BETA-0.3.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.3.0) |
+| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.3.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.0/TM-CN-BETA-0.3.0-Patch.zip) · [Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0) |
 
-All five AGE2 downloads now include installation instructions, `root`, `game`, and an installer. Either run the installer or copy the five ready-made files inside `game` into the matching game directory after backing up its original EXE, and copy `root` into `%LOCALAPPDATA%\ancr\<game>\data` (tda00, tda01, tda02, tda03, or tm). Rename the old root first; keep user saves. No generation tool is needed. Launch from Steam and select Chinese.
+All five AGE2 downloads include installation instructions, `root`, `game`, and an installer; TDA00 also includes `.locale`. Either run the installer or, for a first installation, copy the five ready-made files inside `game` into the matching game directory after backing up its original EXE, and copy `root` into `%LOCALAPPDATA%\ancr\<game>\data` (tda00, tda01, tda02, tda03, or tm). Make sure no older patch is installed first; keep user saves. For TDA00, keep an existing `data\.locale`; if it is missing, copy the ZIP's top-level `.locale` into `data`, next to `root`, before the first launch. No generation tool is needed. Launch from Steam and select Chinese.
 
-Translation content is unchanged from the preceding versions; working installations do not need reinstalling. Manual copying does not enforce the supported game version. Before restoring the original EXE and moving patch files out of active use, switch the language back to English or Japanese. Steam verification does not remove AppData overlays.
+If any earlier version is installed, upgrade with the installer; it removes Chinese patch files left by older versions. Manual copying does not enforce the supported game version. To restore the original game, switch the language back to English or Japanese, exit, run the package installer and choose “卸载汉化” (uninstall). It restores the verified original EXE and keeps saves, settings and the language choice. If it reports a missing original-EXE backup, verify game files in Steam first, then uninstall. Steam verification only restores files in the game directory; it does not remove AppData overlays.
 
 The older AGE2 ZIPs and instructions below are retained as historical records and do not describe the new installers above.
 
@@ -49,16 +49,16 @@ The Simplified Chinese Windows / Steam patches are published as ordinary release
 
 | Game | Version | Download |
 | --- | --- | --- |
-| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.1.2** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.1.2/MuvLuv_PF_CN_Patch_BETA_0.1.2.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.1.2) |
-| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.1.2** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.1.2/MuvLuv_PM_CN_Patch_BETA_0.1.2.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.1.2) |
+| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
+| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.0** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 
 Set the Steam game language to **English**, wait for downloads to finish, and close the game. Extract the ZIP, run its EXE, and click Install. No earlier patch or manual verification script is required.
 
-**BETA 0.1.2** incorporates 24 光子之花 and 23 光子旋律 proofreading entries, with thanks to **柚子コショウ**, and retains the fixes described below. It supports direct upgrades from recognized older versions. Occasional English text in 光子之花 and embedded English in the 光子旋律 Resurrection ending movie remain unresolved; see the [change scope and credits](../project/photon-beta012-proofreading.md).
+**BETA 0.2.0** fills in Chinese text in story, gallery and scene images, and fixes language mismatches in story introductions and the auto-play button. 光子旋律 also localizes the explanatory text in the 时空的欠片 recap movie and the Resurrection ending animation. Thanks to **柚子コショウ** for proofreading and feedback. Stock Steam installations and intact BETA 0.1.2 installations can install directly; when upgrading, the installer removes retired files that match the old patch. See each release page for details, and the [BETA 0.1.2 change scope and credits](../project/photon-beta012-proofreading.md).
 
 光子旋律 **BETA 0.1.1** fixed malformed display directives in 297 special-text entries, using the ordinary font to prevent Japanese leakage, duplicate text, and missing glyphs. Install directly over 光子旋律 BETA 0.1; no uninstall is needed. 光子之花 **BETA 0.1.1** adds 11 missing body/annotation glyphs, including those in 首席女伶 and 亟待收复. It also installs directly over 光子之花 BETA 0.1.
 
-These packages retain R2 content and fix the backlog Return to Game button. They create **no backups** and include no uninstaller or rollback. To recover from an interrupted install or restore the original game, preserve saves, uninstall through Steam, remove patch leftovers from that specific game folder, and download the game again. Do not clear the Steam root, steamapps/common, userdata, or save folders. File verification alone may leave added patch files behind.
+The installers create **no backups**. To restore the original game, exit it, run the patch installer, click “移除汉化文件” (remove patch files), then verify the game files in Steam. The installer removes only added files whose fingerprints match the patch release; personal saves are kept. If the game folder was modified or the installer reports a version mismatch, restore the original game this way before installing.
 
 ### Historical AGE2 packages
 
@@ -129,7 +129,7 @@ Compare the complete hexadecimal value with the release's checksum file. A match
 
 ## Restore and rollback
 
-The present beta packages do not all contain a complete per-file install manifest, so a universal precise uninstaller cannot be promised retroactively.
+This section covers the historical AGE2 beta packages listed above. They do not all contain a complete per-file install manifest, so a universal precise uninstaller cannot be promised retroactively. Current packages are restored with their own installers as described at the top of this page.
 
 1. Close the game.
 2. Treat package rollback notes as historical. Never follow an instruction to delete the whole `%LOCALAPPDATA%\ancr\<game>\data` directory: TDA01 beta0.2.2 contains such obsolete advice. Do not delete `data\user`, saves or progress data.
@@ -137,7 +137,7 @@ The present beta packages do not all contain a complete per-file install manifes
 4. If no backup or complete manifest exists, do not guess at individual files and do not delete broad directories such as `%LOCALAPPDATA%\ancr`, a whole Proton prefix, `data\user`, or save/progress folders. Ask for title-specific help in a [bug report](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=bug-report.yml).
 5. Steam **Verify integrity of game files** can repair files managed inside the Steam installation. It does **not** inspect or remove this patch's LocalAppData loose overlay, so verification is not a substitute for steps 2–4.
 
-Future packages are expected to carry a complete install manifest and tested rollback path under the current [release process](../project/release-process.md).
+Current packages are built under the [release process](../project/release-process.md) and include their own restore steps.
 
 ## Compatibility
 

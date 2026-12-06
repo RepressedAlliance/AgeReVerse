@@ -70,7 +70,7 @@ Get-FileHash -Algorithm SHA256 "C:\Downloads\patch.zip"
 
 ## 卸载与回滚
 
-现有 beta 并非全部带有逐文件安装清单，因此无法追溯承诺一个统一、精确的卸载器。
+本节只适用于上表的历史 beta。它们并非全部带有逐文件安装清单，因此无法追溯承诺一个统一、精确的卸载器。当前版本按[玩家指南](README.md)用各自的安装器恢复原版。
 
 1. 完全退出游戏。
 2. 包内还原文字只能视为历史说明。绝不要照任何旧说明删除整个 `%LOCALAPPDATA%\ancr\<游戏>\data`；TDA01 beta0.2.2 包内确实存在这条已废弃建议。不得删除 `data\user`、存档或进度数据。
@@ -78,7 +78,7 @@ Get-FileHash -Algorithm SHA256 "C:\Downloads\patch.zip"
 4. 若既没有备份也没有完整清单，不要猜着逐项删除，更不要删除整个 `%LOCALAPPDATA%\ancr`、完整 Proton prefix、`data\user` 或任何存档/进度目录。请通过 [Bug 表单](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=bug-report.yml)询问该作的准确处理方法。
 5. Steam“验证游戏文件完整性”只能修复 Steam 安装目录内由 Steam 管理的文件，**不会**检查或删除本补丁位于 LocalAppData 的松散覆盖，因此不能代替第 2–4 步。
 
-今后按当前[发布流程](../project/release-process.md)制作的补丁应附完整安装清单和经过测试的回滚路线。
+当前版本按[发布流程](../project/release-process.md)制作，附各自的恢复方法。
 
 ## 兼容范围
 

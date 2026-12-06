@@ -1,0 +1,2830 @@
+{
+  "game": "PM",
+  "baseline_sha256": "4FCE29AE8E4BF429DF125460DFF6F21655F853888BEE6257EBBDC0416D31462B",
+  "images": [
+    {
+      "id": "G3184",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/payload/PM/shared_review/G3184.png",
+      "file": "pm/G3184.png",
+      "before_sha256": "52D2BDC6AA36D2DCEC906D779B86FEAF76BE40B3B0389D22B2EE4D33BDD2A536",
+      "after_sha256": "40219C6A321740BF79CD6706BD954AAB0ADFF5897AA1D2D9E98A47A8C64ACAF6"
+    },
+    {
+      "id": "G3186",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/payload/PM/shared_review/G3186.png",
+      "file": "pm/G3186.png",
+      "before_sha256": "C4D5A90172A3A382157958BB17E4E6E89AC4E810DBD29E82ECD8CFCB4037592B",
+      "after_sha256": "7627FE6D91C7B4D1E8142F9BDB6D1585C7CA49AD44DB5734B5740151DDBDBBCD"
+    },
+    {
+      "id": "G554",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002098_BFDD176DB78849FC.png",
+      "file": "pm/G554.png",
+      "before_sha256": "521051252464E7619CC7CF38CB18FDC94C90F7A4FB602BAE3AB82ABD1A274508",
+      "after_sha256": "8946E90AA30657DEA163DAABC8278D9EB037180345FE3A14031C621A98268234"
+    },
+    {
+      "id": "G970",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002222_5A1B3C817E407E36.png",
+      "file": "pm/G970.png",
+      "before_sha256": "BF424646E15FB248669BED0AEDA29F44011125EBF6AF1206FC2D4B539D8AAE9A",
+      "after_sha256": "47A31ACF1C8D5D815AB91BCEA77CC5CA62E0B85E01ABAE765F05014D9E0A223C"
+    },
+    {
+      "id": "G555",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002242_F5D5A78608856C4E.png",
+      "file": "pm/G555.png",
+      "before_sha256": "72374D2624E617D4DD07C8DAF1125DA548F7CA0E904265572BD489A4539FB4AD",
+      "after_sha256": "66C501A18E04BCEBCD472EAB3F1706717BFC0515CADAAEC987CC60961ADF5088"
+    },
+    {
+      "id": "G862",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002480_B1AC6A58918E5876.png",
+      "file": "pm/G862.png",
+      "before_sha256": "C165FC20758699B14BB8FBAE1A9FCDD391AEF10BD49C1331E67FD099C04970B7",
+      "after_sha256": "E13C9F5E19E0ED40157D6C02F5D81937B13974ACC98AC8E69C33E9351E0ECC0F"
+    },
+    {
+      "id": "G862",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002524_D129C46CF3C4695E.png",
+      "file": "pm/G862.png",
+      "before_sha256": "C165FC20758699B14BB8FBAE1A9FCDD391AEF10BD49C1331E67FD099C04970B7",
+      "after_sha256": "E13C9F5E19E0ED40157D6C02F5D81937B13974ACC98AC8E69C33E9351E0ECC0F"
+    },
+    {
+      "id": "G860",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002528_7F6CB1318F9258CD.png",
+      "file": "pm/G860.png",
+      "before_sha256": "BDA184AF369F04418C1D117E0D56989E84A61071D3313E6A94F9E8D8C9D3ED65",
+      "after_sha256": "EDD0B67FDBA538FCAF673078CC815614264F13443F765A95918CCC0DCFBEAFF1"
+    },
+    {
+      "id": "G555",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002860_7B93B5F34516F38A.png",
+      "file": "pm/G555.png",
+      "before_sha256": "72374D2624E617D4DD07C8DAF1125DA548F7CA0E904265572BD489A4539FB4AD",
+      "after_sha256": "66C501A18E04BCEBCD472EAB3F1706717BFC0515CADAAEC987CC60961ADF5088"
+    },
+    {
+      "id": "G554",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002870_5EB4F594D43D5A5B.png",
+      "file": "pm/G554.png",
+      "before_sha256": "521051252464E7619CC7CF38CB18FDC94C90F7A4FB602BAE3AB82ABD1A274508",
+      "after_sha256": "8946E90AA30657DEA163DAABC8278D9EB037180345FE3A14031C621A98268234"
+    },
+    {
+      "id": "G862",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002872_0F0B37ADD790AEC2.png",
+      "file": "pm/G862.png",
+      "before_sha256": "C165FC20758699B14BB8FBAE1A9FCDD391AEF10BD49C1331E67FD099C04970B7",
+      "after_sha256": "E13C9F5E19E0ED40157D6C02F5D81937B13974ACC98AC8E69C33E9351E0ECC0F"
+    },
+    {
+      "id": "G860",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000002880_6422B46E1672B44D.png",
+      "file": "pm/G860.png",
+      "before_sha256": "BDA184AF369F04418C1D117E0D56989E84A61071D3313E6A94F9E8D8C9D3ED65",
+      "after_sha256": "EDD0B67FDBA538FCAF673078CC815614264F13443F765A95918CCC0DCFBEAFF1"
+    },
+    {
+      "id": "G966",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000003108_8CA32205D63F638D.png",
+      "file": "pm/G966.png",
+      "before_sha256": "8FC6F4FE73C4EA42317C5BEE666DFBFF57185B1288CA504816BFBA405875DF08",
+      "after_sha256": "AB89171A74951362245E9E3FF7E56C1B3DF1462696FA13E8C3B1C5D79B686437"
+    },
+    {
+      "id": "G968",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000003144_AA105E20C4BA9C2E.png",
+      "file": "pm/G968.png",
+      "before_sha256": "80EFF4166B2B9123AADE681A932B912113B0B88C33F146D81599BCF0F1B58A8B",
+      "after_sha256": "C70CAD9A9C37B28FBEA08F78D17E9FB47BCC1730B67A191AC17846CBB495F90B"
+    },
+    {
+      "id": "G860",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000003172_1D29B23258525C2B.png",
+      "file": "pm/G860.png",
+      "before_sha256": "BDA184AF369F04418C1D117E0D56989E84A61071D3313E6A94F9E8D8C9D3ED65",
+      "after_sha256": "EDD0B67FDBA538FCAF673078CC815614264F13443F765A95918CCC0DCFBEAFF1"
+    },
+    {
+      "id": "G976",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000005224_7BB48C820FC3DE83.png",
+      "file": "pm/G976.png",
+      "before_sha256": "69FE8F5582D993E305E84067F45ED876B7AF0AAE91789A08E7D5C59044744420",
+      "after_sha256": "48939EBB38C8E35E18F592B6DA9241EF0709824E2E7D3974E7CD75F1BCBACC6F"
+    },
+    {
+      "id": "G970",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000005470_BFF45EA544142910.png",
+      "file": "pm/G970.png",
+      "before_sha256": "BF424646E15FB248669BED0AEDA29F44011125EBF6AF1206FC2D4B539D8AAE9A",
+      "after_sha256": "47A31ACF1C8D5D815AB91BCEA77CC5CA62E0B85E01ABAE765F05014D9E0A223C"
+    },
+    {
+      "id": "G975",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000005994_B26E22011C5C793A.png",
+      "file": "pm/G975.png",
+      "before_sha256": "C4B5D2B11A2DEBB0E112EC8BB0B610822EF3FE1AA21D3D43B063F6B351695639",
+      "after_sha256": "A847EA7A52392ADC8BD0482394030628756C50B87155B8FCBD92C4139F253C34"
+    },
+    {
+      "id": "G974",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006346_B3494176B60DC4D8.png",
+      "file": "pm/G974.png",
+      "before_sha256": "BE5488DFB5AC03A5CB99638425C7C5A51FC537FE68ECF57CFEC832414DDE5821",
+      "after_sha256": "1CA8EC9CCD0C0CE1E2F2418FE05C2FDE7DC78AC679A1715DA479DE13F67E9938"
+    },
+    {
+      "id": "G542",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006448_3ED92F7A43F4F958.png",
+      "file": "pm/G542.png",
+      "before_sha256": "0598C1D47A4803E36A3B9CFA9D05181923DD43806AA9EA6E910B7977C187B9C3",
+      "after_sha256": "11EF0A7E40F9FA478EB8A0667AFC9AA25914E2337C09104C5EEEEE58A4EF2AC9"
+    },
+    {
+      "id": "G546",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006552_40909DF4A5940F48.png",
+      "file": "pm/G546.png",
+      "before_sha256": "BD326A60CF0D6D69A5E3A711C8E6361F81E14F3048A1A5DA9CC62E04651EA676",
+      "after_sha256": "9E5B0292B18832023AEE1A15DAB2961FBA0C80A08C4B9C258EB054C50C5CE787"
+    },
+    {
+      "id": "G547",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006564_163DB98C319EB64C.png",
+      "file": "pm/G547.png",
+      "before_sha256": "89F46401FCF90F396B5A83F2341EC939CEC2EB59DDD67451CF301B997A745014",
+      "after_sha256": "7FBA2D46D3DDA24A92B69A1F0B259FD625F369CCB9AC39DBF9905CB8350527A9"
+    },
+    {
+      "id": "G545",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006568_B3413D212FE99805.png",
+      "file": "pm/G545.png",
+      "before_sha256": "A9F8670993A41D3DECB0B2A29A23B80620612B2633BE07E571561816219C6157",
+      "after_sha256": "3B8E66819FA37BF58655D80E3B1C2A03BE83D187D85CD057C9D11DCEC94D0ECD"
+    },
+    {
+      "id": "G543",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006596_045C91294ECE5552.png",
+      "file": "pm/G543.png",
+      "before_sha256": "15E75D5DE6A3DAA603646814B171A4BCCC5245D27FA3234D716E2A7A81282542",
+      "after_sha256": "4B53D7BB8986902A35018B013F64781FE57FAA69A6013138999BEB24012F5D08"
+    },
+    {
+      "id": "G544",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006606_4A57ED55AD195DAA.png",
+      "file": "pm/G544.png",
+      "before_sha256": "798B98E5E7EF59BB40E8D566DC4D8961C9E48391EAE21F98B3BA118EAE57A2D7",
+      "after_sha256": "65F94823BD6C4742D8356D7AD5BFC72A8914683423C1988979B635D39FB142B1"
+    },
+    {
+      "id": "G861",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006720_F05948E12ED70FDA.png",
+      "file": "pm/G861.png",
+      "before_sha256": "94A494740EC56A9A3A9DE8B4F90D8BE451F9B544A54CECFD68DDCFCBDD013EB6",
+      "after_sha256": "142A8565B7E0F534FBF628E8788C8E6D96301949F12930ED93F19039A7BA2D6F"
+    },
+    {
+      "id": "G859",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006800_651E0EB31FBDFEA5.png",
+      "file": "pm/G859.png",
+      "before_sha256": "6B6E8F9C87C5F03E07C4196F705190A3F4C2B820F3DE215AAC19884AB69A03F9",
+      "after_sha256": "B0D0363DAF4002094E3748455C559EDD64A45E9C59E303739402E856C2D9F3BB"
+    },
+    {
+      "id": "G976",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006878_B5EE5D4B01CCA408.png",
+      "file": "pm/G976.png",
+      "before_sha256": "69FE8F5582D993E305E84067F45ED876B7AF0AAE91789A08E7D5C59044744420",
+      "after_sha256": "48939EBB38C8E35E18F592B6DA9241EF0709824E2E7D3974E7CD75F1BCBACC6F"
+    },
+    {
+      "id": "G548",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000006972_A28D047E7E09CB5E.png",
+      "file": "pm/G548.png",
+      "before_sha256": "85217EE8963AACC2CC4AA4E9877099E555BBBE049491E359300F758EBD94C2B9",
+      "after_sha256": "492F4456580395C2A81370FE0F35538EAC64355D79F48FDF17DFB2B3D20E03DB"
+    },
+    {
+      "id": "G499",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007070_146A9064B97D21C5.png",
+      "file": "pm/G499.png",
+      "before_sha256": "E3195B6F8EA327C8A4ECFADEFAA6F19507FCF9F0F4251D410FA133BDA3507097",
+      "after_sha256": "51CD8DD421EF19A1B9A06D51B4E688B9410311B05F0E00CA63D690C731152BD9"
+    },
+    {
+      "id": "G968",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007096_4F008BC585B50A87.png",
+      "file": "pm/G968.png",
+      "before_sha256": "80EFF4166B2B9123AADE681A932B912113B0B88C33F146D81599BCF0F1B58A8B",
+      "after_sha256": "C70CAD9A9C37B28FBEA08F78D17E9FB47BCC1730B67A191AC17846CBB495F90B"
+    },
+    {
+      "id": "G552",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007104_1DD2EB242DD07804.png",
+      "file": "pm/G552.png",
+      "before_sha256": "F18B044BA3A273B7ABF24D12C23EDA4BA0D95398544D1D401069F2D892248419",
+      "after_sha256": "3F5D7C973E549CE2C637C78FCFA56C7E73CDC19162F4A105CFA5F759AC43343E"
+    },
+    {
+      "id": "G551",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007130_63FA7909579513E9.png",
+      "file": "pm/G551.png",
+      "before_sha256": "3A3678EEF1DFF206CAB8BE58EECEFF41E73C246DE13FBF3287EECC854458F59C",
+      "after_sha256": "03A4B14DD10DF8C825D3BDFD2DB037CB38338E2258415CBF218EC2E3C47924C9"
+    },
+    {
+      "id": "G553",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007134_41188A9E84849B06.png",
+      "file": "pm/G553.png",
+      "before_sha256": "372AE6FEFCC68250751652342C9E925EFA478F072E0D34AE31B7D9271DF13258",
+      "after_sha256": "89ACB04FC1A4DAD58ED81214108E6FC10E403E4A11498BD63906AD60DA02011E"
+    },
+    {
+      "id": "G549",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007146_9DA52098C5A72CF1.png",
+      "file": "pm/G549.png",
+      "before_sha256": "108A5751491D50D404ABC48537BB56134615B248293AE17300383F96044AED9C",
+      "after_sha256": "BA691A4E76A8CE69B72533B478E4605999D8C90E29185D792D7E65E13D5127AC"
+    },
+    {
+      "id": "G550",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007172_8F6CB4658B806AF1.png",
+      "file": "pm/G550.png",
+      "before_sha256": "899A0697A3FE978862CB47C7A9C81FEB1EDCE34C7608C5CED604B4C95A425FDA",
+      "after_sha256": "74DD91EC15EC38AC910A530703021778B41B197A772AFB83FC74AEC19ADC7B4F"
+    },
+    {
+      "id": "G869",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007828_181B437F2B28A703.png",
+      "file": "pm/G869.png",
+      "before_sha256": "F05FCB59F118B8DD9A580AC7962F4EEB22D8D26C5552E88D58AE78EFDD90C190",
+      "after_sha256": "7BB890B8CB4CC1D7EF07FDAA6FD50FD831150100F9CBBC1E0B0033C8D2E2379C"
+    },
+    {
+      "id": "G876",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007910_C0BBA6C2F36702AF.png",
+      "file": "pm/G876.png",
+      "before_sha256": "58A1ECBBB56AF3768D7EAF272C629B28818830B9C504A39658D11083626D38F6",
+      "after_sha256": "34F523EFFA5E2EC5841063DCEC85B1648FB009F8FEE22DEEFD3A32CC07354FE6"
+    },
+    {
+      "id": "G870",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007916_BC2B496082FEB587.png",
+      "file": "pm/G870.png",
+      "before_sha256": "B9E8610B4C5A8A1F2367964662A5898221881A2F437A6B8E5B15714EA31D0525",
+      "after_sha256": "95D60D8BEAE061B1C9C88890B1948BDE4D2FFDBC40CE93FF572165E40DAF7FF6"
+    },
+    {
+      "id": "G500",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007920_90CBCD4403B37B53.png",
+      "file": "pm/G500.png",
+      "before_sha256": "2776E7BB6FA0BC6281BA5BD23AC1364864398F569CC63F91EEB0AE42B8F4B4C2",
+      "after_sha256": "A6F6DC6490FBC294964F984DB1A2DF358E1E7852773BBE71638B4D5427263A62"
+    },
+    {
+      "id": "G875",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000007998_F94113E8AD6F4B59.png",
+      "file": "pm/G875.png",
+      "before_sha256": "6A27A7C10724202ABB1A5BA22AC5C8FA9A68126977483FB8E92D28861F59F8B9",
+      "after_sha256": "E71D3EBDF762CDC460C8C2F46404DFA74426AE198B5BC01E7C0C2B2BE8E9ADA9"
+    },
+    {
+      "id": "G882",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008038_88326B72F69C4FF7.png",
+      "file": "pm/G882.png",
+      "before_sha256": "C30B385482EB8D1424BE5EF095FCEE923A343E9EFB851EB5B0A1FF7AEB16E856",
+      "after_sha256": "76BBB305ECC63C1C842E5B06F3E8111C594DCE65FC2FB7120DE8419A8C6DBED1"
+    },
+    {
+      "id": "G902",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008124_6490ABEA1EB7D5AC.png",
+      "file": "pm/G902.png",
+      "before_sha256": "24DBE2B61909E9052ECA54E8B15966358257724DEF2D4F1E76345B7986131789",
+      "after_sha256": "64BAF8FBE9E9850644197ECB064C38744EDC7D198BCDECA5445E8BE8075B94E1"
+    },
+    {
+      "id": "G881",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008178_A74E42B928D3A102.png",
+      "file": "pm/G881.png",
+      "before_sha256": "B9C67029DE6CB3BCEE2104095F3CCDAE4E949B8B76213D056A54CA34875FCEB7",
+      "after_sha256": "4BEBA7A099F8D58064FAE0E9F76747CF0E155C737C028B9B3E226EB5061C2A26"
+    },
+    {
+      "id": "G904",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008192_5D0B1C0FCCB45F0E.png",
+      "file": "pm/G904.png",
+      "before_sha256": "865779374699E2A312F925DAB58A80B1364CAA69059C65D11D522B7F5C94F61E",
+      "after_sha256": "73B2B3592A8518C6AFD5BBAD1BCFB48CD322073CE1B63812BBEF655F01E21E32"
+    },
+    {
+      "id": "G870",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008268_64BDDCFEC22E4E27.png",
+      "file": "pm/G870.png",
+      "before_sha256": "B9E8610B4C5A8A1F2367964662A5898221881A2F437A6B8E5B15714EA31D0525",
+      "after_sha256": "95D60D8BEAE061B1C9C88890B1948BDE4D2FFDBC40CE93FF572165E40DAF7FF6"
+    },
+    {
+      "id": "G869",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008338_B472A7021792D96C.png",
+      "file": "pm/G869.png",
+      "before_sha256": "F05FCB59F118B8DD9A580AC7962F4EEB22D8D26C5552E88D58AE78EFDD90C190",
+      "after_sha256": "7BB890B8CB4CC1D7EF07FDAA6FD50FD831150100F9CBBC1E0B0033C8D2E2379C"
+    },
+    {
+      "id": "G936",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008552_E5B3E1883E43FF23.png",
+      "file": "pm/G936.png",
+      "before_sha256": "1C76872229D7ED08E425A18CB57C8B9CA6F9794C9BBD26ED375ABB9F17D16B3B",
+      "after_sha256": "125E6B2349922F7DE981DD452155A98199D973589DA8BFE60E4BA8BD06AA011B"
+    },
+    {
+      "id": "G936-3",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008648_5F607E7267A052FB.png",
+      "file": "pm/G936-3.png",
+      "before_sha256": "DA008B871406C9661D691510E5CE697F419EBD42249EE01C015765585DF41883",
+      "after_sha256": "69383C66631629DD45F68E2044CA475AB583105DC3B57157D0C6D1D71E660D02"
+    },
+    {
+      "id": "G880",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008670_78130851D47E1ECE.png",
+      "file": "pm/G880.png",
+      "before_sha256": "618F072B8145DD7E16C737D1CDF9621B992E9ED5E735B9530F5D64E1A9642816",
+      "after_sha256": "D1DDD8135406F4F53D1D4B78A721AB3CFA33EA3F7671D77D27CE26CF98348A21"
+    },
+    {
+      "id": "G874",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008762_4E2F9F641D4BEEFD.png",
+      "file": "pm/G874.png",
+      "before_sha256": "01144AE31F51248F1AF8727003ED8A701097BDEC5399AFDF2F7B6575D44C5AA8",
+      "after_sha256": "08C4D294120D69F4D3928D58FF9208E7E57370EFF15015EB46C1EB852F3DB14C"
+    },
+    {
+      "id": "G872",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008854_2157BEA48C747A3B.png",
+      "file": "pm/G872.png",
+      "before_sha256": "15CD85CCAB683B0797FBE79A5C41885B8D783D3C19D54771624D289B4087C963",
+      "after_sha256": "B1A1BBFE2DF1FE4275772CB921661C16CC365711CA82D6DEBA34E8A6E5EC4343"
+    },
+    {
+      "id": "G975",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008892_3C1DB8EB05086DA3.png",
+      "file": "pm/G975.png",
+      "before_sha256": "C4B5D2B11A2DEBB0E112EC8BB0B610822EF3FE1AA21D3D43B063F6B351695639",
+      "after_sha256": "A847EA7A52392ADC8BD0482394030628756C50B87155B8FCBD92C4139F253C34"
+    },
+    {
+      "id": "G898",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008972_32E057C598DA7C58.png",
+      "file": "pm/G898.png",
+      "before_sha256": "FD9444C485831EF22391106FDDF3E678430F21877E3BAC0A4CCDF9D71F961FA7",
+      "after_sha256": "5961C5583DA83FBE5C087852E3FD9AA750E471EBEABED62F502AD6C6F05CB371"
+    },
+    {
+      "id": "G878",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000008986_279974131F7B2D69.png",
+      "file": "pm/G878.png",
+      "before_sha256": "9E137FAB6B9177E3BBF448763F019F8B16FB73253375F2383F9DAFA9C500C894",
+      "after_sha256": "F241E58C2C961AF9693331C69DD89B60B442F13B0795542A90D56DBADFAC490F"
+    },
+    {
+      "id": "G868",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009008_99139A3D0857A752.png",
+      "file": "pm/G868.png",
+      "before_sha256": "A6D7A63EF7994D3D0EB4F87369B2D655B21737425871DEEAEBF1211C987F3E22",
+      "after_sha256": "462BC42A2EBFCA2A6B6E3A9778465BE22C531736B7EBC831209250072DDDE107"
+    },
+    {
+      "id": "G903",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009058_7E73928BE157E655.png",
+      "file": "pm/G903.png",
+      "before_sha256": "BA02326C4E1E33E3EBCA53F3811A21BB8B1CC5963019B82F669B20A0F2F36223",
+      "after_sha256": "C8A77D9113DAF4E445038664C082A7C2AA7EB8CC7D041607900EF20B8D66A971"
+    },
+    {
+      "id": "G866",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009132_2BFEFFB1927F6986.png",
+      "file": "pm/G866.png",
+      "before_sha256": "8D1608E9D5817EA843648E4E7041CA07F93D471EF089C442B64072C4BB4A16B9",
+      "after_sha256": "6A428BC34B866B028710EE42EF7A16202B6FE98303D25C5F2B1B8CA615A2BADA"
+    },
+    {
+      "id": "G875",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009228_2EDA1211EBAB73C6.png",
+      "file": "pm/G875.png",
+      "before_sha256": "6A27A7C10724202ABB1A5BA22AC5C8FA9A68126977483FB8E92D28861F59F8B9",
+      "after_sha256": "E71D3EBDF762CDC460C8C2F46404DFA74426AE198B5BC01E7C0C2B2BE8E9ADA9"
+    },
+    {
+      "id": "G900",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009358_BF8AFD812DBB205A.png",
+      "file": "pm/G900.png",
+      "before_sha256": "3A934B69FCF4082A87E0C8A6478591A30141A51BFFA11E5824C899CE6A45D135",
+      "after_sha256": "6CE03EA5C2219B6D44174F48A2454BEE69B44867B859E249EF649704F5ABF6DD"
+    },
+    {
+      "id": "G861",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009360_5EC241C59AA54838.png",
+      "file": "pm/G861.png",
+      "before_sha256": "94A494740EC56A9A3A9DE8B4F90D8BE451F9B544A54CECFD68DDCFCBDD013EB6",
+      "after_sha256": "142A8565B7E0F534FBF628E8788C8E6D96301949F12930ED93F19039A7BA2D6F"
+    },
+    {
+      "id": "G876",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009376_9A57B617E71783EC.png",
+      "file": "pm/G876.png",
+      "before_sha256": "58A1ECBBB56AF3768D7EAF272C629B28818830B9C504A39658D11083626D38F6",
+      "after_sha256": "34F523EFFA5E2EC5841063DCEC85B1648FB009F8FEE22DEEFD3A32CC07354FE6"
+    },
+    {
+      "id": "G868",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009390_A6C96EFC9C586266.png",
+      "file": "pm/G868.png",
+      "before_sha256": "A6D7A63EF7994D3D0EB4F87369B2D655B21737425871DEEAEBF1211C987F3E22",
+      "after_sha256": "462BC42A2EBFCA2A6B6E3A9778465BE22C531736B7EBC831209250072DDDE107"
+    },
+    {
+      "id": "G859",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009410_B1A487857B5DA29F.png",
+      "file": "pm/G859.png",
+      "before_sha256": "6B6E8F9C87C5F03E07C4196F705190A3F4C2B820F3DE215AAC19884AB69A03F9",
+      "after_sha256": "B0D0363DAF4002094E3748455C559EDD64A45E9C59E303739402E856C2D9F3BB"
+    },
+    {
+      "id": "G935",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009458_D947535031E2DFE1.png",
+      "file": "pm/G935.png",
+      "before_sha256": "AE142C6B1799FE86FD9021739D6722F1D92E60C5642E7F8D2D72D1AFB93E7E7C",
+      "after_sha256": "534ABAD034C61C9D02DB6DCBDE11762E9960BA9F4315D4091AF1824580DE41D2"
+    },
+    {
+      "id": "G859",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009612_6A2FC79A3B01D7AF.png",
+      "file": "pm/G859.png",
+      "before_sha256": "6B6E8F9C87C5F03E07C4196F705190A3F4C2B820F3DE215AAC19884AB69A03F9",
+      "after_sha256": "B0D0363DAF4002094E3748455C559EDD64A45E9C59E303739402E856C2D9F3BB"
+    },
+    {
+      "id": "G901",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009696_A7D1617A7EBBABA7.png",
+      "file": "pm/G901.png",
+      "before_sha256": "F4DE0011B5E7A9E4CA8D502CBF89477E89FA3B73957628445B2F0E65A1FB305E",
+      "after_sha256": "F89B9BC80261876CD65DCD60450E77E3F52372CE21EC59DA0FEB7B20EE4FE455"
+    },
+    {
+      "id": "G928-3",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009740_8BF6CBF31A1BB826.png",
+      "file": "pm/G928-3.png",
+      "before_sha256": "4D005EB548C2C48500068257E67CBA36669E466CA3EDECF470354DC68F3C7BEE",
+      "after_sha256": "13CB7876B3F2FA5B32D4470A02BC003CFDB0A822377D5C83D3967BF36E928A08"
+    },
+    {
+      "id": "G879",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009812_3201DDC5BEE2D76D.png",
+      "file": "pm/G879.png",
+      "before_sha256": "795384B0A2C1E6384982E9BEB78DB453396AFF3F1B4100BE347D301376225909",
+      "after_sha256": "63D9DFE1DF2DDF5583AC1AFF8B10A180D40AC6A26B7FA2D94A847BE22E3134E5"
+    },
+    {
+      "id": "G873",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009858_6025D40D03D4E279.png",
+      "file": "pm/G873.png",
+      "before_sha256": "7FE111DC81F39365C453D8343DD75488C1D598F7D38906F6657B2D05D1919EE4",
+      "after_sha256": "0D739CD8D04147AA3EE45B2B241D11410C39E310C126A5FBDA5B4B0A5A1EF068"
+    },
+    {
+      "id": "G928",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009876_7DAA1AA18778E08B.png",
+      "file": "pm/G928.png",
+      "before_sha256": "17D8F4CF5DF21CF2B19E8756CE965E30CD6F44E43DF508D1BD67DB9EA8C2901A",
+      "after_sha256": "E251FF19F765E7A6A530CA0A288202E0770D7BF7E2EDFB7F0D11D23C5C94A5D6"
+    },
+    {
+      "id": "G906",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009912_72BE310858A6722F.png",
+      "file": "pm/G906.png",
+      "before_sha256": "F78E5C37B74BA7933E07E61C5EADD617DFC5B3738EBA08219D360F7C0126AEF1",
+      "after_sha256": "456A6ACFA58DDB277E8F115117217AD3954C5C7F167A5D91E1AC529A58673050"
+    },
+    {
+      "id": "G908",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000009958_0FD5E7C72D55CAC4.png",
+      "file": "pm/G908.png",
+      "before_sha256": "9A01D372E1F419D236E8B99FEC8A243A582E0F3AC99B60B412DB8F63DA4F5144",
+      "after_sha256": "BC0D4AFD6AF0DF1E8E446E3A171DB090171A7D56E1E5BCF4E43A71EA2AFFD6DD"
+    },
+    {
+      "id": "G867",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010216_4C867CB502798039.png",
+      "file": "pm/G867.png",
+      "before_sha256": "2F7DB54BB8676D2075D6CB5684CBCA27F83E1FA604F06AE2700558762D4423EB",
+      "after_sha256": "5B2C73C15108DAD1D84CA3F0DA20FB59F57E311D741DACE9C6BE5608E5CAD258"
+    },
+    {
+      "id": "G933",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010260_A619C2B19FBDC702.png",
+      "file": "pm/G933.png",
+      "before_sha256": "8E10E01E4B610ED6B5F9E145050978409D66E5418E768B789058B9CA5E130231",
+      "after_sha256": "A0614E6A50657FCC64B6D5A329966E10261D04DEB3CB60DF4BFF912F1999E5D9"
+    },
+    {
+      "id": "G912",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010296_D3150B38381825CB.png",
+      "file": "pm/G912.png",
+      "before_sha256": "963F24B2BDE3BB60C0E2553B6FD533F940632186338E3D630FE6C931D2150B00",
+      "after_sha256": "FDE97A05EC93A0BC6B4095086024DF112C93411EFF5E8138B95A77F8FCFFECA7"
+    },
+    {
+      "id": "G899",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010340_E96188EDC1AF7BCA.png",
+      "file": "pm/G899.png",
+      "before_sha256": "272C1C449DB79C38220FCCC644293AD9040F55C9029E5B4ACCA1553A01868A27",
+      "after_sha256": "02EB4921B772CA35551609508537028FB85B8A0B61CBE7A4B31584FEF178D6F9"
+    },
+    {
+      "id": "G874",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010358_27FD0FB959805FF4.png",
+      "file": "pm/G874.png",
+      "before_sha256": "01144AE31F51248F1AF8727003ED8A701097BDEC5399AFDF2F7B6575D44C5AA8",
+      "after_sha256": "08C4D294120D69F4D3928D58FF9208E7E57370EFF15015EB46C1EB852F3DB14C"
+    },
+    {
+      "id": "G866",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010382_D444739974C64773.png",
+      "file": "pm/G866.png",
+      "before_sha256": "8D1608E9D5817EA843648E4E7041CA07F93D471EF089C442B64072C4BB4A16B9",
+      "after_sha256": "6A428BC34B866B028710EE42EF7A16202B6FE98303D25C5F2B1B8CA615A2BADA"
+    },
+    {
+      "id": "G871",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010402_12DA5A8EBBB676CE.png",
+      "file": "pm/G871.png",
+      "before_sha256": "2F00DAB2C4D4B2F9C4D01F1F45091A72B1E743C6AECCA084451F095E172359B2",
+      "after_sha256": "99BEDFA3840757EF772567FBAB3B69DAA2EA18E38D6AC939CBF8835A823F7CD5"
+    },
+    {
+      "id": "G877",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010476_E6CF6AB86EE3DA5F.png",
+      "file": "pm/G877.png",
+      "before_sha256": "4541EBBBF8CE8A519B152C1AA87B002B96570650E1B9EFD0562C3B2AB2991F76",
+      "after_sha256": "439C0483404441B8867925E73E94F7903AD14D3756E56B0F70C9FC4E8083DCB6"
+    },
+    {
+      "id": "G910",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010494_1797AFA2DCF2A9C8.png",
+      "file": "pm/G910.png",
+      "before_sha256": "50A809589C1F3CCF6AA6B435908AE9408EE047150E8E6F531217222198FE15F6",
+      "after_sha256": "56B57A221041F7176CBBE7A2559A0C64A455AD7213733343D2F91382E66EFA1E"
+    },
+    {
+      "id": "G897",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010726_FA8E5A69A1922917.png",
+      "file": "pm/G897.png",
+      "before_sha256": "16E0DFAE8042EB809197C86C89C4418BA6A31F882AC6CD3AF0EAAFE5D5C2007E",
+      "after_sha256": "EE0B7AC95972D20C8177763D0EF4AA5ECB051E7FCCB5F66698C4FF9538B56B4F"
+    },
+    {
+      "id": "G896",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010774_3751BE9B1F4BB4F1.png",
+      "file": "pm/G896.png",
+      "before_sha256": "4B14BAB5AB9CEFFB4A97351EABDC5F223CB70D89BF1C9C3FFB0ACD9408E8AECE",
+      "after_sha256": "F0827702058435A13E858832AE319856CCDEA5E6EA6586FBC74E01036D8D5DF0"
+    },
+    {
+      "id": "G892",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010876_31D846CD298B549A.png",
+      "file": "pm/G892.png",
+      "before_sha256": "9DBF0619BCB2A69919A4E2CC71753A5903869D1541EE8BB3DB56B2431A1E3FDC",
+      "after_sha256": "10F6AA11A67814D52CE3485FA20441FF0BA081A59EEAE87857D20481D27017CA"
+    },
+    {
+      "id": "G1441",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010910_B0873AECFC6ECEFA.png",
+      "file": "pm/G1441.png",
+      "before_sha256": "7F6AC25DC87BC400D65736F2FB5AEDF9C8C5CCCDEC05ABF5690B37E607B37DF8",
+      "after_sha256": "33C26C823946F28088C50E0B57276EB128931205BEE1DC79E80A8C283B125F0D"
+    },
+    {
+      "id": "G894",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010958_EFE8E2AB9ED29FAC.png",
+      "file": "pm/G894.png",
+      "before_sha256": "D62FBF86C34170730FDF5FA44C94CA96D228EC0A7F04B891C8B1907F5E1B96BC",
+      "after_sha256": "2B3E07A08027AC6BED4F25F6217D83840A4A70A5E30E318AD93C1AA7C94308E1"
+    },
+    {
+      "id": "G867",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000010960_C70A1036B6C4B406.png",
+      "file": "pm/G867.png",
+      "before_sha256": "2F7DB54BB8676D2075D6CB5684CBCA27F83E1FA604F06AE2700558762D4423EB",
+      "after_sha256": "5B2C73C15108DAD1D84CA3F0DA20FB59F57E311D741DACE9C6BE5608E5CAD258"
+    },
+    {
+      "id": "G890",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011042_1C1E9A42C75A587A.png",
+      "file": "pm/G890.png",
+      "before_sha256": "D771D016426D969471410CEFD55C8EE194217B9AFAC1E734CC8190CC2C9C2E68",
+      "after_sha256": "A532DAEFEEE6C01F29797E2DCD356B94630BDCCFB3266230A9888EE1FF864F24"
+    },
+    {
+      "id": "G918-3",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011088_49F5C96A20F7D2B4.png",
+      "file": "pm/G918-3.png",
+      "before_sha256": "52DE7FEE6EEC80497CD47FF8BA573C48A710D9C3B8C6EF1A619EC0E1CA75029E",
+      "after_sha256": "3037BECC40F5C248FB1D433F829AE9433CB5733253EDE5256266018570234AA7"
+    },
+    {
+      "id": "G927",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011146_748C222688AE5F4C.png",
+      "file": "pm/G927.png",
+      "before_sha256": "9C444B7E934DD836530E369EB9C58A3B540AAD35B87B7421E4782840890F97EC",
+      "after_sha256": "99ACEB528FDD1EDC245F291A1835DE325402E121D0ABDE41F71DBCCFC387316E"
+    },
+    {
+      "id": "G932",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011156_9DF585569CCA7EE7.png",
+      "file": "pm/G932.png",
+      "before_sha256": "1C53E47BFC9C8FC4D8509823A2DF0C5FE3E2F98682937CF6243561D866F3EA04",
+      "after_sha256": "A0FF4F762A6D77A86CD697890C00118D7EFF4919C7B1050FA181280A60940F38"
+    },
+    {
+      "id": "G918",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011176_09BF8348B3A6FF10.png",
+      "file": "pm/G918.png",
+      "before_sha256": "73B1D03304BC237FB04A5EE031032BAA2803E4A0E6B404E350C32070DAFE411D",
+      "after_sha256": "998830531966B7562CE125B29C3C49BCB21A987360FE306EEC009C2165EB22E7"
+    },
+    {
+      "id": "G907",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011216_03576C982718C5F2.png",
+      "file": "pm/G907.png",
+      "before_sha256": "CF20EE4F00E91BCB6EBA2FCDE5F1B0DEE4A173BA3641EBA9359ECE3080DC0AF7",
+      "after_sha256": "4504FA99BB4D9152E43BCC9D31F50F58A6EA908BD9BDE084099985C16239731B"
+    },
+    {
+      "id": "G924",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011264_6CB40B9404F37CCE.png",
+      "file": "pm/G924.png",
+      "before_sha256": "EA4EDBD339657CB436EB68B4C110C4D622AE357D0D2977704960CEF846688F25",
+      "after_sha256": "AD73B5EF5C59D25FA015412DD822EE45C8BFC1B5AF789800B6CCEC7DE397691C"
+    },
+    {
+      "id": "G873",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011426_F1E8619D2C40CBDF.png",
+      "file": "pm/G873.png",
+      "before_sha256": "7FE111DC81F39365C453D8343DD75488C1D598F7D38906F6657B2D05D1919EE4",
+      "after_sha256": "0D739CD8D04147AA3EE45B2B241D11410C39E310C126A5FBDA5B4B0A5A1EF068"
+    },
+    {
+      "id": "G872",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011434_AD11FB85B14E5184.png",
+      "file": "pm/G872.png",
+      "before_sha256": "15CD85CCAB683B0797FBE79A5C41885B8D783D3C19D54771624D289B4087C963",
+      "after_sha256": "B1A1BBFE2DF1FE4275772CB921661C16CC365711CA82D6DEBA34E8A6E5EC4343"
+    },
+    {
+      "id": "G921",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011444_8676392D717E6639.png",
+      "file": "pm/G921.png",
+      "before_sha256": "25834A74F8E762190986187ED6AE4A4004162DC148CEE63EF30207317E06DEC3",
+      "after_sha256": "79E838C6E0711E3EF20920D74057CB8579F44F4A9AD02DA127A3303D5F6CA0E5"
+    },
+    {
+      "id": "G925",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011522_E33753EBC655BB49.png",
+      "file": "pm/G925.png",
+      "before_sha256": "E98C063C576187F9C2F0D1500EBE15EBB85C8126CFFA438F6593883FF31B89C0",
+      "after_sha256": "68665DEF24A9FB71244CDCF2815BC2BA2D29F628DB1152834B599137BE8141EA"
+    },
+    {
+      "id": "G911",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011642_CBE966861E7F6C07.png",
+      "file": "pm/G911.png",
+      "before_sha256": "1975EAB2205A83AE3F9C1B684B1B52386CE1FEFAFB12D20967F26D89B5DEFB48",
+      "after_sha256": "2C3399E2C42824BDEEE3585B7F6CA446D4406CD963FD7703D9C7966AED45BB81"
+    },
+    {
+      "id": "G932-3",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011686_7BCD8F97A8A14ED8.png",
+      "file": "pm/G932-3.png",
+      "before_sha256": "2B06F3BD7FF6A42A6B4D26F4C03EC57C9D7E53EFF961FE4DC8B46B9959213026",
+      "after_sha256": "27971BC92E54C1B5813A75AC13A37230CFA9C45B28C4055586F764E319EE0D7C"
+    },
+    {
+      "id": "G905",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000011828_665F5190297E961C.png",
+      "file": "pm/G905.png",
+      "before_sha256": "C0603538EE68A9993CBE84B8AAAD241E367728A00A3E7BCAD0D75611FF5F6407",
+      "after_sha256": "5B65701DC7732A0FD3C7B37194D01F6A2513D7F52B7F04AF3CE18DB2763E81DE"
+    },
+    {
+      "id": "G943",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012180_17FD886EA20B55F2.png",
+      "file": "pm/G943.png",
+      "before_sha256": "BC651B5A57E2BCFEB42CAFA002934D81AF2651E13A18037DB663B92C9056F9EF",
+      "after_sha256": "18DF85670631655D8AC7E4F6088056BCE36587389BACDE027AD3E1FDE4C7A476"
+    },
+    {
+      "id": "G895",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012256_E2BFC305734A77D1.png",
+      "file": "pm/G895.png",
+      "before_sha256": "7053ED55D522AF8EA4F4AB7010E3452FFD6B15BB46D7E10FBA225B55742B6EF9",
+      "after_sha256": "575B760D5B14756EC175B13762F071270553A9372E8C499A46771DD3C7B26686"
+    },
+    {
+      "id": "G1441",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012294_6F60359F6E318577.png",
+      "file": "pm/G1441.png",
+      "before_sha256": "7F6AC25DC87BC400D65736F2FB5AEDF9C8C5CCCDEC05ABF5690B37E607B37DF8",
+      "after_sha256": "33C26C823946F28088C50E0B57276EB128931205BEE1DC79E80A8C283B125F0D"
+    },
+    {
+      "id": "G542",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012300_C227F7D5751CE3F2.png",
+      "file": "pm/G542.png",
+      "before_sha256": "0598C1D47A4803E36A3B9CFA9D05181923DD43806AA9EA6E910B7977C187B9C3",
+      "after_sha256": "11EF0A7E40F9FA478EB8A0667AFC9AA25914E2337C09104C5EEEEE58A4EF2AC9"
+    },
+    {
+      "id": "G891",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012318_A4DDD5A019E616E6.png",
+      "file": "pm/G891.png",
+      "before_sha256": "4135C89265419AE94E0581A52FF8A60FEA31F2D18DCC7C8CDE62558B45D3398B",
+      "after_sha256": "B0A2ACC215F1DB8CD4B33AE5240C3BEBC36FD507A7BD5F8DA421B8F55E92F54A"
+    },
+    {
+      "id": "G798",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012364_66408E89AADDDC85.png",
+      "file": "pm/G798.png",
+      "before_sha256": "A2DE783A2346220614ACF0B7CC4D3817B353D5805D3402B97B11F1B0565C0E62",
+      "after_sha256": "C839CB78F7FC2661D917C15C10014BBA30615BA8C57EDA009FD7483690400F5A"
+    },
+    {
+      "id": "G909",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012372_0C3A20A98CB4E6B4.png",
+      "file": "pm/G909.png",
+      "before_sha256": "FA185A7F6B33007DF3E1F409EA5C986C4CD24CCE48742DA9328F64E4F680F6A9",
+      "after_sha256": "991E8B3A68575DA70F15044FA0D85B2849FE0D9EEBC3BE6D30DD4E0D0764CD2F"
+    },
+    {
+      "id": "G804",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012380_EA708AEAB9E205F4.png",
+      "file": "pm/G804.png",
+      "before_sha256": "2FB8590071F61258A3F1EC3A3CC8B400C29B6ECB612B7485645AD3EBD2D267A1",
+      "after_sha256": "475EE8D142E0E7026FB9632FBDF00F898C4CB2D5592487901789D21B106FC5D9"
+    },
+    {
+      "id": "G546",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012388_0C840F61506DA149.png",
+      "file": "pm/G546.png",
+      "before_sha256": "BD326A60CF0D6D69A5E3A711C8E6361F81E14F3048A1A5DA9CC62E04651EA676",
+      "after_sha256": "9E5B0292B18832023AEE1A15DAB2961FBA0C80A08C4B9C258EB054C50C5CE787"
+    },
+    {
+      "id": "G547",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012388_7561950E3E497DB9.png",
+      "file": "pm/G547.png",
+      "before_sha256": "89F46401FCF90F396B5A83F2341EC939CEC2EB59DDD67451CF301B997A745014",
+      "after_sha256": "7FBA2D46D3DDA24A92B69A1F0B259FD625F369CCB9AC39DBF9905CB8350527A9"
+    },
+    {
+      "id": "G545",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012394_0918C74CF4CFF7DC.png",
+      "file": "pm/G545.png",
+      "before_sha256": "A9F8670993A41D3DECB0B2A29A23B80620612B2633BE07E571561816219C6157",
+      "after_sha256": "3B8E66819FA37BF58655D80E3B1C2A03BE83D187D85CD057C9D11DCEC94D0ECD"
+    },
+    {
+      "id": "G966",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012410_AD0B76DA35C6E94C.png",
+      "file": "pm/G966.png",
+      "before_sha256": "8FC6F4FE73C4EA42317C5BEE666DFBFF57185B1288CA504816BFBA405875DF08",
+      "after_sha256": "AB89171A74951362245E9E3FF7E56C1B3DF1462696FA13E8C3B1C5D79B686437"
+    },
+    {
+      "id": "G543",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012422_BAA7DA22905EA292.png",
+      "file": "pm/G543.png",
+      "before_sha256": "15E75D5DE6A3DAA603646814B171A4BCCC5245D27FA3234D716E2A7A81282542",
+      "after_sha256": "4B53D7BB8986902A35018B013F64781FE57FAA69A6013138999BEB24012F5D08"
+    },
+    {
+      "id": "G544",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012444_B02ED25389E20494.png",
+      "file": "pm/G544.png",
+      "before_sha256": "798B98E5E7EF59BB40E8D566DC4D8961C9E48391EAE21F98B3BA118EAE57A2D7",
+      "after_sha256": "65F94823BD6C4742D8356D7AD5BFC72A8914683423C1988979B635D39FB142B1"
+    },
+    {
+      "id": "G802",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012468_8356B640C0BCBB88.png",
+      "file": "pm/G802.png",
+      "before_sha256": "5A906B58480885C8FEEAC86444ECD9844D364BB286E599D97C070D03E0D074DB",
+      "after_sha256": "B23A9652813B9D58E32D0CB74F70EF3D7ADD328505A1FEECD4C1DBF56578C6A4"
+    },
+    {
+      "id": "G801",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012480_8E6D11C35CB3B062.png",
+      "file": "pm/G801.png",
+      "before_sha256": "A180834C37E504D0209ADFBED11E5515910004D90F56940774D0AA50C3DD8E74",
+      "after_sha256": "7A0082C0BD41C4AFCAFBB6432E1B70097002E29E5EEA1D63949926D3F0F95E1E"
+    },
+    {
+      "id": "G799",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012500_031DB04B9A6E79A7.png",
+      "file": "pm/G799.png",
+      "before_sha256": "2D74D0BE8698E70E189896C73CFE9C14A616EC2799B31C47ECE31B50CC32D05C",
+      "after_sha256": "10F0414071D7FBFD7FD7D480F659BDBAB1A4B9CCBE00195BF8B5E4FBEE67EBD9"
+    },
+    {
+      "id": "G800",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012512_646A6A9FF890238F.png",
+      "file": "pm/G800.png",
+      "before_sha256": "963742B26F0352FDE26C24D25D2FE989030CCE12E9C86B1ABC74A85E643FA381",
+      "after_sha256": "C4B4AC01B58AF3B8417D16CA1F8C475C7512C06313640579F317996239C5F0BB"
+    },
+    {
+      "id": "G804",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012514_02C0C8812895A651.png",
+      "file": "pm/G804.png",
+      "before_sha256": "2FB8590071F61258A3F1EC3A3CC8B400C29B6ECB612B7485645AD3EBD2D267A1",
+      "after_sha256": "475EE8D142E0E7026FB9632FBDF00F898C4CB2D5592487901789D21B106FC5D9"
+    },
+    {
+      "id": "G803",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012516_17F61AD78ABE746A.png",
+      "file": "pm/G803.png",
+      "before_sha256": "6F087300758FE409C1A72A3011EC25B7D1464B2F19249355E1313FC837143734",
+      "after_sha256": "3077EEEBAC3A11A8C5CA25668057DB6C354F7D3FCA367F1037930FEF8175C20B"
+    },
+    {
+      "id": "G798",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012530_EE3E255E68D3E9EC.png",
+      "file": "pm/G798.png",
+      "before_sha256": "A2DE783A2346220614ACF0B7CC4D3817B353D5805D3402B97B11F1B0565C0E62",
+      "after_sha256": "C839CB78F7FC2661D917C15C10014BBA30615BA8C57EDA009FD7483690400F5A"
+    },
+    {
+      "id": "G802",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012606_E594B1087652E015.png",
+      "file": "pm/G802.png",
+      "before_sha256": "5A906B58480885C8FEEAC86444ECD9844D364BB286E599D97C070D03E0D074DB",
+      "after_sha256": "B23A9652813B9D58E32D0CB74F70EF3D7ADD328505A1FEECD4C1DBF56578C6A4"
+    },
+    {
+      "id": "G801",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012622_F355C018F04D52CE.png",
+      "file": "pm/G801.png",
+      "before_sha256": "A180834C37E504D0209ADFBED11E5515910004D90F56940774D0AA50C3DD8E74",
+      "after_sha256": "7A0082C0BD41C4AFCAFBB6432E1B70097002E29E5EEA1D63949926D3F0F95E1E"
+    },
+    {
+      "id": "G799",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012640_69585313D8190442.png",
+      "file": "pm/G799.png",
+      "before_sha256": "2D74D0BE8698E70E189896C73CFE9C14A616EC2799B31C47ECE31B50CC32D05C",
+      "after_sha256": "10F0414071D7FBFD7FD7D480F659BDBAB1A4B9CCBE00195BF8B5E4FBEE67EBD9"
+    },
+    {
+      "id": "G800",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012654_C0812B7EBB748157.png",
+      "file": "pm/G800.png",
+      "before_sha256": "963742B26F0352FDE26C24D25D2FE989030CCE12E9C86B1ABC74A85E643FA381",
+      "after_sha256": "C4B4AC01B58AF3B8417D16CA1F8C475C7512C06313640579F317996239C5F0BB"
+    },
+    {
+      "id": "G803",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012662_9B0ABBFEB3236FAB.png",
+      "file": "pm/G803.png",
+      "before_sha256": "6F087300758FE409C1A72A3011EC25B7D1464B2F19249355E1313FC837143734",
+      "after_sha256": "3077EEEBAC3A11A8C5CA25668057DB6C354F7D3FCA367F1037930FEF8175C20B"
+    },
+    {
+      "id": "G916",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012728_D7A3A60BC4303D8F.png",
+      "file": "pm/G916.png",
+      "before_sha256": "D19C4AEDA2AA87B84BD8AF133596E14B9B4B430FC83A90E81C5053F9F45105BE",
+      "after_sha256": "E011BEA85BFEA8DB3B4D9DE78507E8EFEE1A15F81B83F823E978AF5F0C9A3242"
+    },
+    {
+      "id": "G548",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012730_03A977C69C31F0DA.png",
+      "file": "pm/G548.png",
+      "before_sha256": "85217EE8963AACC2CC4AA4E9877099E555BBBE049491E359300F758EBD94C2B9",
+      "after_sha256": "492F4456580395C2A81370FE0F35538EAC64355D79F48FDF17DFB2B3D20E03DB"
+    },
+    {
+      "id": "G922",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012732_7FD334BA45AE8680.png",
+      "file": "pm/G922.png",
+      "before_sha256": "9D1CD398076109E99C5B4C9A1C0AAE81FE9DDA0DCADF41DC0E3A3A811C91B3FD",
+      "after_sha256": "AA5129DC1DA516D9B77D7573079FB02255AEBC61D8DC7FBDBA7B4F031639D9A7"
+    },
+    {
+      "id": "G931",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012794_4808644F12E272AF.png",
+      "file": "pm/G931.png",
+      "before_sha256": "A1A19FA17F0CB60E29545AECAE7ED9249FB019803B2E71C0B2BE28C3DEC5F607",
+      "after_sha256": "03C13FB8A02D3CBFA8859C1A10B720AF43F4F774488A60A368D03A5FD4F104B9"
+    },
+    {
+      "id": "G552",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012820_8A21DE124FC3160E.png",
+      "file": "pm/G552.png",
+      "before_sha256": "F18B044BA3A273B7ABF24D12C23EDA4BA0D95398544D1D401069F2D892248419",
+      "after_sha256": "3F5D7C973E549CE2C637C78FCFA56C7E73CDC19162F4A105CFA5F759AC43343E"
+    },
+    {
+      "id": "G551",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012832_4630001E9917B4CA.png",
+      "file": "pm/G551.png",
+      "before_sha256": "3A3678EEF1DFF206CAB8BE58EECEFF41E73C246DE13FBF3287EECC854458F59C",
+      "after_sha256": "03A4B14DD10DF8C825D3BDFD2DB037CB38338E2258415CBF218EC2E3C47924C9"
+    },
+    {
+      "id": "G553",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012838_EB2719B83DF94DE6.png",
+      "file": "pm/G553.png",
+      "before_sha256": "372AE6FEFCC68250751652342C9E925EFA478F072E0D34AE31B7D9271DF13258",
+      "after_sha256": "89ACB04FC1A4DAD58ED81214108E6FC10E403E4A11498BD63906AD60DA02011E"
+    },
+    {
+      "id": "G549",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012862_8E5350F81B6B7243.png",
+      "file": "pm/G549.png",
+      "before_sha256": "108A5751491D50D404ABC48537BB56134615B248293AE17300383F96044AED9C",
+      "after_sha256": "BA691A4E76A8CE69B72533B478E4605999D8C90E29185D792D7E65E13D5127AC"
+    },
+    {
+      "id": "G550",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012886_132817B6B3125F58.png",
+      "file": "pm/G550.png",
+      "before_sha256": "899A0697A3FE978862CB47C7A9C81FEB1EDCE34C7608C5CED604B4C95A425FDA",
+      "after_sha256": "74DD91EC15EC38AC910A530703021778B41B197A772AFB83FC74AEC19ADC7B4F"
+    },
+    {
+      "id": "G499",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012934_A748F4720C5B9B97.png",
+      "file": "pm/G499.png",
+      "before_sha256": "E3195B6F8EA327C8A4ECFADEFAA6F19507FCF9F0F4251D410FA133BDA3507097",
+      "after_sha256": "51CD8DD421EF19A1B9A06D51B4E688B9410311B05F0E00CA63D690C731152BD9"
+    },
+    {
+      "id": "G893",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012954_E136006026298525.png",
+      "file": "pm/G893.png",
+      "before_sha256": "A2F49161FFD27994353B097E35D07F093DBF12B461C0CCA24105915AEDC17FF0",
+      "after_sha256": "611F953D0C56AD0987FE88F3F02A3C60D9F2B7E3E8FEF6C9F2B80A47EA0E5C66"
+    },
+    {
+      "id": "G871",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000012986_26FFD75176998D79.png",
+      "file": "pm/G871.png",
+      "before_sha256": "2F00DAB2C4D4B2F9C4D01F1F45091A72B1E743C6AECCA084451F095E172359B2",
+      "after_sha256": "99BEDFA3840757EF772567FBAB3B69DAA2EA18E38D6AC939CBF8835A823F7CD5"
+    },
+    {
+      "id": "G805",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013056_65ABE7EED014E8BC.png",
+      "file": "pm/G805.png",
+      "before_sha256": "5AA33B709C80F4ABB8EC279A3BF954B2457F172EA78C3809CB65D827D53BE344",
+      "after_sha256": "2ACA6BF3E8BCC9FFA47601BB4E4C256AD333D0A3F7352A5039B20DFDD29130BA"
+    },
+    {
+      "id": "G558",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013088_DC1CF7DC93F65CE0.png",
+      "file": "pm/G558.png",
+      "before_sha256": "2B5E1061BEEDECF1A9916B5F6835975C64495268AC4B081CA30A8E2FF4003B6B",
+      "after_sha256": "732B8A6CAB2600E739370C0CC494BD3887E090D1B4CB2FF7506109A011BC74CB"
+    },
+    {
+      "id": "G889",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013090_3B47EA61ADE03D01.png",
+      "file": "pm/G889.png",
+      "before_sha256": "954BDBCA7244351D1B60671DDA84EFBE59FDC62488CFBF17CFD2F9A58165C9E8",
+      "after_sha256": "35C1016D90444660F6FCB1A4944160C363C7AF4087EEDE6C8F3B92D62D06A3DE"
+    },
+    {
+      "id": "G957",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013096_A898CC8C8D5C61A5.png",
+      "file": "pm/G957.png",
+      "before_sha256": "20405677B1BDA47E5329500CAA7F016875B15937C8625AF38C210FE41C8DB55D",
+      "after_sha256": "9995A2D91720297DFDD4578684A8EBFE25780A4B7AC945461D00F083EF284AEE"
+    },
+    {
+      "id": "G941",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013126_DE4BFFE5A52E4DA0.png",
+      "file": "pm/G941.png",
+      "before_sha256": "C135E971376C753892E287E5B965B3C66F7A2F3497805B8121DA50FF16965994",
+      "after_sha256": "88E6FA083F8F8C895F0B86F7DC36E55D929950628C38690D93B4408E4FF192EB"
+    },
+    {
+      "id": "G808",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013146_02756C213F373590.png",
+      "file": "pm/G808.png",
+      "before_sha256": "045CA8D2BD8CDE2AD88CCCA58A572BFC2A36E9223010D337DE9A90BCEBA8303C",
+      "after_sha256": "FCAA35B4DF1D586921F5D868892791D868D64FC456F9BC2963BF376DE9783D7C"
+    },
+    {
+      "id": "G809",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013148_6D463E5CDC5674C1.png",
+      "file": "pm/G809.png",
+      "before_sha256": "2A623510CF3EFC92105AAD33F5D012D860DF6165B6C94FF8AE3876F5749CFC6F",
+      "after_sha256": "BF22EDB7F736F70450BB0EF2CA93CE6571C777DD145FBE3443080316E77E9A74"
+    },
+    {
+      "id": "G806",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013180_0FB81CF0B0B35247.png",
+      "file": "pm/G806.png",
+      "before_sha256": "413A8B3EED6FA72DD683177CD48343A7D7DD706448B45EC93735EC0FF2771E0A",
+      "after_sha256": "9CC8C52D70B3E710E8144CFB9B132182F7181C8CCBDC08066E1DE1F99239DB25"
+    },
+    {
+      "id": "G958",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013180_2C499B29845D4786.png",
+      "file": "pm/G958.png",
+      "before_sha256": "314933CDD2F6D86616A119375D6FE3C7608671F2E1CFC2FFC24058A24667F20D",
+      "after_sha256": "E2B742E44D27F0F0F77EEBC6C25DFB56859E59163A39E66B1BD89573FAB7E56B"
+    },
+    {
+      "id": "G810",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013210_826C0D23C374B6EF.png",
+      "file": "pm/G810.png",
+      "before_sha256": "762A06FCE15D8A669410AE7D4441CFCBA14E3040947EC04DDD50B84D617C3345",
+      "after_sha256": "746821EC7D6E11E9C9CBCA63DA6373E5DCEC20BA637FCB4F387162C604FC66B2"
+    },
+    {
+      "id": "G913",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013216_071AAD47E7CF015D.png",
+      "file": "pm/G913.png",
+      "before_sha256": "0C31CA7E4D6BB8C03B4961063FE9413695B2266DF95E6161C77982A2B550A835",
+      "after_sha256": "3BEFB7ADB7D292989E3E8676EF4DAD4BE7C835F78EBFEF683AE726863CCB5EA2"
+    },
+    {
+      "id": "G807",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013218_7BE1D2B6A060D9B0.png",
+      "file": "pm/G807.png",
+      "before_sha256": "B6DE4438B93AB5188A43A114EC563BE1A69F2278D2D5DC42D4174890243AAC12",
+      "after_sha256": "D7C15A7A7F8CE5A005922147F7BFEF98CBC36F5FDDF3A2955D51CC91FC4229B8"
+    },
+    {
+      "id": "G944",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013234_FF5BF3168C42AF7B.png",
+      "file": "pm/G944.png",
+      "before_sha256": "3DAB07E7427742819BC856364DCAF24245B58C6B0C3D3BA2FDEBE7EFB07F2C06",
+      "after_sha256": "259E4D5B2E936E9752B62B610A5366901B6CC1693EC966EA831274C41A215991"
+    },
+    {
+      "id": "G558",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013244_B8C46708BAFA0527.png",
+      "file": "pm/G558.png",
+      "before_sha256": "2B5E1061BEEDECF1A9916B5F6835975C64495268AC4B081CA30A8E2FF4003B6B",
+      "after_sha256": "732B8A6CAB2600E739370C0CC494BD3887E090D1B4CB2FF7506109A011BC74CB"
+    },
+    {
+      "id": "G3179-2",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013260_7A63C93ED175E1C7.png",
+      "file": "pm/G3179-2.png",
+      "before_sha256": "97CEF11E28EEA7BED3899E4C01D5AE6C46CA8A9DB1AAF0ED6DF265309EE8E190",
+      "after_sha256": "F1531FA3F48F00DB28CBCDE5887F0A0F0C3F4BFDF9F7D7439251836F474669D7"
+    },
+    {
+      "id": "G919",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013412_1A3F87A6F2D29C9A.png",
+      "file": "pm/G919.png",
+      "before_sha256": "7B5C01BEB097EA87D1676156B16554B3FC7D1D7FBEA6484D9CB1995B7B1A73FA",
+      "after_sha256": "02EE2BE7EE67B43953E3905D55D2B97D833BD0481C93526BDC23FF4B5BF0E4C7"
+    },
+    {
+      "id": "G500",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013520_8D16F57D933990A5.png",
+      "file": "pm/G500.png",
+      "before_sha256": "2776E7BB6FA0BC6281BA5BD23AC1364864398F569CC63F91EEB0AE42B8F4B4C2",
+      "after_sha256": "A6F6DC6490FBC294964F984DB1A2DF358E1E7852773BBE71638B4D5427263A62"
+    },
+    {
+      "id": "G805",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013674_905C96A6E5DAF021.png",
+      "file": "pm/G805.png",
+      "before_sha256": "5AA33B709C80F4ABB8EC279A3BF954B2457F172EA78C3809CB65D827D53BE344",
+      "after_sha256": "2ACA6BF3E8BCC9FFA47601BB4E4C256AD333D0A3F7352A5039B20DFDD29130BA"
+    },
+    {
+      "id": "G923",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013676_2A2A22427848E46C.png",
+      "file": "pm/G923.png",
+      "before_sha256": "B2A9AFAF4E82792EC80459FB3FC87EE85A796086127827A99436CCE68CB24A3A",
+      "after_sha256": "B483DD40A7F08C20C6FBCCAE41D11DCCD67817F1A2DE15FC309C276AAD681D0F"
+    },
+    {
+      "id": "G809",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013812_4B6F64B583CBD59F.png",
+      "file": "pm/G809.png",
+      "before_sha256": "2A623510CF3EFC92105AAD33F5D012D860DF6165B6C94FF8AE3876F5749CFC6F",
+      "after_sha256": "BF22EDB7F736F70450BB0EF2CA93CE6571C777DD145FBE3443080316E77E9A74"
+    },
+    {
+      "id": "G808",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013816_A6C4DD48D90C5E5B.png",
+      "file": "pm/G808.png",
+      "before_sha256": "045CA8D2BD8CDE2AD88CCCA58A572BFC2A36E9223010D337DE9A90BCEBA8303C",
+      "after_sha256": "FCAA35B4DF1D586921F5D868892791D868D64FC456F9BC2963BF376DE9783D7C"
+    },
+    {
+      "id": "G806",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013842_07A416E212C9F10A.png",
+      "file": "pm/G806.png",
+      "before_sha256": "413A8B3EED6FA72DD683177CD48343A7D7DD706448B45EC93735EC0FF2771E0A",
+      "after_sha256": "9CC8C52D70B3E710E8144CFB9B132182F7181C8CCBDC08066E1DE1F99239DB25"
+    },
+    {
+      "id": "G929",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013874_0E9DC46FFED0F55A.png",
+      "file": "pm/G929.png",
+      "before_sha256": "174EF2B365EA18F0D1150E069026481CE71CF135DFE2F85516A62B256AAB572D",
+      "after_sha256": "2DDB9432ABAE9C4EF8B293343133C202C8F80439167851E075DF2646ECF2D001"
+    },
+    {
+      "id": "G810",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013874_E378B2D350B212D6.png",
+      "file": "pm/G810.png",
+      "before_sha256": "762A06FCE15D8A669410AE7D4441CFCBA14E3040947EC04DDD50B84D617C3345",
+      "after_sha256": "746821EC7D6E11E9C9CBCA63DA6373E5DCEC20BA637FCB4F387162C604FC66B2"
+    },
+    {
+      "id": "G807",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013882_67526CFD875C964D.png",
+      "file": "pm/G807.png",
+      "before_sha256": "B6DE4438B93AB5188A43A114EC563BE1A69F2278D2D5DC42D4174890243AAC12",
+      "after_sha256": "D7C15A7A7F8CE5A005922147F7BFEF98CBC36F5FDDF3A2955D51CC91FC4229B8"
+    },
+    {
+      "id": "G3185-2",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013898_05D30137BA4563C1.png",
+      "file": "pm/G3185-2.png",
+      "before_sha256": "C2B4C440276BF2C75758F86E6FD36F2A064DC0E4D3247F65C5B1D240C072B083",
+      "after_sha256": "9BA61A3628071977213A75DFA802C1EF92F5CC37A8BF0F2C2BEF2F7D29FB5B41"
+    },
+    {
+      "id": "G559",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013926_39A932A9EC21BE2E.png",
+      "file": "pm/G559.png",
+      "before_sha256": "385B938FAE0E8730A8F196BEB72BE8D4FFF1615AEF7FAAF86CC0E8ECE7F32C67",
+      "after_sha256": "B150AAA3863F07528F2C23FBDE4AF940D12D1134C132FD589A5907A0125CDC8A"
+    },
+    {
+      "id": "G917",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000013990_52F1C51957B987F0.png",
+      "file": "pm/G917.png",
+      "before_sha256": "40C94B793E987FC864552430CCB8CE3DEC516AEC212CA7F7827548CC67F72E9A",
+      "after_sha256": "C3FE840A413755DDBFEE695413D31ED54031B582B10708B5E8A4F88C0936851F"
+    },
+    {
+      "id": "G945",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014214_162363CEF93BF944.png",
+      "file": "pm/G945.png",
+      "before_sha256": "DCF21E19E92DA2266AF43186874842250300492703CC01D4C46D1B32017AAB96",
+      "after_sha256": "3310B19EAF0C26DD221DE51EAEE07CC39F803A3BC484C3B46EF7ADE063E60726"
+    },
+    {
+      "id": "G920",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014222_4C1E366EB9A9AEE0.png",
+      "file": "pm/G920.png",
+      "before_sha256": "4439EEA1262EF174473EACB4290FDCE1CB87C5DE95B0B014AE81CC5F52BDA802",
+      "after_sha256": "9E0DBF7DA6012BC4C19E2EAA87FAD4F679E4ED1DD838805E3FF2F8A0D58F683E"
+    },
+    {
+      "id": "G956-2",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014298_50151DCF55F7FB2D.png",
+      "file": "pm/G956-2.png",
+      "before_sha256": "50648AF6B396C125E982315C3057E364E8C3F5C34491B2A7604BFA5F875467FC",
+      "after_sha256": "84C5CF27F2C74FB69DCD1BB6F043F655CBEC31C50A1240E4327055D10E70F88C"
+    },
+    {
+      "id": "G942",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014328_1D402783E74C3E22.png",
+      "file": "pm/G942.png",
+      "before_sha256": "1BA79454D5657420DC5053943213B7E149BB0EA3741BA7BD341E8A8510E6796D",
+      "after_sha256": "C91E13526FCC447FD31C66B6EF7F10B33C6707BCA12CB2AD3104EBFAF6B002CF"
+    },
+    {
+      "id": "G914",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014420_2D5847474662D4EE.png",
+      "file": "pm/G914.png",
+      "before_sha256": "B23E1692D51781ED406DE4BC0BC059636C63369171B974A252A4F04AF800400E",
+      "after_sha256": "9C3A7F64C46E9817A35211F6B022ED7A278F33E9686C2C4E2D71947FE2E9F5AC"
+    },
+    {
+      "id": "G502",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014626_EA036F56DB8F3948.png",
+      "file": "pm/G502.png",
+      "before_sha256": "298931E83FA204EBAEE0984D547477E4AB8B45C00BA9492A52D120FCAEE68020",
+      "after_sha256": "2B61B79628723F110C7D57CFF786D06BF130181C3FF870B7D74E38D1AE30C62C"
+    },
+    {
+      "id": "G559",
+      "group": "设置底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014678_E6CDB9D45A5C266E.png",
+      "file": "pm/G559.png",
+      "before_sha256": "385B938FAE0E8730A8F196BEB72BE8D4FFF1615AEF7FAAF86CC0E8ECE7F32C67",
+      "after_sha256": "B150AAA3863F07528F2C23FBDE4AF940D12D1134C132FD589A5907A0125CDC8A"
+    },
+    {
+      "id": "G508",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014684_4C116EFE7371869A.png",
+      "file": "pm/G508.png",
+      "before_sha256": "F9D2027BA88F46B94D19933A08F5CEE6E836077B968C58F2BA948133666BCA9E",
+      "after_sha256": "C44973FC347EFE23EE08BD54E14189DA8FAE36DA13E524D09ACB6D2B29746F38"
+    },
+    {
+      "id": "G512",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014724_27C3891440D7BF94.png",
+      "file": "pm/G512.png",
+      "before_sha256": "0881E2EADAC764269B8D8E8368B40315314A8701842B2D81829D3F508FF085AB",
+      "after_sha256": "A86238E88C7F0E591C8C9FE2E0E5FC8ABD42B38DA1F6A072BFBF66A017D29069"
+    },
+    {
+      "id": "G506",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014732_811C73194B64275B.png",
+      "file": "pm/G506.png",
+      "before_sha256": "839B05D6CE4FDC26BB0AE59A7C8D5E22EF89F1014183E0A498A0B4EC4624DB5A",
+      "after_sha256": "E19FF27A698A4FAE89CC061CE3A044386EB985FFDC3289A82B011F8459BF0BEA"
+    },
+    {
+      "id": "G518",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014734_057201F1A1AF69DB.png",
+      "file": "pm/G518.png",
+      "before_sha256": "7DD7313FA8F732943141C74FFD19A4FFCAB83CE095829FB619A4B8429D641F6E",
+      "after_sha256": "E48F96D7E2AC456840F670295111C1B1931EFD14A8D70719657C62387FBB1633"
+    },
+    {
+      "id": "G505",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014746_263E31340987FA6D.png",
+      "file": "pm/G505.png",
+      "before_sha256": "5121C886541348E5F70AC1C2B5406579D93E64FC71C8B73D9EBF5F308832960A",
+      "after_sha256": "23590445AA7D499FEF4E0EC72363979291F782282540FD305AB1CEAF6F795BB6"
+    },
+    {
+      "id": "G515",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014756_3B77FDB296C19416.png",
+      "file": "pm/G515.png",
+      "before_sha256": "67E2EE7A8AD68FEB302CBFEB5EB5BF38C086C67C164F78B675AD359EA3730C2C",
+      "after_sha256": "96B99B20B26569795D45B0F0BDB7D30ACA2F4F690BC17CAC0670272C40433606"
+    },
+    {
+      "id": "G516",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014758_553D5A1BA637BEF8.png",
+      "file": "pm/G516.png",
+      "before_sha256": "73E38F842F727697A276C544C6A30C61833A39702A4E46F3A4A0509988967BE7",
+      "after_sha256": "35633EC9D2DFC0D00BDC278A38D1B8FB24A1EC1C22AE72B56D39259CF9E3AF76"
+    },
+    {
+      "id": "G513",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014770_8403C11344DC0547.png",
+      "file": "pm/G513.png",
+      "before_sha256": "8FAD34242AF7E6778E7EAF9DC865AB182A0405B786527A3533F64E5DC682E83F",
+      "after_sha256": "68A9779A6DAA02DFB038B9671746A26F362621509FAF50401519FFE67888B181"
+    },
+    {
+      "id": "G503",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014772_DF302DA4926EE79C.png",
+      "file": "pm/G503.png",
+      "before_sha256": "9E6799C8F61ECF59A1276A7B8E7439747EF615C381C7AB435DD799F1BB7093E5",
+      "after_sha256": "548A2BD1D180736AE6DEB51E0F8F4565C8FC85C9BF46A19A0D2DF5487F518252"
+    },
+    {
+      "id": "G510",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014776_EB593B0BC6D3B86F.png",
+      "file": "pm/G510.png",
+      "before_sha256": "F861EF3992647B05AE4194B91EE2E543B0D2DC3B8154BD90053DCCE9401B6BB0",
+      "after_sha256": "D149724DC1D9D3C116088168082128C0B63F6C1E8BDF52BBF1A4D9F6E5A20367"
+    },
+    {
+      "id": "G504",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014784_668BA236DC74612D.png",
+      "file": "pm/G504.png",
+      "before_sha256": "9BFF7D8E83F5ED50D398911FAEEB69020454C5C69260475F0A28571913012B48",
+      "after_sha256": "85BDE408B2CF5F3819538F5F6000A7594779C7E3EBCFAA94D1594143A04CFA7C"
+    },
+    {
+      "id": "G509",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014786_31D15BE23303BEEB.png",
+      "file": "pm/G509.png",
+      "before_sha256": "0833E1017C9DDE0A5AE0AD72C16B0F926956D9DCBA9DC3B0F036D9854A2AB094",
+      "after_sha256": "4F5E6F8BD34D90ED4EFE37BD97E1F953AEF0DEEC0E6F4E2FA3B8A0C419D2F309"
+    },
+    {
+      "id": "G514",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014792_2AE289D2A779416E.png",
+      "file": "pm/G514.png",
+      "before_sha256": "2E4A3839DFE8D2EA959AC7B392B051F898CD3A908570C13A5C8021549E8DD39F",
+      "after_sha256": "4AB723F251384762656D170503EB2F7967975CF68B0BDA98A2270378685B1F88"
+    },
+    {
+      "id": "G507",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014798_FE48609FEEE3CB54.png",
+      "file": "pm/G507.png",
+      "before_sha256": "B70BEFEDEE25B7C08BCAE04E8E3673C4C72FD3CA2DD2CA126580B32C5F0AD29C",
+      "after_sha256": "DE18972AD576642EF76A1CE40B198D8EB9F0729A9525BE2C1D7C11B48C96B307"
+    },
+    {
+      "id": "G519",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014816_19A551BAC7670FA3.png",
+      "file": "pm/G519.png",
+      "before_sha256": "FFEE6E451EF70E54639936BC112752315DA493494F883FCD9D2F9604A1A76527",
+      "after_sha256": "CA4FA1040721F13BE63120E325680920811663041BF0D9F04C160831F2F70B1E"
+    },
+    {
+      "id": "G517",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014822_CEC3CFCE6C5D5F61.png",
+      "file": "pm/G517.png",
+      "before_sha256": "8402122FCB701AC4E5CF035E1EF0997609012936E8F179C43E8BE7A519300501",
+      "after_sha256": "BF23D399EAABB706F78B1D8172B93E401F326224E00DC2CAB02F8BA4DF944082"
+    },
+    {
+      "id": "G520",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014846_5B199079A5E8DDD7.png",
+      "file": "pm/G520.png",
+      "before_sha256": "66122F8DFFEA549EBE1656A80DAFDF319593C269D335E8B1CFB7D8C2CDD8BB88",
+      "after_sha256": "A4FBCBB91A5F1F16AC830FB3DE11CAC74F177E4BDD916ADFF23E3CF26C1E5F5D"
+    },
+    {
+      "id": "G511",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014848_75CA6E35C34D87BA.png",
+      "file": "pm/G511.png",
+      "before_sha256": "567141B5CDE99DF65B80D0E78682CE49C0A66D69AD68866BAACFA4CDAAF59769",
+      "after_sha256": "4E4F7F0F1F61009AB8357A31E59E7DCA8F4EA6AE5E31E096C8C977825864D057"
+    },
+    {
+      "id": "G521",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014880_FC30ED72BC7A4950.png",
+      "file": "pm/G521.png",
+      "before_sha256": "7ECFA488822D309ACC216E97F12762548A6F66C6305C3CB8C25B64B3C4C570E3",
+      "after_sha256": "806F65981828263675E49FB326720045548E0455EAE58651F103664130740F02"
+    },
+    {
+      "id": "G880",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000014970_436FFA12B8F6CCEB.png",
+      "file": "pm/G880.png",
+      "before_sha256": "618F072B8145DD7E16C737D1CDF9621B992E9ED5E735B9530F5D64E1A9642816",
+      "after_sha256": "D1DDD8135406F4F53D1D4B78A721AB3CFA33EA3F7671D77D27CE26CF98348A21"
+    },
+    {
+      "id": "G522",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015002_6078A80AFEF6D385.png",
+      "file": "pm/G522.png",
+      "before_sha256": "673C88B72946ABF0E69799A6DF30722BE40B25ACC08C2BA96490B5EF7A00AB0B",
+      "after_sha256": "FBA518273115641C3032A9D29971B698FE72F021C6424158E5B02C98781D3BAD"
+    },
+    {
+      "id": "G528",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015074_CE25084A66AB09DB.png",
+      "file": "pm/G528.png",
+      "before_sha256": "9FFC54CA4087A42CDEAE2F066FFDD50DD11F092A82FD7356B2436832C33873D9",
+      "after_sha256": "B415D09FC81855B647C54D9F7345481DCB564C961ED5A9240E92FA7BBF281774"
+    },
+    {
+      "id": "G927",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015102_E03B0D570D6BCFA0.png",
+      "file": "pm/G927.png",
+      "before_sha256": "9C444B7E934DD836530E369EB9C58A3B540AAD35B87B7421E4782840890F97EC",
+      "after_sha256": "99ACEB528FDD1EDC245F291A1835DE325402E121D0ABDE41F71DBCCFC387316E"
+    },
+    {
+      "id": "G526",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015136_6E0E0849F2C6EBAC.png",
+      "file": "pm/G526.png",
+      "before_sha256": "D3BF81751A223C73D062542DE1B697840714BB1756FE0C7505B21F1078F403AE",
+      "after_sha256": "D7B56A798DD80D30D0C8454CB433F2E07AEADB6AE856977ACB161BF47A422D31"
+    },
+    {
+      "id": "G532",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015142_3325BB8BE48F9B60.png",
+      "file": "pm/G532.png",
+      "before_sha256": "D69B00821514D6E50E48C5789CA82C485D320D493845A8A3286BAE7DFA45A6CB",
+      "after_sha256": "997A20959943424A14195BE27323BFAD5713AA7F4D7236D576F0D14E474FF0D0"
+    },
+    {
+      "id": "G881",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015146_A1FE76D1FE743F66.png",
+      "file": "pm/G881.png",
+      "before_sha256": "B9C67029DE6CB3BCEE2104095F3CCDAE4E949B8B76213D056A54CA34875FCEB7",
+      "after_sha256": "4BEBA7A099F8D58064FAE0E9F76747CF0E155C737C028B9B3E226EB5061C2A26"
+    },
+    {
+      "id": "G538",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015150_FB68840E39AAD00C.png",
+      "file": "pm/G538.png",
+      "before_sha256": "6943292846DE97A803DD799B9446A19E2E1BD036BB102158DA40202BBEFD850D",
+      "after_sha256": "E96A37096998908AE2DDE79FC792D4AE3E4463948088B032A8C53BB6D85FF7ED"
+    },
+    {
+      "id": "G949",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015154_3F90EC91DBD98D8B.png",
+      "file": "pm/G949.png",
+      "before_sha256": "6ECA3F7BD3316306C8C2AD67A3DB83BEB3BA977DEC975B0DCD65C1C615357E8F",
+      "after_sha256": "E016C85297DD6A25EB4AFAE1A0D5897408F12807D6A80B6CE9F9F822E72EC2B7"
+    },
+    {
+      "id": "G525",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015162_F63B8830C6C59162.png",
+      "file": "pm/G525.png",
+      "before_sha256": "ED66EB7945E36941001797C845DECACB95C11A4601572899691FCE6EB7244565",
+      "after_sha256": "A09AD71FAA9D93BE164F51B7D4CEAADBAA25771D1162E6FF7A6DBDCBE7B50458"
+    },
+    {
+      "id": "G523",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015176_AF1968FE6E9285E7.png",
+      "file": "pm/G523.png",
+      "before_sha256": "8B86A9E2673D805EDE1CBCFC7144D28871B09D5B0AC0BA8AFB33591FEDA6DC52",
+      "after_sha256": "069BFAFA9B29D9A6B332AB7EC33A238BC4A776317B6C723B47D7E74A5F403AEC"
+    },
+    {
+      "id": "G530",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015184_F3F681DD2564A077.png",
+      "file": "pm/G530.png",
+      "before_sha256": "A49CAA0B8B102B968E5347B8BDDCC4E3B32847BD3CA65C29E5E9C85AFBBFF6DD",
+      "after_sha256": "A3CBE89656044635917A0B4F20526E80ACC36131B26CFA1464A6B7E5471164A0"
+    },
+    {
+      "id": "G536",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015190_2CE5B1BC418CF26D.png",
+      "file": "pm/G536.png",
+      "before_sha256": "B40818BDB8D96A2E030AC07F51C684CE96015C524800CA6E09716BAD98F1F6E2",
+      "after_sha256": "753B1B1BCE964C08FFD8774055E526806DC8380E272B174CA88A781D35B20FA3"
+    },
+    {
+      "id": "G533",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015198_F10C3301BD216AAA.png",
+      "file": "pm/G533.png",
+      "before_sha256": "8AAFBCA626A0AB0901EEC7B91B65426CB16763C012BC8B19BF82CBF595DB3B19",
+      "after_sha256": "F927E9A569BD306C665B16A4D9B29D967EBA95E7BC59EC2CC29BFB154CC76643"
+    },
+    {
+      "id": "G535",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015200_AB1DE9468176F89E.png",
+      "file": "pm/G535.png",
+      "before_sha256": "B50E05FA40AB2829A1DA2D2D9FB10826AF714581402210253C000955BA4BB346",
+      "after_sha256": "28A2EB92B83ECA786AE9D2AC3426F881258D2DD3D91F16DC02CED090E167AE50"
+    },
+    {
+      "id": "G524",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015204_C7651C1C45EB47D0.png",
+      "file": "pm/G524.png",
+      "before_sha256": "A416B260DC99840FFE7683FEBE319D83A6EFECB6D0E18F71CA0A6370D6209481",
+      "after_sha256": "BEB84BDAF9545988C2B11FC2AEC6E8D547BF330B93E6DBBD511429727AC7A3A8"
+    },
+    {
+      "id": "G529",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015224_77F2CE76503B4E70.png",
+      "file": "pm/G529.png",
+      "before_sha256": "08F3EC7535C54144A4FA4A07CA49C63A8E48BE3E798B1A0A91B599BD60DD3C19",
+      "after_sha256": "784A29D17E801CB0EB9A4A61E056C2E5DD0A0A7212FD24A55D1A9E7B34AAB22A"
+    },
+    {
+      "id": "G527",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015226_05339599F460ADBF.png",
+      "file": "pm/G527.png",
+      "before_sha256": "BC71FDB9C95A7C30A49A3A53948B10B09733E334129FF5EEF078B54378304B88",
+      "after_sha256": "1F38CD70035EAE55FB67E1E5A0E3747F366AF07A8B04D3A51F270E03CD1AA604"
+    },
+    {
+      "id": "G974",
+      "group": "标题菜单圆体",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015232_211817BEC3EA60B3.png",
+      "file": "pm/G974.png",
+      "before_sha256": "BE5488DFB5AC03A5CB99638425C7C5A51FC537FE68ECF57CFEC832414DDE5821",
+      "after_sha256": "1CA8EC9CCD0C0CE1E2F2418FE05C2FDE7DC78AC679A1715DA479DE13F67E9938"
+    },
+    {
+      "id": "G534",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015236_2BE7F052880A9115.png",
+      "file": "pm/G534.png",
+      "before_sha256": "5719CE17806E2202A92F82C872C40436F4D7E06CF0B20544A3C079D8BD1B3F2A",
+      "after_sha256": "593845279A31E48A42D27C95BFAA3FD908645CB618CE5F79AE1F75E6DB46595C"
+    },
+    {
+      "id": "G539",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015278_6777FA766E1A228C.png",
+      "file": "pm/G539.png",
+      "before_sha256": "A414FBD0871A41B298FDAA8B896296ED0C37ABCB370EB25A90569073C7BA9D7D",
+      "after_sha256": "8CCF7123F4A76BA2E26C3D31DEBE9918A236193686F56FC22203340592ECF429"
+    },
+    {
+      "id": "G537",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015280_985BFA9D45FA8FC9.png",
+      "file": "pm/G537.png",
+      "before_sha256": "684025C28DB9CBB1C5DD31EB799A11A0D9B792F6DCA605F6A9C46B532414AB4A",
+      "after_sha256": "3F5A60D82611D5C8D4BAE95F55500DC4F387477E0E3A44E087E9B9C177376822"
+    },
+    {
+      "id": "G540",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015286_E3D811C31BF92DF4.png",
+      "file": "pm/G540.png",
+      "before_sha256": "BDBF770CDF2FC1CFCA5E078CF4BC3D4DB7A31A0875C556554A47A5687C449CDB",
+      "after_sha256": "C1E5A19F4C8F634917AD70DF9D51BA2B44B074CF9398632EB98E429030C086F7"
+    },
+    {
+      "id": "G531",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015318_FA07D9041D955EFE.png",
+      "file": "pm/G531.png",
+      "before_sha256": "D07509AA7B5026DCD5AD77D7A90B86A2A83A0857807CF0ADDEDDC7F572F05B7A",
+      "after_sha256": "2F032C65C6B6DC6F9F48CF96F12BDF5E2B59815458E433F77BB6E5D15F487A5D"
+    },
+    {
+      "id": "G946",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015336_83EAAB869DACEE09.png",
+      "file": "pm/G946.png",
+      "before_sha256": "B9F7E1D0E9E5F4CADF2C6D597F30B84146F1BCED462E57C1A44E4C069B8C1BF6",
+      "after_sha256": "47C0A2BCA3389B86390158962B3B85EDE7A987F922956F1547D4CACD82492C05"
+    },
+    {
+      "id": "G882",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015338_C904873BC71B116E.png",
+      "file": "pm/G882.png",
+      "before_sha256": "C30B385482EB8D1424BE5EF095FCEE923A343E9EFB851EB5B0A1FF7AEB16E856",
+      "after_sha256": "76BBB305ECC63C1C842E5B06F3E8111C594DCE65FC2FB7120DE8419A8C6DBED1"
+    },
+    {
+      "id": "G541",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015360_B32D7DD3FEB72764.png",
+      "file": "pm/G541.png",
+      "before_sha256": "35B3D807B6202996E8AED6404159EE44361508AF7FB8BAD372B294D6F3CCC76D",
+      "after_sha256": "170CB4FEDE86716AA1A91F1436A6FA53C03AD174C1FCC57BD09CBA1DFE35B109"
+    },
+    {
+      "id": "G502",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015506_A1764E31ADB28CA9.png",
+      "file": "pm/G502.png",
+      "before_sha256": "298931E83FA204EBAEE0984D547477E4AB8B45C00BA9492A52D120FCAEE68020",
+      "after_sha256": "2B61B79628723F110C7D57CFF786D06BF130181C3FF870B7D74E38D1AE30C62C"
+    },
+    {
+      "id": "G508",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015542_215717BD1940F8F4.png",
+      "file": "pm/G508.png",
+      "before_sha256": "F9D2027BA88F46B94D19933A08F5CEE6E836077B968C58F2BA948133666BCA9E",
+      "after_sha256": "C44973FC347EFE23EE08BD54E14189DA8FAE36DA13E524D09ACB6D2B29746F38"
+    },
+    {
+      "id": "G937",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015576_45E799E9F78BDCFF.png",
+      "file": "pm/G937.png",
+      "before_sha256": "2401985E332A68F21AD16C5AA03881C25F5915315789E1292142870624C3CFD8",
+      "after_sha256": "BF25F1069F8992FC8BD7D70DF7FC853A79AD140B194372A00927FD59E89162E3"
+    },
+    {
+      "id": "G512",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015586_5884EEC6C6803CB6.png",
+      "file": "pm/G512.png",
+      "before_sha256": "0881E2EADAC764269B8D8E8368B40315314A8701842B2D81829D3F508FF085AB",
+      "after_sha256": "A86238E88C7F0E591C8C9FE2E0E5FC8ABD42B38DA1F6A072BFBF66A017D29069"
+    },
+    {
+      "id": "G518",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015588_6D7E5A5D50EA4FA8.png",
+      "file": "pm/G518.png",
+      "before_sha256": "7DD7313FA8F732943141C74FFD19A4FFCAB83CE095829FB619A4B8429D641F6E",
+      "after_sha256": "E48F96D7E2AC456840F670295111C1B1931EFD14A8D70719657C62387FBB1633"
+    },
+    {
+      "id": "G505",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015598_03013FAE839FF15C.png",
+      "file": "pm/G505.png",
+      "before_sha256": "5121C886541348E5F70AC1C2B5406579D93E64FC71C8B73D9EBF5F308832960A",
+      "after_sha256": "23590445AA7D499FEF4E0EC72363979291F782282540FD305AB1CEAF6F795BB6"
+    },
+    {
+      "id": "G506",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015598_915B73500DDB7672.png",
+      "file": "pm/G506.png",
+      "before_sha256": "839B05D6CE4FDC26BB0AE59A7C8D5E22EF89F1014183E0A498A0B4EC4624DB5A",
+      "after_sha256": "E19FF27A698A4FAE89CC061CE3A044386EB985FFDC3289A82B011F8459BF0BEA"
+    },
+    {
+      "id": "G515",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015608_A78D2FD85F3744CA.png",
+      "file": "pm/G515.png",
+      "before_sha256": "67E2EE7A8AD68FEB302CBFEB5EB5BF38C086C67C164F78B675AD359EA3730C2C",
+      "after_sha256": "96B99B20B26569795D45B0F0BDB7D30ACA2F4F690BC17CAC0670272C40433606"
+    },
+    {
+      "id": "G516",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015620_A35BD633830227C8.png",
+      "file": "pm/G516.png",
+      "before_sha256": "73E38F842F727697A276C544C6A30C61833A39702A4E46F3A4A0509988967BE7",
+      "after_sha256": "35633EC9D2DFC0D00BDC278A38D1B8FB24A1EC1C22AE72B56D39259CF9E3AF76"
+    },
+    {
+      "id": "G513",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015622_B4C91BD38D2E046A.png",
+      "file": "pm/G513.png",
+      "before_sha256": "8FAD34242AF7E6778E7EAF9DC865AB182A0405B786527A3533F64E5DC682E83F",
+      "after_sha256": "68A9779A6DAA02DFB038B9671746A26F362621509FAF50401519FFE67888B181"
+    },
+    {
+      "id": "G503",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015626_707AA6FE764D8250.png",
+      "file": "pm/G503.png",
+      "before_sha256": "9E6799C8F61ECF59A1276A7B8E7439747EF615C381C7AB435DD799F1BB7093E5",
+      "after_sha256": "548A2BD1D180736AE6DEB51E0F8F4565C8FC85C9BF46A19A0D2DF5487F518252"
+    },
+    {
+      "id": "G510",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015634_70F00F8F2D21412B.png",
+      "file": "pm/G510.png",
+      "before_sha256": "F861EF3992647B05AE4194B91EE2E543B0D2DC3B8154BD90053DCCE9401B6BB0",
+      "after_sha256": "D149724DC1D9D3C116088168082128C0B63F6C1E8BDF52BBF1A4D9F6E5A20367"
+    },
+    {
+      "id": "G522",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015638_A9725A45836DC69C.png",
+      "file": "pm/G522.png",
+      "before_sha256": "673C88B72946ABF0E69799A6DF30722BE40B25ACC08C2BA96490B5EF7A00AB0B",
+      "after_sha256": "FBA518273115641C3032A9D29971B698FE72F021C6424158E5B02C98781D3BAD"
+    },
+    {
+      "id": "G509",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015644_E357805AF8BD9BF8.png",
+      "file": "pm/G509.png",
+      "before_sha256": "0833E1017C9DDE0A5AE0AD72C16B0F926956D9DCBA9DC3B0F036D9854A2AB094",
+      "after_sha256": "4F5E6F8BD34D90ED4EFE37BD97E1F953AEF0DEEC0E6F4E2FA3B8A0C419D2F309"
+    },
+    {
+      "id": "G504",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015650_65C14310396FB8A1.png",
+      "file": "pm/G504.png",
+      "before_sha256": "9BFF7D8E83F5ED50D398911FAEEB69020454C5C69260475F0A28571913012B48",
+      "after_sha256": "85BDE408B2CF5F3819538F5F6000A7594779C7E3EBCFAA94D1594143A04CFA7C"
+    },
+    {
+      "id": "G507",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015652_160859C51B67A2C0.png",
+      "file": "pm/G507.png",
+      "before_sha256": "B70BEFEDEE25B7C08BCAE04E8E3673C4C72FD3CA2DD2CA126580B32C5F0AD29C",
+      "after_sha256": "DE18972AD576642EF76A1CE40B198D8EB9F0729A9525BE2C1D7C11B48C96B307"
+    },
+    {
+      "id": "G514",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015658_197A46B59D100890.png",
+      "file": "pm/G514.png",
+      "before_sha256": "2E4A3839DFE8D2EA959AC7B392B051F898CD3A908570C13A5C8021549E8DD39F",
+      "after_sha256": "4AB723F251384762656D170503EB2F7967975CF68B0BDA98A2270378685B1F88"
+    },
+    {
+      "id": "G528",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015670_02BE98E3E78E409B.png",
+      "file": "pm/G528.png",
+      "before_sha256": "9FFC54CA4087A42CDEAE2F066FFDD50DD11F092A82FD7356B2436832C33873D9",
+      "after_sha256": "B415D09FC81855B647C54D9F7345481DCB564C961ED5A9240E92FA7BBF281774"
+    },
+    {
+      "id": "G3179",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015670_7B48385EBC1DCA14.png",
+      "file": "pm/G3179.png",
+      "before_sha256": "C668A89846E648D25605F3A430F0898BF80F9F2B876AB49FB55400F1BE2ED2DD",
+      "after_sha256": "02343DE42B64DE88D1C6AFA80735794B4C2A3BDADCBBF3AAEFFB4B616EA77030"
+    },
+    {
+      "id": "G3184-3",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015678_215AD0E397A2EA9A.png",
+      "file": "pm/G3184-3.png",
+      "before_sha256": "8312926CFC8BE71807AFBB7ED0F1406D79BE65553154FD45B07D4F30C29DEA6D",
+      "after_sha256": "ECB693F0FA3F79E8BD8C263423D516A5F1B2282150C4048A886B4CE155F9B4CA"
+    },
+    {
+      "id": "G517",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015680_7EF8D726698194B6.png",
+      "file": "pm/G517.png",
+      "before_sha256": "8402122FCB701AC4E5CF035E1EF0997609012936E8F179C43E8BE7A519300501",
+      "after_sha256": "BF23D399EAABB706F78B1D8172B93E401F326224E00DC2CAB02F8BA4DF944082"
+    },
+    {
+      "id": "G519",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015682_001EBC64E1370C82.png",
+      "file": "pm/G519.png",
+      "before_sha256": "FFEE6E451EF70E54639936BC112752315DA493494F883FCD9D2F9604A1A76527",
+      "after_sha256": "CA4FA1040721F13BE63120E325680920811663041BF0D9F04C160831F2F70B1E"
+    },
+    {
+      "id": "G520",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015700_47C27DECCC4D4D6A.png",
+      "file": "pm/G520.png",
+      "before_sha256": "66122F8DFFEA549EBE1656A80DAFDF319593C269D335E8B1CFB7D8C2CDD8BB88",
+      "after_sha256": "A4FBCBB91A5F1F16AC830FB3DE11CAC74F177E4BDD916ADFF23E3CF26C1E5F5D"
+    },
+    {
+      "id": "G521",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015706_B8AD503A660FF946.png",
+      "file": "pm/G521.png",
+      "before_sha256": "7ECFA488822D309ACC216E97F12762548A6F66C6305C3CB8C25B64B3C4C570E3",
+      "after_sha256": "806F65981828263675E49FB326720045548E0455EAE58651F103664130740F02"
+    },
+    {
+      "id": "G938",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015712_B198E94E2CD7F4FF.png",
+      "file": "pm/G938.png",
+      "before_sha256": "FE634753E223AF85BBB02E1678E38A6116BBF7FBF4B1CD06646F4F5E0D454C09",
+      "after_sha256": "87599338FD6EC20833A86977D6ED2C95E6E73AAF41D566BC82DB6B65C269AA4E"
+    },
+    {
+      "id": "G538",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015720_585BB96831E73875.png",
+      "file": "pm/G538.png",
+      "before_sha256": "6943292846DE97A803DD799B9446A19E2E1BD036BB102158DA40202BBEFD850D",
+      "after_sha256": "E96A37096998908AE2DDE79FC792D4AE3E4463948088B032A8C53BB6D85FF7ED"
+    },
+    {
+      "id": "G511",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015726_B14337EBD24203EE.png",
+      "file": "pm/G511.png",
+      "before_sha256": "567141B5CDE99DF65B80D0E78682CE49C0A66D69AD68866BAACFA4CDAAF59769",
+      "after_sha256": "4E4F7F0F1F61009AB8357A31E59E7DCA8F4EA6AE5E31E096C8C977825864D057"
+    },
+    {
+      "id": "G532",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015730_E289D2D8B8DA381C.png",
+      "file": "pm/G532.png",
+      "before_sha256": "D69B00821514D6E50E48C5789CA82C485D320D493845A8A3286BAE7DFA45A6CB",
+      "after_sha256": "997A20959943424A14195BE27323BFAD5713AA7F4D7236D576F0D14E474FF0D0"
+    },
+    {
+      "id": "G526",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015734_831A80D5D9B75DD0.png",
+      "file": "pm/G526.png",
+      "before_sha256": "D3BF81751A223C73D062542DE1B697840714BB1756FE0C7505B21F1078F403AE",
+      "after_sha256": "D7B56A798DD80D30D0C8454CB433F2E07AEADB6AE856977ACB161BF47A422D31"
+    },
+    {
+      "id": "G525",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015742_B22C7198DB8E38AD.png",
+      "file": "pm/G525.png",
+      "before_sha256": "ED66EB7945E36941001797C845DECACB95C11A4601572899691FCE6EB7244565",
+      "after_sha256": "A09AD71FAA9D93BE164F51B7D4CEAADBAA25771D1162E6FF7A6DBDCBE7B50458"
+    },
+    {
+      "id": "G535",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015752_9477F3419F251EC5.png",
+      "file": "pm/G535.png",
+      "before_sha256": "B50E05FA40AB2829A1DA2D2D9FB10826AF714581402210253C000955BA4BB346",
+      "after_sha256": "28A2EB92B83ECA786AE9D2AC3426F881258D2DD3D91F16DC02CED090E167AE50"
+    },
+    {
+      "id": "G536",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015756_56A50D01D8A3A9E6.png",
+      "file": "pm/G536.png",
+      "before_sha256": "B40818BDB8D96A2E030AC07F51C684CE96015C524800CA6E09716BAD98F1F6E2",
+      "after_sha256": "753B1B1BCE964C08FFD8774055E526806DC8380E272B174CA88A781D35B20FA3"
+    },
+    {
+      "id": "G950",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015758_71FAA3E3236B97A4.png",
+      "file": "pm/G950.png",
+      "before_sha256": "DB70EED28E4D87088588242B22E6921019998D0B7CEE6DB785019E9E7D72FDB9",
+      "after_sha256": "E51140BE03E440B12923CC0F081FF99D0C97C6E7B227C817287A4F518A218576"
+    },
+    {
+      "id": "G533",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015766_E21AEB32B3C99920.png",
+      "file": "pm/G533.png",
+      "before_sha256": "8AAFBCA626A0AB0901EEC7B91B65426CB16763C012BC8B19BF82CBF595DB3B19",
+      "after_sha256": "F927E9A569BD306C665B16A4D9B29D967EBA95E7BC59EC2CC29BFB154CC76643"
+    },
+    {
+      "id": "G523",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015770_8ABDC94E2FED102E.png",
+      "file": "pm/G523.png",
+      "before_sha256": "8B86A9E2673D805EDE1CBCFC7144D28871B09D5B0AC0BA8AFB33591FEDA6DC52",
+      "after_sha256": "069BFAFA9B29D9A6B332AB7EC33A238BC4A776317B6C723B47D7E74A5F403AEC"
+    },
+    {
+      "id": "G530",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015778_9B997D750C5F43AF.png",
+      "file": "pm/G530.png",
+      "before_sha256": "A49CAA0B8B102B968E5347B8BDDCC4E3B32847BD3CA65C29E5E9C85AFBBFF6DD",
+      "after_sha256": "A3CBE89656044635917A0B4F20526E80ACC36131B26CFA1464A6B7E5471164A0"
+    },
+    {
+      "id": "G524",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015796_2EBAD48B0F508DFC.png",
+      "file": "pm/G524.png",
+      "before_sha256": "A416B260DC99840FFE7683FEBE319D83A6EFECB6D0E18F71CA0A6370D6209481",
+      "after_sha256": "BEB84BDAF9545988C2B11FC2AEC6E8D547BF330B93E6DBBD511429727AC7A3A8"
+    },
+    {
+      "id": "G529",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015800_89E57A8794AB42D2.png",
+      "file": "pm/G529.png",
+      "before_sha256": "08F3EC7535C54144A4FA4A07CA49C63A8E48BE3E798B1A0A91B599BD60DD3C19",
+      "after_sha256": "784A29D17E801CB0EB9A4A61E056C2E5DD0A0A7212FD24A55D1A9E7B34AAB22A"
+    },
+    {
+      "id": "G534",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015802_D42B44BCD2D943A6.png",
+      "file": "pm/G534.png",
+      "before_sha256": "5719CE17806E2202A92F82C872C40436F4D7E06CF0B20544A3C079D8BD1B3F2A",
+      "after_sha256": "593845279A31E48A42D27C95BFAA3FD908645CB618CE5F79AE1F75E6DB46595C"
+    },
+    {
+      "id": "G527",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015810_11FBCBF55B3BEB38.png",
+      "file": "pm/G527.png",
+      "before_sha256": "BC71FDB9C95A7C30A49A3A53948B10B09733E334129FF5EEF078B54378304B88",
+      "after_sha256": "1F38CD70035EAE55FB67E1E5A0E3747F366AF07A8B04D3A51F270E03CD1AA604"
+    },
+    {
+      "id": "G939",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015824_EDB002CB1F11EA88.png",
+      "file": "pm/G939.png",
+      "before_sha256": "0158332AB2D67FA3CD741CFB2C604D4749657C59F1ABD0735A12660E03F340F7",
+      "after_sha256": "E79B678F746CF917A51BAAEFC3F7EFA076C8A5E9FEECDF5E9593E07EEF54E2A4"
+    },
+    {
+      "id": "G539",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015832_4B52794FBEB2ED1D.png",
+      "file": "pm/G539.png",
+      "before_sha256": "A414FBD0871A41B298FDAA8B896296ED0C37ABCB370EB25A90569073C7BA9D7D",
+      "after_sha256": "8CCF7123F4A76BA2E26C3D31DEBE9918A236193686F56FC22203340592ECF429"
+    },
+    {
+      "id": "G537",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015838_6B5CD4F4402DA722.png",
+      "file": "pm/G537.png",
+      "before_sha256": "684025C28DB9CBB1C5DD31EB799A11A0D9B792F6DCA605F6A9C46B532414AB4A",
+      "after_sha256": "3F5A60D82611D5C8D4BAE95F55500DC4F387477E0E3A44E087E9B9C177376822"
+    },
+    {
+      "id": "G540",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015844_81C8317EE9017D5C.png",
+      "file": "pm/G540.png",
+      "before_sha256": "BDBF770CDF2FC1CFCA5E078CF4BC3D4DB7A31A0875C556554A47A5687C449CDB",
+      "after_sha256": "C1E5A19F4C8F634917AD70DF9D51BA2B44B074CF9398632EB98E429030C086F7"
+    },
+    {
+      "id": "G951",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015862_CB7AE6460862BAE0.png",
+      "file": "pm/G951.png",
+      "before_sha256": "C451F18CBE036323B6A3043E7EC11BA427D378A8A1C53658F115345BE24430C4",
+      "after_sha256": "B7C0B5B35728F02E9BEA5E9ED1D6BC6362495C0B77F2EB6B97AC503FCFD91AC8"
+    },
+    {
+      "id": "G541",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015874_2D19085D1A57BC2A.png",
+      "file": "pm/G541.png",
+      "before_sha256": "35B3D807B6202996E8AED6404159EE44361508AF7FB8BAD372B294D6F3CCC76D",
+      "after_sha256": "170CB4FEDE86716AA1A91F1436A6FA53C03AD174C1FCC57BD09CBA1DFE35B109"
+    },
+    {
+      "id": "G531",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000015902_81EE36EB49569360.png",
+      "file": "pm/G531.png",
+      "before_sha256": "D07509AA7B5026DCD5AD77D7A90B86A2A83A0857807CF0ADDEDDC7F572F05B7A",
+      "after_sha256": "2F032C65C6B6DC6F9F48CF96F12BDF5E2B59815458E433F77BB6E5D15F487A5D"
+    },
+    {
+      "id": "G928",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016094_7F5FC5CAEA8C23A2.png",
+      "file": "pm/G928.png",
+      "before_sha256": "17D8F4CF5DF21CF2B19E8756CE965E30CD6F44E43DF508D1BD67DB9EA8C2901A",
+      "after_sha256": "E251FF19F765E7A6A530CA0A288202E0770D7BF7E2EDFB7F0D11D23C5C94A5D6"
+    },
+    {
+      "id": "G879",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016132_B6564E5EBCB69D49.png",
+      "file": "pm/G879.png",
+      "before_sha256": "795384B0A2C1E6384982E9BEB78DB453396AFF3F1B4100BE347D301376225909",
+      "after_sha256": "63D9DFE1DF2DDF5583AC1AFF8B10A180D40AC6A26B7FA2D94A847BE22E3134E5"
+    },
+    {
+      "id": "G954-2",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016190_7BEC7503AA6610A0.png",
+      "file": "pm/G954-2.png",
+      "before_sha256": "2B1ED69645F6504750AD3BA27B644D51B82BEFBC61752ED215C9E796724EA0A8",
+      "after_sha256": "FB8601D684E1DCB15DAB12BD903DDAAAC67AA195F8F2E70F8E43F683C068E6B5"
+    },
+    {
+      "id": "G940",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016192_9BBCC88AB0815467.png",
+      "file": "pm/G940.png",
+      "before_sha256": "5527D70287574837DDA264395E882F55670CE85576BA115DCB5806CFFFDE7358",
+      "after_sha256": "38561D7BCF73BF237D4CEFE6F7F376928C7F890611FD40C9E28C5333D642EFCA"
+    },
+    {
+      "id": "G948",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016330_4E5BE44E17AAAF6D.png",
+      "file": "pm/G948.png",
+      "before_sha256": "C0DECFCBEE82980059B71EEEA41C93AF16A1128B24C416A0FCBEAF885FF6D8A9",
+      "after_sha256": "A5311087E423EB959DD0B01AC66BD502631FF5C129EC16434DE91CCF1FDDE700"
+    },
+    {
+      "id": "G3182",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016426_6B3570EF33C0D78B.png",
+      "file": "pm/G3182.png",
+      "before_sha256": "B2A4186EE3D3C5F6313D44577E3A00254EA6C6DCBB6A8F77F18EC76D95CF052C",
+      "after_sha256": "510545A1A3E0EC60C27B51F4FC3621061973FB95327AA4EE59A5B2306A84F6CA"
+    },
+    {
+      "id": "G3186-3",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016636_B7A1330AAAB03758.png",
+      "file": "pm/G3186-3.png",
+      "before_sha256": "9E82DB607EB62A444EEABF61AEC757513958D0BAE5129D923FDCA948E110D6C3",
+      "after_sha256": "F58EB1530DCA9D3B370FA096B30FB8B827C547571E691C62F349509D54632BC6"
+    },
+    {
+      "id": "G878",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016660_A5643359317C6F80.png",
+      "file": "pm/G878.png",
+      "before_sha256": "9E137FAB6B9177E3BBF448763F019F8B16FB73253375F2383F9DAFA9C500C894",
+      "after_sha256": "F241E58C2C961AF9693331C69DD89B60B442F13B0795542A90D56DBADFAC490F"
+    },
+    {
+      "id": "G953",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016860_1E05E5B061596E6F.png",
+      "file": "pm/G953.png",
+      "before_sha256": "F4E18002E7FB1372FE95DCC8FF6EC93730658B4F0A12DB349B561C2BF783D8A1",
+      "after_sha256": "E30092639B3999B310773C671EB1772690FF6DEE0B1E8C38DEB0B955B361BD00"
+    },
+    {
+      "id": "G926",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000016906_5B07894643FDE929.png",
+      "file": "pm/G926.png",
+      "before_sha256": "4D005EB548C2C48500068257E67CBA36669E466CA3EDECF470354DC68F3C7BEE",
+      "after_sha256": "13CB7876B3F2FA5B32D4470A02BC003CFDB0A822377D5C83D3967BF36E928A08"
+    },
+    {
+      "id": "G925",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017432_D76A4DD93CD5513C.png",
+      "file": "pm/G925.png",
+      "before_sha256": "E98C063C576187F9C2F0D1500EBE15EBB85C8126CFFA438F6593883FF31B89C0",
+      "after_sha256": "68665DEF24A9FB71244CDCF2815BC2BA2D29F628DB1152834B599137BE8141EA"
+    },
+    {
+      "id": "G900",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017456_A794D88459520302.png",
+      "file": "pm/G900.png",
+      "before_sha256": "3A934B69FCF4082A87E0C8A6478591A30141A51BFFA11E5824C899CE6A45D135",
+      "after_sha256": "6CE03EA5C2219B6D44174F48A2454BEE69B44867B859E249EF649704F5ABF6DD"
+    },
+    {
+      "id": "G936",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017510_7F2E9CDD6D1092EC.png",
+      "file": "pm/G936.png",
+      "before_sha256": "1C76872229D7ED08E425A18CB57C8B9CA6F9794C9BBD26ED375ABB9F17D16B3B",
+      "after_sha256": "125E6B2349922F7DE981DD452155A98199D973589DA8BFE60E4BA8BD06AA011B"
+    },
+    {
+      "id": "G934",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017520_280EEFE44E2ED779.png",
+      "file": "pm/G934.png",
+      "before_sha256": "DA008B871406C9661D691510E5CE697F419EBD42249EE01C015765585DF41883",
+      "after_sha256": "69383C66631629DD45F68E2044CA475AB583105DC3B57157D0C6D1D71E660D02"
+    },
+    {
+      "id": "G935",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017524_3FDC6F9FD0215999.png",
+      "file": "pm/G935.png",
+      "before_sha256": "AE142C6B1799FE86FD9021739D6722F1D92E60C5642E7F8D2D72D1AFB93E7E7C",
+      "after_sha256": "534ABAD034C61C9D02DB6DCBDE11762E9960BA9F4315D4091AF1824580DE41D2"
+    },
+    {
+      "id": "G947",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017676_B7C56EBA482E3AD1.png",
+      "file": "pm/G947.png",
+      "before_sha256": "44E2E672E37A235C2AB4B542D764132CF07276E098F48B3F63CD841A6C08F95C",
+      "after_sha256": "290AF639295321CC75F543FD56D542E044AA8102E413FE429B13C272BDE0DB21"
+    },
+    {
+      "id": "G899",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017938_4DB9A8BEA33A2009.png",
+      "file": "pm/G899.png",
+      "before_sha256": "272C1C449DB79C38220FCCC644293AD9040F55C9029E5B4ACCA1553A01868A27",
+      "after_sha256": "02EB4921B772CA35551609508537028FB85B8A0B61CBE7A4B31584FEF178D6F9"
+    },
+    {
+      "id": "G497",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000017986_8B36014AA09B6177.png",
+      "file": "pm/G497.png",
+      "before_sha256": "76631843CACC93F94E1C8EF3CDEDBCA188BDFB6CB234C20E50A32485DBC5A78B",
+      "after_sha256": "F64FBF4AA14A20CBA979F9DB7637BCE11E6A6D0EFBBA546B7AB3D3211A858C1B"
+    },
+    {
+      "id": "G933",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018084_FA6F1DA63D43F66D.png",
+      "file": "pm/G933.png",
+      "before_sha256": "8E10E01E4B610ED6B5F9E145050978409D66E5418E768B789058B9CA5E130231",
+      "after_sha256": "A0614E6A50657FCC64B6D5A329966E10261D04DEB3CB60DF4BFF912F1999E5D9"
+    },
+    {
+      "id": "G905",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018464_9DC692F1A7F24EED.png",
+      "file": "pm/G905.png",
+      "before_sha256": "C0603538EE68A9993CBE84B8AAAD241E367728A00A3E7BCAD0D75611FF5F6407",
+      "after_sha256": "5B65701DC7732A0FD3C7B37194D01F6A2513D7F52B7F04AF3CE18DB2763E81DE"
+    },
+    {
+      "id": "G907",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018590_0F42C887E6E56665.png",
+      "file": "pm/G907.png",
+      "before_sha256": "CF20EE4F00E91BCB6EBA2FCDE5F1B0DEE4A173BA3641EBA9359ECE3080DC0AF7",
+      "after_sha256": "4504FA99BB4D9152E43BCC9D31F50F58A6EA908BD9BDE084099985C16239731B"
+    },
+    {
+      "id": "G918",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018790_05CE3CE965BC07A1.png",
+      "file": "pm/G918.png",
+      "before_sha256": "73B1D03304BC237FB04A5EE031032BAA2803E4A0E6B404E350C32070DAFE411D",
+      "after_sha256": "998830531966B7562CE125B29C3C49BCB21A987360FE306EEC009C2165EB22E7"
+    },
+    {
+      "id": "G898",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018820_BBB15664D574580D.png",
+      "file": "pm/G898.png",
+      "before_sha256": "FD9444C485831EF22391106FDDF3E678430F21877E3BAC0A4CCDF9D71F961FA7",
+      "after_sha256": "5961C5583DA83FBE5C087852E3FD9AA750E471EBEABED62F502AD6C6F05CB371"
+    },
+    {
+      "id": "G497",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018920_E1306D6398D5622C.png",
+      "file": "pm/G497.png",
+      "before_sha256": "76631843CACC93F94E1C8EF3CDEDBCA188BDFB6CB234C20E50A32485DBC5A78B",
+      "after_sha256": "F64FBF4AA14A20CBA979F9DB7637BCE11E6A6D0EFBBA546B7AB3D3211A858C1B"
+    },
+    {
+      "id": "G897",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018970_8508121078EF466D.png",
+      "file": "pm/G897.png",
+      "before_sha256": "16E0DFAE8042EB809197C86C89C4418BA6A31F882AC6CD3AF0EAAFE5D5C2007E",
+      "after_sha256": "EE0B7AC95972D20C8177763D0EF4AA5ECB051E7FCCB5F66698C4FF9538B56B4F"
+    },
+    {
+      "id": "G877",
+      "group": "PM存读档页签",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000018978_2132864909FA30B2.png",
+      "file": "pm/G877.png",
+      "before_sha256": "4541EBBBF8CE8A519B152C1AA87B002B96570650E1B9EFD0562C3B2AB2991F76",
+      "after_sha256": "439C0483404441B8867925E73E94F7903AD14D3756E56B0F70C9FC4E8083DCB6"
+    },
+    {
+      "id": "G916",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019410_230F02AE16DFBAD9.png",
+      "file": "pm/G916.png",
+      "before_sha256": "D19C4AEDA2AA87B84BD8AF133596E14B9B4B430FC83A90E81C5053F9F45105BE",
+      "after_sha256": "E011BEA85BFEA8DB3B4D9DE78507E8EFEE1A15F81B83F823E978AF5F0C9A3242"
+    },
+    {
+      "id": "G903",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019470_EF18381A4A614433.png",
+      "file": "pm/G903.png",
+      "before_sha256": "BA02326C4E1E33E3EBCA53F3811A21BB8B1CC5963019B82F669B20A0F2F36223",
+      "after_sha256": "C8A77D9113DAF4E445038664C082A7C2AA7EB8CC7D041607900EF20B8D66A971"
+    },
+    {
+      "id": "G908",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019574_4F87475E0FE95A1F.png",
+      "file": "pm/G908.png",
+      "before_sha256": "9A01D372E1F419D236E8B99FEC8A243A582E0F3AC99B60B412DB8F63DA4F5144",
+      "after_sha256": "BC0D4AFD6AF0DF1E8E446E3A171DB090171A7D56E1E5BCF4E43A71EA2AFFD6DD"
+    },
+    {
+      "id": "G904",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019586_95DB4148771A11B8.png",
+      "file": "pm/G904.png",
+      "before_sha256": "865779374699E2A312F925DAB58A80B1364CAA69059C65D11D522B7F5C94F61E",
+      "after_sha256": "73B2B3592A8518C6AFD5BBAD1BCFB48CD322073CE1B63812BBEF655F01E21E32"
+    },
+    {
+      "id": "G901",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019592_2CC98E0543A2DEE2.png",
+      "file": "pm/G901.png",
+      "before_sha256": "F4DE0011B5E7A9E4CA8D502CBF89477E89FA3B73957628445B2F0E65A1FB305E",
+      "after_sha256": "F89B9BC80261876CD65DCD60450E77E3F52372CE21EC59DA0FEB7B20EE4FE455"
+    },
+    {
+      "id": "G906",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019730_9A8BCF88E0DA7A7B.png",
+      "file": "pm/G906.png",
+      "before_sha256": "F78E5C37B74BA7933E07E61C5EADD617DFC5B3738EBA08219D360F7C0126AEF1",
+      "after_sha256": "456A6ACFA58DDB277E8F115117217AD3954C5C7F167A5D91E1AC529A58673050"
+    },
+    {
+      "id": "G498",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019736_20A8B8C66BFE428A.png",
+      "file": "pm/G498.png",
+      "before_sha256": "9A717090155600B2E4B6A566A5644901CD1446CE437F397F2A19672D8A4BC462",
+      "after_sha256": "0988EB17026BE9C1A1948938914E00510D281054C0732C6272ABFB668C10E815"
+    },
+    {
+      "id": "G3186",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019846_78F0B333C25EBB9E.png",
+      "file": "pm/G3186.png",
+      "before_sha256": "C4D5A90172A3A382157958BB17E4E6E89AC4E810DBD29E82ECD8CFCB4037592B",
+      "after_sha256": "7627FE6D91C7B4D1E8142F9BDB6D1585C7CA49AD44DB5734B5740151DDBDBBCD"
+    },
+    {
+      "id": "G498",
+      "group": "存读档底栏",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000019974_4692DA465F3AAF07.png",
+      "file": "pm/G498.png",
+      "before_sha256": "9A717090155600B2E4B6A566A5644901CD1446CE437F397F2A19672D8A4BC462",
+      "after_sha256": "0988EB17026BE9C1A1948938914E00510D281054C0732C6272ABFB668C10E815"
+    },
+    {
+      "id": "G915",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000020288_BE6E4145577B4466.png",
+      "file": "pm/G915.png",
+      "before_sha256": "52DE7FEE6EEC80497CD47FF8BA573C48A710D9C3B8C6EF1A619EC0E1CA75029E",
+      "after_sha256": "3037BECC40F5C248FB1D433F829AE9433CB5733253EDE5256266018570234AA7"
+    },
+    {
+      "id": "G902",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000020384_86849606E75D0F81.png",
+      "file": "pm/G902.png",
+      "before_sha256": "24DBE2B61909E9052ECA54E8B15966358257724DEF2D4F1E76345B7986131789",
+      "after_sha256": "64BAF8FBE9E9850644197ECB064C38744EDC7D198BCDECA5445E8BE8075B94E1"
+    },
+    {
+      "id": "G913",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000020504_EC6E0CBC1F5DB67D.png",
+      "file": "pm/G913.png",
+      "before_sha256": "0C31CA7E4D6BB8C03B4961063FE9413695B2266DF95E6161C77982A2B550A835",
+      "after_sha256": "3BEFB7ADB7D292989E3E8676EF4DAD4BE7C835F78EBFEF683AE726863CCB5EA2"
+    },
+    {
+      "id": "G955",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000020618_4CC60D5D8A7345B2.png",
+      "file": "pm/G955.png",
+      "before_sha256": "50648AF6B396C125E982315C3057E364E8C3F5C34491B2A7604BFA5F875467FC",
+      "after_sha256": "84C5CF27F2C74FB69DCD1BB6F043F655CBEC31C50A1240E4327055D10E70F88C"
+    },
+    {
+      "id": "G956",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000021252_FFE7744ACF4BFCC5.png",
+      "file": "pm/G956.png",
+      "before_sha256": "E8229238531B49ABC4337CFF9F3FEDADCAF3A211E2021ACEA39C3CD8C71083B6",
+      "after_sha256": "8F04DE8459DD4750940F66AFFB2DC71C7788AD8758AF2922ECBC5DB08B9FFE74"
+    },
+    {
+      "id": "G3184",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000021826_F49BA30F150D8F22.png",
+      "file": "pm/G3184.png",
+      "before_sha256": "52D2BDC6AA36D2DCEC906D779B86FEAF76BE40B3B0389D22B2EE4D33BDD2A536",
+      "after_sha256": "40219C6A321740BF79CD6706BD954AAB0ADFF5897AA1D2D9E98A47A8C64ACAF6"
+    },
+    {
+      "id": "G917",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000022372_D7C27D8793D9BAF1.png",
+      "file": "pm/G917.png",
+      "before_sha256": "40C94B793E987FC864552430CCB8CE3DEC516AEC212CA7F7827548CC67F72E9A",
+      "after_sha256": "C3FE840A413755DDBFEE695413D31ED54031B582B10708B5E8A4F88C0936851F"
+    },
+    {
+      "id": "G958",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000022760_5AD18CA0A85DF874.png",
+      "file": "pm/G958.png",
+      "before_sha256": "314933CDD2F6D86616A119375D6FE3C7608671F2E1CFC2FFC24058A24667F20D",
+      "after_sha256": "E2B742E44D27F0F0F77EEBC6C25DFB56859E59163A39E66B1BD89573FAB7E56B"
+    },
+    {
+      "id": "G931",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000022882_2139316D20BA1539.png",
+      "file": "pm/G931.png",
+      "before_sha256": "A1A19FA17F0CB60E29545AECAE7ED9249FB019803B2E71C0B2BE28C3DEC5F607",
+      "after_sha256": "03C13FB8A02D3CBFA8859C1A10B720AF43F4F774488A60A368D03A5FD4F104B9"
+    },
+    {
+      "id": "G957",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000023368_ED94436DA59F2D4B.png",
+      "file": "pm/G957.png",
+      "before_sha256": "20405677B1BDA47E5329500CAA7F016875B15937C8625AF38C210FE41C8DB55D",
+      "after_sha256": "9995A2D91720297DFDD4578684A8EBFE25780A4B7AC945461D00F083EF284AEE"
+    },
+    {
+      "id": "G891",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000023576_FE69BD79A1D8621A.png",
+      "file": "pm/G891.png",
+      "before_sha256": "4135C89265419AE94E0581A52FF8A60FEA31F2D18DCC7C8CDE62558B45D3398B",
+      "after_sha256": "B0A2ACC215F1DB8CD4B33AE5240C3BEBC36FD507A7BD5F8DA421B8F55E92F54A"
+    },
+    {
+      "id": "G945",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000023698_2C1F72832F314E4C.png",
+      "file": "pm/G945.png",
+      "before_sha256": "DCF21E19E92DA2266AF43186874842250300492703CC01D4C46D1B32017AAB96",
+      "after_sha256": "3310B19EAF0C26DD221DE51EAEE07CC39F803A3BC484C3B46EF7ADE063E60726"
+    },
+    {
+      "id": "G946",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000023806_93F77E06825D8164.png",
+      "file": "pm/G946.png",
+      "before_sha256": "B9F7E1D0E9E5F4CADF2C6D597F30B84146F1BCED462E57C1A44E4C069B8C1BF6",
+      "after_sha256": "47C0A2BCA3389B86390158962B3B85EDE7A987F922956F1547D4CACD82492C05"
+    },
+    {
+      "id": "G892",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000023960_90EAA13EBED29717.png",
+      "file": "pm/G892.png",
+      "before_sha256": "9DBF0619BCB2A69919A4E2CC71753A5903869D1541EE8BB3DB56B2431A1E3FDC",
+      "after_sha256": "10F6AA11A67814D52CE3485FA20441FF0BA081A59EEAE87857D20481D27017CA"
+    },
+    {
+      "id": "G914",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024012_274CA12E3BD44D7C.png",
+      "file": "pm/G914.png",
+      "before_sha256": "B23E1692D51781ED406DE4BC0BC059636C63369171B974A252A4F04AF800400E",
+      "after_sha256": "9C3A7F64C46E9817A35211F6B022ED7A278F33E9686C2C4E2D71947FE2E9F5AC"
+    },
+    {
+      "id": "G942",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024046_BDFBE8D03F41FA19.png",
+      "file": "pm/G942.png",
+      "before_sha256": "1BA79454D5657420DC5053943213B7E149BB0EA3741BA7BD341E8A8510E6796D",
+      "after_sha256": "C91E13526FCC447FD31C66B6EF7F10B33C6707BCA12CB2AD3104EBFAF6B002CF"
+    },
+    {
+      "id": "G923",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024064_0E2C6B02A15ECACC.png",
+      "file": "pm/G923.png",
+      "before_sha256": "B2A9AFAF4E82792EC80459FB3FC87EE85A796086127827A99436CCE68CB24A3A",
+      "after_sha256": "B483DD40A7F08C20C6FBCCAE41D11DCCD67817F1A2DE15FC309C276AAD681D0F"
+    },
+    {
+      "id": "G922",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024232_FAB8EBED6CF2FC5B.png",
+      "file": "pm/G922.png",
+      "before_sha256": "9D1CD398076109E99C5B4C9A1C0AAE81FE9DDA0DCADF41DC0E3A3A811C91B3FD",
+      "after_sha256": "AA5129DC1DA516D9B77D7573079FB02255AEBC61D8DC7FBDBA7B4F031639D9A7"
+    },
+    {
+      "id": "G924",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024268_E73BFE0C1CE1BFBE.png",
+      "file": "pm/G924.png",
+      "before_sha256": "EA4EDBD339657CB436EB68B4C110C4D622AE357D0D2977704960CEF846688F25",
+      "after_sha256": "AD73B5EF5C59D25FA015412DD822EE45C8BFC1B5AF789800B6CCEC7DE397691C"
+    },
+    {
+      "id": "G941",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024328_CA50E8651145480C.png",
+      "file": "pm/G941.png",
+      "before_sha256": "C135E971376C753892E287E5B965B3C66F7A2F3497805B8121DA50FF16965994",
+      "after_sha256": "88E6FA083F8F8C895F0B86F7DC36E55D929950628C38690D93B4408E4FF192EB"
+    },
+    {
+      "id": "G912",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024632_FC2E8F34D70E6C96.png",
+      "file": "pm/G912.png",
+      "before_sha256": "963F24B2BDE3BB60C0E2553B6FD533F940632186338E3D630FE6C931D2150B00",
+      "after_sha256": "FDE97A05EC93A0BC6B4095086024DF112C93411EFF5E8138B95A77F8FCFFECA7"
+    },
+    {
+      "id": "G911",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024634_E4B7271CA2B1DC60.png",
+      "file": "pm/G911.png",
+      "before_sha256": "1975EAB2205A83AE3F9C1B684B1B52386CE1FEFAFB12D20967F26D89B5DEFB48",
+      "after_sha256": "2C3399E2C42824BDEEE3585B7F6CA446D4406CD963FD7703D9C7966AED45BB81"
+    },
+    {
+      "id": "G929",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000024784_83D6BD69AA2BA2B7.png",
+      "file": "pm/G929.png",
+      "before_sha256": "174EF2B365EA18F0D1150E069026481CE71CF135DFE2F85516A62B256AAB572D",
+      "after_sha256": "2DDB9432ABAE9C4EF8B293343133C202C8F80439167851E075DF2646ECF2D001"
+    },
+    {
+      "id": "G932",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025006_F22B7513B3157DA0.png",
+      "file": "pm/G932.png",
+      "before_sha256": "1C53E47BFC9C8FC4D8509823A2DF0C5FE3E2F98682937CF6243561D866F3EA04",
+      "after_sha256": "A0FF4F762A6D77A86CD697890C00118D7EFF4919C7B1050FA181280A60940F38"
+    },
+    {
+      "id": "G944",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025046_E29ADF150B84135B.png",
+      "file": "pm/G944.png",
+      "before_sha256": "3DAB07E7427742819BC856364DCAF24245B58C6B0C3D3BA2FDEBE7EFB07F2C06",
+      "after_sha256": "259E4D5B2E936E9752B62B610A5366901B6CC1693EC966EA831274C41A215991"
+    },
+    {
+      "id": "G951",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025078_3E612DA652498ABD.png",
+      "file": "pm/G951.png",
+      "before_sha256": "C451F18CBE036323B6A3043E7EC11BA427D378A8A1C53658F115345BE24430C4",
+      "after_sha256": "B7C0B5B35728F02E9BEA5E9ED1D6BC6362495C0B77F2EB6B97AC503FCFD91AC8"
+    },
+    {
+      "id": "G919",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025254_94D7747F593737ED.png",
+      "file": "pm/G919.png",
+      "before_sha256": "7B5C01BEB097EA87D1676156B16554B3FC7D1D7FBEA6484D9CB1995B7B1A73FA",
+      "after_sha256": "02EE2BE7EE67B43953E3905D55D2B97D833BD0481C93526BDC23FF4B5BF0E4C7"
+    },
+    {
+      "id": "G943",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025440_147F27E91C303E1B.png",
+      "file": "pm/G943.png",
+      "before_sha256": "BC651B5A57E2BCFEB42CAFA002934D81AF2651E13A18037DB663B92C9056F9EF",
+      "after_sha256": "18DF85670631655D8AC7E4F6088056BCE36587389BACDE027AD3E1FDE4C7A476"
+    },
+    {
+      "id": "G953",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025458_B2CB67C3EC5F12BE.png",
+      "file": "pm/G953.png",
+      "before_sha256": "F4E18002E7FB1372FE95DCC8FF6EC93730658B4F0A12DB349B561C2BF783D8A1",
+      "after_sha256": "E30092639B3999B310773C671EB1772690FF6DEE0B1E8C38DEB0B955B361BD00"
+    },
+    {
+      "id": "G895",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025800_38B08645D1077BC7.png",
+      "file": "pm/G895.png",
+      "before_sha256": "7053ED55D522AF8EA4F4AB7010E3452FFD6B15BB46D7E10FBA225B55742B6EF9",
+      "after_sha256": "575B760D5B14756EC175B13762F071270553A9372E8C499A46771DD3C7B26686"
+    },
+    {
+      "id": "G889",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000025862_83324E7470749C3A.png",
+      "file": "pm/G889.png",
+      "before_sha256": "954BDBCA7244351D1B60671DDA84EFBE59FDC62488CFBF17CFD2F9A58165C9E8",
+      "after_sha256": "35C1016D90444660F6FCB1A4944160C363C7AF4087EEDE6C8F3B92D62D06A3DE"
+    },
+    {
+      "id": "G930",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026074_44A04AD3E60C7D48.png",
+      "file": "pm/G930.png",
+      "before_sha256": "2B06F3BD7FF6A42A6B4D26F4C03EC57C9D7E53EFF961FE4DC8B46B9959213026",
+      "after_sha256": "27971BC92E54C1B5813A75AC13A37230CFA9C45B28C4055586F764E319EE0D7C"
+    },
+    {
+      "id": "G909",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026184_668B8D6B0EACBA1E.png",
+      "file": "pm/G909.png",
+      "before_sha256": "FA185A7F6B33007DF3E1F409EA5C986C4CD24CCE48742DA9328F64E4F680F6A9",
+      "after_sha256": "991E8B3A68575DA70F15044FA0D85B2849FE0D9EEBC3BE6D30DD4E0D0764CD2F"
+    },
+    {
+      "id": "G920",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026196_9CCF5785E2975E38.png",
+      "file": "pm/G920.png",
+      "before_sha256": "4439EEA1262EF174473EACB4290FDCE1CB87C5DE95B0B014AE81CC5F52BDA802",
+      "after_sha256": "9E0DBF7DA6012BC4C19E2EAA87FAD4F679E4ED1DD838805E3FF2F8A0D58F683E"
+    },
+    {
+      "id": "G890",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026262_5D90BE35B60B3543.png",
+      "file": "pm/G890.png",
+      "before_sha256": "D771D016426D969471410CEFD55C8EE194217B9AFAC1E734CC8190CC2C9C2E68",
+      "after_sha256": "A532DAEFEEE6C01F29797E2DCD356B94630BDCCFB3266230A9888EE1FF864F24"
+    },
+    {
+      "id": "G921",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026600_B21572A297804D9A.png",
+      "file": "pm/G921.png",
+      "before_sha256": "25834A74F8E762190986187ED6AE4A4004162DC148CEE63EF30207317E06DEC3",
+      "after_sha256": "79E838C6E0711E3EF20920D74057CB8579F44F4A9AD02DA127A3303D5F6CA0E5"
+    },
+    {
+      "id": "G910",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026680_B693AABEA47AB43D.png",
+      "file": "pm/G910.png",
+      "before_sha256": "50A809589C1F3CCF6AA6B435908AE9408EE047150E8E6F531217222198FE15F6",
+      "after_sha256": "56B57A221041F7176CBBE7A2559A0C64A455AD7213733343D2F91382E66EFA1E"
+    },
+    {
+      "id": "G896",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000026806_51BFE58CACB72612.png",
+      "file": "pm/G896.png",
+      "before_sha256": "4B14BAB5AB9CEFFB4A97351EABDC5F223CB70D89BF1C9C3FFB0ACD9408E8AECE",
+      "after_sha256": "F0827702058435A13E858832AE319856CCDEA5E6EA6586FBC74E01036D8D5DF0"
+    },
+    {
+      "id": "G893",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000027868_C1DD4962642DFDF3.png",
+      "file": "pm/G893.png",
+      "before_sha256": "A2F49161FFD27994353B097E35D07F093DBF12B461C0CCA24105915AEDC17FF0",
+      "after_sha256": "611F953D0C56AD0987FE88F3F02A3C60D9F2B7E3E8FEF6C9F2B80A47EA0E5C66"
+    },
+    {
+      "id": "G954",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000028746_8C17B930A92FB679.png",
+      "file": "pm/G954.png",
+      "before_sha256": "1154C5694FFB6D1C7BB0A72CA81026EDC851E479F3F049D1A7A113CF84A2B7B3",
+      "after_sha256": "4B3CEF8336D1F7DC8EF1BEE20A4D63DF7A266136363C940A8A4148F109D05F7C"
+    },
+    {
+      "id": "G894",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000028766_77F826221F703A61.png",
+      "file": "pm/G894.png",
+      "before_sha256": "D62FBF86C34170730FDF5FA44C94CA96D228EC0A7F04B891C8B1907F5E1B96BC",
+      "after_sha256": "2B3E07A08027AC6BED4F25F6217D83840A4A70A5E30E318AD93C1AA7C94308E1"
+    },
+    {
+      "id": "G952",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000028942_5BB2016424617502.png",
+      "file": "pm/G952.png",
+      "before_sha256": "2B1ED69645F6504750AD3BA27B644D51B82BEFBC61752ED215C9E796724EA0A8",
+      "after_sha256": "FB8601D684E1DCB15DAB12BD903DDAAAC67AA195F8F2E70F8E43F683C068E6B5"
+    },
+    {
+      "id": "G950",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000029056_6BD004B6CAA4147E.png",
+      "file": "pm/G950.png",
+      "before_sha256": "DB70EED28E4D87088588242B22E6921019998D0B7CEE6DB785019E9E7D72FDB9",
+      "after_sha256": "E51140BE03E440B12923CC0F081FF99D0C97C6E7B227C817287A4F518A218576"
+    },
+    {
+      "id": "G949",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000029244_F6E6C76E9306DDB1.png",
+      "file": "pm/G949.png",
+      "before_sha256": "6ECA3F7BD3316306C8C2AD67A3DB83BEB3BA977DEC975B0DCD65C1C615357E8F",
+      "after_sha256": "E016C85297DD6A25EB4AFAE1A0D5897408F12807D6A80B6CE9F9F822E72EC2B7"
+    },
+    {
+      "id": "G938",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000029624_23980667ABDA16F8.png",
+      "file": "pm/G938.png",
+      "before_sha256": "FE634753E223AF85BBB02E1678E38A6116BBF7FBF4B1CD06646F4F5E0D454C09",
+      "after_sha256": "87599338FD6EC20833A86977D6ED2C95E6E73AAF41D566BC82DB6B65C269AA4E"
+    },
+    {
+      "id": "G937",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000029984_2BD912880F9A4EC6.png",
+      "file": "pm/G937.png",
+      "before_sha256": "2401985E332A68F21AD16C5AA03881C25F5915315789E1292142870624C3CFD8",
+      "after_sha256": "BF25F1069F8992FC8BD7D70DF7FC853A79AD140B194372A00927FD59E89162E3"
+    },
+    {
+      "id": "G940",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000030794_5F2AE1604070CE91.png",
+      "file": "pm/G940.png",
+      "before_sha256": "5527D70287574837DDA264395E882F55670CE85576BA115DCB5806CFFFDE7358",
+      "after_sha256": "38561D7BCF73BF237D4CEFE6F7F376928C7F890611FD40C9E28C5333D642EFCA"
+    },
+    {
+      "id": "G948",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000031020_7B8D6075A66689AA.png",
+      "file": "pm/G948.png",
+      "before_sha256": "C0DECFCBEE82980059B71EEEA41C93AF16A1128B24C416A0FCBEAF885FF6D8A9",
+      "after_sha256": "A5311087E423EB959DD0B01AC66BD502631FF5C129EC16434DE91CCF1FDDE700"
+    },
+    {
+      "id": "G947",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000031026_7BBBEF65A28AD94D.png",
+      "file": "pm/G947.png",
+      "before_sha256": "44E2E672E37A235C2AB4B542D764132CF07276E098F48B3F63CD841A6C08F95C",
+      "after_sha256": "290AF639295321CC75F543FD56D542E044AA8102E413FE429B13C272BDE0DB21"
+    },
+    {
+      "id": "G939",
+      "group": "游戏内操作",
+      "member": "files/PhotonR2Assets/v6/sidecars/PM/0000032092_FAE31A26509D6C6A.png",
+      "file": "pm/G939.png",
+      "before_sha256": "0158332AB2D67FA3CD741CFB2C604D4749657C59F1ABD0735A12660E03F340F7",
+      "after_sha256": "E79B678F746CF917A51BAAEFC3F7EFA076C8A5E9FEECDF5E9593E07EEF54E2A4"
+    }
+  ]
+}

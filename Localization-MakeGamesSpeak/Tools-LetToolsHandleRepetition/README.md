@@ -44,6 +44,7 @@ Keep meaning evidence and delivery targets linked separately under the
 | 恢复小块文字区域的无字底 | [build_deterministic_textless_background.py](images/build_deterministic_textless_background.py) | 源图、审核过的区域或遮罩 | 无字底、旧字遮罩和检查记录；适用于可从周边恢复的纹理 |
 | 按固定样式制作普通 PNG 中文字 | [render_deterministic_localized_text.py](images/render_deterministic_localized_text.py) | 源图、无字底、文案、字体与样式配置 | 候选图、允许修改遮罩与排字记录 |
 | 检查图片有没有改到范围外 | [verify_localized_image_invariants.py](images/verify_localized_image_invariants.py) | 源图、候选图、允许修改遮罩 | 尺寸、alpha、区域外像素与摘要检查 |
+| 同步正式版中文图片 | [图片同步工具](images/sync-localized-images.md) | 审核过的单作图片 ZIP | 保留原字节的中文图、索引和来源版本 |
 | 找出同组图片的度量异常 | [verify_localized_group_consistency.py](images/verify_localized_group_consistency.py) | 已有可信度量及同组记录 | 辅助异常报告，供逐组视觉复核 |
 | 将确认的 ParaTranz 修订回流 | [sync_icb_paratranz.py](sync_icb_paratranz.py)、[sync_series_paratranz.py](sync_series_paratranz.py) | 本作映射、同步基线及在线导出或离线快照 | 变更报告；显式应用后更新允许范围内的中文及同步记录 |
 
@@ -71,3 +72,6 @@ python -m Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.terminology
 引擎提取、解码、写回、运行时和安装构建放在 [AGE2](../../AGE2/README.md)／[rUGP](../../rUGP/tools/README.md)。PM 字体度量修复放在 [rUGP/fonts](../../rUGP/tools/fonts/README.md)；历史 ZIP 清单、Steam 来源核验、旧术语研究导出放在[研究工具](../../docs/research/localization/README.md)。
 
 制作方可以使用适合的模型或编辑器完成翻译与视觉工作。这些工具处理明确的制作和校验环节；译文含义、视觉融合与实机表现仍按相应工作流判断。
+
+- [Chrome 开机声明共用栅格化](images/chrome_notice.py) · 输入本地 HTML、Chrome 路径和画布尺寸，返回超采样后缩回的图像。命令见 [AGE2](../../AGE2/tools/images/boot-notice-v3.md) 和 [rUGP](../../rUGP/tools/images/boot-notice-v3.md)。需要 Pillow，像素结果依赖 Chrome、字体和平台。
+- `render_deterministic_localized_text.py` 的 `render_coverage_line()` 可按指定原点和基线生成整行像素覆盖率，供 [TDA 驾驶舱 HUD](../../AGE2/tools/images/tda-hud.md) 保留原图的 HUD 色板与透明层。

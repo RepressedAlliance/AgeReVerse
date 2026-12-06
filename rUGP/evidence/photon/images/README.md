@@ -2,9 +2,9 @@
 
 [Photon 数据](../README.md) · [资产地图](../../../../docs/research/asset-map.md) · [图片制作](../../../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)
 
-Git 保存资源清单、语言对应、制作状态和工具输入描述。图片包位于独立研究 Release，不是玩家安装包；玩家下载从[玩家指南](../../../../docs/player/README.md)进入。
+本页保存历史研究清单、语言对应、制作状态和工具输入。下文的独立 Release 对应历史 V6。现行中文成品请看[光子之花](../../../games/photonflowers/images/zh-Hans/README.md)和[光子旋律](../../../games/photonmelodies/images/zh-Hans/README.md)，下载安装见[玩家指南](../../../../docs/player/README.md)。
 
-> **历史研究资产仍待分发整改：**V6 中有 19 张 PNG 与官方来源文件字节相同，下一份可分发资产应移除这些文件或改由合法本机输入重建。技术身份正确不代表已取得分发许可，参见[资产与发布政策](../../../../docs/project/asset-and-release-policy.md)。
+> **历史研究资产仍待分发整改**：V6 中有 19 张 PNG 与官方来源文件字节相同，下一份可分发资产应移除这些文件或改由合法本机输入重建。技术身份正确不代表已取得分发许可，参见[资产与发布政策](../../../../docs/project/asset-and-release-policy.md)。
 
 ## 选择对应的目录
 
