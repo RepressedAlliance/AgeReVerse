@@ -84,7 +84,7 @@ Steam 版の作品ごとに専用のパッチがあります。インストー�
 | [photonmelodies♮](https://store.steampowered.com/app/889710/) | BETA 0.2.0 | [ダウンロード](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [更新内容](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 | [君が望む永遠 Enhanced Edition](https://store.steampowered.com/app/1777440/) + [AEC+](https://store.steampowered.com/app/3112140/) | 1.0.0 | [ダウンロード](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [更新内容](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
-『トータル・イクリプス』リマスター版の中国語パッチは、別のグループ「主任保护协会」が制作しています（[配布ページ](https://www.moyu.moe/galgame/5364?tab=resource)）。私たちは AGE2 のゲームにパッチを当てる方法をこのパッチから学び、翻訳を始めるきっかけにもなりました。
+『トータル・イクリプス』リマスター版の中国語パッチは、別のグループ「主任保护协会」が制作しています（[配布ページ](https://www.moyu.moe/galgame/5364?tab=resource)）。私たちはこのパッチから、ゲームのリソースをルーズファイルで上書きするやり方を参考にしました。翻訳を始めるきっかけにもなりました。抽出、翻訳、ツール、パッチ制作は私たち自身で行っています。
 
 <a id="research"></a>
 

@@ -97,7 +97,7 @@
 | [Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/) | BETA 0.2.0 | [Скачать](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [Что нового](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 | [Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/) + [AEC+](https://store.steampowered.com/app/3112140/) | 1.0.0 | [Скачать](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [Что нового](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
-Китайский патч для *Muv-Luv Alternative Total Eclipse Remastered* делает другая команда, 主任保护协会: [страница релиза](https://www.moyu.moe/galgame/5364?tab=resource). Именно по их патчу мы впервые поняли, как патчить игры на AGE2, и с него началась наша работа над локализацией.
+Китайский патч для *Muv-Luv Alternative Total Eclipse Remastered* делает другая команда, 主任保护协会: [страница релиза](https://www.moyu.moe/galgame/5364?tab=resource). Из их патча мы взяли один приём — подмену ресурсов игры отдельными файлами, и с него началась наша работа над локализацией. Извлечение, перевод, инструменты и сами патчи мы сделали сами.
 
 ## Авторы и благодарности
 

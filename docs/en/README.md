@@ -96,7 +96,7 @@ For players who own the Steam games. Each title has its own patch; pick the one 
 | [Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/) | BETA 0.2.0 | [Download](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [Notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 | [Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/) + [AEC+](https://store.steampowered.com/app/3112140/) | 1.0.0 | [Download](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [Notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
-The Chinese patch for *Muv-Luv Alternative Total Eclipse Remastered* is made by another group, 主任保护协会: [original release page](https://www.moyu.moe/galgame/5364?tab=resource). Their patch first showed us how AGE2 games can be patched, and it is how we got into localization.
+The Chinese patch for *Muv-Luv Alternative Total Eclipse Remastered* is made by another group, 主任保护协会: [original release page](https://www.moyu.moe/galgame/5364?tab=resource). We borrowed one technique from their patch, overriding game resources with loose files, and it is how we got into localization. Extraction, translation, tools and the patches themselves are our own work.
 
 ## Who made this
 
