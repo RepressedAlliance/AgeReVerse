@@ -88,7 +88,66 @@ APPROVED_PLAYER_SCREENSHOTS = {
     "docs/player/screenshots/photonmelodies/gallery.jpg",
     "docs/player/screenshots/photonmelodies/handwritten-note.jpg",
     "docs/player/screenshots/photonmelodies/ingame-menu.jpg",
+    "docs/player/previews/kiminozo/festival-original.jpg",
+    "docs/player/previews/kiminozo/handwritten-menu-original.jpg",
+    "docs/player/screenshots/imperial-capital-burns/dialogue.jpg",
+    "docs/player/screenshots/imperial-capital-burns/shop-shelf-ja.jpg",
+    "docs/player/screenshots/imperial-capital-burns/shop-shelf.jpg",
+    "docs/player/screenshots/imperial-capital-burns/title-ja.jpg",
+    "docs/player/screenshots/imperial-capital-burns/title.jpg",
+    "docs/player/screenshots/imperial-capital-burns/tram-news-ja.jpg",
+    "docs/player/screenshots/imperial-capital-burns/tram-news.jpg",
+    "docs/player/screenshots/photonflowers/chronicles-title-ja.jpg",
+    "docs/player/screenshots/photonflowers/chronicles-title.jpg",
+    "docs/player/screenshots/photonflowers/meiya-title.jpg",
+    "docs/player/screenshots/photonflowers/newspaper-ja.jpg",
+    "docs/player/screenshots/photonflowers/newspaper.jpg",
+    "docs/player/screenshots/photonflowers/title.jpg",
+    "docs/player/screenshots/photonflowers/video-countdown-ja.jpg",
+    "docs/player/screenshots/photonflowers/video-countdown.jpg",
+    "docs/player/screenshots/photonmelodies/convenience-store-ja.jpg",
+    "docs/player/screenshots/photonmelodies/convenience-store.jpg",
+    "docs/player/screenshots/photonmelodies/dialogue.jpg",
+    "docs/player/screenshots/photonmelodies/ingame-menu-normal.jpg",
+    "docs/player/screenshots/photonmelodies/title.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-character-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-character.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-diagram-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-diagram.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-rebirth.jpg",
+    "docs/player/screenshots/photonmelodies/video-recap-en.jpg",
+    "docs/player/screenshots/photonmelodies/video-recap.jpg",
+    "docs/player/screenshots/tda00/title-ja.jpg",
+    "docs/player/screenshots/tda01/cockpit-hud-ja.jpg",
+    "docs/player/screenshots/tda01/cockpit-hud.jpg",
+    "docs/player/screenshots/tda01/title-ja.jpg",
+    "docs/player/screenshots/tda01/title.jpg",
+    "docs/player/screenshots/tda02/border-map-ja.jpg",
+    "docs/player/screenshots/tda02/border-map.jpg",
+    "docs/player/screenshots/tda02/market-ja.jpg",
+    "docs/player/screenshots/tda02/market.jpg",
+    "docs/player/screenshots/tda02/title-ja.jpg",
+    "docs/player/screenshots/tda02/title.jpg",
+    "docs/player/screenshots/tda03/location-card-ja.jpg",
+    "docs/player/screenshots/tda03/orbit-card.jpg",
+    "docs/player/screenshots/tda03/tactical-map-ja.jpg",
+    "docs/player/screenshots/tda03/title-ja.jpg",
+    "docs/player/screenshots/tda03/title.jpg",
+    "docs/player/showcase/banner.jpg",
+    "docs/player/showcase/overview.jpg",
 }
+
+APPROVED_PLAYER_ANIMATIONS = {
+    "docs/player/screenshots/photonflowers/video-countdown.gif",
+    "docs/player/screenshots/photonmelodies/video-rebirth.webp",
+    "docs/player/screenshots/photonmelodies/video-recap.webp",
+    "docs/player/showcase/hero.webp",
+    "docs/player/showcase/hero_en.webp",
+    "docs/player/showcase/hero_ja.webp",
+    "docs/player/showcase/hero_ru.webp",
+}
+
 REQUIRED = {
     "README.md", "docs/en/README.md", "docs/project/CONTRIBUTING.md",
     "docs/project/ROADMAP.md", "LICENSE", "docs/legal/NOTICE.md",
@@ -248,6 +307,31 @@ def is_approved_player_screenshot(path: Path) -> bool:
     return path.as_posix() in APPROVED_PLAYER_SCREENSHOTS
 
 
+def is_approved_player_animation(path: Path) -> bool:
+    if path.is_absolute():
+        try:
+            path = path.relative_to(ROOT)
+        except ValueError:
+            return False
+    return path.as_posix() in APPROVED_PLAYER_ANIMATIONS
+
+
+def check_player_animation(path: Path, relative: str, errors: list[str]) -> None:
+    from PIL import Image
+
+    if path.stat().st_size > 10 * 1024 * 1024:
+        fail(errors, f"player animation exceeds 10 MiB: {relative}")
+        return
+    try:
+        with Image.open(path) as capture:
+            if capture.format not in {"WEBP", "GIF"}:
+                raise ValueError("expected WebP or GIF")
+            if not (320 <= capture.width <= 3840 and 180 <= capture.height <= 2160):
+                raise ValueError("unexpected animation dimensions")
+    except (OSError, SyntaxError, ValueError) as exc:
+        fail(errors, f"invalid player animation {relative}: {exc}")
+
+
 def check_player_screenshot(path: Path, relative: str, errors: list[str]) -> None:
     from PIL import Image
 
@@ -335,6 +419,7 @@ def is_allowed_public_path(path: Path) -> bool:
         or path.suffix.casefold() in TEXT_SUFFIXES
         or path.name in ALLOWED_EXTENSIONLESS
         or is_approved_player_screenshot(path)
+        or is_approved_player_animation(path)
         or is_localized_image(path)
     )
 
@@ -345,6 +430,25 @@ def is_forbidden_public_path(relative: str) -> bool:
 
 def secret_marker_labels(text: str) -> list[str]:
     return [label for label, pattern in SECRET_PATTERNS if pattern.search(text)]
+
+
+HTML_TABLE_ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S | re.I)
+HTML_TABLE_CELL = re.compile(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", re.S | re.I)
+HTML_ANCHOR = re.compile(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+HTML_TAG = re.compile(r"<[^>]+>")
+
+
+def html_table_rows_as_markdown(text: str) -> list[str]:
+    """Render HTML table rows as pipe rows so release checks also read HTML tables."""
+    rows = []
+    for row in HTML_TABLE_ROW.finditer(text):
+        cells = []
+        for cell in HTML_TABLE_CELL.finditer(row.group(1)):
+            inner = HTML_ANCHOR.sub(lambda m: f"[{HTML_TAG.sub('', m.group(2)).strip()}]({m.group(1)})", cell.group(1))
+            cells.append(" ".join(HTML_TAG.sub("", inner).split()).replace("|", "/"))
+        if cells:
+            rows.append("| " + " | ".join(cells) + " |")
+    return rows
 
 
 def check_current_player_releases(
@@ -394,12 +498,12 @@ def check_current_player_releases(
         visible = INLINE_CODE.sub("", FENCED_CODE.sub("", HTML_COMMENT.sub("", text)))
         seen: set[str] = set()
         version_column = None
-        for line in visible.splitlines():
+        for line in visible.splitlines() + html_table_rows_as_markdown(visible):
             if not line.lstrip().startswith('|'):
                 continue
             cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
             for index, cell in enumerate(cells):
-                if cell.casefold() in ("版本", "version", "当前公开版本", "当前版本 / version"):
+                if cell.casefold() in ("版本", "version", "当前公开版本", "当前版本", "当前版本 / version", "current version", "現在のバージョン", "текущая версия"):
                     version_column = index
             targets = markdown_link_targets(line)
             tags = {
@@ -688,6 +792,9 @@ def main() -> int:
             continue
         if is_approved_player_screenshot(path):
             check_player_screenshot(path, relative, errors)
+            continue
+        if is_approved_player_animation(path):
+            check_player_animation(path, relative, errors)
             continue
         try:
             text = path.read_text(encoding="utf-8-sig")
