@@ -48,16 +48,16 @@ SHA-256；制作者从自己合法拥有的游戏重新提取日文/源图，在
 
 | 游戏 | 图片基线 | 中文成品目录 |
 | --- | --- | --- |
-| TDA00 | BETA 0.3.0 · 61 张 | [浏览图片和逐图索引](../../AGE2/games/tda00/images/zh-Hans/README.md) |
-| TDA01 | BETA 0.4.0 · 136 张 | [浏览图片和逐图索引](../../AGE2/games/tda01/images/zh-Hans/README.md) |
-| TDA02 | BETA 0.3.0 · 121 张 | [浏览图片和逐图索引](../../AGE2/games/tda02/images/zh-Hans/README.md) |
-| TDA03 | BETA 0.3.0 · 140 张 | [浏览图片和逐图索引](../../AGE2/games/tda03/images/zh-Hans/README.md) |
-| 帝都燃烧篇 | BETA 0.3.0 · 2,675 张 | [浏览图片和逐图索引](../../AGE2/games/imperial-capital-burns/images/zh-Hans/README.md) |
-| 光子之花 | BETA 0.2.0 · 1,303 张 | [浏览图片和逐图索引](../../rUGP/games/photonflowers/images/zh-Hans/README.md) |
-| 光子旋律 | BETA 0.2.0 · 1,772 张 | [浏览图片和逐图索引](../../rUGP/games/photonmelodies/images/zh-Hans/README.md) |
+| TDA00 | BETA 0.3.0 · 60 张图片 | [浏览图片和逐图索引](../../AGE2/games/tda00/images/zh-Hans/README.md) |
+| TDA01 | BETA 0.4.0 · 120 张图片和 1 段动画 | [浏览图片和逐图索引](../../AGE2/games/tda01/images/zh-Hans/README.md) |
+| TDA02 | BETA 0.3.0 · 120 张图片 | [浏览图片和逐图索引](../../AGE2/games/tda02/images/zh-Hans/README.md) |
+| TDA03 | BETA 0.3.0 · 139 张图片 | [浏览图片和逐图索引](../../AGE2/games/tda03/images/zh-Hans/README.md) |
+| 帝都燃烧篇 | BETA 0.3.0 · 560 张图片和 19 段动画 | [浏览图片和逐图索引](../../AGE2/games/imperial-capital-burns/images/zh-Hans/README.md) |
+| 光子之花 | BETA 0.2.0 · 816 张图片 | [浏览图片和逐图索引](../../rUGP/games/photonflowers/images/zh-Hans/README.md) |
+| 光子旋律 | BETA 0.2.0 · 1,072 张图片和 1 段动画 | [浏览图片和逐图索引](../../rUGP/games/photonmelodies/images/zh-Hans/README.md) |
 | 君望 EE／可选 EER／AEC+ | 1.0.0「再会」 | [UI、图片与字体维护说明](../../AGE2/games/kiminozo/images/README.md) |
 
-七作合计 6,208 个现行中文成品路径。成品沿用游戏内相对路径和补丁编码。换图的 PR 请列出图片路径、修改原因、字体并更新逐图索引，检验格式、大小及 SHA-256 的规则见 [CI 检查](../project/ci-checks.md)。
+七作合计 6,208 个现行中文成品文件路径。独立图片和动画的归并依据见[发布版汉化图片计数](localization/release-artwork-counts.md)。成品沿用游戏内相对路径和补丁编码。换图的 PR 请列出图片路径、修改原因、字体并更新逐图索引，检验格式、大小及 SHA-256 的规则见 [CI 检查](../project/ci-checks.md)。
 
 五个 AGE2 历史包另有 730 个 WebP 路径。Photon V6 的 1,490 项是[历史研究清单](../../rUGP/evidence/photon/images/README.md)，其中仍有 19 项官方来源同字节图待整改。
 

@@ -13,7 +13,7 @@ Steam App ID、文本表、输入哈希、运行时配置、打包结果和实�
 
 | 游戏 | App ID | 已审校文本 | 当前精确绑定 | 现行简体中文图片 | 玩家状态 |
 | --- | ---: | ---: | ---: | ---: | --- |
-| **[光子之花（PF）](photonflowers/)**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | 889700 | 12,964 行 | 69 行 | [1,303 张](photonflowers/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
-| **[光子旋律（PM）](photonmelodies/)**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | 889710 | 44,583 行 | 151 行 | [1,772 张](photonmelodies/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
+| **[光子之花（PF）](photonflowers/)**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | 889700 | 12,964 行 | 69 行 | [816 张图片](photonflowers/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
+| **[光子旋律（PM）](photonmelodies/)**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | 889710 | 44,583 行 | 151 行 | [1,072 张图片和 1 段动画](photonmelodies/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
 
-表中统计 BETA 0.2.0 的中文成品路径。历史 V6 共用清单有 1,448 个 translation peer 和 42 个经过认证的 shared/common 端点，入口与状态见各作 `images/README.md`。
+表中统计 BETA 0.2.0 的独立图片和动画。历史 V6 共用清单有 1,448 个 translation peer 和 42 个经过认证的 shared/common 端点，入口与状态见各作 `images/README.md`。
