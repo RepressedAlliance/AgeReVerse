@@ -18,12 +18,9 @@
 /.git.disabled-by-codex-*/
 
 # Superseded local research trees. Their durable public content lives under
-# AGE2/, rUGP/, Localization-MakeGamesSpeak/, and docs/; do not delete local
-# working data. /localization/ is the pre-rename copy of
-# Localization-MakeGamesSpeak/.
+# AGE2/, rUGP/, localization/, and docs/; do not delete local working data.
 /chapters/
 /glossary/
-/localization/
 /patch-sources/
 /release-notes/
 /screenshots/

@@ -1,6 +1,6 @@
 # Photon 静态图目录：分类、语言来源与制作状态
 
-[图片总入口](../README.md) · [制作流程](../../../../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)
+[图片总入口](../README.md) · [制作流程](../../../../../localization/images/README.md)
 
 `catalog.json` 保存 1,791 个登记项，其中 1,789 项含图片身份、2 项仅有状态。它是特定选集，不是全部解包资源或最终安装包的成员表。
 

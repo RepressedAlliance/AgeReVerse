@@ -6,8 +6,8 @@ from pathlib import Path
 
 from PIL import Image
 
-SHARED_IMAGES = (Path(__file__).resolve().parents[3] / "Localization-MakeGamesSpeak"
-                 / "Tools-LetToolsHandleRepetition" / "images")
+SHARED_IMAGES = (Path(__file__).resolve().parents[3] / "localization"
+                 / "tools" / "images")
 sys.path.insert(0, str(SHARED_IMAGES))
 from chrome_notice import font_face, screenshot_notice
 

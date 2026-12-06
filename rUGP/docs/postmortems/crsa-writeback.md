@@ -27,7 +27,7 @@ python -m rUGP.tools.text.build_crsa_native_increment --spec rUGP/games/photonfl
 
 ## 字体与运行时一起交付
 
-补入新译词后重新计算正文与批注的字形覆盖。缺字增补使用获许可的源字体，保留基底的旧字形、度量和映射，见[字体工具](../../../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/README.md)。`rebind_photon_font.py` 仅更换运行时内锁定的字体摘要；新字体必须与对应 DLL 成套交付，并附来源和许可。
+补入新译词后重新计算正文与批注的字形覆盖。缺字增补使用获许可的源字体，保留基底的旧字形、度量和映射，见[字体工具](../../../localization/tools/README.md)。`rebind_photon_font.py` 仅更换运行时内锁定的字体摘要；新字体必须与对应 DLL 成套交付，并附来源和许可。
 
 解析回读不能证明所有提示、批注键、小游戏与旧存档都正常。实机应覆盖新增字段所在的实际界面；语音识别结果仍需人工听辨，不将自动识别或抽样显示解释为全路线人工校对。
 

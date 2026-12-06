@@ -16,7 +16,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 IMAGE_POLICY = runpy.run_path(str(
-    ROOT / "Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/images/sync_localized_images.py"
+    ROOT / "localization/tools/images/sync_localized_images.py"
 ))
 MAX_PUBLIC_FILE_BYTES = IMAGE_POLICY["MAX_FILE_BYTES"]
 FORBIDDEN_TOP_LEVEL = (
@@ -151,23 +151,23 @@ APPROVED_PLAYER_ANIMATIONS = {
 REQUIRED = {
     "README.md", "docs/en/README.md", "docs/project/CONTRIBUTING.md",
     "docs/project/ROADMAP.md", "LICENSE", "docs/legal/NOTICE.md",
-    "docs/legal/THIRD_PARTY.md", "Localization-MakeGamesSpeak/README.md",
+    "docs/legal/THIRD_PARTY.md", "localization/README.md",
     "AGE2/README.md", "rUGP/README.md", "AGE2/requirements.txt",
     "rUGP/requirements.txt", "rUGP/runtime/README.md",
-    "Localization-MakeGamesSpeak/requirements.txt",
+    "localization/requirements.txt",
     "docs/player/README.md", "docs/en/player-guide.md", "docs/README.md",
     ".github/CONTRIBUTING.md",
     "docs/research/repository-architecture.md", "docs/research/README.md",
     "docs/research/asset-map.md", "docs/en/research-index.md",
-    "docs/en/asset-map.md", "Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md",
+    "docs/en/asset-map.md", "localization/text/workflow.en.md",
     "docs/player/release-index.json",
     "docs/project/CONTRIBUTORS.md",
     ".github/scripts/tests/test_verify_repository.py",
     ".github/scripts/tests/test_public_cli_help.py",
-    "Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md",
-    "Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md",
-    "Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md",
-    "Localization-MakeGamesSpeak/Text-AITranslationWorthReading/01-game-project.md",
+    "localization/text/new-locale.md",
+    "localization/text/workflow.md",
+    "localization/fonts/README.md",
+    "localization/text/01-game-project.md",
     "docs/research/localization/tools/verify_steam_depot_manifest.py",
     "AGE2/tools/text/build_review_ledger.py",
     "AGE2/docs/postmortems/loose-overlay-boundary.md",

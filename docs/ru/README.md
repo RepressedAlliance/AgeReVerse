@@ -32,8 +32,8 @@
 | Попробовать инструменты без файлов игры | [Первые десять минут (кит.)](../research/quick-start.md) |
 | Пропатчить игру на AGE2 (THE DAY AFTER 00–03, The Imperial Capital Burns, Kimi ga Nozomu Eien): FPD, EGPACK, языковые слоты, подмена файлов | [`AGE2/` (кит.)](../../AGE2/README.md) |
 | Пропатчить игру на rUGP (photonflowers\*, photonmelodies♮): ICI, RIO, CRsa, RUO, картинки и шрифты во время работы игры | [`rUGP/` (кит.)](../../rUGP/README.md) |
-| Пройти весь путь: перевод с помощью ИИ и независимой проверкой, глоссарии, текст на картинках, шрифты, тестирование, коллективная вычитка | [Порядок работы (англ.)](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md) · [весь раздел о локализации](../../Localization-MakeGamesSpeak/README.md) |
-| Начать перевод на новый язык | [Starting a new language (англ.)](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md) |
+| Пройти весь путь: перевод с помощью ИИ и независимой проверкой, глоссарии, текст на картинках, шрифты, тестирование, коллективная вычитка | [Порядок работы (англ.)](../../localization/text/workflow.en.md) · [весь раздел о локализации](../../localization/README.md) |
+| Начать перевод на новый язык | [Starting a new language (англ.)](../../localization/text/new-locale.md) |
 | Найти, где лежат тексты, картинки, шрифты и инструменты | [Карта ресурсов (англ.)](../en/asset-map.md) · [указатель исследований (англ.)](../en/research-index.md) |
 
 Ресурсы игр извлекаются локально из вашей собственной копии и в репозиторий не попадают.

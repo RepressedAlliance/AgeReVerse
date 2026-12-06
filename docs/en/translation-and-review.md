@@ -17,10 +17,10 @@ first translation; independently classify every row as
 `keep`/`revise`/`question`; resolve questions; bind through the correct engine;
 run in-game QA; and feed player reports back into maintained source.
 
-- [Complete English workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md)
-- [Start Korean, Russian, or another locale](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md)
-- [Localized image and Image 2 workflow](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/tools.md)
-- [Chinese workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md)
+- [Complete English workflow](../../localization/text/workflow.en.md)
+- [Start Korean, Russian, or another locale](../../localization/text/new-locale.md)
+- [Localized image and Image 2 workflow](../../localization/images/tools.md)
+- [Chinese workflow](../../localization/text/workflow.md)
 
 ## Text and image workflow
 
@@ -53,8 +53,8 @@ version's release. Later feedback and ParaTranz edits feed future versions. This
 historical test package has had full human proofreading or full-route validation. Some TDA passages
 have been human-proofread; some text in *Before the Cherry Blossoms Bloom* was provided by 红桃皇后假说.
 
-See the [complete text workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md)
-and [five-stage image workflow](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md).
+See the [complete text workflow](../../localization/text/workflow.en.md)
+and [five-stage image workflow](../../localization/images/README.md).
 
 To work on another language, reconstruct Japanese source from your own lawful game copy, preserve
 stable identities and source hashes, and create separate target-language files. The current tools

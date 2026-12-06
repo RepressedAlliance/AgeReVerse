@@ -1,6 +1,6 @@
 # Photon 图片资产：找到素材、来源与制作入口
 
-[Photon 数据](../README.md) · [资产地图](../../../../docs/research/asset-map.md) · [图片制作](../../../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)
+[Photon 数据](../README.md) · [资产地图](../../../../docs/research/asset-map.md) · [图片制作](../../../../localization/images/README.md)
 
 本页保存历史研究清单、语言对应、制作状态和工具输入。下文的独立 Release 对应历史 V6。现行中文成品请看[光子之花](../../../games/photonflowers/images/zh-Hans/README.md)和[光子旋律](../../../games/photonmelodies/images/zh-Hans/README.md)，下载安装见[玩家指南](../../../../docs/player/README.md)。
 
@@ -14,7 +14,7 @@
 | V6 的 1,490 项图片身份 | [manifest.json](manifest.json)：资源 ID、尺寸、源／候选／PNG／RGBA 摘要与原生记录 |
 | CRmt 演出与全部内嵌层 | [CRmt 目录](../crmt/README.md)与[家族指南](../../../docs/crmt-family.md) |
 | 日英及共享资源的逻辑端点 | [路线目录](../routes/README.md) |
-| 文字、字体、配方与最终采用 | [制作规范](../../../../Localization-MakeGamesSpeak/Images-MakeItLookNative/production.md)与[图片字体](../../../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/images.md) |
+| 文字、字体、配方与最终采用 | [制作规范](../../../../localization/images/production.md)与[图片字体](../../../../localization/fonts/images.md) |
 
 ## 使用历史 V6 图片包
 

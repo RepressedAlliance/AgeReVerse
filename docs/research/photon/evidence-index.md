@@ -10,7 +10,7 @@
 | 正文、批注与稳定绑定 | [章节表](../../../rUGP/docs/chapter-texts.md)、[原生字段](../../../rUGP/docs/postmortems/crsa-fields.md)、[写回路线](../../../rUGP/docs/postmortems/crsa-writeback.md) |
 | 像素编解码 | [图像格式](../../../rUGP/formats/images/README.md)、[CRmt 家族](../../../rUGP/docs/crmt-family.md) |
 | 图片来源和语言端点 | [图片目录](../../../rUGP/evidence/photon/images/README.md)、[路线目录](../../../rUGP/evidence/photon/routes/README.md) |
-| 私有字体与运行时 | [字体来源](../../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)、[运行时构建](../../../rUGP/runtime/README.md) |
+| 私有字体与运行时 | [字体来源](../../../localization/fonts/README.md)、[运行时构建](../../../rUGP/runtime/README.md) |
 | 差分与玩家安装器 | [打包](../../../rUGP/packaging/README.md)、[玩家指南](../../player/README.md) |
 | 旧版组件身份 | [shipped-fixed-files.json](evidence/shipped-fixed-files.json)：PF BETA 0.1／PM BETA 0.1.1 的固定文件，供指定旧版比较 |
 | 已知限制与具体故障 | [适用范围](../../../rUGP/docs/limitations.md)、[案例索引](../../../rUGP/docs/postmortems/README.md) |

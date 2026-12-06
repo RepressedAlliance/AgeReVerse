@@ -11,7 +11,7 @@
 
 ## 字体登记资料
 
-未来荧黑（Glow Sans SC）v0.93，SIL Open Font License 1.1。以下两款供后续补登到 Fonts-ThatFitTheGame。原字体及许可说明在「樱花logo重做/字体比对/fonts/GlowSansSC」，字体文件随本地来源保留。 [官方 v0.93 发布页](https://github.com/welai/glow-sans/releases/tag/v0.93) · [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/)
+未来荧黑（Glow Sans SC）v0.93，SIL Open Font License 1.1。以下两款供后续补登到 fonts。原字体及许可说明在「樱花logo重做/字体比对/fonts/GlowSansSC」，字体文件随本地来源保留。 [官方 v0.93 发布页](https://github.com/welai/glow-sans/releases/tag/v0.93) · [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/)
 
 | 用途 | 字体文件 | SHA-256 |
 | --- | --- | --- |

@@ -27,7 +27,7 @@
 - [TDA 驾驶舱 HUD](images/tda-hud.md) · 四作日文资源索引与定稿排字配方。
 - `kiminozo_title_layout.py`、`kiminozo_title_layout.cjs`：君望标题菜单整行排版和悬停状态效果，见[君望标题菜单说明](../games/kiminozo/images/title-menu-layout.md)。
 
-图片的制作与审核流程见[图片本地化](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)，实际用字见[字体目录](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)。
+图片的制作与审核流程见[图片本地化](../../localization/images/README.md)，实际用字见[字体目录](../../localization/fonts/README.md)。
 
 ## `runtime/`：运行时与打包
 

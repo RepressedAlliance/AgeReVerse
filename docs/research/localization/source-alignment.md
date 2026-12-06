@@ -1,6 +1,6 @@
 # 多语言源槽关联：先确定同一句，再判断译文
 
-[本地化资料](README.md) · [来源规则](../../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/02-source-data.md)
+[本地化资料](README.md) · [来源规则](../../../localization/text/02-source-data.md)
 
 日文、英文和中文在同一容器中，不代表可以仅按显示顺序配对。提取与写回要保留记录身份、语言索引、脚本引用和日文源摘要；不同版本的索引必须先对齐，再比较译文。
 

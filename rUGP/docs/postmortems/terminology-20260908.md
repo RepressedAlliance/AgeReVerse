@@ -1,6 +1,6 @@
 # 术语统一：相似词形不一定是同一个意思
 
-[术语工作流](../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/README.md) · [跨作品实例](../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/decisions.md)
+[术语工作流](../../../localization/glossaries/README.md) · [跨作品实例](../../../localization/glossaries/decisions.md)
 
 Photon 的术语修正说明了为什么总表只能提供候选，不能替代日语与场景：
 

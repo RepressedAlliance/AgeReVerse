@@ -25,8 +25,8 @@
 
 5. **由我人工检查、修改后发布。** 我结合原文、校对意见与实际反馈审核，提出和确认修改，复查修正结果，再发布对应版本。AI 复核与人工审核分别记录，不能互相替代。
 
-详细步骤见 **[按顺序阅读的翻译规范](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/README.md)** 和
-[完整文本工作流](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md)。
+详细步骤见 **[按顺序阅读的翻译规范](../../localization/text/README.md)** 和
+[完整文本工作流](../../localization/text/workflow.md)。
 
 ## 图片汉化：从分类到人工审核
 
@@ -40,7 +40,7 @@
 
 5. **由我审核，接入游戏后交付。** 用原作依据、当前中文，以及有则提供的官方英文／旧中文作对照，附上易懂的修改说明；我确认后接入游戏、检查实际显示，并在发布前完成最后的人工修改与复查。
 
-详细步骤见 **[图片汉化的五个阶段](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md#五个阶段)**。
+详细步骤见 **[图片汉化的五个阶段](../../localization/images/README.md#五个阶段)**。
 
 **很多图片是我早期制作的，后来又陆续修改、补做和返修。** 现行图片流程是在这些实践中逐步完善、整理出来的，
 并不表示所有历史图片从一开始就按今天的流程或使用今天的模型制作。已有合适成品会继续复用，

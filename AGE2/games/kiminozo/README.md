@@ -24,7 +24,7 @@
 
 **本次中文化以木之的 LE 人工原译为主体，并得到木之与 Muv-Luv Verse 社区 EER 制作者的支持**。木之负责原译与译文校对，压抑同盟负责修订、移植、图片制作与统筹；具体许可对象和公开范围见[第三方来源说明](../../../docs/legal/THIRD_PARTY.md)。本项目为非官方中文补丁。
 
-有 LE 对应旧译的内容先承接木之译文，由 AI 协助复查错字、错译与表达，再由木之人工审核修订。少量没有对应旧译的新增／调整文本，使用 [GPT-6 Sol × GPT-6 Astra 工作流](../../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/README.md)：梳理人物、上下文及专名，整场翻译，独立回读日文二审并提出 `revise` 与 `question`；压抑同盟与木之讨论处理，最后由木之全文校对这批新增／调整文本并修改。
+有 LE 对应旧译的内容先承接木之译文，由 AI 协助复查错字、错译与表达，再由木之人工审核修订。少量没有对应旧译的新增／调整文本，使用 [GPT-6 Sol × GPT-6 Astra 工作流](../../../localization/text/README.md)：梳理人物、上下文及专名，整场翻译，独立回读日文二审并提出 `revise` 与 `question`；压抑同盟与木之讨论处理，最后由木之全文校对这批新增／调整文本并修改。
 
 三版合计有 **4,886 处新增／调整文本**经过 AI 工作流翻译及人工校对；另核实 **874 条旧译误译／表达修正**及 **128 条错别字修正**。三版相同的日中句对只计一次，排除纯符号；修正类别可交叠，不能相加作为新译总数。
 
@@ -40,7 +40,7 @@
 
 ## 公开资料与构建
 
-本仓库保留[术语表](../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/kiminozo.ja-zh-Hans.csv)、[语境基线与来源](terminology/README.md)、通用格式及运行工具、[统一安装器源码和构建说明](../../packaging/windows/README.md)。正式版的输入摘要、输出文件清单、构建源码提交和验证范围随 Release 交付。
+本仓库保留[术语表](../../../localization/glossaries/kiminozo.ja-zh-Hans.csv)、[语境基线与来源](terminology/README.md)、通用格式及运行工具、[统一安装器源码和构建说明](../../packaging/windows/README.md)。正式版的输入摘要、输出文件清单、构建源码提交和验证范围随 Release 交付。
 
 完整旧译、完整调整后译文表、私人邮件／聊天及内部审校附件不放入公开 Git；`translation_authorities` 留空表示公开范围限制，不表示正文未完成。补丁仅分发运行所需中文覆盖资源与程序差分，不包含完整游戏原始容器或原版 EXE。用户须自行持有合法游戏。
 

@@ -1,6 +1,6 @@
 # 译文修订数据与回归输入
 
-[本地化参考](../README.md) · [术语取舍实例](../../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/decisions.md) · [现行译文位置](../../asset-map.md)
+[本地化参考](../README.md) · [术语取舍实例](../../../../localization/glossaries/decisions.md) · [现行译文位置](../../asset-map.md)
 
 这里保留可维护表的修订数据和测试所需的上下文。阅读处理方法从上方实例进入；编辑新译文使用各作现行 CSV、术语与基线，不把历史 `after` 值当作永久批准名单。
 

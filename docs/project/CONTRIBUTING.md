@@ -1,21 +1,21 @@
 # 参与贡献
 
-[返回首页](../../README.md) · [贡献者与致谢](CONTRIBUTORS.md) · [本地化制作](../../Localization-MakeGamesSpeak/README.md) · [资产地图](../research/asset-map.md)
+[返回首页](../../README.md) · [贡献者与致谢](CONTRIBUTORS.md) · [本地化制作](../../localization/README.md) · [资产地图](../research/asset-map.md)
 
 欢迎反馈问题、校对译文、补充术语、完善文档和工具，也欢迎研究其他语言的本地化。**没有必须先完成整章、提交全套测试或提供安装包的参与资格要求。** 一个可说明、可复核的小修正也可以提交。中文和英文 Issue／PR 都欢迎。
 
-懂日语可以从 [ParaTranz 对应项目](../../Localization-MakeGamesSpeak/ParaTranz-KeepImprovingTogether/README.md)参与；不懂日语也欢迎反馈错字、残字、显示或安装问题，QQ群 **273626767**。
+懂日语可以从 [ParaTranz 对应项目](../../localization/paratranz/README.md)参与；不懂日语也欢迎反馈错字、残字、显示或安装问题，QQ群 **273626767**。
 
 ## 从哪里开始
 
 | 内容 | 位置与方法 |
 | --- | --- |
-| 文本翻译／校对 | [文本流程](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/README.md)与本作译文目录，保留身份、源摘要及控制符 |
-| 图片汉化 | [图片流程](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)，按实际用途分组，制作方先自检、维护者最后审核 |
-| 字体／术语 | [字体](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)、[现行术语](../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/README.md)，按游戏与用途选择 |
+| 文本翻译／校对 | [文本流程](../../localization/text/README.md)与本作译文目录，保留身份、源摘要及控制符 |
+| 图片汉化 | [图片流程](../../localization/images/README.md)，按实际用途分组，制作方先自检、维护者最后审核 |
+| 字体／术语 | [字体](../../localization/fonts/README.md)、[现行术语](../../localization/glossaries/README.md)，按游戏与用途选择 |
 | 提取、写回、运行时 | AGE2 放 [AGE2](../../AGE2/README.md)，Photon／RIO 放 [rUGP](../../rUGP/README.md) |
 | 参考译法／来源调查 | [本地化参考与研究工具](../research/localization/README.md)，与现行制作清单区分 |
-| 新语言 | [新语言指南](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md)，建立独立目标，不覆盖现有日文依据或中文 |
+| 新语言 | [新语言指南](../../localization/text/new-locale.md)，建立独立目标，不覆盖现有日文依据或中文 |
 
 不熟悉目录可以先用[问题咨询与建议表单](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml)，维护者协助定位和整理。咨询、研究交流与文档建议不要求提供补丁版本、游戏复现步骤或拥有游戏的声明。尚未完成的工具或研究结论也可以发 draft PR，说明可用范围与剩余问题；不要把未验证的功能写成已经支持。
 
@@ -23,7 +23,7 @@
 
 说明改了什么、为什么，以及直接相关的验证结果。译文修正给出游戏、场景和理解依据；图片修正展示对应位置；工具说明触发条件和修改后的行为。没有实机结果就如实说明，由维护者判断是否需要补测。
 
-涉及图片排字的新制作或返修，同步[实际字体用字与来源](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/registration.md)，引用已有条目即可；换字体、混用或附带字体文件时说明对应变化和声明。没有字体输入的绘制如实记录方法。历史缺口、未定候选可以明确标注后提交，不要求无关 PR 补齐全部旧账。
+涉及图片排字的新制作或返修，同步[实际字体用字与来源](../../localization/fonts/registration.md)，引用已有条目即可；换字体、混用或附带字体文件时说明对应变化和声明。没有字体输入的绘制如实记录方法。历史缺口、未定候选可以明确标注后提交，不要求无关 PR 补齐全部旧账。
 
 - 文档、入口和措辞：核对内容及链接，无需各游戏全套测试或回滚演练。
 - 译文、术语及同步数据：检查受影响的身份、结构、控制符与术语；改变实际显示时再查对应场景。
@@ -58,7 +58,7 @@ CI 的必要检查仍需通过；[检查范围](ci-checks.md)按文件类型区�
 
 ```powershell
 python -m pip install -r requirements-dev.txt
-python -m unittest discover -s Localization-MakeGamesSpeak/Tests-CatchProblemsBeforePlayers -p "test_*.py" -v
+python -m unittest discover -s localization/tests -p "test_*.py" -v
 python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
