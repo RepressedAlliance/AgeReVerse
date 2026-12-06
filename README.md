@@ -1,55 +1,114 @@
-# âge 社作品汉化补完计划
+<p align="center">
+  <img src="docs/player/showcase/banner.jpg" alt="âge 社作品汉化补完计划。Muv-Luv汉化补完计划：TDA00、TDA01、TDA02、TDA03、帝都燃烧篇、光子之花、光子旋律；君望：EE／EER／AEC+。Steam 简体中文汉化补丁，免费、非官方。压抑同盟 RepressedAlliance" width="100%">
+</p>
 
-**AgeReVerse · 压抑同盟**
+<p align="center">
+  <b>AgeReVerse · 压抑同盟</b><br>
+  Muv-Luv 七部与《君望》的 Steam 简体中文汉化补丁。免费、非官方，需要拥有对应的正版游戏。
+</p>
 
-âge 游戏逆向研究、工具开发与中文本地化。
+<p align="center">
+  <img alt="Muv-Luv 七部 BETA" src="https://img.shields.io/badge/Muv--Luv-%E4%B8%83%E9%83%A8%20BETA-d4232a?labelColor=141414">
+  <img alt="君望 1.0.0 再会" src="https://img.shields.io/badge/%E5%90%9B%E6%9C%9B-1.0.0%20%E5%86%8D%E4%BC%9A-d4232a?labelColor=141414">
+  <img alt="Steam 简体中文" src="https://img.shields.io/badge/Steam-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-3a3a3a?labelColor=141414">
+  <img alt="免费 非官方 非商业" src="https://img.shields.io/badge/%E5%85%8D%E8%B4%B9-%E9%9D%9E%E5%AE%98%E6%96%B9%20%C2%B7%20%E9%9D%9E%E5%95%86%E4%B8%9A-3a3a3a?labelColor=141414">
+  <img alt="代码 MIT" src="https://img.shields.io/badge/%E4%BB%A3%E7%A0%81-MIT-3a3a3a?labelColor=141414">
+  <img alt="QQ 群 273626767" src="https://img.shields.io/badge/QQ%20%E7%BE%A4-273626767-d4232a?labelColor=141414">
+</p>
 
 <p align="center">
   <strong><a href="#游戏下载">补丁下载</a></strong> ·
-  <a href="#安装升级与恢复">安装、升级与恢复</a> ·
   <a href="#部分作品实机预览">汉化效果</a> ·
+  <a href="#安装升级与恢复">安装、升级与恢复</a> ·
   <a href="#问题反馈">问题反馈</a> ·
   <a href="#其他作者的汉化入口">ATE 汉化（其他作者）</a> ·
-  <a href="#research">制作与研究 / Research</a> ·
-  <a href="docs/en/README.md">English</a>
+  <a href="#research">制作与研究</a>
 </p>
 
-「âge 社作品汉化补完计划」为 âge 社作品制作 Steam 简体中文汉化补丁，分为两部分：
+<p align="center">
+  <sub><a href="docs/en/README.md">English speakers, start here →</a>　·　<a href="docs/ja/README.md">日本語の方はこちら →</a>　·　<a href="docs/ru/README.md">Для русскоязычных — сюда →</a></sub>
+</p>
 
-- **[「Muv-Luv汉化补完计划」](#muv-luv汉化补完计划)**：Muv-Luv 系列七部——TDA00、TDA01、TDA02、TDA03、帝都燃烧篇、光子之花（PF）、光子旋律（PM），均为 BETA 版。
-- **[君望](#君望)**（君が望む永遠／愿此刻永恒／你所期望的永远）：本篇 EE、可选社区 EER 1.0 适配与 AEC+，已推出 1.0.0「再会」正式版。
+<p align="center">
+  <a href="#部分作品实机预览"><img src="docs/player/showcase/hero.webp" alt="五个画面轮流从原版切换成简体中文：帝都燃烧篇标题、光子之花报纸、光子之花倒计时屏幕、光子旋律《再诞》片尾字幕、TDA03 地点字卡" width="100%"></a>
+</p>
 
-剧情正文、菜单与设置、字幕和图片文字一并汉化，同时处理中文字体、换行与排版。
+**不只翻译对白，画面里的字也换成中文。**
 
-> 补丁免费、非官方、非商业，使用前须拥有对应正版游戏。本仓库不提供游戏本体或破解。
+- **剧情和界面**：正文、人物名、菜单、设置和字幕都译成中文，换行和标点按中文排。
+- **画面里的字**：场景背景、道具、地图、驾驶舱 HUD 和拟声字擦掉原字重排中文，照原图的样子做。
+- **标题和影片**：作品标题和篇章标题做成中文，光子两作的部分剧情影片也换上中文。
+- **字体**：给各作配了合适的中文字体，振假名这类原作写法照样保留。
+
+[看更多原版对照 ↓](#部分作品实机预览)
 
 <a id="游戏下载"></a>
 
 ## 补丁下载
 
-请选择与你拥有的游戏完全对应的补丁。**每行上方是中文圈常用名或简称，下方是完整 Steam 名称**；点击作品名称可打开 Steam 商店核对，下载补丁请点最右列“下载汉化补丁”。不要下载 GitHub 自动生成的 Source code ZIP。
+请选择与你拥有的游戏完全对应的补丁。**每行上方是中文圈常用名或简称，下方是完整 Steam 名称**；点击作品名称可打开 Steam 商店核对，下载补丁请点最右列“下载汉化补丁”。不要下载 GitHub 自动生成的 Source code ZIP。本仓库不提供游戏本体或破解。
 
-### Muv-Luv汉化补完计划
+<a id="其他作者的汉化入口"></a>
 
-| 游戏 | 当前公开版本 | 下载与说明 |
-| --- | --- | --- |
-| **TDA00**<br><sub>[\[TDA00\] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED](https://store.steampowered.com/app/1407100/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.3.0/TDA00-CN-BETA-0.3.0-Complete.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.3.0) |
-| **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.4.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.4.0/TDA01-CN-BETA-0.4.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.4.0) |
-| **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.3.0/TDA02-CN-BETA-0.3.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.3.0) |
-| **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.3.0/TDA03-CN-BETA-0.3.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.3.0) |
-| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.3.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.0/TM-CN-BETA-0.3.0-Patch.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0) |
-| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.0** | **[下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip)** · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
-| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.0** | **[下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip)** · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
-
-### 君望
-
-| 游戏 | 当前公开版本 | 下载与说明 |
-| --- | --- | --- |
-| **君望／愿此刻永恒／你所期望的永远 + AEC+**<br><sub>[Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/)<br>[Kimi ga Nozomu Eien Enhanced Edition another episode collection+](https://store.steampowered.com/app/3112140/)</sub> | **1.0.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip) · [发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
+<table>
+  <tr><th width="48%">游戏</th><th width="16%">当前版本</th><th width="36%">下载</th></tr>
+  <tr><td colspan="3"><b>Muv-Luv汉化补完计划</b></td></tr>
+  <tr>
+    <td><b>TDA00</b><br><sub><a href="https://store.steampowered.com/app/1407100/">[TDA00] Muv-Luv Unlimited: THE DAY AFTER - Episode 00 REMASTERED</a></sub></td>
+    <td align="center"><b>BETA 0.3.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda00-BETA-0.3.0/TDA00-CN-BETA-0.3.0-Complete.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda00-BETA-0.3.0">发布说明</a></td>
+  </tr>
+  <tr>
+    <td><b>TDA01</b><br><sub><a href="https://store.steampowered.com/app/1407090/">[TDA01] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED</a></sub></td>
+    <td align="center"><b>BETA 0.4.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda01-BETA-0.4.0/TDA01-CN-BETA-0.4.0-Patch.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.4.0">发布说明</a></td>
+  </tr>
+  <tr>
+    <td><b>TDA02</b><br><sub><a href="https://store.steampowered.com/app/1342410/">[TDA02] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED</a></sub></td>
+    <td align="center"><b>BETA 0.3.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda02-BETA-0.3.0/TDA02-CN-BETA-0.3.0-Patch.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.3.0">发布说明</a></td>
+  </tr>
+  <tr>
+    <td><b>TDA03</b><br><sub><a href="https://store.steampowered.com/app/789830/">[TDA03] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED</a></sub></td>
+    <td align="center"><b>BETA 0.3.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/tda03-BETA-0.3.0/TDA03-CN-BETA-0.3.0-Patch.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.3.0">发布说明</a></td>
+  </tr>
+  <tr>
+    <td><b>帝都燃烧篇</b><br><sub><a href="https://store.steampowered.com/app/2630300/">The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse</a></sub></td>
+    <td align="center"><b>BETA 0.3.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.0/TM-CN-BETA-0.3.0-Patch.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0">发布说明</a></td>
+  </tr>
+  <tr>
+    <td><b>光子之花（PF）</b><br><sub><a href="https://store.steampowered.com/app/889700/">Muv-Luv photonflowers*</a></sub></td>
+    <td align="center"><b>BETA 0.2.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0">发布说明</a></td>
+  </tr>
+  <tr>
+    <td><b>光子旋律（PM）</b><br><sub><a href="https://store.steampowered.com/app/889710/">Muv-Luv photonmelodies♮</a></sub></td>
+    <td align="center"><b>BETA 0.2.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0">发布说明</a></td>
+  </tr>
+  <tr><td colspan="3"><b>ATE</b>　<sub>其他作者的汉化，链接到作者的原发布页</sub></td></tr>
+  <tr>
+    <td><b>ATE／全蚀篇</b><br><sub>Muv-Luv Alternative Total Eclipse Remastered</sub></td>
+    <td align="center"><b>v2.1</b><br><sub>主任保护协会</sub></td>
+    <td align="center"><b><a href="https://www.moyu.moe/galgame/5364?tab=resource">前往原发布页下载</a></b> · <a href="https://www.moyu.moe/resource/9330">补丁说明</a></td>
+  </tr>
+  <tr><td colspan="3"><b>君望</b></td></tr>
+  <tr>
+    <td><b>君望／愿此刻永恒／你所期望的永远 + AEC+</b><br><sub><a href="https://store.steampowered.com/app/1777440/">Kimi ga Nozomu Eien: Enhanced Edition</a><br><a href="https://store.steampowered.com/app/3112140/">Kimi ga Nozomu Eien Enhanced Edition another episode collection+</a></sub></td>
+    <td align="center"><b>1.0.0</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0">发布说明</a></td>
+  </tr>
+</table>
 
 君望普通 EE 直接安装中文补丁；希望补全删减内容时，才先安装 **[Muv-Luv Verse 的社区 EER Patch（可选）](https://kiminozo.life/)**，再运行同一中文安装器。新增／调整文本已由木之全文校对。
 
-不确定是哪一部？见[作品名称与版本对照](docs/player/game-names.md)。ATE／全蚀篇不是本项目的补丁，见[其他作者的汉化入口](#其他作者的汉化入口)。
+**关于 ATE**：ATE 的汉化由 **主任保护协会** 制作和发布。我们从这份补丁学到了 AGE2 引擎的研究思路和补丁的做法，也是它让我们走上了汉化这条路，在此感谢。放在这里，是为了让玩家在一个地方就能找到 Muv-Luv 各作的中文补丁。
+
+适用 Steam Remastered **V1.027 及以下版本**，不兼容旧光盘版（2026-09-20 核对）。安装和反馈以原发布页为准；本仓库只提供链接，不上传、修改或重新打包。**ATE 正篇和帝都燃烧篇是不同作品，补丁不能混用。**
+
+不确定是哪一部？见[作品名称与版本对照](docs/player/game-names.md)。
 
 ## 安装、升级与恢复
 
@@ -78,29 +137,179 @@
 
 ## 汉化效果
 
-剧情正文和字幕之外，图片里的文字也一并汉化：地图标注、地点提示、手写道具、演出画面中的状态说明，以及菜单和设置。
+目标是游戏里看得到的字全部变成中文。下面都是当前版本的画面，采集于 **2026-12-05 至 12-06**：游戏画面是 Steam 实机截图，场景图、地图和驾驶舱 HUD 从游戏资源原尺寸导出，剧情影片从游戏资源逐帧解出后做成动图。点击可看原尺寸。
+
+### 原版与汉化对照
+
+同一个存档、同一帧，只切换游戏语言。图片里的日文直接换成中文，不是在旁边加注；字体、颜色、透视和磨损照原图做。
 
 <table>
-  <tr><th width="50%">TDA00 · 中文正文与说话人</th><th width="50%">光子之花 · 中文正文与多行排版</th></tr>
+  <tr><th width="50%">日文原版</th><th width="50%">简体中文</th></tr>
   <tr>
-    <td width="50%"><a href="docs/player/screenshots/tda00/dialogue.jpg"><img src="docs/player/screenshots/tda00/dialogue.jpg" alt="TDA00 指挥中心场景中的中文正文与说话人名称" width="100%"></a></td>
-    <td width="50%"><a href="docs/player/screenshots/photonflowers/dialogue.jpg"><img src="docs/player/screenshots/photonflowers/dialogue.jpg" alt="光子之花中文正文与多行排版" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/imperial-capital-burns/shop-shelf-ja.jpg"><img src="docs/player/screenshots/imperial-capital-burns/shop-shelf-ja.jpg" alt="帝都燃烧篇商店货架，日文原版包装" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/imperial-capital-burns/shop-shelf.jpg"><img src="docs/player/screenshots/imperial-capital-burns/shop-shelf.jpg" alt="帝都燃烧篇商店货架，包装上的口味名改为中文" width="100%"></a></td>
   </tr>
-  <tr><th width="50%">TDA03 · 战术图中文标注与说明</th><th width="50%">TDA03 · 场景地点提示</th></tr>
+  <tr><td colspan="2" align="center"><sub><b>帝都燃烧篇 · 商店货架</b>　每盒包装上的口味名和小字都换成中文，字体和配色跟着各家包装走</sub></td></tr>
   <tr>
-    <td width="50%"><a href="docs/player/screenshots/tda03/tactical-map.jpg"><img src="docs/player/screenshots/tda03/tactical-map.jpg" alt="TDA03 战术图的核攻击、基地名称与 NORAD 中文说明，保留原日文" width="100%"></a></td>
-    <td width="50%"><a href="docs/player/screenshots/tda03/location-card.jpg"><img src="docs/player/screenshots/tda03/location-card.jpg" alt="TDA03 中文场景地点提示：联合国宇宙总军轨道港“OSP-1400”" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/tda02/border-map-ja.jpg"><img src="docs/player/screenshots/tda02/border-map-ja.jpg" alt="TDA02「国境」地图，日文原版" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/tda02/border-map.jpg"><img src="docs/player/screenshots/tda02/border-map.jpg" alt="TDA02「国境」地图，温哥华、维多利亚、西雅图、塔科马的中文地名" width="100%"></a></td>
   </tr>
-  <tr><th width="50%">光子之花 · 驾驶舱演出文字</th><th width="50%">光子旋律 · 手写道具图片文字</th></tr>
-  <tr>
-    <td width="50%"><a href="docs/player/screenshots/photonflowers/cockpit-hud.jpg"><img src="docs/player/screenshots/photonflowers/cockpit-hud.jpg" alt="光子之花驾驶舱演出中的通信、状况解析及佐渡岛周边中文标签" width="100%"></a></td>
-    <td width="50%"><a href="docs/player/screenshots/photonmelodies/handwritten-note.jpg"><img src="docs/player/screenshots/photonmelodies/handwritten-note.jpg" alt="光子旋律纸张上姓名、军衔与手写旁注的中文处理" width="100%"></a></td>
-  </tr>
+  <tr><td colspan="2" align="center"><sub><b>TDA02 · 「国境」地图</b>　地名标注换成中文，地图本身不动</sub></td></tr>
 </table>
 
-以上为 **2026-09-30** 采集的 Steam 实机画面，点击可放大。**接近完整汉化，持续补完遗漏**：各作仍可能有原文残留或显示问题，发现后继续修正。
+### 标题与 Logo
 
-**[查看全部二十三张实机截图、君望图片成品预览与各作已知限制](docs/player/screenshots.md)**。
+帝都燃烧篇的作品标题重做成了中文 Logo（页首动图第一幕）。光子两作的篇章标题保留系列 Logo，只把篇名换成中文，字的样式跟原来的篇名一致；篇章选择画面上的一张张标题图也都重画成中文。
+
+<table>
+  <tr><th width="50%">日文原版</th><th width="50%">简体中文</th></tr>
+  <tr>
+    <td><a href="docs/player/screenshots/photonflowers/chronicles-title-ja.jpg"><img src="docs/player/screenshots/photonflowers/chronicles-title-ja.jpg" alt="光子之花篇章标题，日文原版篇名「チキン・ダイバーズ」" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonflowers/chronicles-title.jpg"><img src="docs/player/screenshots/photonflowers/chronicles-title.jpg" alt="光子之花篇章标题，中文篇名「小鸡潜降兵」" width="100%"></a></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>光子之花 · 篇章标题</b>　篇名「小鸡潜降兵」，系列 Logo 保留原样</sub></td></tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/player/screenshots/photonflowers/meiya-title.jpg"><img src="docs/player/screenshots/photonflowers/meiya-title.jpg" alt="光子之花篇章标题「我名为冥夜」与中文菜单" width="100%"></a></td>
+    <td width="50%"><a href="docs/player/screenshots/photonflowers/story-selection.jpg"><img src="docs/player/screenshots/photonflowers/story-selection.jpg" alt="光子之花《樱花盛开之前》篇章选择，六张中文标题图" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>光子之花 · 《我名为冥夜》</b>　篇名和菜单</sub></td><td align="center" width="50%"><sub><b>光子之花 · 篇章选择</b>　六张篇名标题图</sub></td></tr>
+</table>
+
+### 剧情影片
+
+光子两作的剧情影片也做了汉化：光子之花《告白》倒计时屏幕上的字换成中文（页首动图第三幕）；光子旋律《时空的欠片》前情回顾的片头标题重做成中文，《再诞》片尾的讲解字幕换成中文。影片保持原尺寸、帧数和游戏音轨。下面两段动图从游戏资源逐帧解出，原版和中文版同一帧同步播放，没有声音。
+
+<p align="center">
+  <img src="docs/player/screenshots/photonmelodies/video-rebirth.webp" alt="光子旋律《再诞》片尾讲解约 16 秒，上方英文原版、下方简体中文，同步播放：骨骼、肌肉、击碎强化混凝土、跃过 20 米高墙、以时速 120 公里疾驰，最后人物登场「他就是——Cybrid」" width="100%"><br>
+  <sub><b>光子旋律 · 《再诞》片尾讲解</b>　上方原版、下方中文，约 16 秒。讲解字幕换成中文；画面上的英文技术标签和价格，日文原版就是英文，照原作保留</sub>
+</p>
+
+<p align="center">
+  <img src="docs/player/screenshots/photonmelodies/video-recap.webp" alt="光子旋律《时空的欠片》前情回顾片头约 12 秒，左边原版英文标题，右边中文标题，同步播放" width="100%"><br>
+  <sub><b>光子旋律 · 《时空的欠片》前情回顾</b>　片头标题，左边原版、右边中文，约 12 秒</sub>
+</p>
+
+### 场景、道具与背景里的字
+
+最早只有君望处理了场景背景里的字。现在 Muv-Luv 七部也一样：店铺招牌、电车里的新闻屏、市场价牌、祭典摊位，都擦掉原字重排中文，透视、遮挡和材质照原图做。下面是从游戏资源导出的原尺寸图，左边原图，右边中文。
+
+<table>
+  <tr><th width="50%">原图</th><th width="50%">简体中文</th></tr>
+  <tr>
+    <td><a href="docs/player/screenshots/photonmelodies/convenience-store-ja.jpg"><img src="docs/player/screenshots/photonmelodies/convenience-store-ja.jpg" alt="光子旋律便利店门口，日文原图" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonmelodies/convenience-store.jpg"><img src="docs/player/screenshots/photonmelodies/convenience-store.jpg" alt="光子旋律便利店门口，门头「星云连锁」、店门海报和回收箱标签为中文" width="100%"></a></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>光子旋律 · 便利店门口</b>　门头「星云连锁」、门上的海报，连被人挡住半截的回收箱标签也换了</sub></td></tr>
+  <tr>
+    <td><a href="docs/player/screenshots/imperial-capital-burns/tram-news-ja.jpg"><img src="docs/player/screenshots/imperial-capital-burns/tram-news-ja.jpg" alt="帝都燃烧篇电车里的新闻屏，日文原图" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/imperial-capital-burns/tram-news.jpg"><img src="docs/player/screenshots/imperial-capital-burns/tram-news.jpg" alt="帝都燃烧篇电车里的新闻屏，标题「巴西政府宣布接收难民」" width="100%"></a></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>帝都燃烧篇 · 电车新闻屏</b>　新闻标题「巴西政府宣布接收难民」和屏幕小字</sub></td></tr>
+  <tr>
+    <td><a href="docs/player/screenshots/tda02/market-ja.jpg"><img src="docs/player/screenshots/tda02/market-ja.jpg" alt="TDA02 冬天的市场，日文原图" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/tda02/market.jpg"><img src="docs/player/screenshots/tda02/market.jpg" alt="TDA02 冬天的市场，两侧招牌和价牌为中文" width="100%"></a></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>TDA02 · 冬天的市场</b>　两侧招牌和摊位上的价牌</sub></td></tr>
+  <tr>
+    <td><a href="docs/player/previews/kiminozo/festival-original.jpg"><img src="docs/player/previews/kiminozo/festival-original.jpg" alt="君望祭典摊位与招牌，日文原图" width="100%"></a></td>
+    <td><a href="docs/player/previews/kiminozo/festival-localized.jpg"><img src="docs/player/previews/kiminozo/festival-localized.jpg" alt="君望祭典摊位与招牌，中文成品" width="100%"></a></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>君望 · 祭典摊位与招牌</b>　右侧招牌和近处的小价牌</sub></td></tr>
+  <tr>
+    <td><a href="docs/player/previews/kiminozo/handwritten-menu-original.jpg"><img src="docs/player/previews/kiminozo/handwritten-menu-original.jpg" alt="君望居酒屋店内手写菜单，日文原图" width="100%"></a></td>
+    <td><a href="docs/player/previews/kiminozo/handwritten-menu-localized.jpg"><img src="docs/player/previews/kiminozo/handwritten-menu-localized.jpg" alt="君望居酒屋店内手写菜单，中文成品" width="100%"></a></td>
+  </tr>
+  <tr><td colspan="2" align="center"><sub><b>君望 · 店内手写菜单</b>　左侧、中央深处和右侧三张手写菜单</sub></td></tr>
+</table>
+
+君望 1.0.0「再会」承接木之 LE 汉化，并得到木之与 Muv-Luv Verse 社区 EER 制作者的支持。[君望正式版下载与安装](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) · [君望图片来源与展示说明](docs/player/previews/kiminozo/README.md)
+
+### 图片文字：地图、图解、年表与手写道具
+
+手绘标记、机械说明、年表和道具上的手写字也都汉化。
+
+<table>
+  <tr>
+    <td><a href="docs/player/screenshots/photonflowers/map.jpg"><img src="docs/player/screenshots/photonflowers/map.jpg" alt="光子之花中文位置、地形与行动标记" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonflowers/mechanical-diagram.jpg"><img src="docs/player/screenshots/photonflowers/mechanical-diagram.jpg" alt="光子之花机械说明图：89 式机械化步兵装甲连接座椅" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>光子之花 · 手绘地图文字</b></sub></td><td align="center" width="50%"><sub><b>光子之花 · 机械说明图</b></sub></td></tr>
+  <tr>
+    <td><a href="docs/player/screenshots/photonmelodies/handwritten-note.jpg"><img src="docs/player/screenshots/photonmelodies/handwritten-note.jpg" alt="光子旋律纸张上姓名、军衔与手写旁注的中文处理" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonflowers/timeline.jpg"><img src="docs/player/screenshots/photonflowers/timeline.jpg" alt="光子之花 Muv-Luv PF 年表与篇章入口" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>光子旋律 · 手写道具</b></sub></td><td align="center" width="50%"><sub><b>光子之花 · 年表</b></sub></td></tr>
+</table>
+
+### 驾驶舱 HUD 与演出中的文字
+
+驾驶舱里的通信、状况分析、兵装标签和地图标注，也都是中文。
+
+<table>
+  <tr>
+    <td><a href="docs/player/screenshots/tda01/cockpit-hud.jpg"><img src="docs/player/screenshots/tda01/cockpit-hud.jpg" alt="TDA01 驾驶舱 HUD：通信、状况分析与兵装标签的中文处理" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/tda03/tactical-map.jpg"><img src="docs/player/screenshots/tda03/tactical-map.jpg" alt="TDA03 作战地图演出：核攻击轨道和 NORAD 等中文标注" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>TDA01 · 驾驶舱 HUD</b></sub></td><td align="center" width="50%"><sub><b>TDA03 · 作战地图演出</b></sub></td></tr>
+</table>
+
+### 主界面、设置与游戏内操作菜单
+
+菜单说明、设置选项和操作按钮，以及游玩中的快速保存、读取、回看等菜单，都是中文。
+
+<table>
+  <tr>
+    <td><a href="docs/player/screenshots/tda00/title.jpg"><img src="docs/player/screenshots/tda00/title.jpg" alt="TDA00 主界面及操作的中文说明" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/tda00/settings.jpg"><img src="docs/player/screenshots/tda00/settings.jpg" alt="TDA00 中文画面设置" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>TDA00 · 主界面</b></sub></td><td align="center" width="50%"><sub><b>TDA00 · 设置界面</b></sub></td></tr>
+  <tr>
+    <td><a href="docs/player/screenshots/photonmelodies/ingame-menu.jpg"><img src="docs/player/screenshots/photonmelodies/ingame-menu.jpg" alt="光子旋律快速保存、读取、回看与自动播放等中文操作按钮" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonflowers/settings.jpg"><img src="docs/player/screenshots/photonflowers/settings.jpg" alt="光子之花中文设置及图像与文本语言选择" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>光子旋律 · 游戏内操作菜单</b></sub></td><td align="center" width="50%"><sub><b>光子之花 · 设置与语言选择</b></sub></td></tr>
+</table>
+
+### 开场字幕与篇章标题
+
+开场的多行长字幕处理了换行与排版，篇章标题图片也做成中文。
+
+<table>
+  <tr>
+    <td><a href="docs/player/screenshots/tda00/subtitles-long.jpg"><img src="docs/player/screenshots/tda00/subtitles-long.jpg" alt="TDA00 开场多行中文字幕" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonflowers/chapter-title.jpg"><img src="docs/player/screenshots/photonflowers/chapter-title.jpg" alt="光子之花《赎罪》中文篇章标题" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>TDA00 · 多行长字幕</b></sub></td><td align="center" width="50%"><sub><b>光子之花 · 《赎罪》篇章标题</b></sub></td></tr>
+</table>
+
+### 保留日语原作的振假名表现形式
+
+**原作用振假名表达的双层意思保留下来**，正文和上方旁注一起译成中文。TDA00 里「JFK」上方标着「大肯尼迪」，光子之花《告白》里「凄乃皇贰型」上方标着「你」。
+
+<table>
+  <tr>
+    <td><a href="docs/player/screenshots/tda00/subtitles-ruby.jpg"><img src="docs/player/screenshots/tda00/subtitles-ruby.jpg" alt="TDA00 威尔的对白，「JFK」上方保留振假名「大肯尼迪」" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/photonflowers/dialogue-ruby.jpg"><img src="docs/player/screenshots/photonflowers/dialogue-ruby.jpg" alt="光子之花《告白》美知留的台词，「凄乃皇贰型」上方保留旁注「你」" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>TDA00 · 对白中的振假名</b></sub></td><td align="center" width="50%"><sub><b>光子之花 · 剧情中的振假名</b></sub></td></tr>
+</table>
+
+### 剧情正文与人物名称
+
+中文正文、说话人名字，长句换行和多行排版。
+
+<table>
+  <tr>
+    <td><a href="docs/player/screenshots/tda00/dialogue.jpg"><img src="docs/player/screenshots/tda00/dialogue.jpg" alt="TDA00 莉莉娅与威尔，中文正文和说话人名称" width="100%"></a></td>
+    <td><a href="docs/player/screenshots/imperial-capital-burns/dialogue.jpg"><img src="docs/player/screenshots/imperial-capital-burns/dialogue.jpg" alt="帝都燃烧篇黄昏军车旁的唯依，中文正文与说话人名称" width="100%"></a></td>
+  </tr>
+  <tr><td align="center" width="50%"><sub><b>TDA00 · 中文正文</b></sub></td><td align="center" width="50%"><sub><b>帝都燃烧篇 · 中文正文</b></sub></td></tr>
+</table>
+
+**接近完整汉化，持续补完遗漏。** 各作仍可能有原文残留或显示问题，发现后继续修正、补齐。[全部截图、君望图片说明与各作已知限制](docs/player/screenshots.md)。
 
 ## 问题反馈
 
@@ -132,13 +341,6 @@ ParaTranz 用于发布后的协作校对：看得懂日语的朋友可以对照�
 | 光子之花 | [加入光子之花校对](https://paratranz.cn/projects/20660) |
 | 光子旋律 | [加入光子旋律校对](https://paratranz.cn/projects/20661) |
 | 君望本篇与附加篇 | 尚未开放公开全文校对；[正式版与反馈说明](AGE2/games/kiminozo/README.md) |
-
-## 其他作者的汉化入口
-
-**ATE／TE（Muv-Luv Alternative Total Eclipse Remastered，全蚀／全蚀篇）** 的 Steam 汉化由 **主任保护协会** 制作与发布，不计入本项目的七部补丁。
-→ **[前往鲲 Galgame 原发布入口下载 ATE 汉化](https://www.moyu.moe/galgame/5364?tab=resource)** · [作者补丁说明页](https://www.moyu.moe/resource/9330)
-
-2026-09-20 核对时，作者发布的版本为 **v2.1**，原说明标注适用于 Steam Remastered **V1.027 及以下版本**，不兼容旧光盘版。适用条件、安装方法与问题反馈均以原发布页为准；本仓库只提供链接，不上传、修改或重新打包该补丁。**ATE 正篇与帝都燃烧是不同作品，两者补丁不能混用。**
 
 ---
 
@@ -176,3 +378,13 @@ ParaTranz 用于发布后的协作校对：看得懂日语的朋友可以对照�
 ## 许可与内容边界
 
 自写代码采用 [MIT License](LICENSE)。MIT 不自动覆盖游戏内容、翻译文本、字体、衍生图片、发布包或第三方组件；详见[内容与发布政策](docs/project/asset-and-release-policy.md)、[第三方来源](docs/legal/THIRD_PARTY.md)与[法律说明](docs/legal/NOTICE.md)。
+
+<a id="other-languages"></a>
+
+## English · 日本語 · Русский
+
+**English speakers →** You don't need a Chinese patch to play Muv-Luv, so [the English page](docs/en/README.md) shows what else is here: how far the localization goes, and the open formats, tools and workflow for translating these games into your own language.
+
+**日本語の方へ →** 原作の画面がどう中国語になったかの比較と、中国語圏の友人にすすめるときのダウンロード先を、[日本語のページ](docs/ja/README.md)にまとめました。
+
+**Для русскоязычных →** Хотите перевести THE DAY AFTER или игры photon на русский? На [русской странице](docs/ru/README.md) собраны инструменты, порядок работы и разборы проблем движков.
