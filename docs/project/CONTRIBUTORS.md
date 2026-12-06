@@ -100,20 +100,31 @@ shared/common 端点和光子之花/光子旋律 1,490 图闭环均由本项目�
 
 ## 玩家测试与反馈（âgeReVerse 反馈交流群）
 
-感谢反馈群里的玩家。下面只列能在群聊记录里核实到具体内容、并得到开发回复或进入更新公告的贡献，统计范围为 2026 年 6 月 17 日至 12 月 6 日。名字用群内显示名；上文已用本人选定署名列出的玩家不再重复。
+感谢反馈群里的玩家。下面列出能在群聊记录里核实到具体反馈、测试或资料的群友，统计范围为 2026 年 6 月 17 日至 12 月 5 日（北京时间）的全部群聊记录，按导出记录逐条核对。名字优先用本人给的公开署名，其余用群内显示名；上文已列出的玩家不再重复。
 
-| 群内显示名 | 贡献 |
+| 名字 | 贡献 |
 | --- | --- |
 | olivie | 指出君望 EE／EER 片尾职员表遗漏和 CG 鉴赏异常，自行测试、校对开场并提供对照 |
 | 网格 | 实测四条线，报告后日谈显示问题和贴图异常 |
 | 本堂沙也加 | 早期试跑补丁；报告君望 EER 萤结局图片漏读，已修复 |
-| Koko1010 | 协助选定正文和角色名字体，参与修正错误 |
 | Azathoth | 指出 tama 人名应译为「小珠」 |
 | 栩 | 反馈帝都燃烧篇全屏问题，并实测从 Steam 大屏幕模式进入可以规避 |
 | 优优123 | 截图指出对白断行异常（人名中的〈2060〉被拆行） |
 | chang | 反馈光子之花正文和注音缺字，已补齐 11 个字 |
 | 一碗酒 | 报告光子之花《樱花盛开之前》通关后重选章节汉化失效 |
 | Konia1234 | 建议在安装说明里写明安装前应选日文还是英文 |
+| logos | 报告 TDA01 打补丁后新游戏和读档都进不去；又发现 TDA03 标题界面误用了 ATE 的图片 |
+| UI | 提供 TDA01《Chicken Divers》《Rain Dancers》和光子旋律《憧憬》等篇的翻译与换行资料 |
+| 一般路过 | 反复测试 TDA03 中文下成就不解锁的问题，帮助确认是补丁导致 |
+| 释怀 | 截图指出人名竖排和换行两处排版错误 |
+| 异世界反卷总局重☁️万 | 提交光子旋律截图和三处脚本定位，帮助查出构建时误加回的控制符 |
+| 酒醉胜似百合花 | 报告 TDA03 一处译文异常，并定位到具体文本条目 |
+| 歪比巴卜 | 截图指出 TDA01 前期有译文没有覆盖 |
+| 修助 | 对比两种浏览器下载帝都燃烧篇补丁的情况并提供报错材料，实测确认群文件版能安装、能显示中文 |
+| 朝昔予 | 提供 TDA 片尾曲作参考，帮忙把光子旋律缺字幕的位置定位到《再诞》结尾 |
+| 塞特 | 实测光子旋律，独立确认《再诞》结尾缺字幕 |
+| 打工战士 | 实测光子之花，报告最后一个成就不解锁 |
+| TOKI | 发来游戏内字幕截图，建议更换字体 |
 
 希望修改显示名、加链接或不公开名字，请在 Issue 里说明。
 
@@ -144,5 +155,5 @@ OpenAI Codex work is disclosed with the GitHub-recognized
 主任保护协会 for the AGE2 loose-file overlay approach that began this patch-making
 journey, and credits the listed upstream tools for their narrowly described
 technical precedents. Players in the âgeReVerse QQ feedback group who reported
-bugs, tested builds or proofread text are listed above under their group
-display names.
+bugs, tested builds or supplied material are listed above, under the public
+names they chose where available and otherwise their group display names.
