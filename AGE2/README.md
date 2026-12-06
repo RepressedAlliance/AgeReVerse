@@ -31,14 +31,14 @@ FPD 与 EGPACK 是两层不同格式：先从 `pack.bin` 的 FPD 目录找到文
 
 | 游戏 | 文本与术语 | 现行简体中文图片 | 历史图片清单 |
 | --- | --- | --- | --- |
-| TDA00 | [`games/tda00/translations/`](games/tda00/translations/) | [61 张](games/tda00/images/zh-Hans/README.md) | [beta0.1](games/tda00/images/release-inventory.json) |
-| TDA01 | [`games/tda01/translations/`](games/tda01/translations/) | [136 张](games/tda01/images/zh-Hans/README.md) | [beta0.2.2](games/tda01/images/release-inventory.json) |
-| TDA02 | [`games/tda02/translations/`](games/tda02/translations/) | [121 张](games/tda02/images/zh-Hans/README.md) | [beta0.1](games/tda02/images/release-inventory.json) |
-| TDA03 | [`games/tda03/translations/`](games/tda03/translations/) | [140 张](games/tda03/images/zh-Hans/README.md) | [beta0.1.6](games/tda03/images/release-inventory.json) |
-| 帝都燃烧篇 | [正文、选项、说话人、UI](games/imperial-capital-burns/translations/)与[作内术语](../localization/glossaries/imperial-capital-burns.ja-zh-Hans.csv) | [2,675 张](games/imperial-capital-burns/images/zh-Hans/README.md) | [beta0.1](games/imperial-capital-burns/images/release-inventory.json) |
+| TDA00 | [`games/tda00/translations/`](games/tda00/translations/) | [60 张图片](games/tda00/images/zh-Hans/README.md) | [beta0.1](games/tda00/images/release-inventory.json) |
+| TDA01 | [`games/tda01/translations/`](games/tda01/translations/) | [120 张图片和 1 段动画](games/tda01/images/zh-Hans/README.md) | [beta0.2.2](games/tda01/images/release-inventory.json) |
+| TDA02 | [`games/tda02/translations/`](games/tda02/translations/) | [120 张图片](games/tda02/images/zh-Hans/README.md) | [beta0.1](games/tda02/images/release-inventory.json) |
+| TDA03 | [`games/tda03/translations/`](games/tda03/translations/) | [139 张图片](games/tda03/images/zh-Hans/README.md) | [beta0.1.6](games/tda03/images/release-inventory.json) |
+| 帝都燃烧篇 | [正文、选项、说话人、UI](games/imperial-capital-burns/translations/)与[作内术语](../localization/glossaries/imperial-capital-burns.ja-zh-Hans.csv) | [560 张图片和 19 段动画](games/imperial-capital-burns/images/zh-Hans/README.md) | [beta0.1](games/imperial-capital-burns/images/release-inventory.json) |
 | 君望及附加篇 | [文本公开范围](games/kiminozo/translations/)与[术语、基线](games/kiminozo/terminology/) | [UI、图片与字体](games/kiminozo/images/) | [1.0.0「再会」](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
-五作的中文成品和逐图索引随游戏放在 `images/zh-Hans/`。表中按实际资源路径计数，同样的图可能出现在多个路径。君望的图片与字体另有维护说明及发布清单。公开表、旧分支与历史发布载荷之间的差异见[快照与发布兼容性](evidence/translations/snapshots/compatibility.md)。
+五作的中文成品和逐图索引随游戏放在 `images/zh-Hans/`。表中合并同图的重复路径，并将逐帧资源按动画段计数。君望的图片与字体另有维护说明及发布清单。公开表、旧分支与历史发布载荷之间的差异见[快照与发布兼容性](evidence/translations/snapshots/compatibility.md)。
 
 ## 工具按层分开
 

@@ -1,6 +1,6 @@
 # 光子之花简体中文图片
 
-本目录收录 BETA 0.2.0 中文补丁中的 1,303 张汉化图。导入自 `PF-CN-Images-BETA-0.2.0.zip`，图片逐字节保留游戏使用的编码。来源包 SHA-256 为 `6a48a3986ef7fa5881103bb471abe0607ac67d8ecc929d145248ffbfc2d1381c`。
+本目录收录 BETA 0.2.0 中文补丁中的 816 张图片（共 1,303 个文件）。导入自 `PF-CN-Images-BETA-0.2.0.zip`，图片逐字节保留游戏使用的编码。来源包 SHA-256 为 `6a48a3986ef7fa5881103bb471abe0607ac67d8ecc929d145248ffbfc2d1381c`。
 
 在 GitHub 打开[图片索引](images-index.csv)搜索路径或类别，再到 [PhotonR2Assets/](PhotonR2Assets/) 打开单张图。文件页的 **History** 可查看修改历史。索引沿用图片包列名，「游戏内路径」列在仓库中记完整仓库相对路径。去掉本目录前缀即为补丁内路径。
 

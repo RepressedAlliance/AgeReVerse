@@ -49,16 +49,16 @@ Game-only terms remain with that game.
 
 | Game | Image baseline | Localized images |
 | --- | --- | --- |
-| TDA00 | BETA 0.3.0 · 61 files | [Images and per-file index](../../AGE2/games/tda00/images/zh-Hans/README.md) |
-| TDA01 | BETA 0.4.0 · 136 files | [Images and per-file index](../../AGE2/games/tda01/images/zh-Hans/README.md) |
-| TDA02 | BETA 0.3.0 · 121 files | [Images and per-file index](../../AGE2/games/tda02/images/zh-Hans/README.md) |
-| TDA03 | BETA 0.3.0 · 140 files | [Images and per-file index](../../AGE2/games/tda03/images/zh-Hans/README.md) |
-| The Imperial Capital Burns | BETA 0.3.0 · 2,675 files | [Images and per-file index](../../AGE2/games/imperial-capital-burns/images/zh-Hans/README.md) |
-| Muv-Luv photonflowers (PF) | BETA 0.2.0 · 1,303 files | [Images and per-file index](../../rUGP/games/photonflowers/images/zh-Hans/README.md) |
-| Muv-Luv photonmelodies (PM) | BETA 0.2.0 · 1,772 files | [Images and per-file index](../../rUGP/games/photonmelodies/images/zh-Hans/README.md) |
+| TDA00 | BETA 0.3.0 · 60 still images | [Images and per-file index](../../AGE2/games/tda00/images/zh-Hans/README.md) |
+| TDA01 | BETA 0.4.0 · 120 still images and 1 animation | [Images and per-file index](../../AGE2/games/tda01/images/zh-Hans/README.md) |
+| TDA02 | BETA 0.3.0 · 120 still images | [Images and per-file index](../../AGE2/games/tda02/images/zh-Hans/README.md) |
+| TDA03 | BETA 0.3.0 · 139 still images | [Images and per-file index](../../AGE2/games/tda03/images/zh-Hans/README.md) |
+| The Imperial Capital Burns | BETA 0.3.0 · 560 still images and 19 animations | [Images and per-file index](../../AGE2/games/imperial-capital-burns/images/zh-Hans/README.md) |
+| Muv-Luv photonflowers (PF) | BETA 0.2.0 · 816 still images | [Images and per-file index](../../rUGP/games/photonflowers/images/zh-Hans/README.md) |
+| Muv-Luv photonmelodies (PM) | BETA 0.2.0 · 1,072 still images and 1 animation | [Images and per-file index](../../rUGP/games/photonmelodies/images/zh-Hans/README.md) |
 | Kiminozo and Another Episode Collection+ | 1.0.0 | [UI, images and fonts](../../AGE2/games/kiminozo/images/README.md) |
 
-The seven games have 6,208 current localized image paths. Each image retains its game-relative path and patch encoding. For a replacement PR, list the path, reason, and font and update the per-file index. See the [CI rules](../project/ci-checks.md) for format, size, and SHA-256 requirements.
+The seven releases contain 6,208 localized image-file paths. See [how still images and animations are counted](../research/localization/release-artwork-counts.md). Each image retains its game-relative path and patch encoding. For a replacement PR, list the path, reason, and font and update the per-file index. See the [CI rules](../project/ci-checks.md) for format, size, and SHA-256 requirements.
 
 The five historical AGE2 packages have 730 WebP paths. The 1,490 Photon V6 records form a [historical research catalog](../../rUGP/evidence/photon/images/README.md). Its 19 entries byte-identical to official files remain pending remediation.
 
