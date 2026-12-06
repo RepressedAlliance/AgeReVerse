@@ -18,8 +18,13 @@ using Microsoft.Win32;
 class PhotonInstaller : Form {
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
     static extern uint GetFinalPathNameByHandle(Microsoft.Win32.SafeHandles.SafeFileHandle handle, StringBuilder path, uint count, uint flags);
+    [DllImport("user32.dll")]
+    static extern bool SetProcessDPIAware();
     readonly string package, title, directory, exe;
     readonly TextBox path = new TextBox();
+    readonly Label headingTitle = new Label { AutoSize=true };
+    readonly Label headingVersion = new Label { AutoSize=true };
+    readonly Label directoryLabel = new Label { Text="游戏目录" };
     readonly Label status = new Label();
     readonly Button install = new Button(), browse = new Button(), uninstall = new Button();
     readonly ProgressBar progress = new ProgressBar();
@@ -48,16 +53,19 @@ class PhotonInstaller : Form {
         var doc=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(package,"package_manifest.20260910.json"),Encoding.UTF8));
         title=(string)doc["game_title"];directory=(string)doc["install_directory"];exe=(string)doc["exe"];
         string version=(string)doc["version"];
-        Text=title+" 汉化补丁 · "+version;ClientSize=new Size(590,275);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
-        Font=new Font("Microsoft YaHei UI",10);BackColor=Color.FromArgb(248,249,251);
-        var heading=new Label{Text=title+"\n汉化补丁 "+version,Location=new Point(25,20),Size=new Size(535,58),Font=new Font(Font.FontFamily,15,FontStyle.Bold)};Controls.Add(heading);
-        var label=new Label{Text="游戏目录",Location=new Point(25,92),Size=new Size(90,25)};Controls.Add(label);
-        path.SetBounds(25,122,443,29);Controls.Add(path);
-        browse.Text="选择…";browse.SetBounds(480,120,83,32);browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择 "+title+" 的安装目录";if(Directory.Exists(path.Text))d.SelectedPath=path.Text;if(d.ShowDialog(this)==DialogResult.OK)path.Text=d.SelectedPath;}};Controls.Add(browse);
-        status.SetBounds(25,163,538,27);status.Text="安装完成即可进入游戏。";Controls.Add(status);
-        progress.SetBounds(25,195,538,5);progress.Visible=false;progress.Style=ProgressBarStyle.Marquee;Controls.Add(progress);
-        install.Text="安装汉化";install.SetBounds(430,218,133,37);install.BackColor=Color.FromArgb(37,99,235);install.ForeColor=Color.White;install.FlatStyle=FlatStyle.Flat;install.Click+=async(s,e)=>await Run("Install");Controls.Add(install);
-        uninstall.Text="移除汉化文件";uninstall.SetBounds(280,218,133,37);Controls.Add(uninstall);
+        // Published packages may still carry a candidate suffix in the sealed manifest.
+        const string candidateSuffix=" 候选";
+        if(version.EndsWith(candidateSuffix,StringComparison.Ordinal))
+            version=version.Substring(0,version.Length-candidateSuffix.Length);
+        Text=title+" 汉化补丁 · "+version;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
+        AutoScaleMode=AutoScaleMode.None;BackColor=Color.FromArgb(248,249,251);
+        headingTitle.Text=title;headingVersion.Text="汉化补丁 "+version;
+        Controls.AddRange(new Control[]{headingTitle,headingVersion,directoryLabel,path});
+        browse.Text="选择…";browse.Click+=(s,e)=>{using(var d=new FolderBrowserDialog()){d.Description="选择 "+title+" 的安装目录";if(Directory.Exists(path.Text))d.SelectedPath=path.Text;if(d.ShowDialog(this)==DialogResult.OK)path.Text=d.SelectedPath;}};Controls.Add(browse);
+        status.Text="安装完成即可进入游戏。";Controls.Add(status);
+        progress.Visible=false;progress.Style=ProgressBarStyle.Marquee;Controls.Add(progress);
+        install.Text="安装汉化";install.BackColor=Color.FromArgb(37,99,235);install.ForeColor=Color.White;install.FlatStyle=FlatStyle.Flat;install.Click+=async(s,e)=>await Run("Install");Controls.Add(install);
+        uninstall.Text="移除汉化文件";Controls.Add(uninstall);
         uninstall.Click+=async(s,e)=>{
             if(MessageBox.Show(this,"移除与补丁原文件一致的汉化文件。完成后请在 Steam 验证游戏文件完整性，以恢复原版。","移除汉化文件",MessageBoxButtons.OKCancel,MessageBoxIcon.Question)==DialogResult.OK)
                 await Run("Uninstall");
@@ -65,6 +73,44 @@ class PhotonInstaller : Form {
         FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
         path.Text=FindGame();
         if(path.Text.Length==0)status.Text="请选择游戏目录，然后点击安装汉化。";
+        using(var graphics=CreateGraphics()) LayoutInstaller(graphics.DpiX);
+    }
+    Font bodyFont, headingFont;
+    void LayoutInstaller(float dpi) {
+        Func<int,int> scale=value=>(int)Math.Round(value*dpi/96);
+        SuspendLayout();
+        var oldBodyFont=bodyFont;
+        var oldHeadingFont=headingFont;
+        bodyFont=new Font("Microsoft YaHei UI",10*dpi/72,GraphicsUnit.Pixel);
+        headingFont=new Font(bodyFont.FontFamily,15*dpi/72,FontStyle.Bold,GraphicsUnit.Pixel);
+        Font=bodyFont;
+        headingTitle.Font=headingVersion.Font=headingFont;
+        if(oldBodyFont!=null)oldBodyFont.Dispose();
+        if(oldHeadingFont!=null)oldHeadingFont.Dispose();
+
+        var titleSize=headingTitle.GetPreferredSize(Size.Empty);
+        var versionSize=headingVersion.GetPreferredSize(Size.Empty);
+        headingTitle.Location=new Point(scale(25),scale(20));
+        headingVersion.Location=new Point(scale(25),headingTitle.Top+titleSize.Height+scale(3));
+        // Derive the header height from the real fonts, then move the body as a unit.
+        int offset=Math.Max(0,headingVersion.Top+versionSize.Height+scale(12)-scale(92));
+        int width=Math.Max(scale(590),Math.Max(titleSize.Width,versionSize.Width)+scale(50));
+        ClientSize=new Size(width,scale(275)+offset);
+        int extraWidth=width-scale(590);
+        directoryLabel.SetBounds(scale(25),scale(92)+offset,scale(90),scale(25));
+        path.SetBounds(scale(25),scale(122)+offset,scale(443)+extraWidth,scale(29));
+        browse.SetBounds(scale(480)+extraWidth,scale(120)+offset,scale(83),scale(32));
+        status.SetBounds(scale(25),scale(163)+offset,scale(538)+extraWidth,scale(27));
+        progress.SetBounds(scale(25),scale(195)+offset,scale(538)+extraWidth,scale(5));
+        install.SetBounds(scale(430)+extraWidth,scale(218)+offset,scale(133),scale(37));
+        uninstall.SetBounds(scale(280)+extraWidth,scale(218)+offset,scale(133),scale(37));
+        ResumeLayout(true);
+    }
+    protected override void Dispose(bool disposing) {
+        base.Dispose(disposing);
+        if(!disposing)return;
+        if(bodyFont!=null){bodyFont.Dispose();bodyFont=null;}
+        if(headingFont!=null){headingFont.Dispose();headingFont=null;}
     }
     string FindGame() {
         var roots=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -160,6 +206,7 @@ class PhotonInstaller : Form {
                 File.WriteAllText(args[1],new JavaScriptSerializer().Serialize(new {verified=true,temporaryRoot=content}),Encoding.UTF8);
                 return 0;
             }
+            SetProcessDPIAware();
             Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
             if(args.Length==2 && args[0]=="--inspect") {
                 using(var form=new PhotonInstaller(content)) {

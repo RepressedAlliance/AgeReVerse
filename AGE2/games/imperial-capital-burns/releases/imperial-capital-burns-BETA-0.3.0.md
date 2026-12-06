@@ -51,7 +51,7 @@ TDA00 审核与校对：**ScRm**。各篇文本纠错与修订：**ScRm、骁飞
 
 | 附件 | 大小 | SHA-256 |
 | --- | ---: | --- |
-| TM-CN-BETA-0.3.0-Patch.zip | 460,751,561 字节（439.41 MiB） | 4D08CF4EC8F30D7454A697C49E62E4D230064E1F873A1C9AA37154B41A812B6A |
+| TM-CN-BETA-0.3.0-Patch.zip | 460,752,585 字节（439.41 MiB） | 889DC26C036859677BBEDE3F45CCC3FE98C9027D1D608123C220D95D4BBF96B3 |
 
 校验值和详细文件清单随附件 tm-SHA256SUMS.txt 和 tm-release-manifest.json 提供。
 
