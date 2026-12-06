@@ -1,6 +1,6 @@
 # 中文 UI 与场景图：保留美术，重建文字关系
 
-[技术案例](README.md) · [图片制作流程](../../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)
+[技术案例](README.md) · [图片制作流程](../../../localization/images/README.md)
 
 ## 按本作画布与用途排版
 
@@ -10,7 +10,7 @@
 
 地图保留原标识并额外加中文时，本项目用全角括号 `（…）` 表明补注；完全替换的按钮、名牌和 HUD 不加括号。括号的宽度应进入配方计算，不能在已导出的成品上临时补贴。地图线条、编队代码、动画和遮挡仍需按实际调用检查。
 
-实现入口：[UI 副标题](../../tools/images/ui_zh.py)、[操作说明](../../tools/images/manual_zh.py)、[开场模板](../../tools/images/boot_notice_template.py)。实际用字见[字体与图片样式](../../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/images.md)。
+实现入口：[UI 副标题](../../tools/images/ui_zh.py)、[操作说明](../../tools/images/manual_zh.py)、[开场模板](../../tools/images/boot_notice_template.py)。实际用字见[字体与图片样式](../../../localization/fonts/images.md)。
 
 ## 覆盖清单来自原版调用，不只来自旧补丁
 
@@ -20,7 +20,7 @@ TDA02 的大上律子登场图在日英原版都有可见图片；早期迁移�
 
 ## 零字节图片也有可能是纹理索引
 
-帝都影片序列中的部分 `.webp`／`.txb` 条目为零字节，同名 `.webp.txb.zstd` 存放实际 GPU 纹理。普通图片解码失败时，先检查配套纹理与脚本用途，不直接计为坏图、漏解或漏翻。发现字样后再按[翻译原则](../../../Localization-MakeGamesSpeak/principles.md)判断应译范围。
+帝都影片序列中的部分 `.webp`／`.txb` 条目为零字节，同名 `.webp.txb.zstd` 存放实际 GPU 纹理。普通图片解码失败时，先检查配套纹理与脚本用途，不直接计为坏图、漏解或漏翻。发现字样后再按[翻译原则](../../../localization/principles.md)判断应译范围。
 
 ## English
 

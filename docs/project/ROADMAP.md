@@ -1,6 +1,6 @@
 # Roadmap
 
-[Player downloads](../player/README.md) · [Localization guide](../../Localization-MakeGamesSpeak/README.md) · [Research index](../en/research-index.md)
+[Player downloads](../player/README.md) · [Localization guide](../../localization/README.md) · [Research index](../en/research-index.md)
 
 TDA00–03, The Imperial Capital Burns, photonflowers* and photonmelodies♮ have
 published Chinese player packages. Current versions and installation instructions
@@ -47,10 +47,10 @@ review attachments remain outside the public repository.
   The listed release images now have font or original/generated-lettering
   associations. Recover missing historical font-file identities and production
   inputs where possible; affected materials remain listed in the
-  [font limitations](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/font-evidence.md).
+  [font limitations](../../localization/fonts/font-evidence.md).
   Register source, license, modifications, actual use and adoption with each new
   image or revision, following the
-  [font guide](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/registration.md).
+  [font guide](../../localization/fonts/registration.md).
 - Preserve the unresolved rights findings for the five **historical** AGE2
   test ZIPs: font notices and some copied official UI fallbacks. These findings
   apply to those recorded archives, not automatically to every later package.

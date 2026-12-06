@@ -65,11 +65,11 @@ THE DAY AFTER and the photon games have no official release in many languages. E
 | Get a feel for the tools without game files | [First ten minutes](../research/quick-start.md) (Chinese) |
 | Patch an AGE2 game (THE DAY AFTER 00–03, The Imperial Capital Burns, Kimi ga Nozomu Eien): FPD, EGPACK, per-language slots, loose-file overlays | [`AGE2/`](../../AGE2/README.md) (Chinese) |
 | Patch an rUGP game (photonflowers\*, photonmelodies♮): ICI, RIO, CRsa, RUO, images and fonts at runtime | [`rUGP/`](../../rUGP/README.md) (Chinese) |
-| Follow a complete workflow: AI-assisted translation with independent review, glossaries, in-image text, fonts, testing, community proofreading | **[Make Games Speak Your Language](../../Localization-MakeGamesSpeak/README.md)** · [workflow in English](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md) |
-| Start a new target language | [Starting a new language](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md) |
+| Follow a complete workflow: AI-assisted translation with independent review, glossaries, in-image text, fonts, testing, community proofreading | **[Make Games Speak Your Language](../../localization/README.md)** · [workflow in English](../../localization/text/workflow.en.md) |
+| Start a new target language | [Starting a new language](../../localization/text/new-locale.md) |
 | Find where text, images, fonts and tools live | [Asset map](asset-map.md) · [Research index](research-index.md) |
 
-Method notes that apply to any engine live in `Localization-MakeGamesSpeak/`; anything tied to a game's resource IDs, paths or codecs lives under that game's `AGE2/games/` or `rUGP/games/` folder. Official assets are extracted locally from your own copy and are never committed.
+Method notes that apply to any engine live in `localization/`; anything tied to a game's resource IDs, paths or codecs lives under that game's `AGE2/games/` or `rUGP/games/` folder. Official assets are extracted locally from your own copy and are never committed.
 
 ## Read what broke and how we fixed it
 

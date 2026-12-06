@@ -18,7 +18,7 @@
   [`choices.ja-zh-Hans.csv`](translations/choices.ja-zh-Hans.csv) 与
   [`ui-strings.ja-zh-Hans.tsv`](translations/ui-strings.ja-zh-Hans.tsv)：说话人、选项和系统
   UI 权威。
-- [帝都燃烧篇现行术语表](../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/imperial-capital-burns.ja-zh-Hans.csv)：本作专用术语，集中维护于 `Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/`。
+- [帝都燃烧篇现行术语表](../../../localization/glossaries/imperial-capital-burns.ja-zh-Hans.csv)：本作专用术语，集中维护于 `localization/glossaries/`。
 - [`images/copy/`](images/copy/)：启动提示、常用 UI、角色名、telop、日期/地点卡的中文
   文案、排版和源图锁。
 - [`images/release-inventory.json`](images/release-inventory.json)：历史 beta0.1 中 315 个

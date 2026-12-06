@@ -2,7 +2,7 @@
 
 [Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)／マブラヴ photonflowers*。AgeReVerse · 压抑同盟作品项目。
 
-[返回 rUGP 游戏](../README.md) · [项目清单](project.toml) · [文本](translations/) · [术语与基线](terminology/README.md) · [图片](images/) · [完整工作流](../../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md)
+[返回 rUGP 游戏](../README.md) · [项目清单](project.toml) · [文本](translations/) · [术语与基线](terminology/README.md) · [图片](images/) · [完整工作流](../../../localization/text/workflow.md)
 
 - Steam App ID：`889700`
 - 目标语言：简体中文（`zh-Hans`）

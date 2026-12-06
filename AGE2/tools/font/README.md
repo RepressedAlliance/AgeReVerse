@@ -15,7 +15,7 @@ This directory now holds two narrow AGE2 helpers:
   [horizontal-bar postmortem](../../docs/postmortems/horizontal-bar.md).
 
 Use the engine-neutral
-[`Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/font_coverage.py`](../../../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/font_coverage.py)
+[`localization/tools/font_coverage.py`](../../../localization/tools/font_coverage.py)
 to compare a candidate font's Unicode cmap with one or more translation
 tables. Coverage is only the first gate: line height, fallback, shaping,
 clipping and runtime font selection still require in-game testing.

@@ -1,6 +1,6 @@
 # 本地化参考与研究工具
 
-[研究入口](../README.md) · [本地化制作方法](../../../Localization-MakeGamesSpeak/README.md)
+[研究入口](../README.md) · [本地化制作方法](../../../localization/README.md)
 
 这里提供跨作品比较所需的参考词对、来源定位和研究工具。日常制作使用现行术语表及各作基线，参考译法不直接覆盖项目决定。
 
@@ -14,9 +14,9 @@
 | [研究工具](tools) | 导出术语级参考、验证 Steam 来源或读取历史 ZIP 图片清单 |
 | [研究测试](tests) | 验证这些数据契约与已知回归，不代替语义审核或实机测试 |
 
-`reviews/` 中保留的结构化修改与上下文数据供回归和查找具体修订使用。翻译取舍的阅读入口是[术语实例](../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/decisions.md)与各作基线。
+`reviews/` 中保留的结构化修改与上下文数据供回归和查找具体修订使用。翻译取舍的阅读入口是[术语实例](../../../localization/glossaries/decisions.md)与各作基线。
 
-研究工具需要用户自行提供合法取得的本地输入，不用于直接翻译、修图或构建玩家补丁。PM 字体度量工具见 [rUGP/fonts](../../../rUGP/tools/fonts)，共用制作工具见[本地化工具](../../../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/README.md)。
+研究工具需要用户自行提供合法取得的本地输入，不用于直接翻译、修图或构建玩家补丁。PM 字体度量工具见 [rUGP/fonts](../../../rUGP/tools/fonts)，共用制作工具见[本地化工具](../../../localization/tools/README.md)。
 
 修改本组代码或数据契约时运行：
 

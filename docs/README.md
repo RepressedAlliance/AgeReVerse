@@ -21,12 +21,12 @@
 - [TDA 驾驶舱 HUD 配方](../AGE2/tools/images/tda-hud.md) · TDA01–03 与《帝都燃烧》的状态栏、武器栏和挂架标注。
 - [第一次使用公开工具：查术语并看懂结果](research/quick-start.md)
 
-- [通用本地化工作区](../Localization-MakeGamesSpeak/README.md)：文本、术语、图片、字体与审核
-- [第一次翻译—第二次审核—玩家反馈完整流程](../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md)
-- [Complete English localization workflow](../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md)
-- [制作新语言版本](../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md)
+- [通用本地化工作区](../localization/README.md)：文本、术语、图片、字体与审核
+- [第一次翻译—第二次审核—玩家反馈完整流程](../localization/text/workflow.md)
+- [Complete English localization workflow](../localization/text/workflow.en.md)
+- [制作新语言版本](../localization/text/new-locale.md)
 - [文本、术语、图片与字体资产地图](research/asset-map.md)
-- [从审定图片包同步仓库图片](../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/images/sync-localized-images.md)
+- [从审定图片包同步仓库图片](../localization/tools/images/sync-localized-images.md)
 - [AGE2 工作流](../AGE2/docs/workflow.md)
 - [rUGP 工作流](../rUGP/docs/workflow.md)
 

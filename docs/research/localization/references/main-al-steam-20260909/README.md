@@ -1,6 +1,6 @@
 # 本篇／Alternative Steam 术语参考
 
-本目录是 2026-09-09 的参考快照，不被各作术语加载器读取。后续独立提取的更大参考集见[独立术语发现](../main-al-independent-20260909/README.md)；两份快照重叠，不能相加当作独立术语数。现行项目译法见[系列及各作术语](../../../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/README.md)。
+本目录是 2026-09-09 的参考快照，不被各作术语加载器读取。后续独立提取的更大参考集见[独立术语发现](../main-al-independent-20260909/README.md)；两份快照重叠，不能相加当作独立术语数。现行项目译法见[系列及各作术语](../../../../../localization/glossaries/README.md)。
 
 | 内容 | 本篇 | Alternative |
 | --- | ---: | ---: |

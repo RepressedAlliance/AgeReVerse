@@ -354,7 +354,7 @@ ParaTranz 用于发布后的协作校对：看得懂日语的朋友可以对照�
 | --- | --- |
 | 第一次使用公开工具：查一个词的现行译法 | [十分钟入门：查术语并看懂结果](docs/research/quick-start.md) |
 | 全部公开成果与研究索引 | **[制作与研究入口](docs/research/README.md)** |
-| 学习并复用文本、图片、字体、一致性和多人校对方法 | **[游戏本地化｜让游戏说你的语言](Localization-MakeGamesSpeak/README.md)** |
+| 学习并复用文本、图片、字体、一致性和多人校对方法 | **[游戏本地化｜让游戏说你的语言](localization/README.md)** |
 | TDA／帝都的 AGE2、FPD、EGPACK 与松散覆盖 | [AGE2 工作区](AGE2/README.md) |
 | 君望本篇与附加篇的文本、术语和 UI 图片制作 | [君望项目与正式版](AGE2/games/kiminozo/README.md) |
 | Photon 的 RIO、RUO、CRsa、图片和运行时 | [rUGP 工作区](rUGP/README.md) · [技术来源分类与完整蓝图](docs/research/photon/README.md) |

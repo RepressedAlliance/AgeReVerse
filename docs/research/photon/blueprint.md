@@ -355,7 +355,7 @@ thcrap、07th-Mod、Committee of Zero、Tsukihimates、VNTranslationTools、Kuri
 | 图片编解码 | [格式目录说明](../../../rUGP/formats/images/README.md)、[CRip008 研究](../../../rUGP/docs/postmortems/crip008.md)、[CRmt 对象说明](../../../rUGP/docs/crmt-family.md) | 各自封装、位流、预测、Alpha、对象结构和支持范围 |
 | 图片运输转向 | [图像运行时复盘](../../../rUGP/docs/postmortems/image-transport-runtime.md)、[shared／common](../../../rUGP/docs/postmortems/shared-common-images.md) | 为什么 bitmap 正确仍不显示，以及为何按真实端点分流 |
 | 运行时核心 | [代理入口](../../../rUGP/runtime/src/photon_combined_proxy.c)、[表面写入事务](../../../rUGP/runtime/src/photon_v6_surface_transaction.c)、[精确 PNG 加载器](../../../rUGP/runtime/src/photon_v6_exact_rgba_sidecar_loader.c)、[构建器](../../../rUGP/runtime/build.py) | 正式 C／汇编模块、配置身份与构建方式；不凭当前默认 profile 推断所有历史 DLL |
-| 字体 | [字体运行时](../../../rUGP/docs/postmortems/font-runtime.md)、[字体来源](../../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md) | 字形、子集、名称、四路配置与 GDI 的职责 |
+| 字体 | [字体运行时](../../../rUGP/docs/postmortems/font-runtime.md)、[字体来源](../../../localization/fonts/README.md) | 字形、子集、名称、四路配置与 GDI 的职责 |
 | 玩家组装与安装 | [build_photon_player.py](../../../rUGP/packaging/build_photon_player.py)、[PhotonInstaller.cs](../../../rUGP/packaging/windows/PhotonInstaller.cs)、[Install-PhotonCN.ps1](../../../rUGP/packaging/windows/Install-PhotonCN.ps1) | 差分、升级基线、EXE 包装、无备份安装与自动检查 |
 | 版本修复 | [图片索引](../../../rUGP/docs/postmortems/player-image-index-20260910.md)、[回看动作](../../../rUGP/docs/postmortems/backlog-return-action-20260910.md)、[光子旋律特殊字体](../../../rUGP/docs/postmortems/pm-special-text-20260911.md) | R2→r3→光子旋律 r4 的具体内容变化及缺陷归属 |
 

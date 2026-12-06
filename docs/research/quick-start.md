@@ -2,7 +2,7 @@
 
 **First ten minutes: look up a term and understand the result**
 
-[研究入口](README.md) · [本地化方法](../../Localization-MakeGamesSpeak/README.md) · [工具目录](../../Localization-MakeGamesSpeak/Tools-LetToolsHandleRepetition/README.md) · [提问或建议](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml)
+[研究入口](README.md) · [本地化方法](../../localization/README.md) · [工具目录](../../localization/tools/README.md) · [提问或建议](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml)
 
 先做一件小事：查询 TDA00 里“戦術機”现在怎样译。这个例子只读取仓库公开的术语数据，**不需要游戏文件、字体、AI 账号或额外 Python 库**，也不会修改译文。
 
@@ -20,7 +20,7 @@ cd AgeReVerse
 ## 2. 查询一个词
 
 ```powershell
-python -X utf8 -m Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.terminology tda00 --term 戦術機 | python -X utf8 -m json.tool --no-ensure-ascii
+python -X utf8 -m localization.tools.terminology tda00 --term 戦術機 | python -X utf8 -m json.tool --no-ensure-ascii
 ```
 
 结果包含：
@@ -49,9 +49,9 @@ python -X utf8 -m Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.ter
 
 | 你想继续做什么 | 去哪里 |
 | --- | --- |
-| 看基线怎样成为术语、怎样保持全文一致 | [术语与全文一致性](../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/README.md)；候选和历史依据不会自动覆盖现行译法 |
-| 学习 AI 辅助翻译和独立复核 | [文本翻译五阶段](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md) |
-| 提取、分类和制作中文图片 | [图片汉化五阶段](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)；真实提取需要合法且版本匹配的游戏输入 |
+| 看基线怎样成为术语、怎样保持全文一致 | [术语与全文一致性](../../localization/glossaries/README.md)；候选和历史依据不会自动覆盖现行译法 |
+| 学习 AI 辅助翻译和独立复核 | [文本翻译五阶段](../../localization/text/workflow.md) |
+| 提取、分类和制作中文图片 | [图片汉化五阶段](../../localization/images/README.md)；真实提取需要合法且版本匹配的游戏输入 |
 | 深入 FPD／EGPACK 或 RIO／CRsa 等格式 | [AGE2](../../AGE2/README.md) · [rUGP](../../rUGP/README.md)，按具体工具准备输入 |
 | 遇到问题，或想补充说明 | [问题咨询与建议](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml) |
 
@@ -65,7 +65,7 @@ Start by looking up one adopted term for TDA00. This example reads public termin
 ```powershell
 git clone https://github.com/RepressedAlliance/AgeReVerse.git
 cd AgeReVerse
-python -X utf8 -m Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.terminology tda00 --term 戦術機 | python -X utf8 -m json.tool --no-ensure-ascii
+python -X utf8 -m localization.tools.terminology tda00 --term 戦術機 | python -X utf8 -m json.tool --no-ensure-ascii
 ```
 
 Use your existing repository root if you already have a checkout. The output shown above contains four fields:
@@ -79,6 +79,6 @@ Use your existing repository root if you already have a checkout. The output sho
 
 `--term` requires an exact Japanese key. `null` means no exact entry in the effective glossary, not missing dialogue or permission to invent a translation. Historical and candidate baseline records do not automatically override adopted terminology.
 
-Continue with the [consistency guide](../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/README.md), [English text workflow](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md), [image workflow](../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md), or the [AGE2](../../AGE2/README.md) / [rUGP](../../rUGP/README.md) tool guides. Real extraction and patch production need legally held, matching game inputs and the documented authoring and review steps. Ask through the [general question form](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml).
+Continue with the [consistency guide](../../localization/glossaries/README.md), [English text workflow](../../localization/text/workflow.en.md), [image workflow](../../localization/images/README.md), or the [AGE2](../../AGE2/README.md) / [rUGP](../../rUGP/README.md) tool guides. Real extraction and patch production need legally held, matching game inputs and the documented authoring and review steps. Ask through the [general question form](https://github.com/RepressedAlliance/AgeReVerse/issues/new?template=question.yml).
 
 </details>

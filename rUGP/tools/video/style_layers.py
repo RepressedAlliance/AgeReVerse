@@ -21,7 +21,7 @@ def role_for(spec: dict, profile: dict) -> dict:
 def render_layer(text: str, role: dict, profile: dict, font_path: Path):
     from PIL import Image, ImageFilter
     typography = import_module(
-        'Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.images.render_deterministic_localized_text'
+        'localization.tools.images.render_deterministic_localized_text'
     )
     load_variable_font = typography.load_variable_font
     render_tracking_mask = typography.render_tracking_mask

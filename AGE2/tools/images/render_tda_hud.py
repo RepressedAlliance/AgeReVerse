@@ -11,7 +11,7 @@ from PIL import Image
 from scipy import ndimage
 
 lettering = import_module(
-    "Localization-MakeGamesSpeak.Tools-LetToolsHandleRepetition.images.render_deterministic_localized_text"
+    "localization.tools.images.render_deterministic_localized_text"
 )
 
 

@@ -97,7 +97,7 @@ Steam 版の作品ごとに専用のパッチがあります。インストー�
 | ゲームのファイルなしでツールを試す | [十分間の入門（中国語）](../research/quick-start.md) |
 | AGE2（THE DAY AFTER 00〜03、帝都燃ゆ、君が望む永遠）：FPD、EGPACK、言語スロット、ファイルの上書き | [`AGE2/`（中国語）](../../AGE2/README.md) |
 | rUGP（photonflowers\*、photonmelodies♮）：ICI、RIO、CRsa、RUO、画像とフォント | [`rUGP/`（中国語）](../../rUGP/README.md) |
-| 翻訳から画像、フォント、テスト、校正までの流れ | [ゲームローカライズの手引き](../../Localization-MakeGamesSpeak/README.md) · [英語版の手順](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.en.md) |
+| 翻訳から画像、フォント、テスト、校正までの流れ | [ゲームローカライズの手引き](../../localization/README.md) · [英語版の手順](../../localization/text/workflow.en.md) |
 | 解析で困ったことと、その解決 | [AGE2 の事例](../../AGE2/docs/postmortems/README.md) · [rUGP の事例](../../rUGP/docs/postmortems/README.md)（中国語） |
 | テキスト・画像・フォント・ツールの置き場所 | [資産マップ（英語）](../en/asset-map.md) |
 

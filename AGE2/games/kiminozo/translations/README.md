@@ -1,6 +1,6 @@
 # 君望文本
 
-[返回项目入口](../README.md) · [翻译工作流](../../../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/README.md)
+[返回项目入口](../README.md) · [翻译工作流](../../../../localization/text/README.md)
 
 本篇 EE、社区 EER 1.0 适配和 AEC+ 的中文已随 1.0.0「再会」交付。新增／调整文本经过 AI 工作流及木之全文人工校对；旧译纠错由 AI 协助检查、木之审核修订。
 

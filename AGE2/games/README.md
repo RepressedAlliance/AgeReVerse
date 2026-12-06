@@ -1,9 +1,9 @@
 # AGE2 游戏项目
 
-[返回 AGE2](../README.md) · [玩家指南](../../docs/player/README.md) · [完整资产地图](../../docs/research/asset-map.md) · [通用本地化工作流](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md)
+[返回 AGE2](../README.md) · [玩家指南](../../docs/player/README.md) · [完整资产地图](../../docs/research/asset-map.md) · [通用本地化工作流](../../localization/text/workflow.md)
 
 每个目录是一部独立游戏。`project.toml` 记录 Steam App ID、开发状态以及文本、图片和
-字体权威入口。`translations/` 保存可维护译文，五作的成品图在 `images/zh-Hans/`，图片文案和历史清单在各自的 `images/`。当前字体逐作配置见[字体目录](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)。
+字体权威入口。`translations/` 保存可维护译文，五作的成品图在 `images/zh-Hans/`，图片文案和历史清单在各自的 `images/`。当前字体逐作配置见[字体目录](../../localization/fonts/README.md)。
 
 | 游戏 | App ID | 主要文本 | 现行简体中文图片 | 玩家状态 |
 | --- | ---: | ---: | ---: | --- |
@@ -24,5 +24,5 @@
 1. 建立 `project.toml`，不要复制另一作的 App ID、语言槽或资源路径。
 2. 把可维护文本放入 `translations/`，以稳定 ID 和源哈希绑定合法提取。
 3. 图片存在时建立 `images/` 清单；没有图片时在项目状态中明确写“未建立”，不建空目录。
-4. 字体按照[统一字体政策](../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)处理。
+4. 字体按照[统一字体政策](../../localization/fonts/README.md)处理。
 5. 写回工具、测试和实机结果必须属于该作，不能用另一作成功来代替。

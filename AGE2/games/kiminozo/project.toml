@@ -9,8 +9,8 @@ release_version = "1.0.0"
 release_name = "再会"
 player_release_tag = "kiminozo-1.0.0"
 translation_authorities = []
-font_policy = "../../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md"
-terminology_authority = "../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/kiminozo.ja-zh-Hans.csv"
+font_policy = "../../../localization/fonts/README.md"
+terminology_authority = "../../../localization/glossaries/kiminozo.ja-zh-Hans.csv"
 terminology_baseline = "terminology/baseline.ja-zh-Hans.csv"
 terminology_evidence = "terminology/history/evidence-20261009.csv"
 

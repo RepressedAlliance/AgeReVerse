@@ -12,4 +12,4 @@
 python -m pip install -r rUGP/requirements.txt scipy==1.18.1
 ```
 
-无字底按[图片制作流程](../../../../Localization-MakeGamesSpeak/Images-MakeItLookNative/README.md)预先准备，原尺寸和 Alpha 要与原图一致，旧字、描边和投影应同时清除。精确复现需要同一份审核无字底。本组工具负责排字合成，输出本地 PNG。
+无字底按[图片制作流程](../../../../localization/images/README.md)预先准备，原尺寸和 Alpha 要与原图一致，旧字、描边和投影应同时清除。精确复现需要同一份审核无字底。本组工具负责排字合成，输出本地 PNG。

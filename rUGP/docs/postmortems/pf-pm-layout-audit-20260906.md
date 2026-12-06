@@ -1,6 +1,6 @@
 # 中文断行：保持语义，也保持原生身份
 
-[章节文本](../chapter-texts.md) · [字体](../../../Localization-MakeGamesSpeak/Fonts-ThatFitTheGame/README.md)
+[章节文本](../chapter-texts.md) · [字体](../../../localization/fonts/README.md)
 
 ## 快照与写入契约分开
 

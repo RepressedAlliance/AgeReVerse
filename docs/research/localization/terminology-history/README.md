@@ -1,6 +1,6 @@
 # 术语维护与回归资料
 
-[现行术语与基线](../../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/README.md) · [术语取舍实例](../../../../Localization-MakeGamesSpeak/Glossaries-KeepItConsistent/decisions.md)
+[现行术语与基线](../../../../localization/glossaries/README.md) · [术语取舍实例](../../../../localization/glossaries/decisions.md)
 
 日常查词和维护请使用各作 `project.toml` 登记的现行表、主基线及来源 CSV。主基线保留语境、候选和问题，来源表保留原译与出处；历史译法不自动作为当前采用译法加载。
 
@@ -15,7 +15,7 @@
 
 来源记录数、日文词形数与确认术语数各有不同含义，不直接相加；旧数据中的计数仅对应其记录版本。候选与未定位语境不能因为进入基线就视为已审定。
 
-字段、查询命令与维护规则见[术语流程](../../../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/04-terminology.md)。修改上述数据契约时运行对应的[研究测试](../tests)。
+字段、查询命令与维护规则见[术语流程](../../../../localization/text/04-terminology.md)。修改上述数据契约时运行对应的[研究测试](../tests)。
 
 ## English
 
