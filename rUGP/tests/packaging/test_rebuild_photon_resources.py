@@ -1,6 +1,7 @@
 """Synthetic package inheritance and explicit resource replacement only."""
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -109,8 +110,9 @@ class RebuildResourcePackageTests(unittest.TestCase):
         self.assertEqual(report["resource_files"], 4)
         self.assertEqual(actual["counts"]["package_payload_files"], 6)
         # Exercise the current installer protocol without installing anything.
+        # The installer is Windows-only (it checks paths with backslashes).
         powershell = shutil.which("pwsh")
-        if powershell:
+        if powershell and os.name == "nt":
             result = subprocess.run([powershell, "-NoProfile", "-NonInteractive", "-File",
                 str(self.output / "Install-PhotonCN.ps1"), "-Action", "VerifyPackage"],
                 capture_output=True, text=True, encoding="utf-8", errors="replace")
