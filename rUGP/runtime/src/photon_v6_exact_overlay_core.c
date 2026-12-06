@@ -208,6 +208,32 @@ PhotonV6ExactOverlayStatus photon_v6_cr6ti_surface_prepare_rgba(
     return finish(report, PHOTON_V6_EXACT_OVERLAY_OK);
 }
 
+static int crop_transparent_source(PhotonV6ExactRgbaImage *image,
+    const PhotonV6ExactSourceCrop *crop, uint32_t width, uint32_t height) {
+    const uint32_t left = crop->left, top = crop->top;
+    const uint32_t source_width = image->width, source_height = image->height;
+    if (source_width != crop->canvas_width || source_height != crop->canvas_height ||
+        left > source_width || top > source_height ||
+        width > source_width - left || height > source_height - top)
+        return 0;
+    for (uint32_t y = 0; y < source_height; ++y) {
+        for (uint32_t x = 0; x < source_width; ++x) {
+            if ((x < left || x >= left + width || y < top || y >= top + height) &&
+                image->pixels[((size_t)y * source_width + x) * 4U + 3U] != 0)
+                return 0;
+        }
+    }
+    for (uint32_t y = 0; y < height; ++y)
+        memmove(image->pixels + (size_t)y * width * 4U,
+                image->pixels + ((size_t)(y + top) * source_width + left) * 4U,
+                (size_t)width * 4U);
+    image->width = width;
+    image->height = height;
+    image->stride = width * 4U;
+    image->bytes = width * height * 4U;
+    return 1;
+}
+
 PhotonV6ExactOverlayStatus photon_v6_exact_overlay_prepare(
     const PhotonV6ExactOverlayRequest *request,
     PhotonV6ExactOverlayPrepared *prepared,
@@ -271,18 +297,21 @@ PhotonV6ExactOverlayStatus photon_v6_exact_overlay_prepare(
     report->sidecar_width = ordinary.width;
     report->sidecar_height = ordinary.height;
     report->sidecar_rgba_bytes = ordinary.bytes;
-    if (ordinary.width != request->expected_width ||
-        ordinary.height != request->expected_height) {
-        photon_v6_exact_rgba_image_free(&ordinary);
-        return finish(report,
-                      PHOTON_V6_EXACT_OVERLAY_SIDECAR_GEOMETRY_MISMATCH);
-    }
     expected_bytes = (uint64_t)ordinary.width *
         (uint64_t)ordinary.height * UINT64_C(4);
     if (expected_bytes == 0 || expected_bytes > UINT32_MAX ||
         ordinary.bytes != (uint32_t)expected_bytes) {
         photon_v6_exact_rgba_image_free(&ordinary);
         return finish(report, PHOTON_V6_EXACT_OVERLAY_INVALID_ARGUMENT);
+    }
+    if (request->source_crop
+            ? !crop_transparent_source(&ordinary, request->source_crop,
+                request->expected_width, request->expected_height)
+            : ordinary.width != request->expected_width ||
+              ordinary.height != request->expected_height) {
+        photon_v6_exact_rgba_image_free(&ordinary);
+        return finish(report,
+                      PHOTON_V6_EXACT_OVERLAY_SIDECAR_GEOMETRY_MISMATCH);
     }
     if ((request->decoder_flags & UINT32_C(0xFF)) == 0) {
         prepared->background_rgba = (uint8_t *)HeapAlloc(

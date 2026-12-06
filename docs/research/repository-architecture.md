@@ -5,7 +5,7 @@
 
 公开仓库是一棵可维护、可复核的源码树，不是开发工作站的镜像。
 
-君望 Steam 本篇及附加篇的项目位置为 [`AGE2/games/kiminozo/`](../../AGE2/games/kiminozo/README.md)，分别组织文本、术语与基线、UI 图片和字体。当前为制作中项目，尚无公开正文表或安装包。
+君望 Steam 本篇及附加篇的项目位置为 [`AGE2/games/kiminozo/`](../../AGE2/games/kiminozo/README.md)，分别组织文本、术语与基线、UI 图片和字体。已发布 1.0.0「再会」统一安装包；完整正文表因许可约定不公开。
 
 ## 五层结构
 
@@ -13,7 +13,7 @@
 README.md                 中文玩家首页，研究者内容在独立部分
 docs/                     玩家、研究、项目维护、法律与英文入口
 Localization-MakeGamesSpeak/  跨引擎的本地化方法、工具和测试
-AGE2/                     TDA / 帝都技术与游戏资产；君望在制项目
+AGE2/                     TDA / 帝都技术与游戏资产；君望项目
 rUGP/                     Photon 的完整独立技术与游戏资产树
 ```
 
@@ -59,12 +59,11 @@ docs/research/localization/
 
 | 层 | 应保存什么 | 不应保存什么 |
 | --- | --- | --- |
-| Git | 可维护译文与术语、图片文案/身份/哈希、源码、合成测试、来源说明、长期有效的复盘 | 游戏容器、完整官方源、编译产物、缓存、一次性探针、失败批次 |
-| GitHub Releases | 玩家 ZIP/安装器、对应源码可构建的 DLL、大型且通过权利审核的本地化图片包、校验文件 | 无来源字体、游戏原始包、未审查候选或把研究资产冒充玩家包 |
+| Git | 可维护译文与术语、七作中文成品图及逐图索引、图片文案、源码、合成测试、来源说明、长期有效的复盘 | 游戏容器、完整官方源、编译产物、缓存、一次性探针、失败批次 |
+| GitHub Releases | 玩家 ZIP/安装器、对应源码可构建的 DLL、校验文件 | 无来源字体、游戏原始包、未审查候选或把研究资产冒充玩家包 |
 | 本地忽略目录 | 合法游戏安装、提取的官方源、API 凭据、原始模型响应、候选图、联系表、临时打包根 | 任何只有一台机器能解释却被当成项目权威的目录快照 |
 
-大型本地化二进制放在同一仓库的 Releases，不会分散项目 star、Issue 或版本历史；Git 中
-保留 manifest、哈希、制作规则和代码，确保下载资产仍能定位到提交和审核状态。
+已审定的七作简体中文成品图和索引随游戏放在 `images/zh-Hans/`。贡献者可以按路径查看图片历史并提交修订。玩家安装包从 Releases 下载，版本和校验值指向实际载荷。
 
 ## 引擎边界
 
@@ -103,6 +102,4 @@ AGE2 的松散覆盖假设。共享一个仓库不代表共享容器、编码器
 The root README puts Chinese player downloads first and exposes the reusable localization guide separately. `Localization-MakeGamesSpeak/` owns
 engine-neutral human workflow and QA; `AGE2/` and `rUGP/` independently own
 their game-bound text, image identities, formats, tools, tests, and incident
-records. Git stores maintainable source and evidence, this repository's Releases
-store reviewed large binaries and player packages, and lawful proprietary input
-plus transient production output remains local.
+records. Git stores maintainable source, evidence, and the seven indexed Simplified Chinese image sets. Players download installers from Releases. Lawful proprietary inputs and transient production output stay local.

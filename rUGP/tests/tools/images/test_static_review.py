@@ -77,6 +77,21 @@ class StaticReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "counts mismatch"):
             validate(catalog, assets, self.root)
 
+    def test_equal_pixels_keep_both_edition_roles(self):
+        catalog, _ = self.projection()
+        row = catalog["rows"][0]
+        self.assertEqual(panels(row)[:2], [
+            ("官方日文版用图", row["official"]["jp"]),
+            ("官方英文版用图 · 同像素", row["official"]["en"]),
+        ])
+
+    def test_missing_counterpart_is_unresolved(self):
+        catalog, _ = self.projection()
+        row = catalog["rows"][0]
+        row["shared_native"] = False
+        row["official"].pop("en")
+        self.assertEqual(panels(row)[1], ("官方英文版用图 · 对应待核", None))
+
     def test_additional_unknown_official_image_remains_visible(self):
         catalog, assets = self.projection()
         row = catalog["rows"][0]

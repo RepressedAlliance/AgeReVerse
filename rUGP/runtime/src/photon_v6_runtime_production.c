@@ -21,7 +21,7 @@
 typedef PhotonV6PfNativeStatus PhotonV6NativeStatus;
 #define PHOTON_PRODUCTION_SELECTOR_ENABLED 1
 #define PHOTON_PRODUCTION_SELECTOR_HOOK_COUNT UINT32_C(4)
-#define PHOTON_PRODUCTION_NATIVE_HOOK_COUNT UINT32_C(9)
+#define PHOTON_PRODUCTION_NATIVE_HOOK_COUNT UINT32_C(11)
 #define PHOTON_NATIVE_GAME_ID PHOTON_V6_GAME_PF
 #define photon_native_init photon_v6_pf_native_runtime_init
 #define photon_native_shutdown photon_v6_pf_native_runtime_shutdown
@@ -32,7 +32,7 @@ typedef PhotonV6PfNativeStatus PhotonV6NativeStatus;
 #include "photon_v6_pf_selector_adapter.h"
 #define PHOTON_PRODUCTION_SELECTOR_ENABLED 1
 #define PHOTON_PRODUCTION_SELECTOR_HOOK_COUNT UINT32_C(1)
-#define PHOTON_PRODUCTION_NATIVE_HOOK_COUNT UINT32_C(9)
+#define PHOTON_PRODUCTION_NATIVE_HOOK_COUNT UINT32_C(11)
 #else
 #define PHOTON_PRODUCTION_SELECTOR_ENABLED 0
 #define PHOTON_PRODUCTION_SELECTOR_HOOK_COUNT UINT32_C(0)

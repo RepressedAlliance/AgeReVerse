@@ -29,6 +29,9 @@
 
 #include "photon_font_policy.h"
 #include "photon_optional_runtime_bridge.h"
+#if defined(PHOTON_SLOT_CHAPTER_NAMES)
+#include "photon_slot_chapter_hook.h"
+#endif
 #if defined(PHOTON_BUILD_PM)
 #include "photon_pm_ruo_base_fix.h"
 #endif
@@ -52,7 +55,8 @@ enum GuardStatus {
     GUARD_THREAD_START_FAILED = 8,
     GUARD_FONT_HOOK_FAILED = 9,
     GUARD_STATUS_WRITE_FAILED = 10,
-    GUARD_RUO_BASE_FIX_FAILED = 11
+    GUARD_RUO_BASE_FIX_FAILED = 11,
+    GUARD_SLOT_CHAPTER_HOOK_FAILED = 12
 };
 
 static HMODULE g_self;
@@ -536,6 +540,9 @@ static int initialize_guard(void) {
     status = write_routes(1);
     if (status != GUARD_OK) return status;
     if (!install_host_font_hook()) return GUARD_FONT_HOOK_FAILED;
+#if defined(PHOTON_SLOT_CHAPTER_NAMES)
+    if (!photon_install_slot_chapter_hook()) return GUARD_SLOT_CHAPTER_HOOK_FAILED;
+#endif
     write_routes(1);
     g_private = LoadLibraryW(private_path);
     if (!g_private) return GUARD_PRIVATE_LOAD_FAILED;

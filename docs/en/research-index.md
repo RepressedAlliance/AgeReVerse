@@ -14,7 +14,7 @@ This index separates three different claims:
 
 The first two are substantially present. The third is still partial and varies by game.
 
-Kiminozo ~Enhanced Edition~ and Another Episode Collection+ are also in development. See the [project entry](../../AGE2/games/kiminozo/README.md), [text organization](../../AGE2/games/kiminozo/translations/README.md), [terminology and baselines](../../AGE2/games/kiminozo/terminology/README.md), and [UI/images/fonts](../../AGE2/games/kiminozo/images/README.md). No Kiminozo player package or complete dialogue table is published.
+Kiminozo EE, optional community EER 1.0 and Another Episode Collection+ are supported by the unified 1.0.0 release. See the [project entry](../../AGE2/games/kiminozo/README.md), [text organization](../../AGE2/games/kiminozo/translations/README.md), [terminology and baselines](../../AGE2/games/kiminozo/terminology/README.md), and [UI/images/fonts](../../AGE2/games/kiminozo/images/README.md). The player installer is distributed through Releases; complete dialogue tables remain private by agreement with the translator.
 
 ## What came from prior work, and what was independently audited
 
@@ -102,12 +102,13 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 python -m unittest discover -s Localization-MakeGamesSpeak/Tests-CatchProblemsBeforePlayers -p "test_*.py" -v
+python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
 python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
-python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak .github/scripts
+python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak docs/research/localization .github/scripts
 python .github/scripts/verify_repository.py
 ```
 
-Native Photon runtime reproduction additionally requires Zig 0.16.0 and the commands in [`rUGP/runtime/README.md`](../../rUGP/runtime/README.md). These four test suites require no copyrighted game archives. Conversely, passing them does not constitute player-package or in-game approval.
+Native Photon runtime reproduction additionally requires Zig 0.16.0 and the commands in [`rUGP/runtime/README.md`](../../rUGP/runtime/README.md). These five test suites require no copyrighted game archives. Conversely, passing them does not constitute player-package or in-game approval.
 
 For a legally held installation and a separately obtained clear-name Steam
 depot manifest, [`verify_steam_depot_manifest.py`](../research/localization/tools/verify_steam_depot_manifest.py)

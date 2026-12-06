@@ -1,0 +1,236 @@
+{
+  "games": {
+    "tda00": {
+      "candidate": "tda00-CN-BETA-0.2.2-rc9-Setup.exe",
+      "candidate_version": "BETA 0.2.2-rc9",
+      "candidate_sha256": "6c4e8d00df8d051c00b72c0eeebe927d5b9bb0cae80d87ef28afed1438323456",
+      "version": "BETA 0.2.2",
+      "installer": "tda00-CN-BETA-0.2.2-Setup.exe",
+      "installer_sha256": "2c672053b69b4d59a6d5066d1b61c3f4f8a91e6e1a6bc39fce1bdfb9eb15eb5f",
+      "previous": "tda00-BETA-0.2.1",
+      "previous_archive_sha256": "ab55573afad0a84c7576ac67fcfcac953d534b3c9190045ed8f66d4446610a32",
+      "archive": "TDA00-CN-BETA-0.2.2-Complete.zip",
+      "archive_sha256": "6f1b00e8bd3129823e9fa16706d04822f3a1452745b23de5eb5bcf98638fec1d",
+      "history_timestamp": [
+        2026,
+        12,
+        5,
+        6,
+        18,
+        18
+      ],
+      "history_windows_attributes": 2176188416,
+      "source_member_sha256": {
+        "manifest.json": "4a066e3c471e771ca35160e9f562a8336309d5d392bbc2c066b7fd4c3dcbcd50",
+        "upgrade-history.json": "5f5a642d8b3bd9d31978360693b91eb93f1a7011fa2fb85ca1d057aba0cc90cc",
+        "exe.delta.json": "8adf26e20384d36b6cf2a89e70635830f4a186c52a3abba037aa7e75e7935ac2",
+        "game/age2-cn.js": "36f17c17441adf0f166de3c933f4e83bc636410e12e78e6ee292d0a6e35ea362"
+      }
+    },
+    "tda01": {
+      "candidate": "tda01-CN-BETA-0.3.4-rc15-Setup.exe",
+      "candidate_version": "BETA 0.3.4-rc15",
+      "candidate_sha256": "924cb85543010a6415e04eccc21161011b7efd05dbe2355b29553699f8f1d457",
+      "version": "BETA 0.3.4",
+      "installer": "tda01-CN-BETA-0.3.4-Setup.exe",
+      "installer_sha256": "fbff63a61a0490314915fdcfd24a3216e59c473a59056fa7dc94a4310d10bb5d",
+      "previous": "tda01-BETA-0.3.3",
+      "previous_archive_sha256": "231dfe85f7bad07b23d32ebe6dc294604ee5a7ef5799de3a6bf7e42219303465",
+      "archive": "TDA01-CN-BETA-0.3.4-Patch.zip",
+      "archive_sha256": "dff50eefffb513975de3f693c3707db4241f88285a0b6a742277d285a223bac3",
+      "history_timestamp": [
+        2026,
+        12,
+        5,
+        6,
+        18,
+        18
+      ],
+      "history_windows_attributes": 2176188416,
+      "source_member_sha256": {
+        "manifest.json": "3ecd32a5d9adb311af1af817e0c978fe40f9322d9d69cfb807fbc01f459ad5be",
+        "upgrade-history.json": "dd099cdb1c0efa0fae4f4943e8f03a482dd86cdf7c99d2b3512d035b1cd10f82",
+        "exe.delta.json": "da4ae0d42a42e2ecb999cd9cc88436a3263da930c1c77a00894f41b9856bb1fb",
+        "game/age2-cn.js": "8a31fbc2045ff85db603edb967991c4ca581b7ac864fcd80f6320c2141dd6b58"
+      }
+    },
+    "tda02": {
+      "candidate": "tda02-CN-BETA-0.2.2-rc11-Setup.exe",
+      "candidate_version": "BETA 0.2.2-rc11",
+      "candidate_sha256": "69628d03ab218b7804351b464a291438a7e62a5bd014b8c009f9d3449cff0ed5",
+      "version": "BETA 0.2.2",
+      "installer": "tda02-CN-BETA-0.2.2-Setup.exe",
+      "installer_sha256": "d3cd52e2ffad22eb964d7f59a105d9dbd4a5641b5c15346e69bb7d6e23c220ac",
+      "previous": "tda02-BETA-0.2.1",
+      "previous_archive_sha256": "aecf9bb738a5e8ab8abd99f9dc4aa0936477d0b8b51b037b463cae5b4bce963f",
+      "archive": "TDA02-CN-BETA-0.2.2-Patch.zip",
+      "archive_sha256": "7e37ff80bbbd2b81c88175483de615a66e541bd3aa1636c85519f0115b79a14c",
+      "history_timestamp": [
+        2026,
+        12,
+        5,
+        6,
+        18,
+        18
+      ],
+      "history_windows_attributes": 2176188416,
+      "source_member_sha256": {
+        "manifest.json": "88fc80db18a5c4567dd10d533c4bb2e692a2bd9dc631a58f48e06efe630699e6",
+        "upgrade-history.json": "11b896e201541ce4cccbfc338f0e10adcf4e8c5ec07f42311a655dce6e526b19",
+        "exe.delta.json": "c37157fb7a50d6bbf0ba48e00cdeebfc890bca05c7a0669a209f776ebdf40ba4",
+        "game/age2-cn.js": "650add2ece5018e642a81dd3430e8d8c4df164116cbe895cd5b29f5c12bf2b2c"
+      }
+    },
+    "tda03": {
+      "candidate": "tda03-CN-BETA-0.2.8-rc14-Setup.exe",
+      "candidate_version": "BETA 0.2.8-rc14",
+      "candidate_sha256": "fd3216866c64777e98974861d07174e6315ac7613db715a71ca65b34d6a99bfb",
+      "version": "BETA 0.2.8",
+      "installer": "tda03-CN-BETA-0.2.8-Setup.exe",
+      "installer_sha256": "707a725b44e1f6526f6469152001f14b4171593f75717efd16698f7ee107a4d6",
+      "previous": "tda03-BETA-0.2.7",
+      "previous_archive_sha256": "387ff29f4f154fc7ff31100cd8e65036dccf0156a8db50ee6bac4167773f84e8",
+      "archive": "TDA03-CN-BETA-0.2.8-Patch.zip",
+      "archive_sha256": "f4111bf0d8e04462eb5a424f7d02a87ca14ca1f85f2ba13cd00bc8102d18be08",
+      "history_timestamp": [
+        2026,
+        12,
+        5,
+        6,
+        18,
+        18
+      ],
+      "history_windows_attributes": 2176188416,
+      "source_member_sha256": {
+        "manifest.json": "7e3573e5480a5eef23692a623fdf4d70df83e1d0efdbe642295455a3fb550e1d",
+        "upgrade-history.json": "e96237cb50d8703305e0675ab1a9e2ecb375e2bd1b014e8488401a9ea0d5bdcc",
+        "exe.delta.json": "afc2d80e6a50811ce9e693231317b142cfb758c8b2cc8f143b367c8fd2394062",
+        "game/age2-cn.js": "bd722952da35bb30078417410119f07eab6b16868e2c2dda9c882914939f9b50"
+      }
+    },
+    "tm": {
+      "candidate": "tm-CN-BETA-0.2.2-rc14-Setup.exe",
+      "candidate_version": "BETA 0.2.2-rc14",
+      "candidate_sha256": "ecff43cbd9b538465a8030aeada4f79b48dfd649cdb9cad836cb83c75a57cd85",
+      "version": "BETA 0.2.2",
+      "installer": "tm-CN-BETA-0.2.2-Setup.exe",
+      "installer_sha256": "9b057d42f068673094888364dffbb289be90ebbec9ebb3a5765f6105073c6ae5",
+      "previous": "imperial-capital-burns-BETA-0.2.1",
+      "previous_archive_sha256": "2339159806c993ad7c4b184ae21482f0b98be5217421c2252c22299be97ca6d4",
+      "archive": "TM-CN-BETA-0.2.2-Patch.zip",
+      "archive_sha256": "4c7887bf4d118a643c5accd72e85649b73774875c753559de2c2e3c94afa27b9",
+      "history_timestamp": [
+        2026,
+        12,
+        5,
+        6,
+        18,
+        18
+      ],
+      "history_windows_attributes": 2176188416,
+      "source_member_sha256": {
+        "manifest.json": "7fb707e746ff43858349f1b6bd090252b179771fc53f4b4e964df386fc223a92",
+        "upgrade-history.json": "81df86a0339ed14239849c20b23d3595b4675955140650a0f51665c7d840a2d6",
+        "exe.delta.json": "1384076e189f11a6ca45b640c50393d03d14905f4293241e02c9857fb682e826",
+        "game/age2-cn.js": "a6610055d1da3f249725fa6d20f6e2513156dc0eae82755a8cc82f8d22d9d061"
+      }
+    }
+  },
+  "public_history": {
+    "imperial-capital-burns-BETA-0.2.0": {
+      "asset": "tm-release-manifest.json",
+      "sha256": "c4c0bbafc6ffbd0ab22500a92519ebdf17e3d77eff83363455f0335c055d142e",
+      "manifest": true
+    },
+    "imperial-capital-burns-BETA-0.2.1": {
+      "asset": "tm-release-manifest.json",
+      "sha256": "8bfdcbb008cf98f1070951a3528068707666da3837d95e8b2ef2260317096a2c",
+      "manifest": true
+    },
+    "imperial-capital-burns-beta0.1": {
+      "asset": "MuvLuv_Imperial_Capital_Burns_CN_Patch_beta0.1.zip",
+      "sha256": "c94c10179a2e152d5bb891191374847c307f389bb226fb5b23efebf9fb0b6232",
+      "manifest": false
+    },
+    "tda00-BETA-0.2.0": {
+      "asset": "tda00-release-manifest.json",
+      "sha256": "602c41e28d4dbed23263fe745a0b04658f2c8bb2a419aa49fc5d7b2a4e3e0e4f",
+      "manifest": true
+    },
+    "tda00-BETA-0.2.1": {
+      "asset": "tda00-release-manifest.json",
+      "sha256": "09f27124d7dab40efe1b06bfe968a0c65ccb56b7a9a8cf18b075e83a83594772",
+      "manifest": true
+    },
+    "tda00-beta0.1": {
+      "asset": "MuvLuv_TDA00_CN_Patch_beta0.1.zip",
+      "sha256": "97442b708e21c4bb53b43f2e4fc0c698715ebec0fb7e0cbc697995af8477cd66",
+      "manifest": false
+    },
+    "tda01-BETA-0.3.2": {
+      "asset": "tda01-release-manifest.json",
+      "sha256": "07bfeba426ef87698ea6ed8995f0e2ae8e23ddfc192eb879f8f1b0a81e58ab4b",
+      "manifest": true
+    },
+    "tda01-BETA-0.3.3": {
+      "asset": "tda01-release-manifest.json",
+      "sha256": "0fa71bf2db02bf1bd617a48ec50905363944e16a156b99b9d7dade9239181ab3",
+      "manifest": true
+    },
+    "tda01-beta0.1": {
+      "asset": "MuvLuv_TDA01_CN_Patch_beta0.1.zip",
+      "sha256": "606a16da0f0f8d278ee10f0116d636fa9f5de199210137debbe1edfe6f9b364d",
+      "manifest": false
+    },
+    "tda01-beta0.2": {
+      "asset": "MuvLuv_TDA01_CN_Patch_beta0.2.zip",
+      "sha256": "2e98fb81a602506d8d7ce56e14a255bbb1b9ce3dedb027f3f384bd3590c0003a",
+      "manifest": false
+    },
+    "tda01-beta0.2.1": {
+      "asset": "MuvLuv_TDA01_CN_Patch_beta0.2.1.zip",
+      "sha256": "4072af0bc5a670bf63b03b1dcaab039565e09916b6f9e1d3a23166ef92a4a0b9",
+      "manifest": false
+    },
+    "tda01-beta0.2.2": {
+      "asset": "MuvLuv_TDA01_CN_Patch_beta0.2.2.zip",
+      "sha256": "2eff3a56daec384e500a24d3bd875d7e7bb6a632371a04536da6832547f2df57",
+      "manifest": false
+    },
+    "tda02-BETA-0.2.0": {
+      "asset": "tda02-release-manifest.json",
+      "sha256": "0c5ba9e205e491587a0bb45356226fe1fa6277e2231d7747f58771d8b103f346",
+      "manifest": true
+    },
+    "tda02-BETA-0.2.1": {
+      "asset": "tda02-release-manifest.json",
+      "sha256": "b8640ca24f94f415213e845119e4846d873a49d4167f4f45a3fa772c68936b08",
+      "manifest": true
+    },
+    "tda02-beta0.1": {
+      "asset": "MuvLuv_TDA02_CN_Patch_beta0.1.zip",
+      "sha256": "d9426aa8e2fd548d9834bef6a8779f09c5d8013333563d389b00af2fc0fe56a6",
+      "manifest": false
+    },
+    "tda03-BETA-0.2.6": {
+      "asset": "tda03-release-manifest.json",
+      "sha256": "22560f8b5479c87ab35d044a212687d27ef42b02ae1eff0e588044f2c87e1ceb",
+      "manifest": true
+    },
+    "tda03-BETA-0.2.7": {
+      "asset": "tda03-release-manifest.json",
+      "sha256": "aaa4d5078da4f0c7d4b9d24b7a3082f79bc6de21fc1ca3a0515badb83863d7e1",
+      "manifest": true
+    },
+    "tda03-beta0.1": {
+      "asset": "MuvLuv_TDA03_CN_Patch_beta0.1.zip",
+      "sha256": "a45be90b11b2c39adfc081cd51f5fc3e1c8b1b5f6fd99b7f534627b5ad959832",
+      "manifest": false
+    },
+    "tda03-beta0.1.6": {
+      "asset": "MuvLuv_TDA03_CN_Patch_beta0.1.6_full_achievement_fix.zip",
+      "sha256": "4b6ca4a531e9d07315e84dc2e02d7d8008c9b78ea4466172b45cad1ceba5c67d",
+      "manifest": false
+    }
+  }
+}

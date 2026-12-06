@@ -52,7 +52,7 @@ Co-authored-by: Codex <codex@openai.com>
 | 红桃皇后假说 | 为光子之花《樱花盛开之前》提供部分文本 | [贡献范围说明](../research/photon/README.md)；现有证据不支持把全章条数计为其贡献 |
 | 子冰 | 对 TDA01 提供反馈 | [TDA01 beta0.2.2 发布说明](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-beta0.2.2) |
 
-各行保留其来源中的公开署名，不据相似名字擅自合并身份，也不将名单视为去重人数。木之老师的君望协助及技术前人的贡献分别见下文。
+各行保留其来源中的公开署名，不据相似名字擅自合并身份，也不将名单视为去重人数。木之的君望协助及技术前人的贡献分别见下文。
 部分文本经过校对不代表全篇完成日中人工校对，也不表示所有修改已进入历史下载包。
 
 ## rUGP／AGES 技术前人
@@ -94,7 +94,39 @@ shared/common 端点和光子之花/光子旋律 1,490 图闭环均由本项目�
 
 ## 君望旧译与校对协助
 
-感谢木之老师的 LE 旧译，以及对君望 Steam 汉化的旧译纠错、术语和用典处理给予的帮助。[君望项目](../../AGE2/games/kiminozo/README.md)目前仍在制作；此项致谢不表示旧译全文获准在本仓库公开。
+本次君望中文化承接 **木之** 的 LE 汉化，感谢其原译、旧译纠错审核及新增／调整文本的全文校对；**压抑同盟** 负责译文修订、移植、图片制作与统筹。感谢 **Muv-Luv Verse Team · Lemonov · TotSamiyMisha** 制作补全 EE 删减内容的可选社区 EER Patch，并允许中文适配。[君望 1.0.0「再会」](../../AGE2/games/kiminozo/README.md)支持 EE／EER 1.0／AEC+。完整旧译、调整后全文、私人通信和内部审校附件不在公开 Git 中发布。
+
+测试与反馈：**垃圾站麻婆、一般路过咖喱**。
+
+## 玩家测试与反馈（âgeReVerse 反馈交流群）
+
+感谢反馈群里的玩家。下面列出能在群聊记录里核实到具体反馈、测试或资料的群友，统计范围为 2026 年 6 月 17 日至 12 月 5 日（北京时间）的全部群聊记录，按导出记录逐条核对。名字优先用本人给的公开署名，其余用群内显示名；上文已列出的玩家不再重复。
+
+| 名字 | 贡献 |
+| --- | --- |
+| olivie | 指出君望 EE／EER 片尾职员表遗漏和 CG 鉴赏异常，自行测试、校对开场并提供对照 |
+| 网格 | 实测四条线，报告后日谈显示问题和贴图异常 |
+| 本堂沙也加 | 早期试跑补丁；报告君望 EER 萤结局图片漏读，已修复 |
+| Azathoth | 指出 tama 人名应译为「小珠」 |
+| 栩 | 反馈帝都燃烧篇全屏问题，并实测从 Steam 大屏幕模式进入可以规避 |
+| 优优123 | 截图指出对白断行异常（人名中的〈2060〉被拆行） |
+| chang | 反馈光子之花正文和注音缺字，已补齐 11 个字 |
+| 一碗酒 | 报告光子之花《樱花盛开之前》通关后重选章节汉化失效 |
+| Konia1234 | 建议在安装说明里写明安装前应选日文还是英文 |
+| logos | 报告 TDA01 打补丁后新游戏和读档都进不去；又发现 TDA03 标题界面误用了 ATE 的图片 |
+| UI | 提供 TDA01《Chicken Divers》《Rain Dancers》和光子旋律《憧憬》等篇的翻译与换行资料 |
+| 一般路过 | 反复测试 TDA03 中文下成就不解锁的问题，帮助确认是补丁导致 |
+| 释怀 | 截图指出人名竖排和换行两处排版错误 |
+| 异世界反卷总局重☁️万 | 提交光子旋律截图和三处脚本定位，帮助查出构建时误加回的控制符 |
+| 酒醉胜似百合花 | 报告 TDA03 一处译文异常，并定位到具体文本条目 |
+| 歪比巴卜 | 截图指出 TDA01 前期有译文没有覆盖 |
+| 修助 | 对比两种浏览器下载帝都燃烧篇补丁的情况并提供报错材料，实测确认群文件版能安装、能显示中文 |
+| 朝昔予 | 提供 TDA 片尾曲作参考，帮忙把光子旋律缺字幕的位置定位到《再诞》结尾 |
+| 塞特 | 实测光子旋律，独立确认《再诞》结尾缺字幕 |
+| 打工战士 | 实测光子之花，报告最后一个成就不解锁 |
+| TOKI | 发来游戏内字幕截图，建议更换字体 |
+
+希望修改显示名、加链接或不公开名字，请在 Issue 里说明。
 
 ## 待维护者补充的人类贡献
 
@@ -122,4 +154,6 @@ OpenAI Codex work is disclosed with the GitHub-recognized
 `Co-authored-by: Codex <codex@openai.com>` trailer. The project warmly thanks
 主任保护协会 for the AGE2 loose-file overlay approach that began this patch-making
 journey, and credits the listed upstream tools for their narrowly described
-technical precedents.
+technical precedents. Players in the âgeReVerse QQ feedback group who reported
+bugs, tested builds or supplied material are listed above, under the public
+names they chose where available and otherwise their group display names.

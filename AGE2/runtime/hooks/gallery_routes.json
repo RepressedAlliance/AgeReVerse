@@ -1,0 +1,32 @@
+{
+  "tda01": [
+    [
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターsd絵/sd雫ダンボールスネーク05.webp",
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターSD絵/SD雫ダンボールスネーク05_ck.webp"
+    ],
+    [
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターsd絵/sd雫ダンボールスネーク05_en.webp",
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターSD絵/SD雫ダンボールスネーク05_ck.webp"
+    ],
+    [
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターsd絵/sdヘタレ響2.webp",
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターSD絵/SDヘタレ響2_ck.webp"
+    ],
+    [
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターsd絵/sdヘタレ響2_en.webp",
+      "assets/data_spec/adv/game/bg/30イベント絵/190_デイアフターSD絵/SDヘタレ響2_ck.webp"
+    ]
+  ],
+  "tda02": [
+    [
+      "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/001_tda2話_一般/子供達の面倒をみるまりも.webp",
+      "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/001_TDA2話_一般/子供達の面倒をみるまりも_ck.webp"
+    ]
+  ],
+  "tda03": [
+    [
+      "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/230_tda3話_sd絵/evsd_書き置きの文面.webp",
+      "assets/data_spec/adv/game/bg/31イベント絵クロニクルズ03以降/230_TDA3話_SD絵/EVSD_書き置きの文面_ck.webp"
+    ]
+  ]
+}

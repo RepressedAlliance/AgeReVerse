@@ -12,8 +12,8 @@
 
 | 范围 | 已知情况与下一步 |
 | --- | --- |
-| PF 部分页面偶发英文 | BETA 0.1.2 的已知问题，尚未彻底解决；反馈时附场景、存档及语言设置 |
-| PM／PF 剧情视频 | BETA 0.1.2 尚未包含再诞双段字幕、回顾标题及倒计时的[当前制作成果](photon-video-scope.md)。再诞原作英文技术图形保留，新增旁白字幕另行汉化；下一版只完成[接入规划](../packaging/video-integration-plan.md)，未制作最终玩家包 |
+| PF 部分页面偶发英文 | BETA 0.1.2 的已知问题。BETA 0.2.0 修正了已定位的故事简介、自动播放停止按钮和《告白》读旧档时驾驶舱图层的语言错配，是否已彻底解决尚未确认；反馈时附场景、存档及语言设置 |
+| PM／PF 剧情视频 | 光子旋律 BETA 0.2.0 已收录《时空的欠片》回顾影片和《再诞》片尾动画中的说明汉化，再诞原作英文技术图形保留；PF《告白》倒计时的[制作成果](photon-video-scope.md)未见于 BETA 0.2.0 发布说明。接入方式见[接入规划](../packaging/video-integration-plan.md) |
 | CRip008 的 40 个未观察调用 | 精确长度回放通过，实际补齐参数仍未观察到；不是 40 个已确认故障。入口和资源身份见[定位说明](postmortems/pending-hook-entry-points-20260909.md) |
 | PM 四项只见加载的提示 | 三项手柄 UI 与一项壁纸解锁提示，需确认实际绘制条件 |
 | HUD 英文画面 | 日文图片模式也含英文；具体素材对应关系待核验，不能只按语言判定 hook 错误 |
@@ -29,4 +29,4 @@
 
 ## English
 
-Support is tied to exact builds and resource identities. BETA 0.1.2 still has intermittent English pages in PF and does not include the current story-video localization candidates. The candidates retain original English technical artwork and localize added narration captions, recap titles and countdown labels; final package integration is planned separately. Unobserved calls and conservative layout warnings are not confirmed defects. Preserve unresolved source alignment and runtime-entry questions, while checking each incident's affected version before treating it as a current release bug. The public components do not provide every private input or exhaustive in-game coverage.
+Support is tied to exact builds and resource identities. PF BETA 0.2.0 fixes the located language mismatches (story introductions, the auto-play stop button and cockpit layers when loading old saves in 告白); whether the intermittent English pages reported in BETA 0.1.2 are fully resolved is unconfirmed. PM BETA 0.2.0 includes the localized explanations in the 时空的欠片 recap movie and the *Rebirth* ending animation, retaining original English technical artwork; the PF countdown labels are not mentioned in the BETA 0.2.0 release notes. Unobserved calls and conservative layout warnings are not confirmed defects. Preserve unresolved source alignment and runtime-entry questions, while checking each incident's affected version before treating it as a current release bug. The public components do not provide every private input or exhaustive in-game coverage.

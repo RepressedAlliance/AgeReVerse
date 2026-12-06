@@ -364,38 +364,36 @@ class PmWatermelonTimerRouteTests(unittest.TestCase):
                 for key, value in expected.items():
                     self.assertEqual(sidecar[key], value, key)
 
-    def test_selector_uses_the_observed_action_stack_and_cold_save_witness(self) -> None:
+    def test_selector_uses_the_image_language_owner_and_cold_save_witness(self) -> None:
         selector = PM_SELECTOR.read_text(encoding="utf-8")
         native = PM_NATIVE.read_text(encoding="utf-8")
-        action_stack = re.search(
-            r"static int exact_action_stack\(void\) \{(?P<body>.*?)\n\}",
+        owner_check = re.search(
+            r"static int image_language_owner_identity\([^{]+\{(?P<body>.*?)\n\}",
             selector,
             re.DOTALL,
         )
-        self.assertIsNotNone(action_stack)
-        assert action_stack is not None
-        self.assertEqual(
-            re.findall(r"0x[0-9A-Fa-f]{8}", action_stack.group("body")),
-            ["0x00043132", "0x00042409", "0x00122EB8", "0x0012D327"],
-        )
-        self.assertIn("bootstrap_translation_from_witness", selector)
+        self.assertIsNotNone(owner_check)
+        assert owner_check is not None
+        self.assertIn("fields[8] == PM_IMAGE_LANGUAGE_ARCHIVE_KEY", owner_check.group("body"))
+        self.assertIn("fields[9] == UINT32_C(0xE7B699FE)", owner_check.group("body"))
+        self.assertIn("PM_IMAGE_LANGUAGE_ARCHIVE_KEY UINT32_C(0xA2FD964A)", selector)
+        self.assertIn("if (!object && !target_is_translation_witness(target_index)) return 0;", selector)
         self.assertIn("target_is_translation_witness", selector)
-        self.assertIn("action_bind_candidate", selector)
-        self.assertIn("action_same_value", selector)
         self.assertIsNotNone(
             re.search(
-                r"target_is_translation_witness\(\(uint32_t\)exact\).*?"
-                r"bootstrap_translation_from_witness\(\(uint32_t\)exact\)",
+                r"refresh_unknown_image_language\(\);\s*/\*[^*]*\*/\s*"
+                r"if \(.*?target_is_translation_witness\(\(uint32_t\)exact\)\)\s*"
+                r"\(void\)bootstrap_language\(NULL, NULL, \(uint32_t\)exact,",
                 selector,
                 re.DOTALL,
             )
         )
         self.assertRegex(
-            native, r"PHOTON_NATIVE_SPECIAL_TARGET_COUNT\s+UINT32_C\(50\)"
+            native, r"PHOTON_NATIVE_SPECIAL_TARGET_COUNT\s+PHOTON_V6_PM_SPECIAL_CR6_TARGET_COUNT"
         )
         self.assertRegex(
             native,
-            r"PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT\s+UINT32_C\(50\)",
+            r"PHOTON_NATIVE_SPECIAL_VALID_TARGET_COUNT\s+PHOTON_V6_PM_SPECIAL_CR6_TARGET_COUNT",
         )
 
     def test_runtime_artifact_ledger_is_portable_and_hash_complete(self) -> None:

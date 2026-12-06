@@ -2,8 +2,8 @@
   "schema": "photon-runtime-sealed-generated-provenance/v1",
   "classification": "sealed_reviewed_configuration",
   "public_regeneration_available": false,
-  "claim": "The checked-in headers are hash-locked inputs to the reproducible runtime compile; they are not reproducible from the public repository.",
-  "reason": "Their original generator inputs include rights-sensitive or local runtime/image authority manifests that are not published as a complete generation contract.",
+  "claim": "The checked-in headers are hash-locked runtime compile inputs. The sealed image tables depend on private source manifests. The default saved-route table is empty.",
+  "reason": "Generating the sealed image tables and populated saved-route tables requires local runtime, archive, or image-authority inputs.",
   "headers": {
     "photon_combined_pf.generated.h": {
       "bytes": 895,
@@ -49,6 +49,12 @@
       "role": "PM special Cr6 payload identity table; contains no payload bytes",
       "sealed_source_manifest_sha256": "D5AAA4A408E77AD184502AA0DE29B739CF6E560C3CBCEB4F055055D2646086F1"
     },
+    "photon_v6_saved_route_table.generated.h": {
+      "bytes": 143,
+      "sha256": "E4C581B8C6958AB1594307CD4B850F91BEDA572557E7DCE9AF2A44B0309389D7",
+      "role": "Empty default saved-route table; installed editions supply game-specific routes",
+      "sealed_source_manifest_sha256": null
+    },
     "photon_v6_special57_table.generated.h": {
       "bytes": 46157,
       "sha256": "525A8DC1528DE1555E4B1FC6CE31D1769C3B7C2513D70D2615D11BE3F4A95197",
@@ -62,9 +68,9 @@
     }
   },
   "known_gaps": [
-    "No public deterministic generator is currently maintained for these six headers.",
+    "The public tooling cannot regenerate the six existing sealed snapshots from public inputs alone.",
     "The sealed source manifests named by the exact-RGBA and PM-special40 headers are not public files.",
     "The special57 and combined headers do not embed a source-manifest hash.",
-    "A clean clone can verify and compile these exact reviewed header bytes, but cannot independently regenerate their contents."
+    "A clean clone can verify and compile the sealed bytes and the empty saved-route default."
   ]
 }

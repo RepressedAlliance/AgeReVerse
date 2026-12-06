@@ -4,7 +4,7 @@
 
 ## 手动同步操作
 
-帝都燃烧继续使用 `ParaTranz ICB pilot`。光子之花、光子旋律、TDA 使用 `ParaTranz PF PM TDA`，
+帝都燃烧继续使用 `ParaTranz ICB pilot`（[试点说明与基线](imperial-capital-burns/README.md)）。光子之花、光子旋律、TDA 使用 `ParaTranz PF PM TDA`，
 在 Run workflow 中选择 main、项目及 dry_run。默认仅预检；取消 dry_run 才创建待审核 PR。
 Bot PR 如需 Approve and run，先检查文件范围再批准。通过检查后由维护者合并。
 

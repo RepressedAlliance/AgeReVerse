@@ -7928,8 +7928,16 @@
       "category": "09",
       "category_label": "保留官图的通信与分析界面",
       "treatment": "保留官方日文",
-      "chinese_copy": "状況解析 / AUTO",
+      "chinese_copy": "状况解析 / AUTO",
       "visual_review": "user_approved_or_explicit_official_retention",
+      "acceptance_correction": {
+        "date": "2026-12-03",
+        "game": "PF",
+        "check": "PF-HUD-01",
+        "displayed_copy": "状况解析 / AUTO",
+        "result": "无问题",
+        "note": "PF 的 Steam 中文画面使用简体。原有处理分类记录的是旧素材审定，本项中文显示以此次实机为准。"
+      },
       "branches": [
         {
           "game": "PF",

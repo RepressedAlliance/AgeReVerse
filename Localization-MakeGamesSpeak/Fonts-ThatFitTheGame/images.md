@@ -6,11 +6,13 @@
 
 本页按素材组列实际用字与样式。当前发布包、历史批次、本地候选、局部字层和生成参考分别登记；逐图清单与计数单位见[索引](image-font-index.json)。
 
-制作过、已采用和已发布分别记录；绘制、生成或复用原字形不靠外观猜字体名。下面从当前发布包反查实际字层，再列本地在制和历史试样。
+制作过、已采用和已发布分别记录；绘制、生成或复用原字形不靠外观猜字体名。下面从已登记的发布包反查实际字层，再列本地在制和历史试样。
 
-## 当前发布包的图片用字
+## 已登记发布包的图片用字
 
-五作 AGE2 当前发布清单包含 **859 个独立 WebP／AVIF 文件**。每个文件的路径、成品摘要、字体及来源记录见 [AGE2 发布图片用字表](age2-released-image-fonts.json)。采用版本如下：
+下列版本是逐图核对过的公开版本；TDA00—03、帝都燃烧篇 BETA 0.3.0（TDA01 为 0.4.0）与 PF／PM BETA 0.2.0 的图片用字尚未补登。
+
+五作 AGE2 已登记的发布清单包含 **859 个独立 WebP／AVIF 文件**。每个文件的路径、成品摘要、字体及来源记录见 [AGE2 发布图片用字表](age2-released-image-fonts.json)。采用版本如下：
 
 | 作品 | 对应公开版本 | 图片文件 | 新排字／HTML 排字 | 原版图片原样沿用 |
 | --- | --- | ---: | ---: | ---: |
@@ -24,9 +26,9 @@
 
 上述新排字包含五作共 10 张开场说明贴图、两种内容，使用 Noto Sans SC、CSS 字重 600。保留配方的字体版本为 2.04，不代表保存了历史浏览器的完整加载日志。浏览器实际选字与后备字体的处理方法见[排字技术说明](typography.md)。
 
-PF／PM 当前 **BETA 0.1.2** 的嵌入清单包含 **2,861 个 PNG 文件**。相同字节共用内容记录：PF 为 1,214 个文件／741 种内容，PM 为 1,647 个文件／985 种内容，两作合计 1,562 种不同内容。路径、字体、配方身份和字层继承见 [Photon 发布图片用字表](photon-released-image-fonts.json)。
+PF／PM **BETA 0.1.2** 的嵌入清单包含 **2,861 个 PNG 文件**。相同字节共用内容记录：PF 为 1,214 个文件／741 种内容，PM 为 1,647 个文件／985 种内容，两作合计 1,562 种不同内容。路径、字体、配方身份和字层继承见 [Photon 发布图片用字表](photon-released-image-fonts.json)。
 
-其中 1,392 种内容涉及字体排字，另 170 种为原版字形沿用或已有记录的生成字样；一张图可以混有多个字体或生成字层。**旧的 1,490 图归档和早期“未安装”标记不代表当前包。** 例如小赖倒计时后来已发布，PF EX 标题的旧文楷／得意黑方案则已被生成字样替换。
+其中 1,392 种内容涉及字体排字，另 170 种为原版字形沿用或已有记录的生成字样；一张图可以混有多个字体或生成字层。**旧的 1,490 图归档和早期“未安装”标记不代表已登记的发布包。** 例如小赖倒计时后来已发布，PF EX 标题的旧文楷／得意黑方案则已被生成字样替换。
 
 两份逐图表共覆盖 **3,720 个发布图片文件**，范围是补丁清单列出的独立图片，不包含补丁未携带的原游戏资源。一张图可以同时使用多个字体、继承字层或生成字样；四张嵌入场景图和一张日历缩略图涉及颜色转换，按各自图像身份记录，不将转换后的图片写成字节完全相同。
 
@@ -35,7 +37,7 @@ PF／PM 当前 **BETA 0.1.2** 的嵌入清单包含 **2,861 个 PNG 文件**。�
 <details>
 <summary><strong>English · Which font went into which image?</strong></summary>
 
-The release registers cover 859 AGE2 WebP/AVIF files and 2,861 PNG files in PF/PM BETA 0.1.2. Photon duplicates share 1,562 content records, including 1,392 with font-rendered lettering and 170 with original or generated lettering. The tables preserve mixed fonts, inherited layers, versions and adoption status. Historical font binaries and one old timer layout retain material-specific [limitations](font-evidence.md). Local candidates and superseded trials are separate. See the [credits](attribution.md), [typography methods](typography.md) and [registration rules](registration.md).
+The release registers cover 859 AGE2 WebP/AVIF files and 2,861 PNG files in PF/PM BETA 0.1.2. Photon duplicates share 1,562 content records, including 1,392 with font-rendered lettering and 170 with original or generated lettering. The tables preserve mixed fonts, inherited layers, versions and adoption status. Historical font binaries and one old timer layout retain material-specific [limitations](font-evidence.md). Local candidates and superseded trials are separate. The newer AGE2 BETA 0.3.0/0.4.0 and PF/PM BETA 0.2.0 packages are not registered yet. See the [credits](attribution.md), [typography methods](typography.md) and [registration rules](registration.md).
 
 </details>
 
@@ -154,4 +156,4 @@ PM《再诞》开头／结尾旁白、两版《时空的欠片》回顾标题和
 4. 给每项成品保留其实际采用的配方。找不到旧配方时标注未核实，不因为外观看起来接近就追认某个字体。
 5. 对原尺寸、整图和局部放大分别检查；同字族覆盖检查不能证明透视、遮挡、光照和笔画正确。
 
-君望在制 UI 的样式包括朱雀仿宋菜单方案，以及按独立 Logo、手写和场景文字选择绘制／生成方式；另按[君望项目](../../AGE2/games/kiminozo/images/README.md)维护。
+君望 1.0.0 UI 的样式包括朱雀仿宋菜单方案，以及按独立 Logo、手写和场景文字选择绘制／生成方式；另按[君望项目](../../AGE2/games/kiminozo/images/README.md)维护。

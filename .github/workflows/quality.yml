@@ -120,6 +120,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $zig = (Get-Command zig).Source
           python -m rUGP.tools.images.verify_pm_production --zig $zig --output "$env:RUNNER_TEMP/pm-production-regression"
+      - name: Verify decoder reuse and PF Load/Surface binding order
+        shell: pwsh
+        run: |
+          $zig = (Get-Command zig).Source
+          python -m rUGP.tools.images.verify_binding_order --zig $zig --source-root rUGP/runtime/src --include-root rUGP/runtime/include --generated-root rUGP/runtime/generated --output "$env:RUNNER_TEMP/decoder-binding-order"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m rUGP.tools.images.verify_pf_load_order --zig $zig --source-root rUGP/runtime/src --include-root rUGP/runtime/include --generated-root rUGP/runtime/generated --output "$env:RUNNER_TEMP/pf-load-order"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build and test the independent CRsi codec and CLI
         # The independent video codec uses the same available Zig toolchain.
         # Production/video integration tests remain optional when FFmpeg/OpenCV

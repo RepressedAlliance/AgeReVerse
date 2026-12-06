@@ -6,15 +6,15 @@
 
 - Steam App ID：`889710`
 - 目标语言：简体中文（`zh-Hans`）
-- 玩家包：已发布 [BETA 0.1.2](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.1.2)
+- 玩家包：已发布 [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0)
 - 最新章节编辑表：44,698 条（包含系统文本与补提取消息）
 - 历史已审校文本：Adoration + Resurrection 8,407 行、时空碎片 36,176 行，共 44,583 行
 - 当前精确运行时绑定表：151 行
 - Photon 图片权威：光子旋律 854 项
 
 剧情视频另有《再诞》[开头／结尾字幕](video-localization/README.md)和
-《时空的欠片》[两版回顾标题](../../docs/story-video-labels.md)。这些制作成果尚未包含在
-上述 BETA 0.1.2 中；下一次与其他改动的合并方式见[视频接入规划](../../packaging/video-integration-plan.md)。
+《时空的欠片》[两版回顾标题](../../docs/story-video-labels.md)。这些制作成果未包含在
+BETA 0.1.2 中；BETA 0.2.0 已汉化《时空的欠片》回顾影片和《再诞》片尾动画中的说明，详见发布说明。接入方式见[视频接入规划](../../packaging/video-integration-plan.md)。
 
 [按章节命名的 CSV](translations/README.md) 是最新人工编辑入口。
 `text-data/history/reviewed/` 保留早期审校中文、稳定 ID 和日文源哈希，作为封存证据，不再人工编辑。
@@ -30,11 +30,11 @@
 RUO 重定向，实机仍会触发 `InternalError(831)`；相同字节写回原分卷的固定范围则通过。
 因此光子旋律原生 CRsa 不再由 RUO 构建器输出，而由
 [`build_crsa_native_volume_patch.py`](../../tools/text/build_crsa_native_volume_patch.py)
-从哈希锁定的干净原卷生成新分卷副本，发布时再转换为安装用区段补丁。当前玩家安装器不创建备份、不附卸载器；恢复原版按玩家指南操作。
+从哈希锁定的干净原卷生成新分卷副本，发布时再转换为安装用区段补丁。当前玩家安装器不创建备份，可移除汉化文件；恢复原版按玩家指南操作。
 写回方式、适用范围和 831／8311 的区别见
 [CRsa 原生写回](../../docs/postmortems/crsa-writeback.md)。
 
-玩家包已发布 BETA 0.1.2，安装、恢复及已知问题见[玩家指南](../../../docs/player/README.md)。
+玩家包已发布 BETA 0.2.0，安装、恢复及已知问题见[玩家指南](../../../docs/player/README.md)。
 源码组件本身不等于安装包；当前发布不代表全路线已人工遍历，后续构建仍需独立验证。
 
 ## 校对与致谢

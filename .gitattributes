@@ -9,3 +9,15 @@ rUGP/evidence/photon/images/static-review-*/catalog.json linguist-generated=true
 # silently change dialogue data and invalidate the public manifest hashes.
 rUGP/games/photonflowers/text-data/runtime/zh-Hans.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 rUGP/games/photonmelodies/text-data/runtime/zh-Hans.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Localized image sources preserve the exact bytes used by the game.
+AGE2/games/*/images/zh-Hans/**/*.[pP][nN][gG] binary
+AGE2/games/*/images/zh-Hans/**/*.[wW][eE][bB][pP] binary
+AGE2/games/*/images/zh-Hans/**/*.[jJ][pP][gG] binary
+AGE2/games/*/images/zh-Hans/**/*.[jJ][pP][eE][gG] binary
+AGE2/games/*/images/zh-Hans/**/*.[aA][vV][iI][fF] binary
+rUGP/games/*/images/zh-Hans/**/*.[pP][nN][gG] binary
+rUGP/games/*/images/zh-Hans/**/*.[wW][eE][bB][pP] binary
+rUGP/games/*/images/zh-Hans/**/*.[jJ][pP][gG] binary
+rUGP/games/*/images/zh-Hans/**/*.[jJ][pP][eE][gG] binary
+rUGP/games/*/images/zh-Hans/**/*.[aA][vV][iI][fF] binary

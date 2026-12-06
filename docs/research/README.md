@@ -16,7 +16,7 @@
 | 查找公开的中文文本、术语、图片身份和字体资料 | [文本、术语、图片与字体资产地图](asset-map.md) |
 | 为韩语、俄语等建立新语言 | [完整工作流](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/workflow.md) · [新语言指南](../../Localization-MakeGamesSpeak/Text-AITranslationWorthReading/new-locale.md) |
 | 研究 TDA／帝都的 `pack.bin`、EGPACK、WebP 与松散覆盖 | [AGE2](../../AGE2/README.md) |
-| 查看君望本篇及附加篇的文本审核、术语和 UI 图片制作 | [君望项目入口（制作中）](../../AGE2/games/kiminozo/README.md) |
+| 查看君望本篇及附加篇的文本审核、术语和 UI 图片制作 | [君望项目与正式版](../../AGE2/games/kiminozo/README.md) |
 | 研究 Photon 的 ICI、RIO、CRsa、RUO、Cr6Ti、CRip 与 Hook | [rUGP](../../rUGP/README.md) |
 | 了解 8311、字体、图片异色/撕裂/回退等问题怎样攻克 | [rUGP 复盘索引](../../rUGP/docs/postmortems/README.md) |
 | 查看我们从前人项目学了什么、又改进了什么 | [参考项目比较](references.md) |
@@ -80,11 +80,11 @@ ICI 目录元数据
 
 尚未解决的问题集中在 [AGE2](../../AGE2/docs/limitations.md) 与 [Photon](../../rUGP/docs/limitations.md)；已处理案例保留其受影响版本。下面几种检查回答的问题不同：
 
-- **合成测试通过：**证明代码处理了明确构造的分支。
-- **独立解码/往返通过：**证明编码结果可由第二实现还原。
-- **哈希与清单闭环：**证明输入、输出和资源身份没有漂移。
-- **锁定版本实机通过：**才证明目标游戏在该版本、路线和环境下接受结果。
-- **可发布：**还需安装、卸载、字体许可、内容权利和完整路线 QA；技术成功不自动等于可分发。
+- **合成测试通过**：证明代码处理了明确构造的分支。
+- **独立解码/往返通过**：证明编码结果可由第二实现还原。
+- **哈希与清单闭环**：证明输入、输出和资源身份没有漂移。
+- **锁定版本实机通过**：才证明目标游戏在该版本、路线和环境下接受结果。
+- **可发布**：还需安装、卸载、字体许可、内容权利和完整路线 QA；技术成功不自动等于可分发。
 
 ## 运行公开工具检查
 
@@ -95,8 +95,9 @@ python -m pip install -r requirements-dev.txt
 python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 python -m unittest discover -s Localization-MakeGamesSpeak/Tests-CatchProblemsBeforePlayers -p "test_*.py" -v
+python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
 python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
-python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak .github/scripts
+python -m compileall -q AGE2 rUGP Localization-MakeGamesSpeak docs/research/localization .github/scripts
 python .github/scripts/verify_repository.py
 ```
 

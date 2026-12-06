@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import importlib.util
 import copy
+import hashlib
+import json
 from pathlib import Path
 import unittest
 from tempfile import TemporaryDirectory
@@ -148,6 +150,53 @@ class RepositoryPolicyHelperTests(unittest.TestCase):
         for name in ("tool.py", "hook.js", "test_hook.cjs", "table.csv", "README.md", ".gitignore", "LICENSE"):
             with self.subTest(name=name):
                 self.assertTrue(MODULE.is_allowed_public_path(Path(name)))
+
+    def test_only_photon_runtime_reproduction_patches_are_allowed(self) -> None:
+        for relative in MODULE.PHOTON_SOURCE_PATCHES:
+            self.assertTrue(MODULE.is_allowed_public_path(MODULE.ROOT / relative))
+        self.assertFalse(MODULE.is_allowed_public_path(Path("rUGP/runtime/releases/unknown.patch")))
+
+    def test_photon_build_images_require_listed_replacement_bytes(self) -> None:
+        from unittest.mock import patch
+
+        base = MODULE.PHOTON_BUILD_IMAGES
+        source = b"\x89PNG\r\n\x1a\nold"
+        localized = b"\x89PNG\r\n\x1a\nnew"
+        expected = hashlib.sha256(localized).hexdigest().upper()
+        manifest = {
+            "game": "PF",
+            "images": [{
+                "file": "pf/G10.png",
+                "before_sha256": hashlib.sha256(source).hexdigest().upper(),
+                "after_sha256": expected,
+            }],
+        }
+        present = {base + name for name in ("PF.json", "pf/G10.png", "photon-beta-0.2.0-disclaimer.png")}
+        with TemporaryDirectory() as directory, patch.multiple(
+            MODULE, PHOTON_BUILD_IMAGE_MANIFESTS=("PF.json",), PHOTON_BOOT_NOTICE_SHA256=expected,
+        ):
+            root = Path(directory)
+            (root / base / "pf").mkdir(parents=True)
+            for relative in present:
+                (root / relative).write_bytes(
+                    json.dumps(manifest).encode("utf-8") if relative.endswith(".json") else localized
+                )
+            errors: list[str] = []
+            images = MODULE.check_photon_build_images(root, present, errors)
+            self.assertEqual(errors, [])
+            self.assertEqual(images, present - {base + "PF.json"})
+            self.assertNotIn(base + "pf/G11.png", images)
+
+            (root / base / "pf/G10.png").write_bytes(source)
+            MODULE.check_photon_build_images(root, present, errors)
+            self.assertTrue(any("differs from approved PNG" in error for error in errors))
+
+            errors.clear()
+            manifest["images"][0]["after_sha256"] = manifest["images"][0]["before_sha256"]
+            (root / (base + "PF.json")).write_text(json.dumps(manifest), encoding="utf-8")
+            images = MODULE.check_photon_build_images(root, present, errors)
+            self.assertTrue(any("invalid Photon image replacement" in error for error in errors))
+            self.assertNotIn(base + "pf/G10.png", images)
 
     def test_generated_and_private_roots_stay_forbidden_when_force_added(self) -> None:
         for relative in (

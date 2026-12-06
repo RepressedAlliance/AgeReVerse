@@ -7,11 +7,11 @@
 
 ## 项目维护与协助
 
-- **[RepressedAlliance](https://github.com/RepressedAlliance) / 压抑同盟：**项目发起、翻译与术语
+- **[RepressedAlliance](https://github.com/RepressedAlliance) / 压抑同盟**：项目发起、翻译与术语
   决策、实机验证、资源整理、Release 发布，以及公开内容的最终审核与责任。
-- **[OpenAI Codex](https://openai.com/codex)：**在维护者指挥下协助代码、格式分析、翻译复核、
+- **[OpenAI Codex](https://openai.com/codex)**：在维护者指挥下协助代码、格式分析、翻译复核、
   术语整理、测试、文档和故障复盘。
-- **OpenAI 图像模型／GPT Image 系列：**协助部分图片的无字底和候选视觉制作，成品仍由
+- **OpenAI 图像模型／GPT Image 系列**：协助部分图片的无字底和候选视觉制作，成品仍由
   维护者审核。
 
 ## 特别感谢
@@ -42,7 +42,7 @@
 
 ## 君望制作与旧译协作
 
-[君望 Steam 版及附加篇](../AGE2/games/kiminozo/README.md)正在进行文本审核与 UI、图片制作，尚未发布补丁或开放公开全文校对。感谢木之老师的 LE 旧译，以及对纠错、术语和用典的协助。公开记录遵守已确认范围，不上传旧译全文或私人通信。
+[君望／愿此刻永恒／你所期望的永远 Steam EE 与 AEC+](../AGE2/games/kiminozo/README.md)已发布 **1.0.0「再会」**，另支持可选的 Muv-Luv Verse 社区 EER 1.0。中文主体承接木之 LE 原译，旧译修正由木之审核，新增／调整文本由木之全文校对。可通过 Issues 反馈具体译文、图片或运行问题；尚未开放公开全文校对，不上传完整旧译、全文对照或私人通信。
 
 ## 参与项目
 

@@ -8,7 +8,7 @@
 | Source identity/hash/locator | Track | Include in manifests where useful |
 | Selected in-game screenshots for player documentation | Track only the explicitly reviewed paths under `docs/player/screenshots/`, with a content-rights notice | Preview only; not installable resources |
 | Translation table | Track when needed for maintenance, with rights notice | May be embedded in a patch |
-| Localized/derived image | Prefer manifest plus reviewed release bundle | Distribute only when necessary and with an explicit content-rights notice |
+| Localized/derived image | Track the approved Simplified Chinese output for the seven [indexed game directories](../en/asset-map.md#image-material), with a rights notice | Include the applicable outputs in player installers |
 | Font | Track license/identity, not the binary by default | Bundle only if its license permits redistribution |
 | Compiled code | Do not track | Build from tagged source and attach with hashes |
 | Generated archive/delta | Do not track | Attach to the corresponding release |
@@ -34,7 +34,7 @@ in the preview page. The exact paths are allowlisted in
 exception, not permission to commit extracted image collections, original game
 resources, or arbitrary binaries. See [the preview and its rights notice](../player/screenshots.md).
 
-Do not commit bulk official-language images merely to make comparison convenient. For a localized image, retain the smallest useful public set: a stable resource locator, input hash, output hash, dimensions/mode, translation copy, method, review status, and—when redistribution is justified—the final localized result or a release-bundle entry.
+The seven approved games keep their localized patch images in each game's `images/zh-Hans/`, with the original patch encoding and game-relative paths. The per-game `images-index.csv` records the repository path, SHA-256, and dimensions. The [repository checks](ci-checks.md#简体中文图片) verify that every PNG, WebP, JPEG, or AVIF in scope has exactly one matching index row and fits the 10 MiB file limit. Review each replacement for localization and rights, and record the changed path, reason, and font in the PR. Keep unmodified original game images and local comparison inputs outside Git.
 
 The Photon V6 image evidence stores manifests and verification records in Git,
 with a historical image bundle on Releases. That historical bundle is still

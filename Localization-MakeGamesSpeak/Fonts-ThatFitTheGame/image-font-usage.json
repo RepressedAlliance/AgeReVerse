@@ -1,6 +1,6 @@
 {
   "schema": "age-reverse-image-font-usage/v1",
-  "checked_on": "2026-10-12",
+  "checked_on": "2026-12-05",
   "scope_games": [
     "tda00",
     "tda01",
@@ -18,8 +18,8 @@
     "photon_unique_image_contents": 1562,
     "unreleased_image_registry": "unreleased-image-fonts.json",
     "selected_local_candidate_files": 365,
-    "registered_font_input_records": 37,
-    "material_font_input_records": 36,
+    "registered_font_input_records": 40,
+    "material_font_input_records": 39,
     "comparison_only_font_inputs": [
       "image:ms-gothic-trial"
     ],
@@ -33,6 +33,36 @@
     ]
   },
   "evidence_sources": {
+    "e-photon-020-sakura-banners": {
+      "batch": "photon-beta-0.2.0",
+      "record": "rUGP/evidence/photon/images/menu-r54/pf-sakura-logo/README.md",
+      "sha256": "3f66f4a97651c775eaed4eeafd575757bd7dbe2e184b710a1b3b7dcc7f90793b",
+      "availability": "tracked repository record"
+    },
+    "e-photon-020-sakura-titles": {
+      "batch": "photon-beta-0.2.0",
+      "record": "rUGP/evidence/photon/images/menu-r54/pf-sakura-logo/full-titles.md",
+      "sha256": "9fdcdd09cacae3e1a24c99fa8f92ae8b4b746a782a884f67a8253c67e13f1f27",
+      "availability": "tracked repository record"
+    },
+    "e-photon-020-inheritance": {
+      "batch": "photon-beta-0.2.0",
+      "record": "rUGP/evidence/photon/images/menu-r54/pf-inheritance/README.md",
+      "sha256": "bfeca31963669ef68452d6709d3b96acaa28450ccca36e49d80a3ec822c0fe63",
+      "availability": "tracked repository record"
+    },
+    "e-photon-020-atonement": {
+      "batch": "photon-beta-0.2.0",
+      "record": "rUGP/evidence/photon/images/menu-r54/pf-inheritance/render_atonement.py",
+      "sha256": "4139d5704c45a65e63f628f0ea38859b3eb73b885b68a7aa5433898980f4d3bc",
+      "availability": "tracked repository record"
+    },
+    "e-photon-020-title-parameters": {
+      "batch": "photon-beta-0.2.0",
+      "record": "rUGP/evidence/photon/images/menu-r54/pf-inheritance/parameters.json",
+      "sha256": "ed340947aeb816f3e1546c7473efc3cdd44a0a3e426533543a55e572b23d2bfb",
+      "availability": "tracked repository record"
+    },
     "e01": {
       "batch": "age2-production",
       "record": "build_refresh_ui.py",
@@ -308,9 +338,208 @@
       "record": "prepare_counter_hud.py",
       "sha256": "90a31948efb3822eb2552f58e65e0c4b00a06e99e58c91328b6de4fd1ffbf503",
       "availability": "maintainer-held production record; sanitized attribution summary published here"
+    },
+    "e-age2-boot-notice-v3": {
+      "batch": "release-2026-12-05",
+      "record": "AGE2/tools/images/boot-notice-v3.md",
+      "sha256": "31860ae2e8d473ad1a273771412a7c416812061160b272a6de176d2bc6a05bc2",
+      "availability": "tracked repository record"
+    },
+    "e-photon-boot-notice-v3": {
+      "batch": "release-2026-12-05",
+      "record": "rUGP/tools/images/boot-notice-v3.md",
+      "sha256": "720e3a952980ce7b385909ff6682490168cf579829774026bbc522cbbaef6489",
+      "availability": "tracked repository record"
+    },
+    "e-tda-hud-production-recipe": {
+      "batch": "release-2026-12-05",
+      "record": "AGE2/tools/images/tda-hud.json",
+      "sha256": "eae108dbaccac77ce4a23910976c00c37ee9cb360b9d4c1f2e1756e1ac713da7",
+      "availability": "tracked repository record"
     }
   },
   "usages": [
+    {
+      "id": "pf-020-sakura-extrabold",
+      "games": [
+        "photonflowers"
+      ],
+      "materials": [
+        "《其名为武》选篇横幅",
+        "《其名为武》全屏标题"
+      ],
+      "font_ids": [
+        "image:glow-sans-sc-normal-extrabold"
+      ],
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-PF-BETA-0.2.0-build; pending-Steam-verification; not-published",
+      "note": "未来荧黑 Normal ExtraBold v0.93。其余字沿用日版白字轮廓。",
+      "assets": [
+        {
+          "id": "G449",
+          "placement": "《其名为武》选篇横幅",
+          "glyphs": "为、武",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000029710_59FD2180EDEA6B46.png",
+              "sha256": "79ea56f012f7c7f174ade8435796c538937bac8c7f630134358fe1b0fc3e77de"
+            }
+          ]
+        },
+        {
+          "id": "G1272",
+          "placement": "《其名为武》全屏标题",
+          "glyphs": "为、武",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000412132_A3C736EF356F5146.png",
+              "sha256": "033191bea89d85ccc1db4608bada3cbcb50cca3eb473c934ef0d779d083a30af"
+            },
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000426722_91D1DDF435EDE428.png",
+              "sha256": "033191bea89d85ccc1db4608bada3cbcb50cca3eb473c934ef0d779d083a30af"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "e-photon-020-sakura-banners",
+        "e-photon-020-sakura-titles"
+      ]
+    },
+    {
+      "id": "pf-020-sakura-heavy",
+      "games": [
+        "photonflowers"
+      ],
+      "materials": [
+        "《我名为冥夜》选篇横幅",
+        "《我名为冥夜》全屏标题"
+      ],
+      "font_ids": [
+        "image:glow-sans-sc-normal-heavy"
+      ],
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-PF-BETA-0.2.0-build; pending-Steam-verification; not-published",
+      "note": "未来荧黑 Normal Heavy v0.93。其余字沿用日版白字轮廓。",
+      "assets": [
+        {
+          "id": "G452",
+          "placement": "《我名为冥夜》选篇横幅",
+          "glyphs": "为",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000035966_E62CA44922EADDE6.png",
+              "sha256": "90ac2722b44aac6444d5769f07576db8b1f876fa9d0a1b626a487c084f9bb40b"
+            }
+          ]
+        },
+        {
+          "id": "G1273",
+          "placement": "《我名为冥夜》全屏标题",
+          "glyphs": "为",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000427184_FBCE2612D5431399.png",
+              "sha256": "36adb6bb81bd78dcbd831bf516abd1ed0625fbaf5cdc67b3825c9b072d6b3e41"
+            },
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000432230_3DD503BCCFEC7D29.png",
+              "sha256": "36adb6bb81bd78dcbd831bf516abd1ed0625fbaf5cdc67b3825c9b072d6b3e41"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "e-photon-020-sakura-banners",
+        "e-photon-020-sakura-titles"
+      ]
+    },
+    {
+      "id": "pf-020-inheritance-atonement",
+      "games": [
+        "photonflowers"
+      ],
+      "materials": [
+        "《继承》选篇小图",
+        "《继承》全屏标题",
+        "《赎罪》选篇小图",
+        "《赎罪》全屏标题"
+      ],
+      "font_ids": [
+        "image:noto-serif-sc-vf"
+      ],
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-PF-BETA-0.2.0-build; pending-Steam-verification; not-published",
+      "note": "Noto Serif SC VF wght 900。全屏排字 40 px，选篇小图右侧 29 px，左侧从对应全屏标题按 14.75% 缩入。",
+      "assets": [
+        {
+          "id": "G458",
+          "placement": "《继承》选篇小图",
+          "glyphs": "继承",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000027184_210FB211A8FF98EA.png",
+              "sha256": "631c2ae738a6bbae37a826fdfc79627711085dd1a18b430c970fe19dd6733741"
+            },
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000028662_8CC10D25E80E3A9B.png",
+              "sha256": "631c2ae738a6bbae37a826fdfc79627711085dd1a18b430c970fe19dd6733741"
+            }
+          ]
+        },
+        {
+          "id": "G1277",
+          "placement": "《继承》全屏标题",
+          "glyphs": "继承",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000551210_2025E918FAC566CD.png",
+              "sha256": "690d8c1b7dbf5884d0b4ee8c19f6d1b5e9bd057a7e54aae00b525b0265a97260"
+            },
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000559824_A1ECAB9E013040FC.png",
+              "sha256": "690d8c1b7dbf5884d0b4ee8c19f6d1b5e9bd057a7e54aae00b525b0265a97260"
+            }
+          ]
+        },
+        {
+          "id": "G454",
+          "placement": "《赎罪》选篇小图",
+          "glyphs": "赎罪",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000019152_451311ED304B40C5.png",
+              "sha256": "de72ca482e6a5eaa034671174723ac5e2eed7d8e0b8c810a1cb9346a9417ea20"
+            },
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000019298_BDA760869457A7B3.png",
+              "sha256": "de72ca482e6a5eaa034671174723ac5e2eed7d8e0b8c810a1cb9346a9417ea20"
+            }
+          ]
+        },
+        {
+          "id": "G1274",
+          "placement": "《赎罪》全屏标题",
+          "glyphs": "赎罪",
+          "members": [
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000318524_214A2F1D8CE272A4.png",
+              "sha256": "a4fc9a8f28dbc2067e34eeea7cdca3e70ab34e5efcce80fddb4608a067c01d9d"
+            },
+            {
+              "member": "files/PhotonR2Assets/v6/sidecars/PF/0000324234_FC8DA790E0EA73FF.png",
+              "sha256": "a4fc9a8f28dbc2067e34eeea7cdca3e70ab34e5efcce80fddb4608a067c01d9d"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        "e-photon-020-inheritance",
+        "e-photon-020-atonement",
+        "e-photon-020-title-parameters"
+      ]
+    },
     {
       "id": "age2-ui",
       "games": [
@@ -1048,6 +1277,108 @@
       "state": "historical-font-rendered-designs; later-versions-separately-recorded",
       "detail_registry": "historical-crmt-image-fonts.json",
       "evidence": []
+    },
+    {
+      "id": "age2-boot-notice-v3",
+      "games": [
+        "tda00",
+        "tda01",
+        "tda02",
+        "tda03",
+        "imperial-capital-burns"
+      ],
+      "materials": [
+        "00_note000_zh.webp",
+        "00_v_note000_zh.webp"
+      ],
+      "font_ids": [
+        "image:resource-han-rounded-bold",
+        "image:source-han-serif-bold",
+        "image:source-han-serif-heavy"
+      ],
+      "recipe": "AGE2/tools/images/render_boot_notice_v3.py",
+      "typography": {
+        "body_and_warning": {
+          "font_id": "image:resource-han-rounded-bold",
+          "weight": 700
+        },
+        "secondary_credits": {
+          "font_id": "image:source-han-serif-bold",
+          "weight": 700
+        },
+        "main_credits": {
+          "font_id": "image:source-han-serif-heavy",
+          "weight": 900
+        }
+      },
+      "method": "Browser typesetting on the native horizontal and vertical canvases, then lossless WebP packaging.",
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-TDA00-02-03-and-Imperial-Capital-Burns-BETA-0.3.0-and-TDA01-BETA-0.4.0-builds",
+      "evidence": [
+        "e-age2-boot-notice-v3"
+      ]
+    },
+    {
+      "id": "photon-boot-notice-v3-credits",
+      "games": [
+        "photonflowers",
+        "photonmelodies"
+      ],
+      "materials": [
+        "0000101980_CA269F5FA246F17A.png"
+      ],
+      "font_ids": [
+        "image:source-han-serif-bold",
+        "image:source-han-serif-heavy"
+      ],
+      "recipe": "rUGP/tools/images/render_boot_notice_v3.py",
+      "typography": {
+        "secondary_credits": {
+          "font_id": "image:source-han-serif-bold",
+          "weight": 700
+        },
+        "main_credits": {
+          "font_id": "image:source-han-serif-heavy",
+          "weight": 900
+        }
+      },
+      "method": "Browser typesetting composited into the credit strip of each approved notice background.",
+      "production_state": "production-recorded",
+      "release_adoption": "included-in-PF-and-PM-BETA-0.2.0-builds",
+      "evidence": [
+        "e-photon-boot-notice-v3"
+      ]
+    },
+    {
+      "id": "tda-hud-production-labels",
+      "games": [
+        "tda01",
+        "tda02",
+        "tda03"
+      ],
+      "materials": [
+        "weapon",
+        "external mount",
+        "selection",
+        "status"
+      ],
+      "font_ids": [
+        "image:noto-sans-sc-vf"
+      ],
+      "recipe": "AGE2/tools/images/tda-hud.json",
+      "typography": {
+        "wght_by_group": {
+          "weapon": 370,
+          "external": 450,
+          "select": 340,
+          "status": 900
+        }
+      },
+      "method": "Variable-font typesetting using the per-group recipe.",
+      "production_state": "production-recipe-recorded",
+      "evidence": [
+        "e-tda-hud-production-recipe"
+      ]
     }
   ],
   "video_material_groups": [

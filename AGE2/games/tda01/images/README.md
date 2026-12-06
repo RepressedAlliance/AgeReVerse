@@ -1,5 +1,7 @@
 # TDA01 图片
 
+[本版简体中文图片](zh-Hans/README.md) · [逐图索引](zh-Hans/images-index.csv)
+
 [返回 TDA01](../README.md) · [逐项 Release 清单](release-inventory.json) · [历史补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-beta0.2.2)
 
 TDA01 beta0.2.2 ZIP 中有 **93 个 WebP 路径、71 份唯一字节内容**。文件名提示分布为：
@@ -9,5 +11,4 @@ TDA01 beta0.2.2 ZIP 中有 **93 个 WebP 路径、71 份唯一字节内容**。�
 文件名提示，不能单凭 `_ja` 或 `_zh` 判断屏幕上显示的语言，也不能把重复路径数当作
 独立绘制数量。
 
-二进制仍由历史 Release 提供；未来正式重建要以合法提取、源图哈希、图片文案和实机
-调用结果重新确定权威。
+上方清单对应 beta0.2.2。重建图片时要核对合法提取的原图、源图哈希、图片文案和实机调用结果。
