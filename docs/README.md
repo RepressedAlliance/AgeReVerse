@@ -44,6 +44,7 @@
 - [参与贡献](project/CONTRIBUTING.md)
 - [贡献者与致谢](project/CONTRIBUTORS.md)
 - [发布流程](project/release-process.md)
+- [补丁发布渠道与历史记录](project/patch-distribution-history.md)
 - [PR 自动检查的范围](project/ci-checks.md)
 - [内容与发布政策](project/asset-and-release-policy.md)
 - [路线图](project/ROADMAP.md)
