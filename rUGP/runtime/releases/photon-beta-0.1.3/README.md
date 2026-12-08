@@ -54,3 +54,15 @@ python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.e
 ```powershell
 python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.exe> --output <新版Ages3ResT.dll> --save-dialogue <三槽JSON> --slot-chapter-names --previous-dll <基线Ages3ResT.dll>
 ```
+
+## BETA 0.2.1 说话人颜色
+
+正式 0.2.0 的旧档首句表可从对应发行 DLL 读取。准备对应的 0.1.3 基线及 0.2.0 发行 DLL，选择作品后重新链接。
+
+```powershell
+python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.exe> --output <重新链接的DLL> --previous-dll <0.1.3基线DLL> --save-dialogue-from-020 <0.2.0发行DLL> --slot-chapter-names --speaker-color-candidate
+```
+
+PM 使用 `--game pm` 及对应 DLL。说话人颜色沿用原版匹配优先的规则，原版查找失败后才会用审过的日文别名在当前样式中重试。
+
+上面的输出使用 0.1.3 图片摘要。封包时，从 0.2.0 载荷核对其 PNG 和 RGBA 摘要，并用 `finalize_candidate_runtime` 将校验过的差异应用到重新链接的 DLL。先用同一命令省略 `--speaker-color-candidate` 构建对照 DLL，验证应用图片摘要后可逐字节重现 0.2.0 发行 DLL。

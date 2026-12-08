@@ -3,6 +3,13 @@
   "pf": {
     "revision": "PF-r52",
     "sha256": "91c28f6c17d2385f43a849f215ae82f86752db2d5f129ca4feb551ab78be5ee3",
+    "beta_020_save_dialogue": {
+      "runtime_sha256": "a3660cf40c1fa2c66de98cdf7ce3e7bb4fa9109bddc829eb6db697882b92f3ae",
+      "entries_offset": 1243448,
+      "entries_count": 15699,
+      "text_offset": 604208,
+      "text_units": 298225
+    },
     "inputs": [
       "build.py",
       "generated/photon_combined_pf.generated.h",
@@ -247,6 +254,13 @@
   "pm": {
     "revision": "PM-r53",
     "sha256": "af59aba7c16565242ec7af6b485884f589040d07926946ef671f61a2f3b87b43",
+    "beta_020_save_dialogue": {
+      "runtime_sha256": "6e2562c65eae5a83239972dfa149dbf53317209cdabdbe957f00a62b89c927f6",
+      "entries_offset": 2553920,
+      "entries_count": 49357,
+      "text_offset": 623280,
+      "text_units": 942404
+    },
     "inputs": [
       "build.py",
       "generated/photon_combined_pf.generated.h",
