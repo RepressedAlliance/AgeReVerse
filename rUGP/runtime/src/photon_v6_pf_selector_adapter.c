@@ -1499,7 +1499,8 @@ static int language_endpoint_exact(LONG state) {
  * exact route shape plus the still-live tagged pointer.  PF retains selected
  * CRefs across image-language changes even when it does not issue a second
  * CRef read after returning to the original endpoint. */
-static int cref_binding_shape_live_exact_locked(const CRefBinding *binding) {
+static int cref_binding_structural_shape_live_exact_locked(
+    const CRefBinding *binding) {
     const RouteFrame *route;
     uintptr_t tagged;
     size_t route_count=sizeof(routes)/sizeof(routes[0]);
@@ -1514,13 +1515,25 @@ static int cref_binding_shape_live_exact_locked(const CRefBinding *binding) {
         !route->archive || !route->graph_root || route->graph_epoch<=0 ||
         !route->runtime_graph_identity_exact || route->route_index<0 ||
         (size_t)route->route_index>=route_count ||
-        routes[route->route_index].raw_handle!=route->raw_handle ||
-        route->language_sequence<=0 ||
-        !language_endpoint_exact(binding->endpoint_language_state))
+        routes[route->route_index].raw_handle!=route->raw_handle)
         return 0;
     tagged=safe_pointer(binding->cref_self,0);
     if ((void *)(tagged&~(uintptr_t)3)!=binding->resolved_node) return 0;
     return 1;
+}
+
+static int cref_binding_shape_live_exact_locked(const CRefBinding *binding) {
+    return cref_binding_structural_shape_live_exact_locked(binding) &&
+        binding->route.language_sequence>0 &&
+        language_endpoint_exact(binding->endpoint_language_state);
+}
+
+static int cref_binding_initial_bootstrap_live_exact_locked(
+    const CRefBinding *binding) {
+    return cref_binding_structural_shape_live_exact_locked(binding) &&
+        binding->endpoint_language_state==
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN &&
+        binding->route.language_sequence==0;
 }
 
 /* Validate the current endpoint authority.  An uncompleted binding still
@@ -1548,15 +1561,37 @@ static int cref_binding_live_exact_locked(const CRefBinding *binding) {
 static int bind_cref_identity(RouteFrame *route) {
     CRefBinding *slot=NULL,*free_slot=NULL;
     LONG endpoint_state,endpoint_sequence;
-    int ambiguous=0;
+    int ambiguous=0,initial_bootstrap_pending=0;
     size_t index;
     AcquireSRWLockExclusive(&state_lock);
     endpoint_state=InterlockedCompareExchange(&language_state,0,0);
     endpoint_sequence=InterlockedCompareExchange(
         &language_state_sequence,0,0);
+    /* The Image Language CInt is created asynchronously during a cold start.
+     * Exact resource graphs can therefore reach a tracked CRef before the
+     * first heap scan has one unique candidate.  UNKNOWN generation zero is a
+     * normal, fail-closed bootstrap state: retain only the already validated
+     * CRef proof as inert authority, without permitting a decode or poisoning
+     * the process, so a later materializer can retry the authenticated scan.
+     *
+     * This exception is deliberately narrow.  It cannot apply after a known
+     * language generation, during a transition, after an identity has been
+     * sealed, or while lifecycle/fatal admission is closed.  Every malformed
+     * route in a known generation still trips the fatal latch below. */
+    initial_bootstrap_pending=
+        endpoint_state==PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN &&
+        endpoint_sequence==0 &&
+        InterlockedCompareExchangePointer(
+            (void *volatile *)&language_cint_this,NULL,NULL)==NULL &&
+        InterlockedCompareExchangePointer(
+            (void *volatile *)&language_cint_owner,NULL,NULL)==NULL &&
+        InterlockedCompareExchange(&language_transition_inflight,0,0)==0 &&
+        InterlockedCompareExchange(&lifecycle_admission_revoked,0,0)==0 &&
+        InterlockedCompareExchange(&fatal_latch,0,0)==0;
     if (InterlockedCompareExchange(&lifecycle_admission_revoked,0,0)!=0 ||
         InterlockedCompareExchange(&translation_write_leases,0,0)!=0 ||
-        !language_endpoint_exact(endpoint_state) ||
+        (!language_endpoint_exact(endpoint_state) &&
+         !initial_bootstrap_pending) ||
         !route || route->language_sequence!=endpoint_sequence ||
         !graph_epoch_active_exact_locked(route)) goto done;
     for (index=0;index<MAX_CREF_BINDINGS;++index) {
@@ -1565,7 +1600,8 @@ static int bind_cref_identity(RouteFrame *route) {
             if (!free_slot) free_slot=at;
             continue;
         }
-        if (!cref_binding_shape_live_exact_locked(at)) {
+        if (!cref_binding_shape_live_exact_locked(at) &&
+            !cref_binding_initial_bootstrap_live_exact_locked(at)) {
             memset(at,0,sizeof(*at));
             if (!free_slot) free_slot=at;
             continue;
@@ -1605,9 +1641,45 @@ done:
     ReleaseSRWLockExclusive(&state_lock);
     if (!slot) {
         telemetry_increment(&cref_identity_rejects);
-        set_fatal();
+        if (!initial_bootstrap_pending) set_fatal();
     }
     return slot!=NULL;
+}
+
+static int route_matches_language_endpoint(const RouteDef *route, LONG state) {
+    if (!route) return 0;
+    if (state==PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION)
+        return route->role==ROUTE_TRANSLATION_PRIMARY ||
+            route->role==ROUTE_TRANSLATION_SECONDARY;
+    if (state==PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE)
+        return route->role==ROUTE_JAPANESE_PRIMARY ||
+            route->role==ROUTE_JAPANESE_SECONDARY;
+    return 0;
+}
+
+/* Promote only completed, still-live startup CRefs whose sealed provider role
+ * matches the now-authenticated image-language endpoint.  No graph, pointer,
+ * node, route, or identity is reconstructed here; the only new fields are the
+ * endpoint and generation that did not exist when the exact CRef was read. */
+static void promote_initial_bootstrap_crefs_locked(
+    LONG endpoint_state, LONG endpoint_sequence) {
+    size_t index;
+    for (index=0;index<MAX_CREF_BINDINGS;++index) {
+        CRefBinding *binding=&cref_bindings[index];
+        const RouteDef *route;
+        if (!binding->active ||
+            !cref_binding_initial_bootstrap_live_exact_locked(binding))
+            continue;
+        route=binding->route.route_index>=0?
+            &routes[binding->route.route_index]:NULL;
+        if (!binding->graph_completion_exact ||
+            !route_matches_language_endpoint(route,endpoint_state)) {
+            memset(binding,0,sizeof(*binding));
+            continue;
+        }
+        binding->endpoint_language_state=endpoint_state;
+        binding->route.language_sequence=endpoint_sequence;
+    }
 }
 
 /* Return 1 for one current exact node, 0 for none, -1 for ambiguity. */
@@ -2690,7 +2762,8 @@ done:
     return found==1;
 }
 
-static int purge_all_runtime_identity(LONG new_state) {
+static int purge_all_runtime_identity(
+    LONG new_state, int preserve_initial_bootstrap_crefs) {
     int active_seen=0;
     size_t index;
     if (InterlockedCompareExchange(&translation_write_leases,0,0)!=0 ||
@@ -2752,9 +2825,14 @@ static int purge_all_runtime_identity(LONG new_state) {
      * object/surface identity is still purged below. */
     for (index=0;index<MAX_CREF_BINDINGS;++index) {
         CRefBinding *binding=&cref_bindings[index];
+        int durable_known,durable_initial;
         if (!binding->active) continue;
-        if (active_seen || !binding->graph_completion_exact ||
-            !cref_binding_shape_live_exact_locked(binding))
+        durable_known=binding->graph_completion_exact &&
+            cref_binding_shape_live_exact_locked(binding);
+        durable_initial=preserve_initial_bootstrap_crefs &&
+            binding->graph_completion_exact &&
+            cref_binding_initial_bootstrap_live_exact_locked(binding);
+        if (active_seen || (!durable_known && !durable_initial))
             memset(binding,0,sizeof(*binding));
     }
     memset(graph_epochs,0,sizeof(graph_epochs));
@@ -2836,7 +2914,8 @@ static int begin_language_transition_checked(LONG expected_previous,
         return 0;
     }
     if (
-        !purge_all_runtime_identity(PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN)) {
+        !purge_all_runtime_identity(
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN,0)) {
         /* Retain the transition latch.  The dispatch must not call native
          * code after any relevant transition failure. */
         set_fatal();
@@ -2870,7 +2949,7 @@ static int begin_language_bootstrap(void) {
     if (!census_exact || InterlockedCompareExchange(&language_state,0,0)!=
             PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN ||
         !purge_all_runtime_identity(
-            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN)) {
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN,1)) {
         set_fatal();
         return 0;
     }
@@ -2880,6 +2959,7 @@ static int begin_language_bootstrap(void) {
 static int finish_language_transition(LONG value, int exact,
     int bootstrap, void *self, void *owner) {
     int committed=0;
+    LONG committed_sequence=0;
     AcquireSRWLockExclusive(&state_lock);
     telemetry_begin();
     if (exact && (value==PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE ||
@@ -2890,12 +2970,13 @@ static int finish_language_transition(LONG value, int exact,
         InterlockedCompareExchange(&language_state,0,0)==
             PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN) {
         InterlockedExchange(&language_state,value);
-        InterlockedIncrement(&language_state_sequence);
+        committed_sequence=InterlockedIncrement(&language_state_sequence);
         if (bootstrap) {
             InterlockedExchangePointer(
                 (void *volatile *)&language_cint_this,self);
             InterlockedExchangePointer(
                 (void *volatile *)&language_cint_owner,owner);
+            promote_initial_bootstrap_crefs_locked(value,committed_sequence);
             InterlockedIncrement(&language_bootstrap_exact_events);
         } else InterlockedIncrement(&language_setter_exact_events);
         committed=1;
@@ -3106,6 +3187,41 @@ static int refresh_live_image_language(int force_scan) {
     }
     InterlockedExchange(&language_scan_inflight,0);
     return exact;
+}
+
+/* A cold start can finish all serializer activity before the authenticated
+ * Image Language CInt is allocated.  The next durable resource
+ * materialization is then the first reliable retry opportunity.  Retrying is
+ * permitted only before that materializer creates any native/selector scope;
+ * an active graph, materializer, surface, or write lease keeps the selector
+ * fail-closed and defers the scan to a later entry. */
+static int initial_language_bootstrap_retry_safe_now(void) {
+    int safe=1;
+    size_t index;
+    AcquireSRWLockShared(&state_lock);
+    if (InterlockedCompareExchange(&initialized,0,0)==0 ||
+        InterlockedCompareExchange(&shutting_down,0,0)!=0 ||
+        InterlockedCompareExchange(&fatal_latch,0,0)!=0 ||
+        InterlockedCompareExchange(&lifecycle_admission_revoked,0,0)!=0 ||
+        InterlockedCompareExchange(&language_transition_inflight,0,0)!=0 ||
+        InterlockedCompareExchange(&language_state,0,0)!=
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN ||
+        InterlockedCompareExchange(&language_state_sequence,0,0)!=0 ||
+        InterlockedCompareExchange(&translation_write_leases,0,0)!=0 ||
+        InterlockedCompareExchange(&ordinary_write_leases,0,0)!=0 ||
+        InterlockedCompareExchange(&special_write_leases,0,0)!=0 ||
+        !lease_census_exact_locked())
+        safe=0;
+    for (index=0;safe && index<MAX_GRAPH_EPOCHS;++index)
+        if (graph_epochs[index].active && graph_epochs[index].depth>0) safe=0;
+    for (index=0;safe && index<MAX_MATERIALIZATIONS;++index)
+        if (active_materializations[index].active) safe=0;
+    for (index=0;safe && index<MAX_ACTIVE_SURFACES;++index)
+        if (active_surfaces[index].active) safe=0;
+    for (index=0;safe && index<MAX_ORDINARY_WRITE_LEASES;++index)
+        if (ordinary_write_lease_slots[index].active) safe=0;
+    ReleaseSRWLockShared(&state_lock);
+    return safe;
 }
 
 static void decision_initialize(PhotonV6PfSelectorDecision *decision,
@@ -5594,8 +5710,55 @@ int photon_v6_pf_selector_test_set_language(int32_t value) {
         PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN) {
         InterlockedExchange(&language_state,value);
         InterlockedIncrement(&language_state_sequence);
-    } else if (!purge_all_runtime_identity(value)) return 0;
+    } else if (!purge_all_runtime_identity(value,0)) return 0;
     return !InterlockedCompareExchange(&fatal_latch,0,0);
+}
+
+int photon_v6_pf_selector_test_initial_unknown_cref_retry_predicate(void) {
+    RouteFrame route;
+    RouteFrame promoted;
+    PhotonV6PfSelectorStatus before,after;
+    void *graph_root,*archive,*cref_self;
+    LONG epoch;
+    int bound,ended,found;
+    photon_v6_pf_selector_test_reset();
+    graph_root=test_image+0x00300600;
+    archive=test_image+0x00300700;
+    cref_self=test_image+0x00300800;
+    test_write_pointer(cref_self,0,(uintptr_t)test_node);
+    epoch=graph_root_begin(graph_root,archive);
+    memset(&route,0,sizeof(route));
+    route.tid=GetCurrentThreadId();
+    route.archive=archive;
+    route.graph_root=graph_root;
+    route.cref_self=cref_self;
+    route.resolved_node=test_node;
+    route.raw_handle=routes[0].raw_handle;
+    route.route_index=0;
+    route.graph_epoch=epoch;
+    route.language_sequence=0;
+    route.runtime_graph_identity_exact=1;
+    bound=bind_cref_identity(&route);
+    ended=graph_root_end(graph_root,archive,epoch);
+    photon_v6_pf_selector_adapter_query(&before);
+    if (!bound || !ended || before.fatal_latch ||
+        before.language_state!=PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN ||
+        before.language_state_sequence!=0)
+        return 0;
+    if (!begin_language_bootstrap() ||
+        !finish_language_transition(
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION,1,1,
+            test_image+0x00300900,test_image+0x00300A00))
+        return 0;
+    memset(&promoted,0,sizeof(promoted));
+    found=cref_route_for_node(test_node,&promoted);
+    photon_v6_pf_selector_adapter_query(&after);
+    return found==1 && !after.fatal_latch && after.language_state_known &&
+        after.language_state==PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION &&
+        after.language_state_sequence>0 &&
+        promoted.raw_handle==routes[0].raw_handle &&
+        promoted.route_index==0 &&
+        promoted.language_sequence==(LONG)after.language_state_sequence;
 }
 
 /* The combined native/selector fixture exercises the native gate, whose
@@ -6623,6 +6786,8 @@ hook_resource_materializer_counted(void *node) {
         result=real_resource_materializer(node);
         return result;
     }
+    if (initial_language_bootstrap_retry_safe_now())
+        (void)refresh_live_image_language(1);
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
     diagnostic_materializer_push(node);
 #endif
