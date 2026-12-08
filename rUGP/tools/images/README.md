@@ -155,3 +155,21 @@ Codec implementations and their proven boundaries live in [`rUGP/formats/images`
 
 See the [CRmt family workflow](../../docs/crmt-family.md) for CLI examples, locale pairing, external-image boundaries, metadata pitfalls and release gates.
 `decode_record --codec crmt` returns the top preview only; use `export_crmt_layers` for the complete inline chain.
+
+## Legacy PF UI review
+
+The July 2026 PF workflow classifies locally decoded UI images, builds a review
+atlas and groups items that still need translation. It is intended for archived
+inputs from that workflow. Run the current static review above for the current
+catalog.
+
+```powershell
+python -m rUGP.tools.images.pf_ui_reclassification --decode-dir "X:\legacy\decode" --old-classification "X:\legacy\classification_manifest.json" --out-dir "X:\legacy\artifacts\photon_resource_inventory\pf_ui_reclassification_20260710"
+python -m rUGP.tools.images.pf_must_translate_review --repo-root "X:\legacy"
+```
+
+The first command requires Pillow, a decode inventory with its local images,
+and the legacy classification manifest. Match those inputs to the same source
+snapshot. The second command expects the complete archived 557-item review
+queue and its translation data in the original directory layout below
+`--repo-root`. Keep those inputs and the generated images and pages local.
