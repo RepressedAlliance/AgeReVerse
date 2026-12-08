@@ -73,12 +73,12 @@ LE 原译及校对：**木之**；修订、移植、图片制作与统筹：**�
 
 | 游戏 | 版本 | 下载 |
 | --- | --- | --- |
-| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
-| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.0** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
+| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.1** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.1/MuvLuv_PF_CN_Patch_BETA_0.2.1.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1) |
+| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.1** | [下载汉化补丁](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.1/MuvLuv_PM_CN_Patch_BETA_0.2.1.zip) · [发布页](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1) |
 
 Steam 语言设为 **English（英语）**，等待下载完成并退出游戏；解压 ZIP，双击 EXE，点击“安装汉化”。无需安装旧版，也无需手动运行校验脚本。安装器自动定位游戏目录，未找到时选择对应文件夹。
 
-**BETA 0.2.0** 补齐剧情、相册和场景图片中的中文，修正故事简介、自动播放按钮等处的语言错配；光子旋律还汉化了《时空的欠片》回顾影片和《再诞》片尾动画中的说明。校对及反馈致谢：**柚子コショウ**。原版 Steam 或已装 BETA 0.1.2 且文件完整的玩家可直接安装，覆盖升级时安装器会移除已停用的旧补丁文件。具体变化见各自发布页；BETA 0.1.2 的校对范围见[更新范围与署名](../project/photon-beta012-proofreading.md)。
+**BETA 0.2.1** 修复部分中文人名的台词变白的问题，读旧档后的第一句也恢复原版字色。原版或文件完整的 BETA 0.2.0 可直接安装。具体变化、校验值和已知限制见各自发布页。
 
 安装器不创建备份。恢复原版时退出游戏，运行补丁安装器，点击“移除汉化文件”，再在 Steam 验证游戏文件完整性。安装器只移除与补丁发行文件指纹一致的额外文件，个人存档保留。若游戏目录改过或安装器提示版本不匹配，先按此恢复原版再安装。
 
