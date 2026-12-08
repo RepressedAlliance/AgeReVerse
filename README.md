@@ -80,13 +80,13 @@
   </tr>
   <tr>
     <td><b>光子之花（PF）</b><br><sub><a href="https://store.steampowered.com/app/889700/">Muv-Luv photonflowers*</a></sub></td>
-    <td align="center"><b>BETA 0.2.0</b></td>
-    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.0/MuvLuv_PF_CN_Patch_BETA_0.2.0.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0">发布说明</a></td>
+    <td align="center"><b>BETA 0.2.1</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.1/MuvLuv_PF_CN_Patch_BETA_0.2.1.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1">发布说明</a></td>
   </tr>
   <tr>
     <td><b>光子旋律（PM）</b><br><sub><a href="https://store.steampowered.com/app/889710/">Muv-Luv photonmelodies♮</a></sub></td>
-    <td align="center"><b>BETA 0.2.0</b></td>
-    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.0/MuvLuv_PM_CN_Patch_BETA_0.2.0.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0">发布说明</a></td>
+    <td align="center"><b>BETA 0.2.1</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.1/MuvLuv_PM_CN_Patch_BETA_0.2.1.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1">发布说明</a></td>
   </tr>
   <tr><td colspan="3"><b>ATE</b>　<sub>其他作者的汉化，链接到作者的原发布页</sub></td></tr>
   <tr>
