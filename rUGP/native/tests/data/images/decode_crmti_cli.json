@@ -1,0 +1,1236 @@
+{
+ "tool": "decode-crmti",
+ "cases": [
+  {
+   "name": "valid",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"active_row_count\": 2, \"blob_length\": 16, \"codec\": \"standalone_crmti\", \"compact_header_hex\": \"0001\", \"decode_stats\": {\"active_pixels\": 10, \"active_rows\": 2, \"consumed_bits\": 117, \"copied_from_above\": 0, \"delta_pixels\": 2, \"payload_bits\": 128, \"repeated_pixels\": 8, \"transparent_pixels\": 0, \"zero_padding_bits\": 11}, \"decoded_size_hint\": 12345, \"extent\": 36, \"height\": 3, \"input_modified\": false, \"language_pair_inferred\": false, \"meta_hex\": \"0x0707070F\", \"offset\": 0, \"output_file\": \"out.png\", \"png_bytes\": 81, \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\", \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\", \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\", \"runtime_acceptance\": false, \"schema\": \"rugp-read-only-standalone-crmti-decode/1\", \"source_file\": \"test.rio\", \"standalone_not_inline_child\": true, \"width\": 5}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000184944415478da63d04a39f61f1d3370892935a063066c0000cf0e0f6a220130290000000049454e44ae426082"
+    },
+    {
+     "path": "out.png.json",
+     "text": "{\n  \"active_row_count\": 2,\n  \"blob_length\": 16,\n  \"codec\": \"standalone_crmti\",\n  \"compact_header_hex\": \"0001\",\n  \"decode_stats\": {\n    \"active_pixels\": 10,\n    \"active_rows\": 2,\n    \"consumed_bits\": 117,\n    \"copied_from_above\": 0,\n    \"delta_pixels\": 2,\n    \"payload_bits\": 128,\n    \"repeated_pixels\": 8,\n    \"transparent_pixels\": 0,\n    \"zero_padding_bits\": 11\n  },\n  \"decoded_size_hint\": 12345,\n  \"extent\": 36,\n  \"height\": 3,\n  \"input_modified\": false,\n  \"language_pair_inferred\": false,\n  \"meta_hex\": \"0x0707070F\",\n  \"offset\": 0,\n  \"output_file\": \"out.png\",\n  \"png_bytes\": 81,\n  \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\",\n  \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\",\n  \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\",\n  \"runtime_acceptance\": false,\n  \"schema\": \"rugp-read-only-standalone-crmti-decode/1\",\n  \"source_file\": \"test.rio\",\n  \"standalone_not_inline_child\": true,\n  \"width\": 5\n}\n"
+    }
+   ],
+   "listing": [
+    "out.png",
+    "out.png.json",
+    "test.rio"
+   ]
+  },
+  {
+   "name": "valid_wrapped",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "7072656669780001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a300007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"active_row_count\": 2, \"blob_length\": 16, \"codec\": \"standalone_crmti\", \"compact_header_hex\": \"0001\", \"decode_stats\": {\"active_pixels\": 10, \"active_rows\": 2, \"consumed_bits\": 117, \"copied_from_above\": 0, \"delta_pixels\": 2, \"payload_bits\": 128, \"repeated_pixels\": 8, \"transparent_pixels\": 0, \"zero_padding_bits\": 11}, \"decoded_size_hint\": 12345, \"extent\": 36, \"height\": 3, \"input_modified\": false, \"language_pair_inferred\": false, \"meta_hex\": \"0x0707070F\", \"offset\": 6, \"output_file\": \"out.png\", \"png_bytes\": 81, \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\", \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\", \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\", \"runtime_acceptance\": false, \"schema\": \"rugp-read-only-standalone-crmti-decode/1\", \"source_file\": \"test.rio\", \"standalone_not_inline_child\": true, \"width\": 5}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000184944415478da63d04a39f61f1d3370892935a063066c0000cf0e0f6a220130290000000049454e44ae426082"
+    },
+    {
+     "path": "out.png.json",
+     "text": "{\n  \"active_row_count\": 2,\n  \"blob_length\": 16,\n  \"codec\": \"standalone_crmti\",\n  \"compact_header_hex\": \"0001\",\n  \"decode_stats\": {\n    \"active_pixels\": 10,\n    \"active_rows\": 2,\n    \"consumed_bits\": 117,\n    \"copied_from_above\": 0,\n    \"delta_pixels\": 2,\n    \"payload_bits\": 128,\n    \"repeated_pixels\": 8,\n    \"transparent_pixels\": 0,\n    \"zero_padding_bits\": 11\n  },\n  \"decoded_size_hint\": 12345,\n  \"extent\": 36,\n  \"height\": 3,\n  \"input_modified\": false,\n  \"language_pair_inferred\": false,\n  \"meta_hex\": \"0x0707070F\",\n  \"offset\": 6,\n  \"output_file\": \"out.png\",\n  \"png_bytes\": 81,\n  \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\",\n  \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\",\n  \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\",\n  \"runtime_acceptance\": false,\n  \"schema\": \"rugp-read-only-standalone-crmti-decode/1\",\n  \"source_file\": \"test.rio\",\n  \"standalone_not_inline_child\": true,\n  \"width\": 5\n}\n"
+    }
+   ],
+   "listing": [
+    "out.png",
+    "out.png.json",
+    "test.rio"
+   ]
+  },
+  {
+   "name": "valid_transparent",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "t.rio",
+     "text": "\u0000\u0001\u0002\u0000\u0002\u0000\u000f\u0007\u0007\u0007\u0002\u0000\u0000\u000090\u0000\u0000\u0000\u0000\u0000\u0000"
+    }
+   ],
+   "args": [
+    "--source",
+    "t.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "22",
+    "--output",
+    "out.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"active_row_count\": 0, \"blob_length\": 2, \"codec\": \"standalone_crmti\", \"compact_header_hex\": \"0001\", \"decode_stats\": {\"active_pixels\": 0, \"active_rows\": 0, \"consumed_bits\": 0, \"copied_from_above\": 0, \"delta_pixels\": 0, \"payload_bits\": 16, \"repeated_pixels\": 0, \"transparent_pixels\": 0, \"zero_padding_bits\": 16}, \"decoded_size_hint\": 12345, \"extent\": 22, \"height\": 2, \"input_modified\": false, \"language_pair_inferred\": false, \"meta_hex\": \"0x0707070F\", \"offset\": 0, \"output_file\": \"out.png\", \"png_bytes\": 68, \"png_sha256\": \"391590D092F57B13968EA0174FDA8726918550F84594DE498C72482F1F2E9623\", \"record_sha256\": \"BF7CE2707CB58518969406AFC2B95E499299388758C907897FB70B54435FE126\", \"rgba_sha256\": \"374708FFF7719DD5979EC875D56CD2286F6D3CF7EC317A3B25632AAB28EC37BB\", \"runtime_acceptance\": false, \"schema\": \"rugp-read-only-standalone-crmti-decode/1\", \"source_file\": \"t.rio\", \"standalone_not_inline_child\": true, \"width\": 2}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000200000002080600000072b60d240000000b4944415478da636040070000120001e4558de70000000049454e44ae426082"
+    },
+    {
+     "path": "out.png.json",
+     "text": "{\n  \"active_row_count\": 0,\n  \"blob_length\": 2,\n  \"codec\": \"standalone_crmti\",\n  \"compact_header_hex\": \"0001\",\n  \"decode_stats\": {\n    \"active_pixels\": 0,\n    \"active_rows\": 0,\n    \"consumed_bits\": 0,\n    \"copied_from_above\": 0,\n    \"delta_pixels\": 0,\n    \"payload_bits\": 16,\n    \"repeated_pixels\": 0,\n    \"transparent_pixels\": 0,\n    \"zero_padding_bits\": 16\n  },\n  \"decoded_size_hint\": 12345,\n  \"extent\": 22,\n  \"height\": 2,\n  \"input_modified\": false,\n  \"language_pair_inferred\": false,\n  \"meta_hex\": \"0x0707070F\",\n  \"offset\": 0,\n  \"output_file\": \"out.png\",\n  \"png_bytes\": 68,\n  \"png_sha256\": \"391590D092F57B13968EA0174FDA8726918550F84594DE498C72482F1F2E9623\",\n  \"record_sha256\": \"BF7CE2707CB58518969406AFC2B95E499299388758C907897FB70B54435FE126\",\n  \"rgba_sha256\": \"374708FFF7719DD5979EC875D56CD2286F6D3CF7EC317A3B25632AAB28EC37BB\",\n  \"runtime_acceptance\": false,\n  \"schema\": \"rugp-read-only-standalone-crmti-decode/1\",\n  \"source_file\": \"t.rio\",\n  \"standalone_not_inline_child\": true,\n  \"width\": 2\n}\n"
+    }
+   ],
+   "listing": [
+    "out.png",
+    "out.png.json",
+    "t.rio"
+   ]
+  },
+  {
+   "name": "valid_single_row",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "s.rio",
+     "hex": "0001040001000f0707070a0000003930000001001555a5d075badadf0600"
+    }
+   ],
+   "args": [
+    "--source",
+    "s.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "30",
+    "--output",
+    "out.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"active_row_count\": 1, \"blob_length\": 10, \"codec\": \"standalone_crmti\", \"compact_header_hex\": \"0001\", \"decode_stats\": {\"active_pixels\": 4, \"active_rows\": 1, \"consumed_bits\": 68, \"copied_from_above\": 0, \"delta_pixels\": 1, \"payload_bits\": 80, \"repeated_pixels\": 3, \"transparent_pixels\": 0, \"zero_padding_bits\": 12}, \"decoded_size_hint\": 12345, \"extent\": 30, \"height\": 1, \"input_modified\": false, \"language_pair_inferred\": false, \"meta_hex\": \"0x0707070F\", \"offset\": 0, \"output_file\": \"out.png\", \"png_bytes\": 72, \"png_sha256\": \"52A4460CA4FB11AD436B543AC1A2BAC520CC4725B5D98A05FBB5CE434E9A4A33\", \"record_sha256\": \"6325D734747DDBF27F865405EE8D27BC38B5FE2EEFC7DD077B5B8FD9D296C8BB\", \"rgba_sha256\": \"E4D12C1D239952A028A8E62AF8997B7DFB47A8CDEC0FD1BDB73B556030915B3C\", \"runtime_acceptance\": false, \"schema\": \"rugp-read-only-standalone-crmti-decode/1\", \"source_file\": \"s.rio\", \"standalone_not_inline_child\": true, \"width\": 4}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000004000000010806000000f93c0fcd0000000f4944415478da63d04a39f61f1903004955094daf91f92e0000000049454e44ae426082"
+    },
+    {
+     "path": "out.png.json",
+     "text": "{\n  \"active_row_count\": 1,\n  \"blob_length\": 10,\n  \"codec\": \"standalone_crmti\",\n  \"compact_header_hex\": \"0001\",\n  \"decode_stats\": {\n    \"active_pixels\": 4,\n    \"active_rows\": 1,\n    \"consumed_bits\": 68,\n    \"copied_from_above\": 0,\n    \"delta_pixels\": 1,\n    \"payload_bits\": 80,\n    \"repeated_pixels\": 3,\n    \"transparent_pixels\": 0,\n    \"zero_padding_bits\": 12\n  },\n  \"decoded_size_hint\": 12345,\n  \"extent\": 30,\n  \"height\": 1,\n  \"input_modified\": false,\n  \"language_pair_inferred\": false,\n  \"meta_hex\": \"0x0707070F\",\n  \"offset\": 0,\n  \"output_file\": \"out.png\",\n  \"png_bytes\": 72,\n  \"png_sha256\": \"52A4460CA4FB11AD436B543AC1A2BAC520CC4725B5D98A05FBB5CE434E9A4A33\",\n  \"record_sha256\": \"6325D734747DDBF27F865405EE8D27BC38B5FE2EEFC7DD077B5B8FD9D296C8BB\",\n  \"rgba_sha256\": \"E4D12C1D239952A028A8E62AF8997B7DFB47A8CDEC0FD1BDB73B556030915B3C\",\n  \"runtime_acceptance\": false,\n  \"schema\": \"rugp-read-only-standalone-crmti-decode/1\",\n  \"source_file\": \"s.rio\",\n  \"standalone_not_inline_child\": true,\n  \"width\": 4\n}\n"
+    }
+   ],
+   "listing": [
+    "out.png",
+    "out.png.json",
+    "s.rio"
+   ]
+  },
+  {
+   "name": "report_explicit",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png",
+    "--report",
+    "r/report.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"active_row_count\": 2, \"blob_length\": 16, \"codec\": \"standalone_crmti\", \"compact_header_hex\": \"0001\", \"decode_stats\": {\"active_pixels\": 10, \"active_rows\": 2, \"consumed_bits\": 117, \"copied_from_above\": 0, \"delta_pixels\": 2, \"payload_bits\": 128, \"repeated_pixels\": 8, \"transparent_pixels\": 0, \"zero_padding_bits\": 11}, \"decoded_size_hint\": 12345, \"extent\": 36, \"height\": 3, \"input_modified\": false, \"language_pair_inferred\": false, \"meta_hex\": \"0x0707070F\", \"offset\": 0, \"output_file\": \"out.png\", \"png_bytes\": 81, \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\", \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\", \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\", \"runtime_acceptance\": false, \"schema\": \"rugp-read-only-standalone-crmti-decode/1\", \"source_file\": \"test.rio\", \"standalone_not_inline_child\": true, \"width\": 5}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000184944415478da63d04a39f61f1d3370892935a063066c0000cf0e0f6a220130290000000049454e44ae426082"
+    },
+    {
+     "path": "r/report.json",
+     "text": "{\n  \"active_row_count\": 2,\n  \"blob_length\": 16,\n  \"codec\": \"standalone_crmti\",\n  \"compact_header_hex\": \"0001\",\n  \"decode_stats\": {\n    \"active_pixels\": 10,\n    \"active_rows\": 2,\n    \"consumed_bits\": 117,\n    \"copied_from_above\": 0,\n    \"delta_pixels\": 2,\n    \"payload_bits\": 128,\n    \"repeated_pixels\": 8,\n    \"transparent_pixels\": 0,\n    \"zero_padding_bits\": 11\n  },\n  \"decoded_size_hint\": 12345,\n  \"extent\": 36,\n  \"height\": 3,\n  \"input_modified\": false,\n  \"language_pair_inferred\": false,\n  \"meta_hex\": \"0x0707070F\",\n  \"offset\": 0,\n  \"output_file\": \"out.png\",\n  \"png_bytes\": 81,\n  \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\",\n  \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\",\n  \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\",\n  \"runtime_acceptance\": false,\n  \"schema\": \"rugp-read-only-standalone-crmti-decode/1\",\n  \"source_file\": \"test.rio\",\n  \"standalone_not_inline_child\": true,\n  \"width\": 5\n}\n"
+    }
+   ],
+   "listing": [
+    "out.png",
+    "r/report.json",
+    "test.rio"
+   ]
+  },
+  {
+   "name": "output_exists",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    },
+    {
+     "path": "out.png",
+     "text": "x"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"refusing to overwrite existing image evidence\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "out.png",
+    "test.rio"
+   ]
+  },
+  {
+   "name": "report_exists",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    },
+    {
+     "path": "out.png.json",
+     "text": "x"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"refusing to overwrite existing image evidence\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "out.png.json",
+    "test.rio"
+   ]
+  },
+  {
+   "name": "alias",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "test.rio"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"outputs must not alias the RIO/source input\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "output_dot",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "."
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "ValueError: WindowsPath('.') has an empty name",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "missing_source",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "none.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"source file is missing or inaccessible\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "offset_negative",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "-1",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "extent_zero",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "0",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "offset_shifted",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "1",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "offset_bad",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "zz",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_crmti.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                       --output OUTPUT [--report REPORT]\ndecode_crmti.py: error: argument --offset: invalid <lambda> value: 'zz'\n",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "missing_args",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_crmti.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                       --output OUTPUT [--report REPORT]\ndecode_crmti.py: error: the following arguments are required: --offset, --extent, --output\n",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "unicode_names",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "資料.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "資料.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "画像.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"active_row_count\": 2, \"blob_length\": 16, \"codec\": \"standalone_crmti\", \"compact_header_hex\": \"0001\", \"decode_stats\": {\"active_pixels\": 10, \"active_rows\": 2, \"consumed_bits\": 117, \"copied_from_above\": 0, \"delta_pixels\": 2, \"payload_bits\": 128, \"repeated_pixels\": 8, \"transparent_pixels\": 0, \"zero_padding_bits\": 11}, \"decoded_size_hint\": 12345, \"extent\": 36, \"height\": 3, \"input_modified\": false, \"language_pair_inferred\": false, \"meta_hex\": \"0x0707070F\", \"offset\": 0, \"output_file\": \"画像.png\", \"png_bytes\": 81, \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\", \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\", \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\", \"runtime_acceptance\": false, \"schema\": \"rugp-read-only-standalone-crmti-decode/1\", \"source_file\": \"資料.rio\", \"standalone_not_inline_child\": true, \"width\": 5}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "画像.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000184944415478da63d04a39f61f1d3370892935a063066c0000cf0e0f6a220130290000000049454e44ae426082"
+    },
+    {
+     "path": "画像.png.json",
+     "text": "{\n  \"active_row_count\": 2,\n  \"blob_length\": 16,\n  \"codec\": \"standalone_crmti\",\n  \"compact_header_hex\": \"0001\",\n  \"decode_stats\": {\n    \"active_pixels\": 10,\n    \"active_rows\": 2,\n    \"consumed_bits\": 117,\n    \"copied_from_above\": 0,\n    \"delta_pixels\": 2,\n    \"payload_bits\": 128,\n    \"repeated_pixels\": 8,\n    \"transparent_pixels\": 0,\n    \"zero_padding_bits\": 11\n  },\n  \"decoded_size_hint\": 12345,\n  \"extent\": 36,\n  \"height\": 3,\n  \"input_modified\": false,\n  \"language_pair_inferred\": false,\n  \"meta_hex\": \"0x0707070F\",\n  \"offset\": 0,\n  \"output_file\": \"画像.png\",\n  \"png_bytes\": 81,\n  \"png_sha256\": \"7C5A32BBA83EB665B40B4ADEE6173CCA7168E3D0E54E953BEF7B77B3AE19ADCA\",\n  \"record_sha256\": \"6D5416224DDB06DEE743BC99AA4017092916665F145B87A8F432C82937F6973C\",\n  \"rgba_sha256\": \"21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9\",\n  \"runtime_acceptance\": false,\n  \"schema\": \"rugp-read-only-standalone-crmti-decode/1\",\n  \"source_file\": \"資料.rio\",\n  \"standalone_not_inline_child\": true,\n  \"width\": 5\n}\n"
+    }
+   ],
+   "listing": [
+    "画像.png",
+    "画像.png.json",
+    "資料.rio"
+   ]
+  },
+  {
+   "name": "surrogate_output_name",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "\udc80.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"'utf-8' codec can't encode character '\\\\udc80' in position 552: surrogates not allowed\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "surrogate_source_name",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "\udc80.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "\udc80.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"'utf-8' codec can't encode character '\\\\udc80' in position 942: surrogates not allowed\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "\udc80.rio"
+   ]
+  },
+  {
+   "name": "bad_compact_0004",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0004050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti compact header\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_truncated",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a300"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "35",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti declared blob does not exactly fill the record extent\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_extra_byte",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a3000000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "37",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti declared blob does not exactly fill the record extent\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_compact_8001",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "8001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti compact header\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_inline_wrapper",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0c8040c0050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "38",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti compact header\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_meta_07070707",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "000105000300070707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti channel profile\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_meta_0505050F",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0505051000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti channel profile\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_meta_0606060F",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0606061000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti channel profile\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_meta_0808080F",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0808081000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported standalone CRmti channel profile\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_dims_0x2",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001000002000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"invalid standalone CRmti dimensions\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_dims_2x0",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001020000000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"invalid standalone CRmti dimensions\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_dims_65535x65535",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001ffffffff0f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti canvas exceeds pixel safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_dims_4097x4097",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001011001100f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti canvas exceeds pixel safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_active_rows_overflow",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707071000000039300000040035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti active row count exceeds height\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_blob_length_0",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707070000000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti blob is empty\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_blob_length_1",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707070100000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti declared blob does not exactly fill the record extent\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_blob_length_36",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f0707072400000039300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti declared blob does not exactly fill the record extent\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_blob_length_4294967295",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001050003000f070707ffffffff39300000020035549546d7e96a7f2b55a15ee7a30000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "36",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti declared blob does not exactly fill the record extent\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_invalid_pixels",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001010001000f07070701000000000000000100ff"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "21",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRmti bitstream ended at bit 8 of 8\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_nonzero_tail",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "hex": "0001010001000f070707020000003930000000000080"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "22",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRmti non-zero padding at mip 0, payload bit 15\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  },
+  {
+   "name": "bad_header_only",
+   "python_test": "rUGP/tests/tools/images/test_decode_crmti.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "test.rio",
+     "text": "\u0000\u0001\u0005\u0000\u0003\u0000\u000f\u0007\u0007\u0007\u0010\u0000\u0000\u000090\u0000\u0000\u0002\u0000"
+    }
+   ],
+   "args": [
+    "--source",
+    "test.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "20",
+    "--output",
+    "out.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standalone CRmti extent outside supported bounds\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "test.rio"
+   ]
+  }
+ ]
+}

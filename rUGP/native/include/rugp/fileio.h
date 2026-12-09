@@ -42,6 +42,16 @@
  *                                     the requested bytes. Errors are
  *                                     RUGP_E_IMAGE_EXTRACT (ImageExtractError),
  *                                     RUGP_E_OS or RUGP_E_RUNTIME (symlink loop).
+ *   rugp_mkdir_new_py(dir, err)       Path(dir).mkdir(parents=True, exist_ok=False).
+ *   rugp_write_new_py(path, data, n, err)
+ *                                     open(path, "xb").write(data): create-only.
+ *   rugp_link_new_py(path, data, n, err)
+ *                                     tempfile.NamedTemporaryFile(prefix=".<name>.",
+ *                                     suffix=".tmp", dir=<parent>) written and fsynced,
+ *                                     then os.link(temp, path) and the temp removed.
+ *                                     Returns -2 without a message when path already
+ *                                     exists (os.link raised FileExistsError).
+ *   rugp_unlink_quiet(path)           best-effort Path(path).unlink(missing_ok=True).
  */
 #ifndef RUGP_FILEIO_H
 #define RUGP_FILEIO_H
@@ -77,6 +87,11 @@ int rugp_mkdir_parents_py(const char *dir, rugp_err *err);
 int rugp_atomic_write_py(const char *path, const void *data, size_t size, rugp_err *err);
 int rugp_read_exact_extent(const char *path, const rugp_pyint *offset, const rugp_pyint *extent, rugp_sb *out,
                            rugp_err *err);
+
+int rugp_mkdir_new_py(const char *dir, rugp_err *err);
+int rugp_write_new_py(const char *path, const void *data, size_t size, rugp_err *err);
+int rugp_link_new_py(const char *path, const void *data, size_t size, rugp_err *err);
+void rugp_unlink_quiet(const char *path);
 
 #define RUGP_MAX_RECORD_BYTES (256LL * 1024 * 1024)
 

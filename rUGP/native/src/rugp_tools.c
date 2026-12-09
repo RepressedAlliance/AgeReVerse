@@ -28,6 +28,11 @@
 #include "common/csv.c"
 
 #include "images/crimp.c"
+#include "images/png_write.c"
+#include "images/cr6ti_decode.c"
+#include "images/crip007_decode.c"
+#include "images/crip008_decode.c"
+#include "images/crmti_decode.c"
 #include "rio/crsa.c"
 #include "rio/cvm_msg3_pool.c"
 #include "rio/crsa_text.c"
@@ -35,6 +40,9 @@
 #include "tools/verify_route_closure.c"
 #include "tools/inspect_crimp.c"
 #include "tools/extract_crsa_text.c"
+#include "tools/decode_record.c"
+#include "tools/decode_crmti.c"
+#include "tools/export_crmt_layers.c"
 
 typedef struct rugp_command {
     const char *name;
@@ -45,6 +53,9 @@ static const rugp_command rugp_commands[] = {
     {"verify-route-closure", rugp_cmd_verify_route_closure},
     {"inspect-crimp", rugp_cmd_inspect_crimp},
     {"extract-crsa-text", rugp_cmd_extract_crsa_text},
+    {"decode-record", rugp_cmd_decode_record},
+    {"decode-crmti", rugp_cmd_decode_crmti},
+    {"export-crmt-layers", rugp_cmd_export_crmt_layers},
 };
 
 #define RUGP_COMMAND_COUNT (sizeof rugp_commands / sizeof rugp_commands[0])

@@ -40,7 +40,9 @@ typedef enum rugp_err_kind {
     RUGP_E_CRIMP,            /* CrimpDecodeError (ValueError) */
     RUGP_E_IMAGE_EXTRACT,    /* ImageExtractError (RuntimeError) */
     RUGP_E_ROUTE,            /* RouteError (RuntimeError) */
-    RUGP_E_CRSA_TEXT_EXTRACT /* CrsaTextExtractError (ValueError) */
+    RUGP_E_CRSA_TEXT_EXTRACT, /* CrsaTextExtractError (ValueError) */
+    RUGP_E_MEMORY,           /* MemoryError (str() is usually "") */
+    RUGP_E_EOF               /* EOFError */
 } rugp_err_kind;
 
 typedef struct rugp_err {

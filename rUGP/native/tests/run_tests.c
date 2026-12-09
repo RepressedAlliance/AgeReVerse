@@ -448,6 +448,9 @@ static size_t rugp_test_cli_file(const char *file, rugp_test_command command) {
 #include "test_verify_route_closure.c"
 #include "test_inspect_crimp.c"
 #include "test_extract_crsa_text.c"
+#include "test_decode_record.c"
+#include "test_decode_crmti.c"
+#include "test_export_crmt_layers.c"
 
 /* The rugp-tools command table: unknown or missing subcommands exit 2. */
 static void rugp_test_dispatch(void) {
@@ -481,6 +484,9 @@ static const rugp_test_entry rugp_tests[] = {
     {"verify_route_closure", rugp_test_verify_route_closure},
     {"inspect_crimp", rugp_test_inspect_crimp},
     {"extract_crsa_text", rugp_test_extract_crsa_text},
+    {"decode_record", rugp_test_decode_record},
+    {"decode_crmti", rugp_test_decode_crmti},
+    {"export_crmt_layers", rugp_test_export_crmt_layers},
 };
 
 static int rugp_test_main(int argc, char **argv) {
