@@ -45,6 +45,8 @@ node_modules/
 /.codex-trash/
 **/toolchains/
 **/build/
+**/.zig-cache/
+**/zig-cache/
 **/bin/
 **/obj/
 *.pdb
