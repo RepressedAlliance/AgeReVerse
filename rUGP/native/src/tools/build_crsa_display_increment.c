@@ -524,6 +524,44 @@ static int bcdi_resolve(const char *arg, char **out, rugp_err *err) {
     return status;
 }
 
+/* path.read_bytes() into an empty buffer sized from stat, so a large RUO is held once rather than in a
+ * doubling buffer. Errors come from rugp_read_file_py exactly as before. */
+static int bcdi_read_whole(const char *path, rugp_sb *out, rugp_err *err) {
+    rugp_stat_info info;
+    rugp_err ignored = RUGP_ERR_INIT;
+    if (!out->data && rugp_stat_py(path, &info, &ignored) == 0 && info.size > 0 &&
+        (uint64_t)info.size < SIZE_MAX / 2) {
+        /* exact capacity: rugp_sb_reserve would round up to a power of two */
+        out->cap = (size_t)info.size + 1;
+        out->data = (char *)rugp_xmalloc(out->cap);
+        out->len = 0;
+        out->data[0] = '\0';
+    }
+    rugp_err_clear(&ignored);
+    return rugp_read_file_py(path, out, err);
+}
+
+/* base_ruo.read_bytes() != base_bytes, compared in chunks instead of reading the base a third time. */
+static int bcdi_base_unchanged(const char *path, const rugp_sb *base_bytes, int *same, rugp_err *err) {
+    FILE *file = rugp_fopen(path, "rb");
+    if (!file) return rugp_oserror_errno(err, errno, path);
+    enum { CHUNK = 1 << 20 };
+    char *buffer = (char *)rugp_xmalloc(CHUNK);
+    size_t offset = 0, n;
+    *same = 1;
+    while ((n = fread(buffer, 1, CHUNK, file)) > 0) {
+        if (*same && (n > base_bytes->len - offset || memcmp(buffer, base_bytes->data + offset, n) != 0)) *same = 0;
+        offset += n <= base_bytes->len - offset ? n : base_bytes->len - offset;
+    }
+    int failed = ferror(file);
+    int saved = errno;
+    fclose(file);
+    free(buffer);
+    if (failed) return rugp_oserror_errno(err, saved ? saved : EIO, NULL);
+    if (offset != base_bytes->len) *same = 0;
+    return 0;
+}
+
 /* read_crsa_record(path, decode_extent_offset(raw, unit_size)) */
 static int bcdi_read_routed(const char *path, const bcdi_unit *u, uint32_t raw, rugp_crsa_record *record, rugp_err *err) {
     rugp_json *offset;
@@ -627,7 +665,7 @@ static int bcdi_build(bcdi_state *s, const rugp_json *spec, const char *source_a
     if (exists < 0) return -1;
     if (exists || rugp_path_equal(s->output, s->source) || rugp_path_equal(s->output, s->base))
         return rugp_fail(err, RUGP_E_VALUE, "output must be a new file distinct from inputs");
-    if (rugp_read_file_py(s->base, &s->base_bytes, err) < 0) return -1;
+    if (bcdi_read_whole(s->base, &s->base_bytes, err) < 0) return -1;
     rugp_sha256_hex_upper(s->base_bytes.data ? s->base_bytes.data : "", s->base_bytes.len, hex);
     if (rugp_pj_sub(spec, "base_ruo_sha256", &value, err) < 0) return -1;
     if (!rugp_pj_eq_str(value, hex))
@@ -699,7 +737,7 @@ static int bcdi_build(bcdi_state *s, const rugp_json *spec, const char *source_a
     }
     rugp_pj_iter_free(&it);
     if (bcdi_read_footer(s->output, &s->unit, &table_offset, &s->after, &s->after_count, err) < 0 ||
-        rugp_read_file_py(s->output, &s->built_bytes, err) < 0)
+        bcdi_read_whole(s->output, &s->built_bytes, err) < 0)
         return -1;
     uint64_t unit = (uint64_t)s->unit.i.small;
     for (size_t i = 0; i < s->inherited_count; i++) {
@@ -727,6 +765,7 @@ static int bcdi_build(bcdi_state *s, const rugp_json *spec, const char *source_a
         if (a1 - a0 != b1 - b0 || (a1 > a0 && memcmp(s->built_bytes.data + a0, s->base_bytes.data + b0, a1 - a0) != 0))
             return rugp_fail(err, RUGP_E_VALUE, "inherited route bytes changed");
     }
+    rugp_sb_free(&s->built_bytes); /* only the inherited-route comparison needs the whole output */
     const rugp_ruo_redirect *target = bcdi_by_key(s->after, s->after_count, &s->key);
     if (!target) return bcdi_key_error(&s->key, err);
     if (rugp_crsa_read_record(s->output, (int64_t)rugp_rio_decode_extent_offset(target->ruo_raw_offset, unit),
@@ -735,14 +774,8 @@ static int bcdi_build(bcdi_state *s, const rugp_json *spec, const char *source_a
     if (s->actual.record.len != s->record.len || memcmp(s->actual.record.data, s->record.data, s->record.len) != 0 ||
         rugp_rio_decode_extent_size(target->replacement_raw_size) != s->record.len)
         return rugp_fail(err, RUGP_E_VALUE, "RUO CRsa extent/readback mismatch");
-    rugp_sb again;
-    rugp_sb_init(&again);
-    if (rugp_read_file_py(s->base, &again, err) < 0) {
-        rugp_sb_free(&again);
-        return -1;
-    }
-    int same = again.len == s->base_bytes.len && (!again.len || memcmp(again.data, s->base_bytes.data, again.len) == 0);
-    rugp_sb_free(&again);
+    int same;
+    if (bcdi_base_unchanged(s->base, &s->base_bytes, &same, err) < 0) return -1;
     if (!same) return rugp_fail(err, RUGP_E_VALUE, "base changed during build");
     rugp_json_obj_set(s->report, "validation", bcdi_validation(s->inherited_count));
     return 0;
