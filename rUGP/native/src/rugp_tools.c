@@ -35,6 +35,7 @@
 #include "tools/verify_route_closure.c"
 #include "tools/inspect_crimp.c"
 #include "tools/extract_crsa_text.c"
+#include "tools/existing_binding.c"
 
 typedef struct rugp_command {
     const char *name;
@@ -45,6 +46,7 @@ static const rugp_command rugp_commands[] = {
     {"verify-route-closure", rugp_cmd_verify_route_closure},
     {"inspect-crimp", rugp_cmd_inspect_crimp},
     {"extract-crsa-text", rugp_cmd_extract_crsa_text},
+    {"existing-binding", rugp_cmd_existing_binding},
 };
 
 #define RUGP_COMMAND_COUNT (sizeof rugp_commands / sizeof rugp_commands[0])

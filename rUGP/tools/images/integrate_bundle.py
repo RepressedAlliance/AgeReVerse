@@ -18,6 +18,7 @@ import sys
 from PIL import Image
 
 from rUGP.runtime.build import validate_exact_rgba_tables
+from rUGP.tools import native_tools
 
 
 SCHEMA = "photon-image-integration/v1"
@@ -42,6 +43,50 @@ def locked_file(spec: dict, root: Path) -> bytes:
     if digest(data) != spec["sha256"].lower():
         raise ValueError(f"content changed: {path}")
     return data
+
+
+class ExistingBindingError(ValueError):
+    """The declared established route does not match its actual baseline/evidence."""
+
+
+def _pointer(document: object, pointer: object) -> object:
+    """Follow an exact JSON pointer into historical evidence."""
+    if not (isinstance(pointer, str) and (pointer == "" or pointer.startswith("/"))):
+        raise ExistingBindingError("invalid exact JSON evidence pointer")
+    if not pointer:
+        return document
+    try:
+        for part in pointer[1:].split("/"):
+            key = part.replace("~1", "/").replace("~0", "~")
+            if isinstance(document, list):
+                if not key.isdecimal():
+                    raise ExistingBindingError("evidence array pointer is invalid")
+                document = document[int(key)]
+            else:
+                document = document[key]
+    except (KeyError, IndexError, TypeError) as error:
+        raise ExistingBindingError("exact evidence pointer is absent") from error
+    return document
+
+
+# Tests put stand-in BETA012 profiles here ({game: {sha256, table_offset, count}}).
+EXISTING_BINDING_PINS: dict[str, dict] = {}
+_BINDING_ERRORS = {error.__name__: error for error in (
+    ExistingBindingError, KeyError, TypeError, AttributeError, IndexError, ValueError, RuntimeError,
+    RecursionError, OSError, UnicodeDecodeError, json.JSONDecodeError)}
+
+
+def authenticate_existing_binding(identity: dict, root: Path = Path(".")) -> dict:
+    """Authenticate an established exclusive Translation binding (rugp-tools existing-binding)."""
+    request = json.dumps(dict(identity=identity, root=str(Path(root)), pins=EXISTING_BINDING_PINS))
+    result = native_tools.run("existing-binding", stdin=request)
+    if result.returncode == 0:
+        return json.loads(result.stdout)
+    if result.returncode != 1:
+        raise RuntimeError(f"rugp-tools existing-binding failed: {result.stderr.strip()}")
+    error = json.loads(result.stderr)
+    raise _BINDING_ERRORS[error["type"]](*(bytes.fromhex(arg["hex"]) if isinstance(arg, dict) else arg
+                                           for arg in error["args"]))
 
 
 def safe_target(value: str) -> str:
@@ -136,7 +181,6 @@ def authenticate_identity(identity: dict, root: Path) -> bytes:
         proof = identity.get("physical_binding_evidence")
         if proof is None:
             raise ValueError("logical/physical source difference requires exact historical evidence")
-        from rUGP.tools.images.existing_binding import _pointer
         document = json.loads(locked_file(proof, root))
         row = _pointer(document, proof["pointer"])
         payload = identity["payload"]
@@ -404,7 +448,6 @@ def resolve(spec: dict, root: Path, *, source_root: Path | None = None) -> dict:
                         or identity["target"]["path"] != key[1]
                         or identity["target"]["size"] != target["placement"]["size"]):
                     raise ValueError("existing-runtime binding cannot authorize a new/shared/special or mismatched target")
-                from rUGP.tools.images.existing_binding import authenticate_existing_binding
                 binding_report = authenticate_existing_binding(identity, root=root)
             elif target["identity"].get("origin") == "retained-native-candidate":
                 from rUGP.tools.images.retained_binding import authenticate_retained_binding

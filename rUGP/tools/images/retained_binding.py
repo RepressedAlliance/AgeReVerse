@@ -7,8 +7,7 @@ from pathlib import Path
 
 def authenticate_retained_binding(target: dict, selected_id: str, siblings: list[dict],
                                   headers: dict, root: Path, source_root: Path | None = None) -> dict:
-    from rUGP.tools.images.existing_binding import _pointer
-    from rUGP.tools.images.integrate_bundle import authenticate_identity, authenticate_selector, locked_file
+    from rUGP.tools.images.integrate_bundle import _pointer, authenticate_identity, authenticate_selector, locked_file
     proof = target['retention_evidence']
     document = json.loads(locked_file(proof, root))
     row = _pointer(document, proof['pointer'])
