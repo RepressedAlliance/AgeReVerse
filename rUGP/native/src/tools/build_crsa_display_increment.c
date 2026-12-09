@@ -7,8 +7,9 @@
  *
  * spec["unit_size"] is used as Python uses it: ints (and True) are unit sizes;
  * a float or another type fails where Python's arithmetic first fails. An int
- * unit size above 16 MiB is refused before the RUO is built (Python would try to
- * allocate that much alignment padding).
+ * unit size above 16 MiB raises MemoryError where Python allocates the alignment
+ * padding (Python fails the same way once that padding exceeds memory, but
+ * succeeds for sizes it can still allocate).
  */
 #include "../../include/rugp/args.h"
 #include "../../include/rugp/fileio.h"
@@ -569,7 +570,7 @@ static int bcdi_build_ruo(bcdi_state *s, rugp_err *err) {
         if (u->kind == BCDI_FLOAT)
             return rugp_fail(err, RUGP_E_TYPE, "can't multiply sequence by non-int of type 'float'");
         if (u->i.mag) return rugp_fail(err, RUGP_E_OVERFLOW, "cannot fit 'int' into an index-sized integer");
-        return rugp_fail(err, RUGP_E_VALUE, "unit_size above 16 MiB needs more alignment padding than rugp-tools allocates");
+        return rugp_fail(err, RUGP_E_MEMORY, "%s", "");
     }
     rugp_ruo_replacement replacement;
     replacement.key = s->key;
