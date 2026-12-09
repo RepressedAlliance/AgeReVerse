@@ -29,7 +29,9 @@ G1661／G1662 是静态装备说明图，G1972 是 1280×996 的相册礼堂图�
 | G2971 语音回放手柄提示 | 同类预加载 | 不能通过普通相册浏览证明显示 |
 | G492 壁纸解锁提示 | `PM_WPOPEN_` 状态判断后调用辅助脚本并更新状态 | 需要实际未解锁事件；反复浏览已解锁壁纸不构成显示确认 |
 
-## 复用定位工具
+## 定位工具
+
+定位脚本 `trace_pending_script_references.py` 是这次一次性排查用的，已移出主分支，最后版本见[提交 `4309290`](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/images/trace_pending_script_references.py)。当时的用法：
 
 ```powershell
 python -m rUGP.tools.images.trace_pending_script_references --census-root "<private-census-directory>" --output "<report.json>"

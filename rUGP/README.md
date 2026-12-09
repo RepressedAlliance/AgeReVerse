@@ -61,7 +61,6 @@ CRsi 影片的帧间预测、颜色编码及原生交叉验证见[专项规格](
 - [`evidence/`](evidence/)：公开清单、哈希、路由闭环和可复核结论。
 - [`docs/`](docs/README.md)：架构、工作流、图片与视频专题等技术文档索引；[`docs/postmortems/`](docs/postmortems/README.md) 是 8311、CRsa、RUO、Cr6Ti、CRip007/008、字体、shared/common 图片等完整攻克记录。
 - [`tests/`](tests/README.md)：只用合成样本的回归测试，按上面的目录分组。
-- `examples/`：`crmt_review_fixture.py` 生成完全合成的 CRmt 审核输入样例，用法见 [CRmt 审核导出器](docs/crmt-review-inputs.md)。
 
 完整设计见[架构](docs/architecture.md)、[工作流](docs/workflow.md)、[质量门](docs/quality.md)和[来源模型](docs/provenance.md)。
 

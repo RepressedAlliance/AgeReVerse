@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from contextlib import redirect_stdout
 from dataclasses import replace
 import io
@@ -7,13 +8,50 @@ import json
 from pathlib import Path
 import struct
 import tempfile
+from typing import Any
 import unittest
 
 from rUGP.formats.images.crimp import (
     CrimpDecodeError, CrimpProperty, CrimpRecord, CrimpValue, decode_value, parse_crimp,
 )
 from rUGP.tools.images.inspect_crimp import inspect_record, main
-from rUGP.tools.provenance.export_crmt_structure_trigger_evidence import compact_crimp, compact_crimp_section
+
+
+# The CRmt evidence exporter that published these projections moved to the
+# private development archive on 2026-12-09. Its two projection helpers are
+# kept here so the tests still guard the rule they encode: re-decode preserved
+# wire bytes and never republish the old fixed16 or unit-vector guesses.
+def compact_crimp(record: dict[str, Any]) -> dict[str, Any]:
+    properties = []
+    for prop in record["property_envelope"]["properties"]:
+        raw = bytes.fromhex(prop["value_hex"])
+        value, end = decode_value(raw)
+        if end != len(raw):
+            raise ValueError("CRimp property has trailing value bytes")
+        properties.append({"name": prop["name"], "value_kind": value.kind,
+                           "value_hex": raw.hex(" "), "decoded_value": value.as_dict()})
+    return {
+        "game": record["game"],
+        "volume": record["volume"],
+        "offset_hex": record["offset_hex"],
+        "extent": record["extent"],
+        "sha256": record["sha256"],
+        "property_value_decoder": "native_tagged_values_v1",
+        "properties": properties,
+        "declared_occurrence_count": record["declared_occurrence_count"],
+        "catalog_node_count": record["catalog_node_count"],
+    }
+
+
+def compact_crimp_section(document: dict[str, Any]) -> dict[str, Any]:
+    records = [compact_crimp(record) for record in document["records"]]
+    summary = {key: value for key, value in document["summary"].items()
+               if key not in {"decoded_value_kind_distribution", "unit_vector_norm_range"}}
+    summary["decoded_value_kind_distribution"] = dict(Counter(
+        prop["value_kind"] for record in records for prop in record["properties"]))
+    summary["property_value_decoder"] = "native_tagged_values_v1"
+    summary["scene_coordinate_units_established"] = False
+    return {"summary": summary, "records": records}
 
 
 def example_record() -> CrimpRecord:

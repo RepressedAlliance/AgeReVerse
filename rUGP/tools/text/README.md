@@ -133,10 +133,8 @@ decoded payload identities, both UTF-16 parities, counted fields, exact CVMMsg3
 references, unsupported cached-command shapes and class declarations. Its
 outputs contain retail text and must stay in an ignored local directory.
 
-`summarize_crsa_display_audit` re-evaluates that cache after parser changes and
-exports a per-candidate decision ledger. A byte-pattern hit or unreferenced pool
-string is not an authorized translation. It does not prove full Ocean cache
-replay or gameplay reachability.
+A byte-pattern hit or unreferenced pool string is not an authorized translation,
+and the scan does not prove full Ocean cache replay or gameplay reachability.
 
 `build_crsa_display_increment` accepts a hash-bound JSON increment and produces
 a new cumulative candidate RUO. It appends display strings, changes only selected
@@ -146,49 +144,12 @@ Use a current, reconciled base; a frozen overlay must not silently replace newer
 routes. Existing reviewed IDs describe their original payload generation: do
 not join them to new extraction coordinates without matching source hashes.
 
-## Complete native-field audit for the pinned 光子之花/光子旋律 builds
+## Native-field writeback
 
-`audit_crsa_native_text` sequentially parses every command, native operation,
-shared object cache, CString, pool cell and trailing reference. It consumes the
-decrypted `.plain` files and `census.json` from the full-volume display-gap scan,
-checks their exact block set, lengths and hashes, and uses the executable-bound
-光子之花/光子旋律 descriptor catalog in `crsa_vm_schema.json`. Unknown classes, versions,
-field types, invalid primary references or unexplained nonzero suffix bytes
-fail the audit without resynchronizing to a later readable string.
-
-```powershell
-python -X utf8 -m rUGP.tools.text.audit_crsa_native_text `
-  --game pf `
-  --cache "X:\Work\crsa-gap\pf-before" `
-  --overlay-cache "X:\Work\crsa-deep\pf-effective" `
-  --overlay-manifest "X:\Work\crsa-deep\current-overlays.json" `
-  --output "X:\Work\crsa-complete\PF"
-
-python -X utf8 -m rUGP.tools.text.audit_crsa_native_text `
-  --game pm `
-  --cache "X:\Work\crsa-gap\pm-before" `
-  --output "X:\Work\crsa-complete\PM"
-```
-
-The optional overlay cache must contain the current effective CRsa records and
-their hash-bound manifest; a frozen overlay is not a substitute for current
-routes. Use a dedicated generated-output directory. The auditor refreshes its
-own ledgers on rerun and first marks `audit.json` incomplete, so a failed refresh
-cannot leave an older complete result next to partially rewritten output.
-
-`all-native-text.jsonl` preserves the original strings, including empty and
-control fields. CSV ledgers distinguish current display-review candidates,
-source-language annotations, inline fields, previously reviewed foreign text,
-and unreferenced old pool cells. Every message language's primary, annotation
-and directive fields are accounted for. Adjacent annotation recovery retains
-the stale native index, its actual target, and body-key matching evidence; it
-does not silently repair bindings or prove runtime reachability.
-
-All generated ledgers contain retail text and belong in ignored local storage.
-The default reviewed inputs are the six maintained 光子之花/光子旋律 CSVs. Their identities
-are checked against genuine source fields in the same block using the original
-UTF-8/control-escaping hash contracts. New audit `field_id` values do not replace
-existing stable IDs. The tool changes neither reviewed files nor game files.
+The one-off audits that located the fields below (`audit_crsa_native_text`,
+`summarize_crsa_display_audit` and `verify_crsa_extraction_corpus`) were archived
+on 2026-12-09 after the full-volume census for the pinned builds was finished.
+Their last version, with usage notes, is at [commit `4309290`](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/text/README.md).
 
 The [native-field guide](../../docs/postmortems/crsa-fields.md) explains the
 field roles and exclusions. The historical scoped work comprises 40 dialogue/prompt fields plus 265 annotation
