@@ -444,6 +444,20 @@ static void rugp_test_cli_case(const char *tool, const char *stem, const rugp_js
                     rugp_sb_free(&expected);
                     expected = expanded;
                 }
+#ifdef _WIN32
+                /* Text-mode outputs are stored with "\n"; Python writes "\r\n" on Windows. */
+                if (rugp_json_truthy(rugp_json_get(entry, "crlf_on_windows"))) {
+                    rugp_sb crlf;
+                    rugp_sb_init(&crlf);
+                    rugp_sb_put(&crlf, "", 0);
+                    for (size_t k = 0; k < expected.len; k++) {
+                        if (expected.data[k] == '\n') rugp_sb_putc(&crlf, '\r');
+                        rugp_sb_putc(&crlf, expected.data[k]);
+                    }
+                    rugp_sb_free(&expected);
+                    expected = crlf;
+                }
+#endif
                 if (!actual.data) rugp_sb_put(&actual, "", 0);
                 label = rugp_strprintf("%s/%s file %s", stem, name, path);
                 rugp_test_check_bytes(__FILE__, __LINE__, label, expected.data, expected.len, actual.data, actual.len);

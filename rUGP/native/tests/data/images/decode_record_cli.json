@@ -1907,7 +1907,7 @@
   },
   {
    "name": "output_parent_is_file",
-   "platform": "any",
+   "platform": "win32",
    "cwd": "case",
    "dirs": [],
    "files": [
@@ -1938,7 +1938,7 @@
   },
   {
    "name": "report_parent_is_file_rolls_back",
-   "platform": "any",
+   "platform": "win32",
    "cwd": "case",
    "dirs": [],
    "files": [

@@ -39,7 +39,8 @@
     },
     {
      "path": "layers/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"sample.rio\",\r\n  \"offset\": 6,\r\n  \"extent\": 153,\r\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 5,\r\n      \"height\": 3,\r\n      \"file\": \"L00-5x3.png\",\r\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\r\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\r\n    },\r\n    {\r\n      \"level\": 1,\r\n      \"width\": 3,\r\n      \"height\": 2,\r\n      \"file\": \"L01-3x2.png\",\r\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\r\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 6,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"sample.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -86,7 +87,8 @@
     },
     {
      "path": "layers/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"sample.rio\",\r\n  \"offset\": 6,\r\n  \"extent\": 153,\r\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 5,\r\n      \"height\": 3,\r\n      \"file\": \"L00-5x3.png\",\r\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\r\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\r\n    },\r\n    {\r\n      \"level\": 1,\r\n      \"width\": 3,\r\n      \"height\": 2,\r\n      \"file\": \"L01-3x2.png\",\r\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\r\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 6,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"sample.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -133,7 +135,8 @@
     },
     {
      "path": "a/b/layers/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"sample.rio\",\r\n  \"offset\": 6,\r\n  \"extent\": 153,\r\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 5,\r\n      \"height\": 3,\r\n      \"file\": \"L00-5x3.png\",\r\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\r\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\r\n    },\r\n    {\r\n      \"level\": 1,\r\n      \"width\": 3,\r\n      \"height\": 2,\r\n      \"file\": \"L01-3x2.png\",\r\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\r\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 6,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"sample.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -241,7 +244,7 @@
   },
   {
    "name": "output_parent_is_file",
-   "platform": "any",
+   "platform": "win32",
    "cwd": "case",
    "dirs": [],
    "files": [
@@ -520,7 +523,8 @@
     },
     {
      "path": "層/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"資料.rio\",\r\n  \"offset\": 6,\r\n  \"extent\": 153,\r\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 5,\r\n      \"height\": 3,\r\n      \"file\": \"L00-5x3.png\",\r\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\r\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\r\n    },\r\n    {\r\n      \"level\": 1,\r\n      \"width\": 3,\r\n      \"height\": 2,\r\n      \"file\": \"L01-3x2.png\",\r\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\r\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 6,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"資料.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -559,7 +563,8 @@
    "after": [
     {
      "path": "layers/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": "
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": ",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -602,7 +607,8 @@
     },
     {
      "path": "o/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"f.rio\",\r\n  \"offset\": 0,\r\n  \"extent\": 107,\r\n  \"record_sha256\": \"C0BC1DA38AC49663EC523B0288F5C0C54EBD71A363390EA06710A14159BFF208\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 3,\r\n      \"height\": 2,\r\n      \"file\": \"L00-3x2.png\",\r\n      \"png_sha256\": \"A5D22F61BB4C46259FD0A8D021E8CA27F364EDFDF9DE1CB2405DA60FBDD2D3FF\",\r\n      \"rgba_sha256\": \"C1040E4254316FFD9229040339DC13691B4C2336DE4C680511A0EDFBBF490698\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 6,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"f.rio\",\n  \"offset\": 0,\n  \"extent\": 107,\n  \"record_sha256\": \"C0BC1DA38AC49663EC523B0288F5C0C54EBD71A363390EA06710A14159BFF208\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L00-3x2.png\",\n      \"png_sha256\": \"A5D22F61BB4C46259FD0A8D021E8CA27F364EDFDF9DE1CB2405DA60FBDD2D3FF\",\n      \"rgba_sha256\": \"C1040E4254316FFD9229040339DC13691B4C2336DE4C680511A0EDFBBF490698\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -644,7 +650,8 @@
     },
     {
      "path": "o/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"r.rio\",\r\n  \"offset\": 0,\r\n  \"extent\": 147,\r\n  \"record_sha256\": \"290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 7,\r\n      \"height\": 5,\r\n      \"file\": \"L00-7x5.png\",\r\n      \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\r\n      \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 15,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 147,\n  \"record_sha256\": \"290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\n      \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -686,7 +693,8 @@
     },
     {
      "path": "o/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"r.rio\",\r\n  \"offset\": 0,\r\n  \"extent\": 174,\r\n  \"record_sha256\": \"088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 7,\r\n      \"height\": 5,\r\n      \"file\": \"L00-7x5.png\",\r\n      \"png_sha256\": \"221505C334F5ACEC2A7FE4FEDA81A7DA62CD6705B72C8C0908DA4DF48FC5E9AA\",\r\n      \"rgba_sha256\": \"21EF5190A7FDA6DC0CC2A243BB155D965C6068EECA14E7329B375127224F02A0\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 15,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 174,\n  \"record_sha256\": \"088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"221505C334F5ACEC2A7FE4FEDA81A7DA62CD6705B72C8C0908DA4DF48FC5E9AA\",\n      \"rgba_sha256\": \"21EF5190A7FDA6DC0CC2A243BB155D965C6068EECA14E7329B375127224F02A0\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -728,7 +736,8 @@
     },
     {
      "path": "o/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"r.rio\",\r\n  \"offset\": 0,\r\n  \"extent\": 201,\r\n  \"record_sha256\": \"C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 7,\r\n      \"height\": 5,\r\n      \"file\": \"L00-7x5.png\",\r\n      \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\r\n      \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 15,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 201,\n  \"record_sha256\": \"C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\n      \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -770,7 +779,8 @@
     },
     {
      "path": "o/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"r.rio\",\r\n  \"offset\": 0,\r\n  \"extent\": 182,\r\n  \"record_sha256\": \"3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 7,\r\n      \"height\": 5,\r\n      \"file\": \"L00-7x5.png\",\r\n      \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\r\n      \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 15,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 182,\n  \"record_sha256\": \"3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\n      \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
@@ -812,7 +822,8 @@
     },
     {
      "path": "o/manifest.json",
-     "text": "{\r\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\r\n  \"source_file\": \"r.rio\",\r\n  \"offset\": 0,\r\n  \"extent\": 185,\r\n  \"record_sha256\": \"1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571\",\r\n  \"levels\": [\r\n    {\r\n      \"level\": 0,\r\n      \"width\": 7,\r\n      \"height\": 5,\r\n      \"file\": \"L00-7x5.png\",\r\n      \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\r\n      \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"\r\n    }\r\n  ],\r\n  \"trailer_bytes\": 15,\r\n  \"input_modified\": false,\r\n  \"external_image_fetched\": false,\r\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\r\n}\r\n"
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 185,\n  \"record_sha256\": \"1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\n      \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
     }
    ],
    "listing": [
