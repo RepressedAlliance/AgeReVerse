@@ -11,7 +11,7 @@
  * An "after" entry gives the file's text/hex (tokens expanded when "expand" is
  * true), its uppercase "sha256", or "absent": true.
  *
- * The write-back suites (data/writeback/) switch rugp_test_data_dir and
+ * The write-back and display suites (data/writeback/, data/display/) switch rugp_test_data_dir and
  * rugp_test_tmp_dir with rugp_test_use_data() and restore them afterwards.
  *
  * Adding a test file: write tests/test_<name>.c defining
@@ -28,6 +28,8 @@
 #define RUGP_TEST_TMP "rUGP/native/build/test-tmp/groupA"
 #define RUGP_TEST_WRITEBACK_DATA "rUGP/native/tests/data/writeback/"
 #define RUGP_TEST_WRITEBACK_TMP "rUGP/native/build/test-tmp/writeback"
+#define RUGP_TEST_DISPLAY_DATA "rUGP/native/tests/data/display/"
+#define RUGP_TEST_DISPLAY_TMP "rUGP/native/build/test-tmp/display"
 
 static const char *rugp_test_data_dir = RUGP_TEST_DATA;
 static const char *rugp_test_tmp_dir = RUGP_TEST_TMP;
@@ -497,6 +499,8 @@ static size_t rugp_test_cli_file(const char *file, rugp_test_command command) {
 #include "test_build_crsa_native_increment.c"
 #include "test_build_crsa_native_volume_patch.c"
 #include "test_rebase_speaker_prefix_repairs.c"
+#include "test_existing_binding.c"
+#include "test_build_crsa_display_increment.c"
 
 /* The rugp-tools command table: unknown or missing subcommands exit 2. */
 static void rugp_test_dispatch(void) {
@@ -536,6 +540,8 @@ static const rugp_test_entry rugp_tests[] = {
     {"build_crsa_native_increment", rugp_test_build_crsa_native_increment},
     {"build_crsa_native_volume_patch", rugp_test_build_crsa_native_volume_patch},
     {"rebase_speaker_prefix_repairs", rugp_test_rebase_speaker_prefix_repairs},
+    {"existing_binding", rugp_test_existing_binding},
+    {"build_crsa_display_increment", rugp_test_build_crsa_display_increment},
 };
 
 static int rugp_test_main(int argc, char **argv) {

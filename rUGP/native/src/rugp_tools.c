@@ -45,6 +45,7 @@
 #include "tools/build_crsa_native_volume_patch.c"
 #include "tools/rebase_speaker_prefix_repairs.c"
 #include "tools/existing_binding.c"
+#include "tools/build_crsa_display_increment.c"
 
 typedef struct rugp_command {
     const char *name;
@@ -59,6 +60,7 @@ static const rugp_command rugp_commands[] = {
     {"build-crsa-native-volume-patch", rugp_cmd_build_crsa_native_volume_patch},
     {"rebase-speaker-prefix-repairs", rugp_cmd_rebase_speaker_prefix_repairs},
     {"existing-binding", rugp_cmd_existing_binding},
+    {"build-crsa-display-increment", rugp_cmd_build_crsa_display_increment},
 };
 
 #define RUGP_COMMAND_COUNT (sizeof rugp_commands / sizeof rugp_commands[0])
