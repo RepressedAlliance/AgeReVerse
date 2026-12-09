@@ -452,11 +452,14 @@ static void rugp_args_take(rugp_args_state *s, int action, const char *value) {
     const rugp_arg_spec *spec = &s->p->specs[action];
     rugp_arg_value *v = &s->p->values[action];
     s->seen[action] = 1;
-    if (spec->kind != RUGP_ARG_STORE_TRUE && spec->check && spec->check(value) != 0) {
+    int check = spec->kind != RUGP_ARG_STORE_TRUE && spec->check ? spec->check(value) : 0;
+    if (check != 0) {
         rugp_sb repr;
         rugp_sb_init(&repr);
         rugp_py_repr_str(&repr, value, strlen(value));
-        rugp_args_fail(s, action, "invalid %s value: %s", spec->type_name, repr.data);
+        if (check == RUGP_ARG_BAD_CHOICE)
+            rugp_args_fail(s, action, "invalid choice: %s (choose from %s)", repr.data, spec->type_name);
+        else rugp_args_fail(s, action, "invalid %s value: %s", spec->type_name, repr.data);
         rugp_sb_free(&repr);
         return;
     }

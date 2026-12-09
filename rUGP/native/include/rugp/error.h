@@ -46,7 +46,9 @@ typedef enum rugp_err_kind {
     RUGP_E_STOP_ITERATION,   /* StopIteration (empty message) */
     RUGP_E_STRUCT,           /* struct.error */
     RUGP_E_VM_STREAM,        /* VmStreamError (ValueError) */
-    RUGP_E_RIO_REBUILD       /* RioRebuildError (ValueError) */
+    RUGP_E_RIO_REBUILD,      /* RioRebuildError (ValueError) */
+    RUGP_E_MEMORY,           /* MemoryError (str() is usually "") */
+    RUGP_E_EOF               /* EOFError */
 } rugp_err_kind;
 
 typedef struct rugp_err {

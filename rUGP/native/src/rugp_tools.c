@@ -29,6 +29,11 @@
 #include "common/csv.c"
 
 #include "images/crimp.c"
+#include "images/png_write.c"
+#include "images/cr6ti_decode.c"
+#include "images/crip007_decode.c"
+#include "images/crip008_decode.c"
+#include "images/crmti_decode.c"
 #include "rio/crsa.c"
 #include "rio/cvm_msg3_pool.c"
 #include "rio/crsa_text.c"
@@ -44,6 +49,9 @@
 #include "tools/build_crsa_native_increment.c"
 #include "tools/build_crsa_native_volume_patch.c"
 #include "tools/rebase_speaker_prefix_repairs.c"
+#include "tools/decode_record.c"
+#include "tools/decode_crmti.c"
+#include "tools/export_crmt_layers.c"
 
 typedef struct rugp_command {
     const char *name;
@@ -57,6 +65,9 @@ static const rugp_command rugp_commands[] = {
     {"build-crsa-native-increment", rugp_cmd_build_crsa_native_increment},
     {"build-crsa-native-volume-patch", rugp_cmd_build_crsa_native_volume_patch},
     {"rebase-speaker-prefix-repairs", rugp_cmd_rebase_speaker_prefix_repairs},
+    {"decode-record", rugp_cmd_decode_record},
+    {"decode-crmti", rugp_cmd_decode_crmti},
+    {"export-crmt-layers", rugp_cmd_export_crmt_layers},
 };
 
 #define RUGP_COMMAND_COUNT (sizeof rugp_commands / sizeof rugp_commands[0])

@@ -1153,3 +1153,118 @@ int rugp_rename_py(const char *src, const char *dst, rugp_err *err) {
     rugp_py_repr_str(&sb, dst, strlen(dst));
     return rugp_fail_owned(err, RUGP_E_OS, rugp_sb_take(&sb));
 }
+
+/* ---------- create-only outputs (decode_record.write_new_outputs, export_crmt_layers) ---------- */
+
+int rugp_mkdir_new_py(const char *dir, rugp_err *err) {
+    int not_found = 0;
+    if (rugp_os_mkdir(dir, err, &not_found) == 0) return 0;
+    if (!not_found) return -1;
+    char *parent, *name;
+    rugp_path_split(dir, &parent, &name);
+    free(name);
+    if (strcmp(parent, dir) == 0 || !parent[0]) {
+        free(parent);
+        return -1;
+    }
+    rugp_err_clear(err);
+    int result = rugp_mkdir_parents_py(parent, err);
+    free(parent);
+    if (result < 0) return -1;
+    return rugp_os_mkdir(dir, err, &not_found);
+}
+
+/* Writes, flushes and (sync = 1) fsyncs data, then closes; errno text on failure. */
+static int rugp_finish_new_file(FILE *file, const char *path, const void *data, size_t size, int sync, rugp_err *err) {
+    int failed = size && fwrite(data, 1, size, file) != size;
+    failed = fflush(file) != 0 || failed;
+    if (sync) {
+#ifdef _WIN32
+        failed = _commit(_fileno(file)) != 0 || failed;
+#else
+        failed = fsync(fileno(file)) != 0 || failed;
+#endif
+    }
+    int saved = errno;
+    failed = fclose(file) != 0 || failed;
+    if (failed) return rugp_oserror_errno(err, saved ? saved : EIO, path);
+    return 0;
+}
+
+int rugp_write_new_py(const char *path, const void *data, size_t size, rugp_err *err) {
+    FILE *file = rugp_create_exclusive(path);
+    if (!file) return rugp_oserror_errno(err, errno, path);
+    return rugp_finish_new_file(file, path, data, size, 0, err);
+}
+
+void rugp_unlink_quiet(const char *path) {
+    rugp_remove(path);
+}
+
+int rugp_link_new_py(const char *path, const void *data, size_t size, rugp_err *err) {
+    static unsigned long long counter = 0;
+    static const char letters[] = "abcdefghijklmnopqrstuvwxyz0123456789_";
+    char *dir, *name;
+    rugp_path_split(path, &dir, &name);
+    const char *parent = dir[0] ? dir : ".";
+    unsigned long long state = (unsigned long long)time(NULL) ^ ((unsigned long long)(uintptr_t)&counter << 16);
+    char *temporary = NULL;
+    FILE *file = NULL;
+    for (int attempt = 0; attempt < 10000 && !file; attempt++) {
+        char random[9];
+        state = state * 6364136223846793005ULL + 1442695040888963407ULL + (++counter);
+        for (int i = 0; i < 8; i++) random[i] = letters[(state >> (8 + 5 * i)) % 37];
+        random[8] = '\0';
+        char *base = rugp_strprintf(".%s.%s.tmp", name, random);
+        free(temporary);
+        temporary = rugp_path_join2(parent, base);
+        free(base);
+        file = rugp_create_exclusive(temporary);
+        if (!file && errno != EEXIST) break;
+    }
+    free(dir);
+    free(name);
+    if (!file) {
+        int result = rugp_oserror_errno(err, errno == EEXIST ? EEXIST : errno, temporary);
+        free(temporary);
+        return result;
+    }
+    if (rugp_finish_new_file(file, temporary, data, size, 1, err) < 0) {
+        rugp_remove(temporary);
+        free(temporary);
+        return -1;
+    }
+#ifdef _WIN32
+    wchar_t *wtarget = rugp_win_widen(path), *wsource = rugp_win_widen(temporary);
+    BOOL linked = CreateHardLinkW(wtarget, wsource, NULL);
+    DWORD code = linked ? 0 : GetLastError();
+    free(wtarget);
+    free(wsource);
+    int exists = code == ERROR_ALREADY_EXISTS || code == ERROR_FILE_EXISTS;
+#else
+    int linked = link(temporary, path) == 0;
+    int code = linked ? 0 : errno;
+    int exists = code == EEXIST;
+#endif
+    int result = 0;
+    if (!linked && exists) {
+        result = -2;
+    } else if (!linked) {
+        rugp_sb sb;
+        rugp_sb_init(&sb);
+#ifdef _WIN32
+        rugp_sb_printf(&sb, "[WinError %lu] ", (unsigned long)code);
+        rugp_win_message(&sb, code);
+#else
+        rugp_sb_printf(&sb, "[Errno %d] %s", code, strerror(code));
+#endif
+        rugp_sb_puts(&sb, ": ");
+        rugp_py_repr_str(&sb, temporary, strlen(temporary));
+        rugp_sb_puts(&sb, " -> ");
+        rugp_py_repr_str(&sb, path, strlen(path));
+        result = rugp_fail_owned(err, RUGP_E_OS, rugp_sb_take(&sb));
+    }
+    rugp_remove(temporary);
+    free(temporary);
+    return result;
+}

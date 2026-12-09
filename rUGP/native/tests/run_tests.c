@@ -497,6 +497,9 @@ static size_t rugp_test_cli_file(const char *file, rugp_test_command command) {
 #include "test_build_crsa_native_increment.c"
 #include "test_build_crsa_native_volume_patch.c"
 #include "test_rebase_speaker_prefix_repairs.c"
+#include "test_decode_record.c"
+#include "test_decode_crmti.c"
+#include "test_export_crmt_layers.c"
 
 /* The rugp-tools command table: unknown or missing subcommands exit 2. */
 static void rugp_test_dispatch(void) {
@@ -536,6 +539,9 @@ static const rugp_test_entry rugp_tests[] = {
     {"build_crsa_native_increment", rugp_test_build_crsa_native_increment},
     {"build_crsa_native_volume_patch", rugp_test_build_crsa_native_volume_patch},
     {"rebase_speaker_prefix_repairs", rugp_test_rebase_speaker_prefix_repairs},
+    {"decode_record", rugp_test_decode_record},
+    {"decode_crmti", rugp_test_decode_crmti},
+    {"export_crmt_layers", rugp_test_export_crmt_layers},
 };
 
 static int rugp_test_main(int argc, char **argv) {

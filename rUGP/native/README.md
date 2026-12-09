@@ -21,7 +21,7 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 
 在仓库根目录运行 `rUGP/native/build/run-tests.exe`，可以加套件名只跑一部分，例如 `run-tests.exe inspect_crimp`。每个失败打印一行，最后打印各套件的检查数；有失败时退出码非零。
 
-`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本：`groupA/` 是前三个子命令的，`writeback/` 是写回三个子命令和 CRsa VM 解析、字段清单、原生字段编辑的（编辑结果按 SHA-256 和报告全文比对）。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
+`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本：`groupA/` 是前三个子命令的，`writeback/` 是写回三个子命令和 CRsa VM 解析、字段清单、原生字段编辑的（编辑结果按 SHA-256 和报告全文比对），`images/` 是三个图片子命令和图片解码器的。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
 
 ## 子命令
 
@@ -33,6 +33,9 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 | `build-crsa-native-increment --spec JSON --source-dir DIR [--base-ruo RUO] --output RUO` | `rUGP/tools/text/build_crsa_native_increment.py` | 按审校过的增量把光子之花的原生字段写进一份累积候选 RUO，另写 `<output>.json` 报告 |
 | `build-crsa-native-volume-patch --spec JSON --source-dir DIR --output-dir DIR` | `rUGP/tools/text/build_crsa_native_volume_patch.py` | 复制要改的干净分卷，按固定长度写入原生字段，输出到新目录并写 `crsa-native-volume-stage.json` |
 | `rebase-speaker-prefix-repairs --record-file FILE --block-offset N --game pf\|pm --entries JSON --output JSON` | `rUGP/tools/text/rebase_speaker_prefix_repairs.py` | 把说话人前缀修复重新绑定到现行正文（`rebind_entries`），写出新条目文件。Python 模块本身没有命令行，C 版的命令行照它的 `rebind_entries` 流程设计 |
+| `decode-record --source FILE --offset N --extent N --codec cr6ti\|crip007\|crip008\|crmt --output PNG [--report JSON]` | `rUGP/tools/images/decode_record.py` 的命令行 | 只读一段图片记录，解码后用只新建、不覆盖的方式写审阅 PNG 和 JSON 报告；`crmt` 只出顶层 |
+| `decode-crmti --source FILE --offset N --extent N --output PNG [--report JSON]` | `rUGP/tools/images/decode_crmti.py` | 按完整尺寸解码一段独立 CRmti 记录，写审阅 PNG 和报告 |
+| `export-crmt-layers --source FILE --offset N --extent N --sha256 H --output-dir DIR` | `rUGP/tools/images/export_crmt_layers.py` | 核对记录 SHA-256 后把 CRmt 的全部内嵌层导出为 PNG 和 `manifest.json`，输出目录必须是新的 |
 
 写回的三个子命令解析 CRsa VM 时要读 `rUGP/formats/rio/crsa_vm_schema.json`：默认找可执行文件旁边的 `../../formats/rio/crsa_vm_schema.json`（即从 `rUGP/native/build/` 到 `rUGP/formats/rio/`），设了环境变量 `RUGP_CRSA_VM_SCHEMA` 就用它指的文件。每个进程第一次解析时读一次。
 
@@ -40,7 +43,7 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 
 - `src/rugp_tools.c`：整个程序的唯一编译入口（unity build），包含下面所有 `.c`，并有子命令表。
 - `src/common/`：公共代码，包括文件读写、JSON、CSV、参数解析（照 argparse 的行为）、UTF-8/UTF-16、Python 整数和字符串方法的对应实现。
-- `src/rio/`、`src/images/`：从 `rUGP/formats` 移植过来的格式代码，只移植工具实际用到的部分。
+- `src/rio/`、`src/images/`：从 `rUGP/formats` 移植过来的格式代码，只移植工具实际用到的部分。图片解码器（Cr6Ti、CRip007、CRip008、CRmt/CRmti）和 PNG 写出在 `src/images/`，PNG 用附带的 zlib 以 9 级压缩，输出与 Python 的 `zlib.compress(data, 9)` 相同。
 - `src/tools/<name>.c`：每个子命令一个文件，入口是 `int rugp_cmd_<name>(int argc, char **argv)`。
 - `tests/run_tests.c`：测试入口；每个子命令的测试在 `tests/test_<name>.c`。
 
