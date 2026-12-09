@@ -33,7 +33,6 @@ This checklist governs new releases. Historical AGE2 packages remain recorded se
 
 ## 5. Post-release
 
-- Add the release batch to the [distribution history](patch-distribution-history.md), recording each platform’s version, URL, distribution method, and verified publication status.
 - Install the downloaded asset, not the local staging copy, onto a clean supported game.
 - Record full-route testing and triage feedback by game/version/resource identity.
 - Preserve superseded releases for provenance unless they expose unsafe or unauthorized material; mark them obsolete rather than silently replacing bytes under the same tag.
