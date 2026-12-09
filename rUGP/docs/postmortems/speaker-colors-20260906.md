@@ -15,6 +15,14 @@ Both pinned executables use a 217-byte UTF-16 matcher: displayed name in ECX, co
 
 The proxy verifies the host hash, instruction context and original target before replacing that CALL. Matcher SHA-256: `2C9D152FA5885E8EBD76CB6595D99DC1EA2FA2783FE29CD0E85EE5FDCBD4DF97`. Addresses are version-specific; see [runtime build options](../../runtime/README.md) for configuration and package identities.
 
+## Refresh the restored message's style
+
+Loading a save restores the Japanese and Translation message vectors, including their cached speaker style operands. Startup resume uses the same archive reader. Switching the text language displays the other vector. These paths do not rerun the name matcher for an already compiled message.
+
+The first 0.2.1 build refreshed the speaker operand only after a legacy text replacement. Already translated records could retain style 1, the native default. The archive also stores vectors beginning with `0, 0x0a, layout, 0x0b, style`, so the leading zero must be kept in the vector and skipped when computing the legacy text identity. In a PM No.19 trace, the cached operands were 1 for `沃肯` and 62 for `ウォーケン`. No.20 held 1 for `速濑` and 24 for `速瀬`. The old refresh left both caches unchanged. Normal generation of the PF No.77 line matched `千鹤` against `榊:千鶴:Chizuru` and selected style 38.
+
+With saved-dialogue repair and speaker colours enabled together, the archive hook refreshes a default Translation operand from the bracketed name, using the native selector and the same hooked matcher as normal dialogue. This also prepares the Translation cache when the save opens in Japanese. The paired text keys and exact soft-wrap check still govern legacy text replacement. The feature-disabled build retains the historical archive path.
+
 ## Rebind text repairs instead of overwriting whole records
 
 Malformed `姓名【正文】` must be restored to `【姓名】「正文」`; a missing speaker wrapper must also be restored. Use `rebase_speaker_prefix_repairs.rebind_entries` against effective destination plaintext before `edit_native_fields`. It preserves current body wording and U+0003/U+000A decisions, rejects other drift, and treats already repaired fields as no-ops.

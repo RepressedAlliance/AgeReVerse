@@ -1,0 +1,20 @@
+{
+  "game": "tm",
+  "version": "BETA 0.3.1",
+  "baseline": {
+    "version": "BETA 0.3.0",
+    "tag": "imperial-capital-burns-BETA-0.3.0",
+    "archive": "TM-CN-BETA-0.3.0-Patch.zip",
+    "archive_sha256": "889dc26c036859677bbede3f45ccc3fe98c9027d1d608123c220d95d4bbf96b3",
+    "installer": "tm-CN-BETA-0.3.0-Setup.exe",
+    "installer_sha256": "46003aa0d29625094c569e1176b0c769a5e7dfd39957336d0955a300f6d98a4c"
+  },
+  "localized_images": [
+    "assets/data_spec/gui/textures/option/11_name12_zh.webp"
+  ],
+  "align_gui_locale_slots": true,
+  "readme_notes": [
+    "修正设置里角色语音列表的一处人名：「篁 梓纳」改为「篁 栴纳」。",
+    "游戏内菜单、存档画面和角色语音设置的中文图片改回本作自己的橙色样式。"
+  ]
+}

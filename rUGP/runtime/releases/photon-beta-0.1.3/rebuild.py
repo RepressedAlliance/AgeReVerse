@@ -124,13 +124,19 @@ def main():
     parser.add_argument("--zig", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--save-dialogue", type=Path, metavar="THREE_SLOT_JSON")
+    parser.add_argument("--save-dialogue-from-020", type=Path, metavar="PUBLISHED_DLL",
+                        help="Reuse the saved-dialogue table in the pinned BETA 0.2.0 DLL")
     parser.add_argument("--slot-chapter-names", action="store_true")
+    parser.add_argument("--speaker-color-candidate", action="store_true")
     parser.add_argument("--previous-dll", "--baseline-runtime", type=Path,
                         help="Exact baseline DLL for a candidate build")
     args = parser.parse_args()
-    is_candidate = bool(args.save_dialogue or args.slot_chapter_names)
+    if args.save_dialogue and args.save_dialogue_from_020:
+        parser.error("Choose one saved-dialogue input")
+    is_candidate = bool(args.save_dialogue or args.save_dialogue_from_020 or
+                        args.slot_chapter_names or args.speaker_color_candidate)
     if is_candidate != bool(args.previous_dll):
-        parser.error("Supply --previous-dll with either or both candidate features")
+        parser.error("Supply --previous-dll with candidate features")
     pins = json.loads((HERE / "pins.json").read_text(encoding="utf-8"))
     release = pins[args.game]
     zig = args.zig.resolve(strict=True)
@@ -144,6 +150,8 @@ def main():
         inputs = list(release["inputs"])
         if args.slot_chapter_names:
             inputs.extend(("include/photon_slot_chapter_names.h", "include/photon_slot_chapter_hook.h"))
+        if args.speaker_color_candidate:
+            inputs.append("src/photon_speaker_policy.c")
         for filename in inputs:
             target = source / filename
             original = RUNTIME / filename
@@ -156,16 +164,26 @@ def main():
             check=True,
         )
         candidate = None
-        if args.save_dialogue:
-            from save_dialogue import enable
+        if args.save_dialogue or args.save_dialogue_from_020:
+            from save_dialogue import enable, make_table, read_published_table
 
-            candidate = enable(source, args.game, args.save_dialogue.resolve(strict=True))
+            if args.save_dialogue:
+                rows = json.loads(args.save_dialogue.read_text(encoding="utf-8"))
+                selected, stats = make_table(rows)
+            else:
+                published = args.save_dialogue_from_020.read_bytes()
+                table = release["beta_020_save_dialogue"]
+                if sha256(published) != table["runtime_sha256"]:
+                    raise ValueError("BETA 0.2.0 runtime SHA-256 mismatch")
+                selected, stats = read_published_table(published, table, read_only_data_range(published))
+            candidate = enable(source, args.game, selected, stats)
         linked = source / "build-output" / "Ages3ResT.dll"
         subprocess.run(
             [
                 sys.executable, str(source / "build.py"), "--game", args.game,
                 "--zig", str(zig), "--output", str(linked), "--authorize-pinned-build",
                 *(["--slot-chapter-names"] if args.slot_chapter_names else []),
+                *(["--speaker-color-candidate"] if args.speaker_color_candidate else []),
             ],
             cwd=source,
             check=True,
@@ -188,10 +206,12 @@ def main():
                 json.dumps(candidate, indent=2) + "\n", encoding="utf-8")
 
     label = release["revision"]
-    if args.save_dialogue:
+    if args.save_dialogue or args.save_dialogue_from_020:
         label += " + saved dialogue"
     if args.slot_chapter_names:
         label += " + slot chapter names"
+    if args.speaker_color_candidate:
+        label += " + speaker colours"
     print(f"{label} linked SHA-256 {sha256(linked_bytes)}")
     print(f"{label} release SHA-256 {sha256(image)}")
 
