@@ -2,9 +2,9 @@
 
 The spec under ``AGE2/packaging/releases/point/`` pins the published baseline,
 lists the localized images to replace from the title's tracked ``zh-Hans``
-directory, and can align Chinese GUI image slots with their Japanese texture
-set (see ``gui_locale_slots``).  The runtime script and every other payload
-member are carried over byte for byte.
+directory, and can align Chinese GUI image slots or repair missing paths in
+specified layouts (see ``gui_locale_slots``). The runtime script and unrelated
+payload members are carried over byte for byte.
 """
 
 import argparse
@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from . import gui_locale_slots
 from .build_beta_03_release import HISTORY, RUNTIME, extend_history, json_bytes, localized_images
@@ -35,21 +35,39 @@ def read_spec(path):
     return spec
 
 
-def align_layouts(source):
+def edit_layouts(source, spec, original_layout_root):
     members = set(source.namelist())
+    layouts = set(filter(gui_locale_slots.is_layout, members))
+    align = layouts if spec.get('align_gui_locale_slots') else set()
+    repair = spec.get('repair_missing_gui_locale_slots', {})
     replacements, changes = {}, {}
-    for name in sorted(filter(gui_locale_slots.is_layout, members)):
-        raw = source.read(name)
-        fixed, changed = gui_locale_slots.align(name, raw, members)
+    for name in sorted(align | repair.keys()):
+        if name in layouts:
+            fixed = source.read(name)
+        else:
+            if (not gui_locale_slots.is_layout(name) or '..' in name.split('/') or '\\' in name or
+                    ':' in name or original_layout_root is None):
+                raise ValueError(f'{name} needs a pinned original GUI layout')
+            fixed = (original_layout_root / name).read_bytes()
+            if sha256(fixed).hexdigest() != repair[name]:
+                raise ValueError(f'{name} does not match the pinned original layout')
+        changed = []
+        if name in align:
+            fixed, changed = gui_locale_slots.align(name, fixed, members)
+            if gui_locale_slots.misdirected(name, fixed):
+                raise ValueError(f'{name} still has Chinese slots outside the Japanese set')
+        if name in repair:
+            fixed, repaired = gui_locale_slots.repair_missing(name, fixed, members)
+            if not repaired:
+                raise ValueError(f'{name} has no repairable Chinese image paths')
+            changed.extend(repaired)
         if changed:
             replacements[name] = fixed
             changes[name] = [{'slot': base, 'previous': old, 'path': new} for base, old, new in changed]
-        if gui_locale_slots.misdirected(name, fixed):
-            raise ValueError(f'{name} still has Chinese slots outside the Japanese set')
     return replacements, changes
 
 
-def write_payload(source, output, spec):
+def write_payload(source, output, spec, original_layout_root=None):
     previous = json.loads(source.read('manifest.json'))
     baseline = spec['baseline']
     if (previous['game'], previous['version'], previous['status']) != (spec['game'], baseline['version'], 'BETA'):
@@ -58,20 +76,23 @@ def write_payload(source, output, spec):
     if set(source.namelist()) != paths | {'manifest.json', 'exe.delta.json', HISTORY}:
         raise ValueError('Baseline installer has unexpected resources')
     images = localized_images(spec['game'], spec.get('localized_images', []))
-    layouts, layout_changes = align_layouts(source) if spec.get('align_gui_locale_slots') else ({}, {})
+    layouts, layout_changes = edit_layouts(source, spec, original_layout_root)
     resources = {**images, **layouts}
-    if not set(resources) <= paths:
-        raise ValueError('A replacement is not part of the baseline payload')
+    if not images.keys() <= paths:
+        raise ValueError('An image replacement is not part of the baseline payload')
     if RUNTIME in resources:
         raise ValueError('Point releases keep the baseline runtime script')
-    for name, raw in resources.items():
-        if source.read(name) == raw:
+    for name in resources.keys() & paths:
+        if source.read(name) == resources[name]:
             raise ValueError(f'Replacement does not change {name}')
     changed = {name: sha256(raw).hexdigest() for name, raw in resources.items()}
     history = extend_history(json.loads(source.read(HISTORY)), previous)
+    additions = sorted(resources.keys() - paths)
+    entries = {name: {'path': name, 'size': len(raw), 'sha256': changed[name]}
+               for name, raw in resources.items()}
     manifest = {**previous, 'version': spec['version'],
-                'files': [{**row, 'size': len(resources[row['path']]), 'sha256': changed[row['path']]}
-                          if row['path'] in resources else row for row in previous['files']]}
+                'files': [{**row, **entries.get(row['path'], {})} for row in previous['files']] +
+                         [entries[name] for name in additions]}
     replacements = {**resources, 'manifest.json': json_bytes(manifest), HISTORY: json_bytes(history)}
     with ZipFile(output, 'x') as target:
         for info in source.infolist():
@@ -79,6 +100,8 @@ def write_payload(source, output, spec):
                 target.writestr(copy(info), replacements[info.filename])
             else:
                 write_member(source, target, info)
+        for name in additions:
+            target.writestr(name, resources[name], compress_type=ZIP_DEFLATED)
     return manifest, history, replacements, layout_changes
 
 
@@ -96,7 +119,7 @@ def player_readme(old, spec, old_installer, installer):
     return '﻿'.encode() + text.encode('utf-8') if old.startswith(b'\xef\xbb\xbf') else text.encode()
 
 
-def build(spec, published, output, csc):
+def build(spec, published, output, csc, original_layout_root=None):
     baseline = spec['baseline']
     if file_sha(published) != baseline['archive_sha256']:
         raise ValueError('Published ZIP SHA-256 does not match the pinned baseline')
@@ -113,7 +136,9 @@ def build(spec, published, output, csc):
         readme.write_bytes(player_readme(public.read(README), spec, baseline['installer'], installer.name))
         with ZipFile(BytesIO(sealed)) as source, TemporaryDirectory(prefix='age2-point-payload-') as tmp:
             payload = Path(tmp) / 'payload.zip'
-            manifest, history, replacements, layout_changes = write_payload(source, payload, spec)
+            manifest, history, replacements, layout_changes = write_payload(source, payload, spec, original_layout_root)
+            source_names = set(source.namelist())
+            additions = replacements.keys() - source_names
             exe_name = 'game/' + manifest['exe']
             patched = public.read(exe_name)
             if sha256(patched).hexdigest() != manifest['native']['patched_sha256']:
@@ -122,11 +147,11 @@ def build(spec, published, output, csc):
                 raise ValueError('Published runtime script differs from the installer payload')
             compile_installer(payload, installer.resolve(), csc)
             with ZipFile(installer) as built:
-                if built.namelist() != source.namelist():
-                    raise ValueError('The published and rebuilt installer member lists differ')
+                if built.namelist() != source.namelist() + sorted(additions):
+                    raise ValueError('The rebuilt installer has unexpected members')
                 changes = {}
                 for name in built.namelist():
-                    before = member_sha(source, name)
+                    before = member_sha(source, name) if name in source_names else None
                     after = member_sha(built, name)
                     expected = sha256(replacements[name]).hexdigest() if name in replacements else before
                     if after != expected or (name in replacements and before == after):
@@ -142,7 +167,7 @@ def build(spec, published, output, csc):
             archive_sha = build_complete(archive, payload, installer, manifest, patched, readme)
             with ZipFile(archive, metadata_encoding='utf-8') as built:
                 before_names = set(public.namelist())
-                if set(built.namelist()) != (before_names - {baseline['installer']}) | {installer.name}:
+                if set(built.namelist()) != (before_names - {baseline['installer']}) | {installer.name} | additions:
                     raise ValueError('The manual ZIP layout differs from the published release')
                 for name, raw in replacements.items():
                     if name.startswith(('root/', 'game/')) and built.read(name) != raw:
@@ -160,9 +185,10 @@ def main():
     parser.add_argument('--spec', type=Path, required=True, help='Release spec JSON')
     parser.add_argument('--published', type=Path, required=True, help='Published baseline ZIP (read as data)')
     parser.add_argument('--output', type=Path, required=True, help='New output directory')
+    parser.add_argument('--original-layout-root', type=Path, help='Directory containing extracted, pinned original layouts')
     parser.add_argument('--csc', type=Path, default=compiler())
     args = parser.parse_args()
-    result = build(read_spec(args.spec), args.published, args.output, args.csc)
+    result = build(read_spec(args.spec), args.published, args.output, args.csc, args.original_layout_root)
     print(json_bytes(result).decode(), end='')
 
 

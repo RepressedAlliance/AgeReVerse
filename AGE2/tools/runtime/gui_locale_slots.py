@@ -1,4 +1,4 @@
-"""Keep each Chinese GUI image slot in the same texture set as its Japanese slot.
+"""Align Chinese GUI texture sets and repair missing Chinese image paths.
 
 An AGE2 layout (``.gut``) under ``data_spec*/gui/layers`` lists one ImageAsset per
 language: ``<name>_ja``, ``<name>_en`` and the dormant ``<name>_zh`` that the
@@ -10,6 +10,7 @@ Chinese slots on the shared set, so its main menu, save screen and voice-option
 title showed the blue base-game artwork instead of the title's orange set.
 """
 
+from html import unescape
 import posixpath
 import re
 
@@ -20,6 +21,7 @@ IMAGE_SUFFIXES = ('.webp', '.png', '.avif')
 
 def resolve(member, path):
     """Return the payload member a layout path refers to (without suffix checks)."""
+    path = unescape(path)
     if path.startswith('../'):
         return posixpath.normpath(posixpath.join(posixpath.dirname(member), path))
     return f'{SHARED_TEXTURES}/{path}'
@@ -76,6 +78,31 @@ def align(member, raw, members):
             raise ValueError(f'{member}: {label} has no Chinese image at {target}')
         changes.append((label[:-3], zh_path, target))
         return match.group(1) + match.group(2) + match.group(3) + target.encode() + match.group(5)
+
+    return ASSET.sub(replace, raw), changes
+
+
+def repair_missing(member, raw, members):
+    """Repair broken paths when the same-name Chinese peer of the JA image exists."""
+    slots = _slots(raw)
+    changes = []
+
+    def replace(match):
+        label = match[2].decode()
+        if not label.endswith('_zh'):
+            return match[0]
+        zh_path = match[4].decode()
+        if image_member(resolve(member, zh_path), members) is not None:
+            return match[0]
+        ja_path = slots.get(label[:-3] + '_ja', '')
+        head, sep, extension = ja_path.rpartition('_ja.')
+        if not sep:
+            return match[0]
+        target = f'{head}_zh.{extension}'
+        if image_member(resolve(member, target), members) is None:
+            return match[0]
+        changes.append((label[:-3], zh_path, target))
+        return match[1] + match[2] + match[3] + target.encode() + match[5]
 
     return ASSET.sub(replace, raw), changes
 

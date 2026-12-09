@@ -1,0 +1,18 @@
+{
+  "game": "tm",
+  "version": "BETA 0.3.2",
+  "baseline": {
+    "version": "BETA 0.3.1",
+    "tag": "imperial-capital-burns-BETA-0.3.1",
+    "archive": "TM-CN-BETA-0.3.1-Patch.zip",
+    "archive_sha256": "5938cabbcb69da4a484090d402147c893964948d0e63490a1bd4aec2a58f34d2",
+    "installer": "tm-CN-BETA-0.3.1-Setup.exe",
+    "installer_sha256": "951ad020f7c83e467abdfb810c6970fd3675e28900dfdf807c87859485a64de0"
+  },
+  "repair_missing_gui_locale_slots": {
+    "root/assets/data_spec/gui/layers/load_v.gut": "ef82cda2de0a4f2bbf1add91397ff10181757f216e6ab4087c6287a231eae2af"
+  },
+  "readme_notes": [
+    "修正竖版读档画面右下角不显示橙色「BACK／返回」按钮的问题。"
+  ]
+}
