@@ -324,13 +324,13 @@ def render_character_name_rows(
     rows: list[dict[str, str]],
 ) -> None:
     for row in rows:
-        source = safe_join(source_root, row["target_ja"])
-        target = safe_join(target_root, row["target_ja"])
-        if row["jp"] == row["zh_cn"]:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-            continue
-        render_character_name_card(source, row["zh_cn"], font_path, target)
+        relative = safe_relative(row["target_ja"])
+        render_character_name_card(
+            safe_join(source_root, row["target_ja"]),
+            row["zh_cn"],
+            font_path,
+            safe_join(target_root, row["target_ja"]),
+        )
 
 
 def normalize_location_date_reference(value: str) -> str | None:
