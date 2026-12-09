@@ -15,6 +15,8 @@ zig cc @flags rUGP/native/tests/run_tests.c @zlib -o rUGP/native/build/run-tests
 
 Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 `third_party/zlib` 里附带的 1.3.1 源码，只编译压缩需要的四个文件。`build/` 不进仓库。
 
+仓库里的 Python 代码经 `rUGP/tools/native_tools.py` 调用它：默认找 `rUGP/native/build/rugp-tools(.exe)`，也可以用环境变量 `RUGP_TOOLS` 指向别处。CI 在跑 Python 测试前先编译好它。
+
 ## 测试
 
 在仓库根目录运行 `rUGP/native/build/run-tests.exe`，可以加套件名只跑一部分，例如 `run-tests.exe inspect_crimp`。每个失败打印一行，最后打印各套件的检查数；有失败时退出码非零。
