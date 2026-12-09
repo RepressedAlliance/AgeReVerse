@@ -1,6 +1,6 @@
 # Translation sources, image production and human review
 
-[Back to the English overview](README.md#translation-sources-and-human-review) · [简体中文](../project/translation-and-review.md) · [Player guide](player-guide.md) · [Contributors](../project/CONTRIBUTORS.md)
+[Back to the English overview](README.md#localize-these-games-into-your-own-language) · [简体中文](../project/translation-and-review.md) · [Player guide](player-guide.md) · [Contributors](../project/CONTRIBUTORS.md)
 
 ## Translation sources by project
 

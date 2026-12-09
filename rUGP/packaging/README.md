@@ -6,7 +6,7 @@ PM 两版回顾标题及 PF 倒计时，说明如何与其他改动合并。光�
 
 ## Current player releases: BETA 0.2.2
 
-Both games have separate BETA 0.2.2 packages; see each release page and the [player guide](../../docs/player/README.md) for what changed. Installing over an intact earlier version removes retired files that match the old patch. The installers create no backups: their remove option deletes only matching patch files, after which Steam file verification restores the original game files.
+Both games have separate BETA 0.2.2 packages; see each release page and the [player guide](../../docs/player/README.md) for what changed. Installing over an intact earlier version removes retired files that match the old patch. The installers create no backups: their remove option deletes only matching patch files, after which Steam file verification restores the original game files. Each version's source and packaging inputs are recorded under [`rUGP/runtime/releases/`](../runtime/releases/).
 
 ## BETA 0.1.2 release history
 
