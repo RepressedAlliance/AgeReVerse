@@ -46,14 +46,15 @@ $spec = Join-Path $work 'text.json'
 
 python -m AGE2.tools.runtime.build_point_release --spec $spec `
   --published (Join-Path $work $release.archive.name) `
-  --output (Join-Path $work 'candidate') --skip-installer-verify
+  --output (Join-Path $work 'candidate')
 ```
 
 下载其他作品时同步更换 `Get-Content` 中的清单文件名（例如帝都为 `tm-release-manifest.json`）。
 规格中的帝都代号是 `tm`，刷新校验值用 `imperial-capital-burns`。输出目录须为新目录，
 其中的 ZIP 同时含独立安装器和手动安装用文件。构建输出的 `changed_installer_members`
-列出变动成员及其新旧 SHA-256。`--skip-installer-verify` 保留离线 ZIP 校验；需要同时做安装器
-自检时去掉该选项，构建会执行新安装器的 `--verify`。
+列出变动成员及其新旧 SHA-256。构建最后会运行新安装器的 `--verify` 自检，它只在临时目录
+解包核对，不碰游戏。不能运行安装器的环境可加 `--skip-installer-verify`，只做离线 ZIP 校验；
+正式发布前不要跳过。
 
 `"text": true` 逐条校验 CSV 的 EGPACK 文件名、记录 ID 和日文源哈希，再更新同一记录的
 `zh_hans`。包内 EGPACK 位于 `root/assets/data_spec/adv/game/scr/localized/`。TDA 表中的
@@ -87,5 +88,5 @@ python -m AGE2.tools.fpd.extract_fpd 'X:\games\The Imperial Capital Burns\obb\pa
   --output '..\age2-point-work\tm-original-layout'
 python -m AGE2.tools.runtime.build_point_release --spec AGE2/packaging/releases/point/tm-BETA-0.3.2.json `
   --published '..\age2-point-work\TM-CN-BETA-0.3.1-Patch.zip' --output '..\age2-point-work\tm-0.3.2' `
-  --original-layout-root '..\age2-point-work\tm-original-layout' --skip-installer-verify
+  --original-layout-root '..\age2-point-work\tm-original-layout'
 ```
