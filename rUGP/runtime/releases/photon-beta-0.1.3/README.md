@@ -147,12 +147,11 @@ py -3.12 $rebuild @common --speaker-color-candidate --output "$work/linked/Ages3
 从已发布 0.2.1 安装器的内嵌清单取早期 0.2.1 DLL 的白名单条目。重算 seal
 中的包 ID、清单长度与 SHA-256，保留原安装脚本的摘要。
 
-将载荷写为 `payload.zip`（DEFLATE，级别 3），用
-[`build_menu_candidate.compile_installer`](../../../evidence/photon/images/menu-r54/build_menu_candidate.py)
-或下列等价命令编译。`$csc` 是对应版本的编译器路径。`$moduleName` 取
-0.2.0 安装器的内部 .NET 模块名，可用同一工具的 `executable_parts` 从
-`#Strings` 读取。编译完成后，按发布清单的文件名将 EXE 与 `使用说明.txt`
-放回玩家 ZIP，更新说明里的版本号，按实际输出生成外部清单和 `SHA256SUMS`。
+将载荷写为 `payload.zip`（DEFLATE，级别 3），用下列命令编译。`$csc` 是对应版本的
+编译器路径。`$moduleName` 取 0.2.0 安装器的内部 .NET 模块名，即程序集元数据
+Module 表里的名称（存在 `#Strings` 堆中，ILSpy 等反编译工具可直接显示）。编译完成后，
+按发布清单的文件名将 EXE 与 `使用说明.txt` 放回玩家 ZIP，更新说明里的版本号，
+按实际输出生成外部清单和 `SHA256SUMS`。
 
 ```powershell
 & $csc /nologo /target:winexe /platform:anycpu /optimize+ `
@@ -166,7 +165,7 @@ py -3.12 $rebuild @common --speaker-color-candidate --output "$work/linked/Ages3
 
 用新安装器执行 `--verify <回执路径>`，等待退出并确认回执的 `verified` 为 `true`。
 比较 0.2.0 和新包的载荷成员，除上述三项外，PF 其余 1,368 项、PM 其余 1,843 项
-的 SHA-256 应相同。用 `executable_parts` 对照安装器的受管代码和用于比较的元数据。
+的 SHA-256 应相同。再对照两个安装器的受管代码和程序集元数据，例如用 ILSpy 分别导出后比较。
 用 `Get-FileHash -Algorithm SHA256` 对照 0.2.1 公开清单的安装器摘要和
 `SHA256SUMS` 的 ZIP 摘要。整个 ZIP 或 EXE 的摘要会受封包元数据和编译器影响，
 最终运行库应与以下公开摘要逐字节匹配。
