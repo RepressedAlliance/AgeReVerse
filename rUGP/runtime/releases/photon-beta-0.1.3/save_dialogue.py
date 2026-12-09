@@ -1,6 +1,5 @@
 """Add the old-save dialogue fix to a staged, pinned PF or PM runtime."""
 import hashlib
-import json
 from collections import Counter
 from pathlib import Path
 import struct
@@ -13,13 +12,13 @@ def units_for_script(text):
         return None
     if text.endswith("\x01"):
         text = text[:-1] + "\x02"
-    # The message VM materializes script line breaks as cache soft wraps.
-    text = text.replace("\n", "\x05").replace("\x03", "\x05")
+    # CMessBox compiles authored line breaks and optional wraps separately.
+    text = text.replace("\n", "\x01").replace("\x03", "\x05")
     return units_for_vector(text)
 
 
 def units_for_vector(text):
-    if not text or any(ord(c) < 32 and c != "\x05" and
+    if not text or any(ord(c) < 32 and c not in "\x01\x05" and
                        (c != "\x02" or i + 1 != len(text)) for i, c in enumerate(text)):
         return None
     raw = text.encode("utf-16-le")
@@ -27,7 +26,7 @@ def units_for_vector(text):
 
 
 def identity(units):
-    return tuple(c for c in units if c != 5)
+    return tuple(c for c in units if c not in (1, 5))
 
 
 def key(units):
@@ -49,7 +48,7 @@ def make_table(rows):
         if pair in digests and digests[pair] != exact:
             raise ValueError("Save cache text identity collision")
         digests[pair] = exact
-        # A native or already-translated value must never be remapped.
+        # A key shared by conflicting variants cannot identify a replacement.
         if pair in translations and translations[pair] != new:
             conflicts.add(pair)
         translations[pair] = new
@@ -60,8 +59,10 @@ def make_table(rows):
         if jp is None or en is None or cn is None or not 4 < len(cn) < 65530:
             stats["unsupported_or_short"] += 1
             continue
-        register(jp, cn, None)
-        register(jp, en, cn if identity(en) != identity(cn) and
+        # Earlier patches could serialize the Chinese text with every hard
+        # break converted to a soft wrap. The runtime checks that exact form.
+        register(jp, cn, (cn, True) if 1 in cn else None)
+        register(jp, en, (cn, False) if identity(en) != identity(cn) and
                  identity(jp) != identity(en) else None)
     selected = {pair: cn for pair, cn in sorted(translations.items())
                 if cn is not None and pair not in conflicts}
@@ -74,16 +75,56 @@ def make_table(rows):
 
 def write_table(path, selection):
     pool, offsets, entries = [], {}, []
-    for (jp, en), cn in selection.items():
+    for (jp, en), (cn, legacy_wraps) in selection.items():
         if cn not in offsets:
             offsets[cn] = len(pool)
             pool.extend(cn)
-        entries.append(f"    {{UINT64_C(0x{jp:016x}),UINT64_C(0x{en:016x}),{offsets[cn]},{len(cn)}}},")
+        entries.append(f"    {{UINT64_C(0x{jp:016x}),UINT64_C(0x{en:016x}),"
+                       f"{offsets[cn]},{len(cn)},{int(legacy_wraps)}}},")
     chunks = ["    " + ",".join(map(str, pool[i:i+16])) + "," for i in range(0, len(pool), 16)]
     lines = ["static const SavedDialogueEntry photon_saved_dialogue_entries[] = {",
              *entries, "};", "static const uint16_t photon_saved_dialogue_text[] = {",
              *chunks, "};", ""]
     path.write_bytes("\n".join(lines).encode("ascii"))
+
+
+def read_published_table(image, layout, rdata):
+    """Recover the exact ordered key and text data from the pinned release."""
+    entry = struct.Struct("<QQIHH")
+    start, stop = rdata
+    index = layout["entries_offset"]
+    index_stop = index + layout["entries_count"] * entry.size
+    pool = layout["text_offset"]
+    pool_stop = pool + layout["text_units"] * 2
+    if not start <= pool < pool_stop <= index < index_stop <= stop:
+        raise ValueError("Invalid published saved-dialogue layout")
+
+    selected = {}
+    offsets = {}
+    previous = (0, 0)
+    next_offset = 0
+    for jp, translation, offset, units, legacy in entry.iter_unpack(image[index:index_stop]):
+        key_pair = jp, translation
+        if key_pair <= previous or not 4 < units < 65530 or legacy not in (0, 1):
+            raise ValueError("Invalid published saved-dialogue entry")
+        if offset + units > layout["text_units"]:
+            raise ValueError("Published saved-dialogue entry exceeds the text pool")
+        text = struct.unpack_from(f"<{units}H", image, pool + offset * 2)
+        if text not in offsets:
+            offsets[text] = next_offset
+            next_offset += units
+        if offsets[text] != offset:
+            raise ValueError("Published saved-dialogue text order changed")
+        selected[key_pair] = text, bool(legacy)
+        previous = key_pair
+    if next_offset != layout["text_units"]:
+        raise ValueError("Unreferenced published saved-dialogue text")
+    return selected, {
+        "replaceable_keys": len(selected),
+        "source_runtime_sha256": layout["runtime_sha256"],
+        "published_entries_sha256": hashlib.sha256(image[index:index_stop]).hexdigest(),
+        "published_text_sha256": hashlib.sha256(image[pool:pool_stop]).hexdigest(),
+    }
 
 
 def _insert(text, anchor, addition, after=False):
@@ -126,13 +167,16 @@ PREPARE = '''
             return 0;
 '''
 
-def enable(source, game, rows_path):
-    selected, stats = make_table(json.loads(rows_path.read_text(encoding="utf8")))
+def enable(source, game, selected, stats):
     native = source / "src/photon_v6_pf_native_runtime.c"
     s = native.read_text(encoding="utf8")
-    load_rva, realloc_rva = {"pf": (0xae117, 0x2163c8), "pm": (0xafdc7, 0x2183cc)}[game]
+    load_rva, realloc_rva, speaker_rva = {
+        "pf": (0xae117, 0x2163c8, 0xb4f70),
+        "pm": (0xafdc7, 0x2183cc, 0xb6c10),
+    }[game]
     definitions = (f"\n#define PHOTON_SAVE_DIALOGUE_RVA 0x{load_rva:x}\n"
-                   f"#define PHOTON_SAVE_DIALOGUE_REALLOC_RVA 0x{realloc_rva:x}\n")
+                   f"#define PHOTON_SAVE_DIALOGUE_REALLOC_RVA 0x{realloc_rva:x}\n"
+                   f"#define PHOTON_SAVE_DIALOGUE_SPEAKER_RVA 0x{speaker_rva:x}\n")
     s = _insert(s, "static CallHook save_language_hook, save_graph_hook;\n",
                 "static CallHook saved_dialogue_hook;\n" + definitions, after=True)
     s = _insert(s, "static int prepare_save_hook(", ABI)
