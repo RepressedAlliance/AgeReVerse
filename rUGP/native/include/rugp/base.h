@@ -10,7 +10,8 @@
  *   syntax; use long long casts with %lld/%llu, not %zu), rugp_sb_take (returns the
  *   heap buffer and resets the builder), rugp_sb_free.
  *
- * Little-endian readers rugp_le16/rugp_le32 read from unaligned byte pointers.
+ * Little-endian readers rugp_le16/rugp_le32 read from unaligned byte pointers;
+ * rugp_put_le32 writes one.
  * rugp_hex_spaced appends Python bytes.hex(" ") (lowercase, space separated).
  */
 #ifndef RUGP_BASE_H
@@ -48,6 +49,7 @@ char *rugp_strprintf(const char *format, ...);
 
 uint16_t rugp_le16(const uint8_t *p);
 uint32_t rugp_le32(const uint8_t *p);
+void rugp_put_le32(uint8_t *p, uint32_t value);
 void rugp_hex_spaced(rugp_sb *sb, const uint8_t *data, size_t size);
 
 #endif

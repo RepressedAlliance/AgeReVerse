@@ -42,6 +42,24 @@
  *                                     the requested bytes. Errors are
  *                                     RUGP_E_IMAGE_EXTRACT (ImageExtractError),
  *                                     RUGP_E_OS or RUGP_E_RUNTIME (symlink loop).
+ *
+ * Writeback helpers (build_crsa_native_* tools):
+ *   rugp_decode_utf8_text_py / rugp_read_text_utf8_py
+ *                                     the same as above for encoding="utf-8": a
+ *                                     BOM stays in the text as U+FEFF.
+ *   rugp_write_bytes_py(path, data, n) Path.write_bytes.
+ *   rugp_write_text_py(path, text, n) Path.write_text(text, encoding="utf-8"):
+ *                                     the file is created or truncated first;
+ *                                     "\n" becomes os.linesep; a lone surrogate
+ *                                     leaves the file empty and raises Python's
+ *                                     UnicodeEncodeError.
+ *   rugp_hash_file_py(path, hex, upper) streaming SHA-256 of a whole file.
+ *   rugp_is_dir_py(display)          Path.is_dir() (1, 0 or -1).
+ *   rugp_mkdir_py(path)              Path.mkdir() (no parents, must be new).
+ *   rugp_mkdtemp_py(dir, prefix, &out) tempfile.mkdtemp(prefix=, dir=).
+ *   rugp_rmtree_quiet(path)          best-effort shutil.rmtree (cleanup only).
+ *   rugp_copyfile_py(src, dst)       shutil.copyfile.
+ *   rugp_rename_py(src, dst)         os.rename (never replaces on Windows).
  */
 #ifndef RUGP_FILEIO_H
 #define RUGP_FILEIO_H
@@ -59,6 +77,11 @@ typedef struct rugp_stat_info {
     int64_t mtime_ns;
 } rugp_stat_info;
 
+#ifdef _WIN32
+#include <wchar.h>
+wchar_t *rugp_win_widen(const char *text);       /* WTF-8 -> UTF-16 (heap) */
+char *rugp_win_narrow(const wchar_t *wide, size_t len); /* UTF-16 -> WTF-8 (heap) */
+#endif
 FILE *rugp_fopen(const char *path, const char *mode);
 int rugp_fseek64(FILE *file, int64_t offset);
 int rugp_oserror_errno(rugp_err *err, int errnum, const char *filename);
@@ -77,6 +100,18 @@ int rugp_mkdir_parents_py(const char *dir, rugp_err *err);
 int rugp_atomic_write_py(const char *path, const void *data, size_t size, rugp_err *err);
 int rugp_read_exact_extent(const char *path, const rugp_pyint *offset, const rugp_pyint *extent, rugp_sb *out,
                            rugp_err *err);
+
+int rugp_decode_utf8_text_py(const uint8_t *data, size_t len, int translate, rugp_sb *out, rugp_err *err);
+int rugp_read_text_utf8_py(const char *path, rugp_sb *out, rugp_err *err);
+int rugp_write_bytes_py(const char *path, const void *data, size_t size, rugp_err *err);
+int rugp_write_text_py(const char *path, const char *text, size_t len, rugp_err *err);
+int rugp_hash_file_py(const char *path, char hex[65], int upper, rugp_err *err);
+int rugp_is_dir_py(const char *display, rugp_err *err);
+int rugp_mkdir_py(const char *path, rugp_err *err);
+int rugp_mkdtemp_py(const char *dir, const char *prefix, char **out, rugp_err *err);
+void rugp_rmtree_quiet(const char *path);
+int rugp_copyfile_py(const char *src, const char *dst, rugp_err *err);
+int rugp_rename_py(const char *src, const char *dst, rugp_err *err);
 
 #define RUGP_MAX_RECORD_BYTES (256LL * 1024 * 1024)
 

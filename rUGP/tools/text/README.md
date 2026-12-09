@@ -19,7 +19,7 @@ files remain reviewable. Exact commands and source identities are in the
 
 ## Read-only CRsa extraction
 
-`extract_crsa_text.py` turns catalogued CRsa records into two deliberately different outputs:
+`rugp-tools extract-crsa-text` ([C source](../../native/src/tools/extract_crsa_text.c); build it as [`rUGP/native/README.md`](../../native/README.md) describes) turns catalogued CRsa records into two deliberately different outputs:
 
 - a **local audit CSV** containing source text and the existing adjacent/translation value for legal local review;
 - a **portable translation template** containing stable identities, offsets, control metadata and source hashes, but no official source text.
@@ -46,7 +46,7 @@ Do not publish a generated catalog or source audit until its content rights and 
 Bind every declared volume name explicitly. The left side must match `nodes[].volume` in the catalog; the local file may have any filename:
 
 ```powershell
-python -m rUGP.tools.text.extract_crsa_text `
+rUGP/native/build/rugp-tools.exe extract-crsa-text `
   --inventory "X:\Work\crsa-catalog.json" `
   --volume "example.rio=X:\Game\example.rio" `
   --volume "example.rio.002=X:\Game\example.rio.002" `
@@ -66,7 +66,7 @@ overwriting an inventory, seed, or RIO input.
 For a repeatable extraction of a pinned game build, add both automation gates:
 
 ```powershell
-python -m rUGP.tools.text.extract_crsa_text `
+rUGP/native/build/rugp-tools.exe extract-crsa-text `
   --inventory "X:\Work\crsa-catalog.json" `
   --volume "example.rio=X:\Game\example.rio" `
   --game-id example `
@@ -120,7 +120,7 @@ All tests construct synthetic payloads, encrypted CRsa records, catalogs and RIO
 
 ```powershell
 python -m unittest rUGP.tests.formats.rio.test_crsa_text -v
-python -m unittest rUGP.tests.text.test_extract_crsa_text -v
+rUGP/native/build/run-tests.exe extract_crsa_text
 ```
 
 No real RIO or official Japanese script is stored in the test tree.

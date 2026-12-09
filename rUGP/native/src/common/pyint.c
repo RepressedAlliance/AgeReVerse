@@ -247,3 +247,97 @@ char *rugp_pyint_to_cstr(const rugp_pyint *v) {
     rugp_pyint_format(&sb, v, 0);
     return rugp_sb_take(&sb);
 }
+
+/* Sign and magnitude limbs of any value (a temporary copy for small values). */
+static uint32_t *rugp_pyint_limbs(const rugp_pyint *v, int *neg, size_t *n, uint32_t small[2]) {
+    if (v->mag) {
+        *neg = v->neg;
+        *n = v->n;
+        return v->mag;
+    }
+    uint64_t m = v->small < 0 ? 0 - (uint64_t)v->small : (uint64_t)v->small;
+    *neg = v->small < 0;
+    small[0] = (uint32_t)m;
+    small[1] = (uint32_t)(m >> 32);
+    *n = small[1] ? 2 : (small[0] ? 1 : 0);
+    return small;
+}
+
+static int rugp_pyint_mag_cmp(const uint32_t *a, size_t an, const uint32_t *b, size_t bn) {
+    while (an && a[an - 1] == 0) an--;
+    while (bn && b[bn - 1] == 0) bn--;
+    if (an != bn) return an < bn ? -1 : 1;
+    for (size_t k = an; k-- > 0;)
+        if (a[k] != b[k]) return a[k] < b[k] ? -1 : 1;
+    return 0;
+}
+
+void rugp_pyint_add(const rugp_pyint *a, const rugp_pyint *b, rugp_pyint *out) {
+    if (!a->mag && !b->mag) {
+        int64_t sum;
+        if (!__builtin_add_overflow(a->small, b->small, &sum)) {
+            rugp_pyint_set_i64(out, sum);
+            return;
+        }
+    }
+    uint32_t sa[2], sb[2];
+    int an_neg, bn_neg;
+    size_t an, bn;
+    const uint32_t *am = rugp_pyint_limbs(a, &an_neg, &an, sa);
+    const uint32_t *bm = rugp_pyint_limbs(b, &bn_neg, &bn, sb);
+    size_t n = (an > bn ? an : bn) + 1;
+    uint32_t *mag = (uint32_t *)rugp_xcalloc(n, sizeof(uint32_t));
+    int neg;
+    if (an_neg == bn_neg) {
+        uint64_t carry = 0;
+        for (size_t k = 0; k < n; k++) {
+            uint64_t cur = carry + (k < an ? am[k] : 0) + (k < bn ? bm[k] : 0);
+            mag[k] = (uint32_t)cur;
+            carry = cur >> 32;
+        }
+        neg = an_neg;
+    } else {
+        const uint32_t *big = am, *little = bm;
+        size_t bigs = an, littles = bn;
+        neg = an_neg;
+        if (rugp_pyint_mag_cmp(am, an, bm, bn) < 0) {
+            big = bm;
+            little = am;
+            bigs = bn;
+            littles = an;
+            neg = bn_neg;
+        }
+        int64_t borrow = 0;
+        for (size_t k = 0; k < bigs; k++) {
+            int64_t cur = (int64_t)big[k] - (k < littles ? (int64_t)little[k] : 0) - borrow;
+            borrow = cur < 0;
+            mag[k] = (uint32_t)(cur + (borrow ? ((int64_t)1 << 32) : 0));
+        }
+    }
+    rugp_pyint result = RUGP_PYINT_INIT;
+    rugp_pyint_set_mag(&result, neg, mag, n);
+    if (!result.mag && result.small == 0) result.neg = 0;
+    rugp_pyint_free(out);
+    *out = result;
+}
+
+uint32_t rugp_pyint_low_u32(const rugp_pyint *v) {
+    if (!v->mag) return (uint32_t)(uint64_t)v->small;
+    uint32_t low = v->n ? v->mag[0] : 0;
+    return v->neg ? (uint32_t)(0u - low) : low;
+}
+
+int rugp_pyint_cmp_double(const rugp_pyint *v, double d) {
+    if (isnan(d)) return 2;
+    if (isinf(d)) return d > 0 ? -1 : 1;
+    double whole = floor(d);
+    rugp_pyint w = RUGP_PYINT_INIT;
+    rugp_err err = RUGP_ERR_INIT;
+    rugp_pyint_from_double(whole, &w, &err);
+    rugp_err_clear(&err);
+    int c = rugp_pyint_cmp(v, &w);
+    rugp_pyint_free(&w);
+    if (c != 0) return c;
+    return whole < d ? -1 : 0;
+}
+

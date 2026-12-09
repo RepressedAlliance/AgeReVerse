@@ -71,6 +71,40 @@ int rugp_crsa_decode_encrypted(const uint8_t *data, size_t len, uint32_t key, ru
     return 0;
 }
 
+int rugp_crsa_encode_encrypted(const uint8_t *plaintext, size_t size, uint32_t key, const uint8_t *template_header,
+                               rugp_sb *out, rugp_err *err) {
+    if (size == 0) return rugp_fail(err, RUGP_E_CRSA, "CRsa plaintext must not be empty");
+    uint32_t stored1 = (~(uint32_t)size) ^ RUGP_CRSA_SIZE_XOR_1;
+    uint32_t stored2 = ((uint32_t)size << 3) ^ RUGP_CRSA_SIZE_XOR_2;
+    if (template_header) stored2 = (stored2 & ~7u) | (rugp_le32(template_header + 4) & 7u);
+    uint8_t header[8];
+    for (int i = 0; i < 4; i++) {
+        header[i] = (uint8_t)(stored1 >> (8 * i));
+        header[4 + i] = (uint8_t)(stored2 >> (8 * i));
+    }
+    size_t start = out->len;
+    rugp_sb_put(out, header, 8);
+    size_t src = 0;
+    uint32_t state = key;
+    while (src < size) {
+        size_t portion = size - src < 0x20 ? size - src : 0x20;
+        uint32_t checksum = 0;
+        for (size_t index = 0; index < portion; index++) {
+            uint8_t value = plaintext[src + index];
+            rugp_sb_putc(out, (char)(value ^ (uint8_t)(state & 0xFFu)));
+            checksum = (checksum + (uint32_t)value * (uint32_t)(portion - index)) & 0xFFFFu;
+            state = rugp_crsa_advance_key(state);
+        }
+        src += portion;
+        rugp_sb_putc(out, (char)(checksum & 0xFF));
+        rugp_sb_putc(out, (char)(checksum >> 8));
+    }
+    uint64_t expected = 0;
+    rugp_crsa_storage_size(size, &expected, NULL);
+    if (out->len - start != expected) return rugp_fail(err, RUGP_E_ASSERT, "internal CRsa encrypted-size mismatch");
+    return 0;
+}
+
 void rugp_crsa_record_free(rugp_crsa_record *record) {
     rugp_sb_free(&record->plaintext);
     rugp_sb_free(&record->record);

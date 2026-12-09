@@ -15,11 +15,13 @@ zig cc @flags rUGP/native/tests/run_tests.c @zlib -o rUGP/native/build/run-tests
 
 Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 `third_party/zlib` 里附带的 1.3.1 源码，只编译压缩需要的四个文件。`build/` 不进仓库。
 
+仓库里的 Python 代码经 `rUGP/tools/native_tools.py` 调用它：默认找 `rUGP/native/build/rugp-tools(.exe)`，也可以用环境变量 `RUGP_TOOLS` 指向别处。CI 在跑 Python 测试前先编译好它。
+
 ## 测试
 
 在仓库根目录运行 `rUGP/native/build/run-tests.exe`，可以加套件名只跑一部分，例如 `run-tests.exe inspect_crimp`。每个失败打印一行，最后打印各套件的检查数；有失败时退出码非零。
 
-`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
+`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本：`groupA/` 是前三个子命令的，`writeback/` 是写回三个子命令和 CRsa VM 解析、字段清单、原生字段编辑的（编辑结果按 SHA-256 和报告全文比对）。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
 
 ## 子命令
 
@@ -28,6 +30,11 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 | `verify-route-closure ROUTES IMAGE_MANIFEST [--expect-routes-sha256 H] [--expect-images-sha256 H]` | `rUGP/tools/images/verify_route_closure.py` | 不读游戏文件，核对光子 1,490 张图片的语言路由是否闭合 |
 | `inspect-crimp --source FILE --offset N --extent N` | `rUGP/tools/images/inspect_crimp.py` | 只读一段 CRimp 元数据，打印带类型的 JSON，不写文件 |
 | `extract-crsa-text --inventory JSON --game-id pf\|pm [--volume NAME=PATH ...] [--local-output CSV] [--template-output CSV] [--seeds CSV] [--limit N] [--expect-slots N] [--fail-on-warning] [--force]` | `rUGP/tools/text/extract_crsa_text.py` | 从 RIO 清单只读提取 CRsa 文本，写本地审校 CSV 和只含哈希的翻译模板 |
+| `build-crsa-native-increment --spec JSON --source-dir DIR [--base-ruo RUO] --output RUO` | `rUGP/tools/text/build_crsa_native_increment.py` | 按审校过的增量把光子之花的原生字段写进一份累积候选 RUO，另写 `<output>.json` 报告 |
+| `build-crsa-native-volume-patch --spec JSON --source-dir DIR --output-dir DIR` | `rUGP/tools/text/build_crsa_native_volume_patch.py` | 复制要改的干净分卷，按固定长度写入原生字段，输出到新目录并写 `crsa-native-volume-stage.json` |
+| `rebase-speaker-prefix-repairs --record-file FILE --block-offset N --game pf\|pm --entries JSON --output JSON` | `rUGP/tools/text/rebase_speaker_prefix_repairs.py` | 把说话人前缀修复重新绑定到现行正文（`rebind_entries`），写出新条目文件。Python 模块本身没有命令行，C 版的命令行照它的 `rebind_entries` 流程设计 |
+
+写回的三个子命令解析 CRsa VM 时要读 `rUGP/formats/rio/crsa_vm_schema.json`：默认找可执行文件旁边的 `../../formats/rio/crsa_vm_schema.json`（即从 `rUGP/native/build/` 到 `rUGP/formats/rio/`），设了环境变量 `RUGP_CRSA_VM_SCHEMA` 就用它指的文件。每个进程第一次解析时读一次。
 
 ## 代码结构
 
@@ -42,3 +49,5 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 ## 生成的表
 
 `src/common/unicode_tables.h` 由 `generators/gen_unicode_tables.py` 用 Python 3.12 的字符串方法生成，让 C 版的 `isprintable()`、`isalpha()`、大小写转换等和 Python 完全一致。不要手改；升级 Python 版本后重新生成。它在 `.gitattributes` 里标了 `linguist-generated`。
+
+`src/rio/crsa_vm_cp932.h` 由 `generators/gen_cp932_table.py` 生成，记录 Python 严格 `cp932` 解码接受哪些双字节组合，让 C 版拒绝和报错的位置与 Python 一致。同样不要手改。

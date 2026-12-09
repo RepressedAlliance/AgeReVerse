@@ -1,20 +1,14 @@
 from __future__ import annotations
 
 from collections import Counter
-from contextlib import redirect_stdout
 from dataclasses import replace
-import io
-import json
-from pathlib import Path
 import struct
-import tempfile
 from typing import Any
 import unittest
 
 from rUGP.formats.images.crimp import (
     CrimpDecodeError, CrimpProperty, CrimpRecord, CrimpValue, decode_value, parse_crimp,
 )
-from rUGP.tools.images.inspect_crimp import inspect_record, main
 
 
 # The CRmt evidence exporter that published these projections moved to the
@@ -137,30 +131,6 @@ class CrimpCodecTests(unittest.TestCase):
         invalid = replace(source, properties=(source.properties[0], source.properties[0]))
         with self.assertRaisesRegex(CrimpDecodeError, "duplicate"):
             invalid.to_bytes()
-
-    def test_cli_reads_exact_extent_and_writes_nothing(self):
-        with tempfile.TemporaryDirectory() as raw:
-            root = Path(raw)
-            source = root / "sample.rio"
-            data = b"BEFORE" + example_record().to_bytes() + b"AFTER"
-            source.write_bytes(data)
-            output = io.StringIO()
-            with redirect_stdout(output):
-                status = main(["--source", str(source), "--offset", "6", "--extent", "64"])
-            self.assertEqual(status, 0)
-            report = json.loads(output.getvalue())
-            self.assertFalse(report["is_raster_image"])
-            self.assertEqual(report["files_written"], 0)
-            self.assertEqual(source.read_bytes(), data)
-            self.assertEqual(list(root.iterdir()), [source])
-
-    def test_cli_rejects_bad_extent(self):
-        with tempfile.TemporaryDirectory() as raw:
-            source = Path(raw) / "sample.rio"
-            source.write_bytes(example_record().to_bytes())
-            with redirect_stdout(io.StringIO()):
-                status = main(["--source", str(source), "--offset", "0", "--extent", "65"])
-            self.assertEqual(status, 1)
 
     def test_exporter_redecodes_wire_bytes_not_legacy_numeric_projection(self):
         record = {"game": "PF", "volume": "sample.rio", "offset_hex": "0x0", "extent": 64,

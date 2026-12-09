@@ -21,6 +21,7 @@
 #include "common/utf.c"
 #include "common/pyint.c"
 #include "common/json.c"
+#include "common/pyjson.c"
 #include "common/path.c"
 #include "common/sha256.c"
 #include "common/fileio.c"
@@ -31,10 +32,18 @@
 #include "rio/crsa.c"
 #include "rio/cvm_msg3_pool.c"
 #include "rio/crsa_text.c"
+#include "rio/crypto.c"
+#include "rio/ruo.c"
+#include "rio/crsa_vm_stream.c"
+#include "rio/crsa_vm_fields.c"
+#include "rio/crsa_vm_edit.c"
 
 #include "tools/verify_route_closure.c"
 #include "tools/inspect_crimp.c"
 #include "tools/extract_crsa_text.c"
+#include "tools/build_crsa_native_increment.c"
+#include "tools/build_crsa_native_volume_patch.c"
+#include "tools/rebase_speaker_prefix_repairs.c"
 #include "tools/existing_binding.c"
 
 typedef struct rugp_command {
@@ -46,6 +55,9 @@ static const rugp_command rugp_commands[] = {
     {"verify-route-closure", rugp_cmd_verify_route_closure},
     {"inspect-crimp", rugp_cmd_inspect_crimp},
     {"extract-crsa-text", rugp_cmd_extract_crsa_text},
+    {"build-crsa-native-increment", rugp_cmd_build_crsa_native_increment},
+    {"build-crsa-native-volume-patch", rugp_cmd_build_crsa_native_volume_patch},
+    {"rebase-speaker-prefix-repairs", rugp_cmd_rebase_speaker_prefix_repairs},
     {"existing-binding", rugp_cmd_existing_binding},
 };
 
