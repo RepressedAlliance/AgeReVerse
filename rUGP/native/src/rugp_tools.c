@@ -54,6 +54,7 @@
 #include "tools/export_crmt_layers.c"
 #include "tools/existing_binding.c"
 #include "tools/build_crsa_display_increment.c"
+#include "tools/audit_crsa_display_gaps.c"
 
 typedef struct rugp_command {
     const char *name;
@@ -72,6 +73,7 @@ static const rugp_command rugp_commands[] = {
     {"export-crmt-layers", rugp_cmd_export_crmt_layers},
     {"existing-binding", rugp_cmd_existing_binding},
     {"build-crsa-display-increment", rugp_cmd_build_crsa_display_increment},
+    {"audit-crsa-display-gaps", rugp_cmd_audit_crsa_display_gaps},
 };
 
 #define RUGP_COMMAND_COUNT (sizeof rugp_commands / sizeof rugp_commands[0])

@@ -518,6 +518,7 @@ static size_t rugp_test_cli_file(const char *file, rugp_test_command command) {
 #include "test_export_crmt_layers.c"
 #include "test_existing_binding.c"
 #include "test_build_crsa_display_increment.c"
+#include "test_audit_crsa_display_gaps.c"
 
 /* The rugp-tools command table: unknown or missing subcommands exit 2. */
 static void rugp_test_dispatch(void) {
@@ -562,6 +563,7 @@ static const rugp_test_entry rugp_tests[] = {
     {"export_crmt_layers", rugp_test_export_crmt_layers},
     {"existing_binding", rugp_test_existing_binding},
     {"build_crsa_display_increment", rugp_test_build_crsa_display_increment},
+    {"audit_crsa_display_gaps", rugp_test_audit_crsa_display_gaps},
 };
 
 static int rugp_test_main(int argc, char **argv) {
