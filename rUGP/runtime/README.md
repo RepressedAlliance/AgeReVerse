@@ -4,6 +4,15 @@ This is a fail-closed 32-bit Windows proxy/runtime for the exact reviewed Steam 
 
 `DllMain` performs no file, registry, font, hook, thread, or loader work. Initialization begins on the first official plugin export call. The runtime verifies the host executable, private DLL, font, generated tables, and game-specific configuration; optional image initialization is shut down on a contract failure.
 
+## PF selector cold-start retry
+
+The selector can retry initial image-language detection once the CRef
+identity is trusted and no transition or write is in flight. The current PF
+player package, BETA 0.2.1, does not include this change. Before publishing the
+next PF package, verify image-language selection after a cold launch on a
+supported Steam installation. The Zig CI fixture exercises the retry and
+identity checks with synthetic inputs.
+
 ## Build
 
 Install Zig 0.16.0, then build 光子之花 and 光子旋律 separately:
