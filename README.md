@@ -75,8 +75,8 @@
   </tr>
   <tr>
     <td><b>帝都燃烧篇</b><br><sub><a href="https://store.steampowered.com/app/2630300/">The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse</a></sub></td>
-    <td align="center"><b>BETA 0.3.0</b></td>
-    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.0/TM-CN-BETA-0.3.0-Patch.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.0">发布说明</a></td>
+    <td align="center"><b>BETA 0.3.1</b></td>
+    <td align="center"><b><a href="https://github.com/RepressedAlliance/AgeReVerse/releases/download/imperial-capital-burns-BETA-0.3.1/TM-CN-BETA-0.3.1-Patch.zip">下载汉化补丁</a></b> · <a href="https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.1">发布说明</a></td>
   </tr>
   <tr>
     <td><b>光子之花（PF）</b><br><sub><a href="https://store.steampowered.com/app/889700/">Muv-Luv photonflowers*</a></sub></td>
