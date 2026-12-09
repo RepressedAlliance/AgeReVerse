@@ -127,22 +127,29 @@ No real RIO or official Japanese script is stored in the test tree.
 
 ## CRsa display-gap audit and incremental candidates
 
-`audit_crsa_display_gaps` scans every six-byte CRsa signature in all explicitly
-bound volumes, independently of ICI membership. It records invalid signatures,
-decoded payload identities, both UTF-16 parities, counted fields, exact CVMMsg3
-references, unsupported cached-command shapes and class declarations. Its
-outputs contain retail text and must stay in an ignored local directory.
+`rugp-tools audit-crsa-display-gaps --root DIR --output DIR` scans every six-byte
+CRsa signature in the ICI's main volume and its `.002`-`.009` volumes,
+independently of ICI membership. It records invalid signatures, decoded payload
+identities, both UTF-16 parities, counted fields, exact CVMMsg3 references,
+unsupported cached-command shapes and class declarations, and writes the RIO
+inventory beside the census. Volumes are read in chunks rather than mapped
+whole. Its outputs contain retail text and must stay in an ignored local
+directory.
 
 A byte-pattern hit or unreferenced pool string is not an authorized translation,
 and the scan does not prove full Ocean cache replay or gameplay reachability.
 
-`build_crsa_display_increment` accepts a hash-bound JSON increment and produces
-a new cumulative candidate RUO. It appends display strings, changes only selected
-translation indices, preserves the original source/pool/suffix and inherited
-routes, and checks the encrypted record and RUO readback. It never installs.
-Use a current, reconciled base; a frozen overlay must not silently replace newer
-routes. Existing reviewed IDs describe their original payload generation: do
-not join them to new extraction coordinates without matching source hashes.
+`rugp-tools build-crsa-display-increment --spec JSON --source RIO --base-ruo RUO --output RUO`
+accepts a hash-bound JSON increment and produces a new cumulative candidate
+RUO. It appends display strings, changes only selected translation indices,
+preserves the original source/pool/suffix and inherited routes, and checks the
+encrypted record and RUO readback. It never installs. Use a current, reconciled
+base; a frozen overlay must not silently replace newer routes. Existing reviewed
+IDs describe their original payload generation: do not join them to new
+extraction coordinates without matching source hashes. Both commands are C
+subcommands in
+[`rUGP/native/src/tools/`](../../native/src/tools/); build them as
+[`rUGP/native/README.md`](../../native/README.md) describes.
 
 ## Native-field writeback
 

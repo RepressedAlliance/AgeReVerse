@@ -1,13 +1,22 @@
-"""Synthetic baseline/evidence tests; no proprietary bytes or payload inference."""
+"""Synthetic baseline/evidence tests; no proprietary bytes or payload inference.
+
+They run through integrate_bundle.authenticate_existing_binding, the wrapper around
+`rugp-tools existing-binding`; EXISTING_BINDING_PINS stands in for the pinned BETA012 profiles.
+"""
 from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from rUGP.tools.images.existing_binding import BETA012, ROW, ExistingBindingError, authenticate_existing_binding
+from rUGP.tools.images.integrate_bundle import (
+    EXISTING_BINDING_PINS, ExistingBindingError, authenticate_existing_binding,
+)
+
+ROW = struct.Struct("<I4xQII32s32s")  # one Ages3ResT baseline row
 
 
 def sha(data):
@@ -24,7 +33,7 @@ class ExistingBindingTests(unittest.TestCase):
         binary = bytes(64)+ROW.pack(1234, 0x0123456789ABCDEF, 8, 4, bytes.fromhex('a'*64), bytes.fromhex('b'*64))
         dll = self.file('Ages3ResT.dll', binary)
         pinned = dict(sha256=dll['sha256'], table_offset=64, count=1)
-        self.pins = patch.dict(BETA012, {'pm': pinned})
+        self.pins = patch.dict(EXISTING_BINDING_PINS, {'pm': pinned})
         self.pins.start(); self.addCleanup(self.pins.stop)
         locations = self.json('locations.json', dict(tables=[dict(build='pm', game_table='pm',
             dll_sha256=dll['sha256'], table_offset=64, count=1, rows=[dict(offset=64, **self.baseline_row)])]))
@@ -106,7 +115,7 @@ class ExistingBindingTests(unittest.TestCase):
         locations = json.loads((self.root/'locations.json').read_bytes())
         locations['tables'][0]['dll_sha256'] = sha(binary)
         identity['baseline']['table_locations'] = self.json('changed-locations.json', locations)
-        with patch.dict(BETA012, {'pm': dict(sha256=sha(binary), table_offset=64, count=1)}):
+        with patch.dict(EXISTING_BINDING_PINS, {'pm': dict(sha256=sha(binary), table_offset=64, count=1)}):
             with self.assertRaisesRegex(ExistingBindingError, 'actual DLL ordinary row'):
                 authenticate_existing_binding(identity, self.root)
 

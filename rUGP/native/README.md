@@ -21,7 +21,7 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 
 在仓库根目录运行 `rUGP/native/build/run-tests.exe`，可以加套件名只跑一部分，例如 `run-tests.exe inspect_crimp`。每个失败打印一行，最后打印各套件的检查数；有失败时退出码非零。
 
-`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本：`groupA/` 是前三个子命令的，`writeback/` 是写回三个子命令和 CRsa VM 解析、字段清单、原生字段编辑的（编辑结果按 SHA-256 和报告全文比对），`images/` 是三个图片子命令和图片解码器的。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
+`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本：`groupA/` 是前三个子命令的，`writeback/` 是写回三个子命令和 CRsa VM 解析、字段清单、原生字段编辑的（编辑结果按 SHA-256 和报告全文比对），`images/` 是三个图片子命令和图片解码器的，`display/` 是 `existing-binding` 和两个 CRsa 显示缺口子命令的（合成卷只存非零字节段）。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
 
 ## 子命令
 
@@ -36,6 +36,9 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 | `decode-record --source FILE --offset N --extent N --codec cr6ti\|crip007\|crip008\|crmt --output PNG [--report JSON]` | `rUGP/tools/images/decode_record.py` 的命令行 | 只读一段图片记录，解码后用只新建、不覆盖的方式写审阅 PNG 和 JSON 报告；`crmt` 只出顶层 |
 | `decode-crmti --source FILE --offset N --extent N --output PNG [--report JSON]` | `rUGP/tools/images/decode_crmti.py` | 按完整尺寸解码一段独立 CRmti 记录，写审阅 PNG 和报告 |
 | `export-crmt-layers --source FILE --offset N --extent N --sha256 H --output-dir DIR` | `rUGP/tools/images/export_crmt_layers.py` | 核对记录 SHA-256 后把 CRmt 的全部内嵌层导出为 PNG 和 `manifest.json`，输出目录必须是新的 |
+| `existing-binding`（请求从标准输入读） | `rUGP/tools/images/existing_binding.py` 的 `authenticate_existing_binding` | 认证既有、排他的 Translation ordinary 运行时绑定；由 `integrate_bundle.authenticate_existing_binding` 包装调用，请求和结果都是 JSON，异常以类型和参数回传给包装函数重新抛出 |
+| `build-crsa-display-increment --spec JSON --source RIO --base-ruo RUO --output RUO` | `rUGP/tools/text/build_crsa_display_increment.py` | 按绑定哈希的增量规格追加显示字符串、改选定的译文索引，写出新的累积候选 RUO 和 `<output>.json` 报告 |
+| `audit-crsa-display-gaps --root DIR --output DIR` | `rUGP/tools/text/audit_crsa_display_gaps.py` | 只读扫描 ICI 主卷和 `.002`-`.009` 分卷里所有 CRsa 签名，写 RIO 清单、普查和每个记录的解码与证据；分块读卷，不整卷映射 |
 
 写回的三个子命令解析 CRsa VM 时要读 `rUGP/formats/rio/crsa_vm_schema.json`：默认找可执行文件旁边的 `../../formats/rio/crsa_vm_schema.json`（即从 `rUGP/native/build/` 到 `rUGP/formats/rio/`），设了环境变量 `RUGP_CRSA_VM_SCHEMA` 就用它指的文件。每个进程第一次解析时读一次。
 
@@ -54,3 +57,5 @@ Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 
 `src/common/unicode_tables.h` 由 `generators/gen_unicode_tables.py` 用 Python 3.12 的字符串方法生成，让 C 版的 `isprintable()`、`isalpha()`、大小写转换等和 Python 完全一致。不要手改；升级 Python 版本后重新生成。它在 `.gitattributes` 里标了 `linguist-generated`。
 
 `src/rio/crsa_vm_cp932.h` 由 `generators/gen_cp932_table.py` 生成，记录 Python 严格 `cp932` 解码接受哪些双字节组合，让 C 版拒绝和报错的位置与 Python 一致。同样不要手改。
+
+`src/rio/rio_inventory_tables.h` 由 `generators/gen_rio_inventory_tables.py` 生成，记录 Python `cp932` 的 `replace` 解码和 `str.casefold()` 与 `lower()` 不同的码位，供 RIO 清单读取 CString 和匹配分卷名。同样不要手改。
