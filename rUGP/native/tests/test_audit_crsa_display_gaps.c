@@ -12,8 +12,12 @@
  *       signatures, two blocks at offsets 6 and 6+len(first)+3, one failure; the volume is unchanged)
  *   test_rio_inventory: synthetic ICI resolving two volumes        rio_inventory_fixture (inventory.json)
  *   test_rio_inventory: unbounded TOC / nested object windows      toc_window_limit, object_window_limit
- * Further cases cover RecursionError at Python's depth limit (relic and CBoxOcean references), ICI
- * glob errors, missing or empty volumes, an existing output folder, argparse, and random folders.
+ * Further cases cover RecursionError at Python's depth limit (relic and CBoxOcean references), the
+ * class-list depth limit, CBoxOcean expansion for each object schema branch (1-17, header forms, a
+ * box in a missing volume, outside or past the end of its file), class-list forms (u8-prefixed
+ * nodes, the three ctypes, long class names, 0x7FFF tags, i32 counts), relic versions 0x20-0x29,
+ * ICI header, string and encrypted-chunk errors, ICI glob errors, missing or empty volumes, an
+ * existing output folder, argparse, and random folders.
  * Outputs come from running the current Python tool. Text written in text mode (inventory.json,
  * census.json) is stored with "\n" and compared with "\r\n" on Windows.
  */
