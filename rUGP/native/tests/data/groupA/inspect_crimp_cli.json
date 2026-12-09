@@ -1,0 +1,489 @@
+{
+ "tool": "inspect-crimp",
+ "cases": [
+  {
+   "name": "cli_reads_exact_extent_and_writes_nothing",
+   "python_test": "CrimpCodecTests.test_cli_reads_exact_extent_and_writes_nothing",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "64"
+   ],
+   "exit": 0,
+   "stdout": "{\"extent\": 64, \"files_written\": 0, \"is_raster_image\": false, \"lossless_readback\": true, \"offset\": 6, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "cli_rejects_bad_extent",
+   "python_test": "CrimpCodecTests.test_cli_rejects_bad_extent",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "65"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "hex_and_octal_offsets",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source=sample.rio",
+    "--offset=0x6",
+    "--extent",
+    "0o100"
+   ],
+   "exit": 0,
+   "stdout": "{\"extent\": 64, \"files_written\": 0, \"is_raster_image\": false, \"lossless_readback\": true, \"offset\": 6, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "underscore_and_space_offsets",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    " 6 ",
+    "--extent",
+    "6_4"
+   ],
+   "exit": 0,
+   "stdout": "{\"extent\": 64, \"files_written\": 0, \"is_raster_image\": false, \"lossless_readback\": true, \"offset\": 6, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "abbreviated_options",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--so",
+    "sample.rio",
+    "--off",
+    "6",
+    "--ext",
+    "64"
+   ],
+   "exit": 0,
+   "stdout": "{\"extent\": 64, \"files_written\": 0, \"is_raster_image\": false, \"lossless_readback\": true, \"offset\": 6, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "negative_offset",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "-1",
+    "--extent",
+    "64"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "zero_extent",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "0"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "extent_over_limit",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "268435457"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "huge_offset",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "99999999999999999999999",
+    "--extent",
+    "64"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "missing_source",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--source",
+    "absent.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "64"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"source file is missing or inaccessible\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "source_is_directory",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [
+    "folder"
+   ],
+   "files": [],
+   "args": [
+    "--source",
+    "folder",
+    "--offset",
+    "0",
+    "--extent",
+    "1"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "wrong_header",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "00050200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "64"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported CRimp header profile\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "short_extent_parse_error",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "63"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unexpected post-map extent or trailing data\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "wrong_offset_parse_error",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "5",
+    "--extent",
+    "64"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported CRimp header profile\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "leading_zero_rejected",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "06",
+    "--extent",
+    "64"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: inspect_crimp.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\ninspect_crimp.py: error: argument --offset: invalid <lambda> value: '06'\n",
+   "after": []
+  },
+  {
+   "name": "invalid_lambda_value",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--source",
+    "x",
+    "--offset",
+    "abc",
+    "--extent",
+    "64"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: inspect_crimp.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\ninspect_crimp.py: error: argument --offset: invalid <lambda> value: 'abc'\n",
+   "after": []
+  },
+  {
+   "name": "missing_required",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: inspect_crimp.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\ninspect_crimp.py: error: the following arguments are required: --source, --offset, --extent\n",
+   "after": []
+  },
+  {
+   "name": "missing_extent",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--source",
+    "x",
+    "--offset",
+    "1"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: inspect_crimp.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\ninspect_crimp.py: error: the following arguments are required: --extent\n",
+   "after": []
+  },
+  {
+   "name": "positional_unrecognized",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--source",
+    "x",
+    "--offset",
+    "1",
+    "--extent",
+    "2",
+    "extra"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: inspect_crimp.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\ninspect_crimp.py: error: unrecognized arguments: extra\n",
+   "after": []
+  },
+  {
+   "name": "repeated_option_last_wins",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff004146544552"
+    }
+   ],
+   "args": [
+    "--source",
+    "nothing",
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "64"
+   ],
+   "exit": 0,
+   "stdout": "{\"extent\": 64, \"files_written\": 0, \"is_raster_image\": false, \"lossless_readback\": true, \"offset\": 6, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": []
+  },
+  {
+   "name": "unicode_source_name",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "標本 1.rio",
+     "hex": "4245464f524500040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00"
+    }
+   ],
+   "args": [
+    "--source",
+    "標本 1.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "64"
+   ],
+   "exit": 0,
+   "stdout": "{\"extent\": 64, \"files_written\": 0, \"is_raster_image\": false, \"lossless_readback\": true, \"offset\": 6, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\", \"source_file\": \"標本 1.rio\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "標本 1.rio"
+   ]
+  }
+ ]
+}

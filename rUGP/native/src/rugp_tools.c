@@ -1,0 +1,94 @@
+/* rugp-tools: one executable for the C ports of the rUGP Python command-line
+ * tools. This file is the whole build (a unity build): it includes the shared
+ * code in common/, the format code ported from rUGP/formats, and one file per
+ * tool in tools/. Each tool defines `int rugp_cmd_<name>(int argc, char **argv)`
+ * where argv[0] is the subcommand name and the remaining arguments are UTF-8
+ * (WTF-8 on Windows, so unpaired surrogates survive).
+ *
+ * Adding a tool: write src/tools/<name>.c, add one #include below and one row
+ * to rugp_commands.
+ *
+ * Define RUGP_NO_MAIN to include everything without main() (tests/run_tests.c).
+ */
+#ifndef _WIN32
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+#endif
+
+#include "common/base.c"
+#include "common/io.c"
+#include "common/utf.c"
+#include "common/pyint.c"
+#include "common/json.c"
+#include "common/path.c"
+#include "common/sha256.c"
+#include "common/fileio.c"
+#include "common/args.c"
+#include "common/csv.c"
+
+#include "images/crimp.c"
+#include "rio/crsa.c"
+#include "rio/cvm_msg3_pool.c"
+#include "rio/crsa_text.c"
+
+#include "tools/verify_route_closure.c"
+#include "tools/inspect_crimp.c"
+#include "tools/extract_crsa_text.c"
+
+typedef struct rugp_command {
+    const char *name;
+    int (*run)(int argc, char **argv);
+} rugp_command;
+
+static const rugp_command rugp_commands[] = {
+    {"verify-route-closure", rugp_cmd_verify_route_closure},
+    {"inspect-crimp", rugp_cmd_inspect_crimp},
+    {"extract-crsa-text", rugp_cmd_extract_crsa_text},
+};
+
+#define RUGP_COMMAND_COUNT (sizeof rugp_commands / sizeof rugp_commands[0])
+
+static void rugp_tools_usage(int stream) {
+    rugp_io_puts(stream, "usage: rugp-tools <command> [arguments...]\n\ncommands:\n");
+    for (size_t i = 0; i < RUGP_COMMAND_COUNT; i++) rugp_io_printf(stream, "  %s\n", rugp_commands[i].name);
+}
+
+/* argv[0] is the program, argv[1] the subcommand. */
+static int rugp_tools_dispatch(int argc, char **argv) {
+    if (argc < 2) {
+        rugp_tools_usage(RUGP_STDERR);
+        return 2;
+    }
+    if (strcmp(argv[1], "-h") == 0 || strcmp(argv[1], "--help") == 0) {
+        rugp_tools_usage(RUGP_STDOUT);
+        return 0;
+    }
+    for (size_t i = 0; i < RUGP_COMMAND_COUNT; i++)
+        if (strcmp(argv[1], rugp_commands[i].name) == 0) return rugp_commands[i].run(argc - 1, argv + 1);
+    rugp_io_printf(RUGP_STDERR, "rugp-tools: unknown command '%s'\n", argv[1]);
+    rugp_tools_usage(RUGP_STDERR);
+    return 2;
+}
+
+#ifndef RUGP_NO_MAIN
+#ifdef _WIN32
+int wmain(int argc, wchar_t **wargv) {
+    rugp_io_init();
+    char **argv = (char **)rugp_xcalloc((size_t)argc + 1, sizeof(char *));
+    for (int i = 0; i < argc; i++) argv[i] = rugp_win_narrow(wargv[i], wcslen(wargv[i]));
+    int status = rugp_tools_dispatch(argc, argv);
+    rugp_io_flush();
+    for (int i = 0; i < argc; i++) free(argv[i]);
+    free(argv);
+    return status;
+}
+#else
+int main(int argc, char **argv) {
+    rugp_io_init();
+    int status = rugp_tools_dispatch(argc, argv);
+    rugp_io_flush();
+    return status;
+}
+#endif
+#endif

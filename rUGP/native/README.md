@@ -1,0 +1,44 @@
+# rugp-tools
+
+`rugp-tools` 是 rUGP 命令行工具的 C 版，一个可执行文件带多个子命令。每个子命令的参数、输出、写出的文件和退出码都和原来的 Python 工具逐字节一致；错误信息里的程序名也沿用原来的脚本名（例如 `verify_route_closure.py`），方便对照旧记录。只有 `--help` 的排版和未捕获异常时的输出不同：Python 打印 traceback，C 打印一行 `<prog>: internal error: <类型>: <信息>`，退出码同样是 1。
+
+## 构建
+
+需要 Zig 0.16.0（CI 也用这个版本）。在仓库根目录执行：
+
+```powershell
+$flags = '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-ffp-contract=off', '-DNO_GZIP', '-Ithird_party/zlib', '-municode'
+$zlib = 'adler32', 'deflate', 'trees', 'zutil' | ForEach-Object { "third_party/zlib/$_.c" }
+zig cc @flags rUGP/native/src/rugp_tools.c @zlib -o rUGP/native/build/rugp-tools.exe
+zig cc @flags rUGP/native/tests/run_tests.c @zlib -o rUGP/native/build/run-tests.exe
+```
+
+Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 `third_party/zlib` 里附带的 1.3.1 源码，只编译压缩需要的四个文件。`build/` 不进仓库。
+
+## 测试
+
+在仓库根目录运行 `rUGP/native/build/run-tests.exe`，可以加套件名只跑一部分，例如 `run-tests.exe inspect_crimp`。每个失败打印一行，最后打印各套件的检查数；有失败时退出码非零。
+
+`tests/data/` 里的期望输出是用 Python 版工具生成的，不含零售游戏文本。路径写成 `{ROOT}`、`{ROOT2}`、`{ROOT4}`，分别代表反斜杠写 1、2、4 次的用例目录；依赖 Windows 路径或系统错误文字的用例在其他平台上跳过。
+
+## 子命令
+
+| 子命令 | 原 Python 工具 | 用途 |
+| --- | --- | --- |
+| `verify-route-closure ROUTES IMAGE_MANIFEST [--expect-routes-sha256 H] [--expect-images-sha256 H]` | `rUGP/tools/images/verify_route_closure.py` | 不读游戏文件，核对光子 1,490 张图片的语言路由是否闭合 |
+| `inspect-crimp --source FILE --offset N --extent N` | `rUGP/tools/images/inspect_crimp.py` | 只读一段 CRimp 元数据，打印带类型的 JSON，不写文件 |
+| `extract-crsa-text --inventory JSON --game-id pf\|pm [--volume NAME=PATH ...] [--local-output CSV] [--template-output CSV] [--seeds CSV] [--limit N] [--expect-slots N] [--fail-on-warning] [--force]` | `rUGP/tools/text/extract_crsa_text.py` | 从 RIO 清单只读提取 CRsa 文本，写本地审校 CSV 和只含哈希的翻译模板 |
+
+## 代码结构
+
+- `src/rugp_tools.c`：整个程序的唯一编译入口（unity build），包含下面所有 `.c`，并有子命令表。
+- `src/common/`：公共代码，包括文件读写、JSON、CSV、参数解析（照 argparse 的行为）、UTF-8/UTF-16、Python 整数和字符串方法的对应实现。
+- `src/rio/`、`src/images/`：从 `rUGP/formats` 移植过来的格式代码，只移植工具实际用到的部分。
+- `src/tools/<name>.c`：每个子命令一个文件，入口是 `int rugp_cmd_<name>(int argc, char **argv)`。
+- `tests/run_tests.c`：测试入口；每个子命令的测试在 `tests/test_<name>.c`。
+
+新增子命令：写 `src/tools/<name>.c`，在 `src/rugp_tools.c` 里加一行 `#include` 和一行子命令表；测试同理在 `tests/run_tests.c` 里登记。
+
+## 生成的表
+
+`src/common/unicode_tables.h` 由 `generators/gen_unicode_tables.py` 用 Python 3.12 的字符串方法生成，让 C 版的 `isprintable()`、`isalpha()`、大小写转换等和 Python 完全一致。不要手改；升级 Python 版本后重新生成。它在 `.gitattributes` 里标了 `linguist-generated`。

@@ -34,6 +34,17 @@ jobs:
           cache: pip
       - name: Install pinned dependencies
         run: python -m pip install -r requirements-dev.txt
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
+        with:
+          version: 0.16.0
+      - name: Build and test rugp-tools
+        run: |
+          flags="-std=c11 -O2 -Wall -Wextra -Werror -ffp-contract=off -DNO_GZIP -Ithird_party/zlib"
+          zlib="third_party/zlib/adler32.c third_party/zlib/deflate.c third_party/zlib/trees.c third_party/zlib/zutil.c"
+          mkdir -p rUGP/native/build
+          zig cc $flags rUGP/native/src/rugp_tools.c $zlib -o rUGP/native/build/rugp-tools
+          zig cc $flags rUGP/native/tests/run_tests.c $zlib -o rUGP/native/build/run-tests
+          rUGP/native/build/run-tests
       - name: Test AGE2
         run: python -m unittest discover -s AGE2/tests -p "test_*.py" -v
       - name: Test rUGP
@@ -68,6 +79,21 @@ jobs:
           cache: pip
       - name: Install pinned dependencies
         run: python -m pip install -r requirements-dev.txt
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
+        with:
+          version: 0.16.0
+      - name: Build and test rugp-tools
+        shell: pwsh
+        run: |
+          $flags = '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-ffp-contract=off', '-DNO_GZIP', '-Ithird_party/zlib', '-municode'
+          $zlib = 'adler32', 'deflate', 'trees', 'zutil' | ForEach-Object { "third_party/zlib/$_.c" }
+          New-Item -ItemType Directory -Force rUGP/native/build | Out-Null
+          zig cc @flags rUGP/native/src/rugp_tools.c @zlib -o rUGP/native/build/rugp-tools.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          zig cc @flags rUGP/native/tests/run_tests.c @zlib -o rUGP/native/build/run-tests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rUGP/native/build/run-tests.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Windows regression tests
         shell: pwsh
         run: |

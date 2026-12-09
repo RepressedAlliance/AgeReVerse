@@ -1,0 +1,3431 @@
+{
+ "tool": "extract-crsa-text",
+ "cases": [
+  {
+   "name": "read_only_run_writes_local_audit_and_hash_only_template",
+   "python_test": "ExtractCrsaTextCliTests.test_read_only_run_writes_local_audit_and_hash_only_template",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "out/local.csv",
+    "--template-output",
+    "out/template.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"local.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"template.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out/local.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    },
+    {
+     "path": "out/template.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\n"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    }
+   ],
+   "listing": [
+    "fixture.rio",
+    "inventory.json",
+    "out/local.csv",
+    "out/template.csv"
+   ]
+  },
+  {
+   "name": "main_reports_only_portable_filenames",
+   "python_test": "ExtractCrsaTextCliTests.test_main_reports_only_portable_filenames",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--template-output",
+    "template.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": null, \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"template.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "template.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "refuses_output_collision",
+   "python_test": "ExtractCrsaTextCliTests.test_refuses_output_collision_and_extent_drift",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "fixture.rio"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: an output must not overwrite an inventory, seed, or RIO input\n",
+   "after": [
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ]
+  },
+  {
+   "name": "refuses_existing_without_force",
+   "python_test": "ExtractCrsaTextCliTests.test_refuses_output_collision_and_extent_drift",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "existing.csv",
+     "text": "keep"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "existing.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: refusing to overwrite existing output without --force: existing.csv\n",
+   "after": [
+    {
+     "path": "existing.csv",
+     "text": "keep"
+    }
+   ]
+  },
+  {
+   "name": "force_overwrites_existing",
+   "python_test": "ExtractCrsaTextCliTests.test_refuses_output_collision_and_extent_drift",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "existing.csv",
+     "text": "keep"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "existing.csv",
+    "--force"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"existing.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "existing.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ],
+   "listing": [
+    "existing.csv",
+    "fixture.rio",
+    "inventory.json"
+   ]
+  },
+  {
+   "name": "refuses_extent_drift",
+   "python_test": "ExtractCrsaTextCliTests.test_refuses_output_collision_and_extent_drift",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 88}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "local.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: CRsa extent mismatch for fixture.rio@0x40: catalog=88 decoded=87\n",
+   "after": [
+    {
+     "path": "local.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "expected_slot_mismatch_writes_nothing",
+   "python_test": "ExtractCrsaTextCliTests.test_expected_slot_count_is_a_prewrite_gate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "local.csv",
+    "--expect-slots",
+    "2"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: slot count mismatch: expected 2, extracted 1\n",
+   "after": [
+    {
+     "path": "local.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "expected_slot_mismatch_keeps_existing",
+   "python_test": "ExtractCrsaTextCliTests.test_expected_slot_count_is_a_prewrite_gate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "existing.csv",
+     "text": "reviewed output"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "existing.csv",
+    "--expect-slots",
+    "2",
+    "--force"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: slot count mismatch: expected 2, extracted 1\n",
+   "after": [
+    {
+     "path": "existing.csv",
+     "text": "reviewed output"
+    }
+   ]
+  },
+  {
+   "name": "expected_slot_match_writes",
+   "python_test": "ExtractCrsaTextCliTests.test_expected_slot_count_is_a_prewrite_gate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "local.csv",
+    "--expect-slots",
+    "1"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": 1, \"fail_on_warning\": false, \"local_output\": \"local.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "local.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ]
+  },
+  {
+   "name": "fail_on_warning_writes_nothing",
+   "python_test": "ExtractCrsaTextCliTests.test_fail_on_warning_is_a_prewrite_gate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 121}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000014a9d1368f552ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c0751d8e128d75fe48c1c0d0e10b1df748a5bf5e1f42d1d1fb0d72fe5dc3add8862a6d8c756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "local.csv",
+    "--fail-on-warning"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: extraction produced 1 warning(s): fixture.rio@0x40:ambiguous_ascii_display_pairs=1\n",
+   "after": [
+    {
+     "path": "local.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "warnings_reported_without_gate",
+   "python_test": "ExtractCrsaTextCliTests.test_fail_on_warning_is_a_prewrite_gate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 121}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000014a9d1368f552ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c0751d8e128d75fe48c1c0d0e10b1df748a5bf5e1f42d1d1fb0d72fe5dc3add8862a6d8c756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "local.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"local.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": [\"fixture.rio@0x40:ambiguous_ascii_display_pairs=1\"]}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "local.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,5D25AA182EE45D696E699E9CF0C566563AE826A3C5E185309BD130E286370D3D,882C6763DBDDE27C061E1D7485FBCBE960836CBD70E86D7DDCB028C5C0723836\n"
+    }
+   ]
+  },
+  {
+   "name": "args_missing_required",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: the following arguments are required: --inventory, --game-id\n",
+   "after": []
+  },
+  {
+   "name": "args_no_outputs",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: request --local-output, --template-output, or both\n",
+   "after": []
+  },
+  {
+   "name": "args_limit_zero",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--limit",
+    "0",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: --limit must be positive\n",
+   "after": []
+  },
+  {
+   "name": "args_limit_not_int",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--limit",
+    "0x1",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: argument --limit: invalid int value: '0x1'\n",
+   "after": []
+  },
+  {
+   "name": "args_expect_negative",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--expect-slots",
+    "-1",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: --expect-slots must be non-negative\n",
+   "after": []
+  },
+  {
+   "name": "args_volume_without_value",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "i",
+    "--game-id",
+    "g",
+    "--volume"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: argument --volume: expected one argument\n",
+   "after": []
+  },
+  {
+   "name": "args_volume_dash_value",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "i",
+    "--game-id",
+    "g",
+    "--volume",
+    "-x=y"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: argument --volume: expected one argument\n",
+   "after": []
+  },
+  {
+   "name": "args_ambiguous_prefix",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--l",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: ambiguous option: --l could match --local-output, --limit\n",
+   "after": []
+  },
+  {
+   "name": "args_abbreviations",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inv",
+    "inventory.json",
+    "--vol",
+    "fixture.rio=fixture.rio",
+    "--game",
+    "synthetic",
+    "--templ",
+    "t.csv",
+    "--lim",
+    "5",
+    "--expect",
+    "1"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": 1, \"fail_on_warning\": false, \"local_output\": null, \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "args_flag_with_value",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--force=yes",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: extract_crsa_text.py [-h] --inventory INVENTORY\n                            [--volume DECLARED_NAME=PATH] --game-id GAME_ID\n                            [--local-output LOCAL_OUTPUT]\n                            [--template-output TEMPLATE_OUTPUT]\n                            [--seeds SEEDS] [--limit LIMIT]\n                            [--expect-slots EXPECT_SLOTS] [--fail-on-warning]\n                            [--force]\nextract_crsa_text.py: error: argument --force: ignored explicit argument 'yes'\n",
+   "after": []
+  },
+  {
+   "name": "inventory_missing",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: [WinError 2] The system cannot find the file specified: '{ROOT2}\\\\inventory.json'\n",
+   "after": []
+  },
+  {
+   "name": "volume_binding_without_equals",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: --volume requires DECLARED_NAME=PATH, got 'fixture.rio'\n",
+   "after": []
+  },
+  {
+   "name": "volume_binding_empty_name",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "=fixture.rio",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: invalid or duplicate volume binding: '=fixture.rio'\n",
+   "after": []
+  },
+  {
+   "name": "volume_binding_empty_path",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: invalid or duplicate volume binding: 'fixture.rio='\n",
+   "after": []
+  },
+  {
+   "name": "volume_binding_duplicate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--volume",
+    "fixture.rio=inventory.json",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: invalid or duplicate volume binding: 'fixture.rio=inventory.json'\n",
+   "after": []
+  },
+  {
+   "name": "volume_binding_missing_file",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "a=missing.rio",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: [WinError 2] The system cannot find the file specified: '{ROOT2}\\\\missing.rio'\n",
+   "after": []
+  },
+  {
+   "name": "volume_is_directory",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [
+    "folder"
+   ],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "a=folder",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: volume is not a file: folder\n",
+   "after": []
+  },
+  {
+   "name": "volume_none_given",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: at least one --volume DECLARED_NAME=PATH is required\n",
+   "after": []
+  },
+  {
+   "name": "volume_equals_in_path",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "a=b.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=a=b.rio",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"x.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "x.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\ng:static:fixture.rio:0000000064:00000021,g,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ]
+  },
+  {
+   "name": "same_output_twice",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "same.csv",
+    "--template-output",
+    "./SAME.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: local and template outputs must be different files\n",
+   "after": []
+  },
+  {
+   "name": "output_is_inventory",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--template-output",
+    "inventory.json"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: an output must not overwrite an inventory, seed, or RIO input\n",
+   "after": []
+  },
+  {
+   "name": "output_is_seed",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset,payload_offset\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--template-output",
+    "seeds.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: an output must not overwrite an inventory, seed, or RIO input\n",
+   "after": []
+  },
+  {
+   "name": "outputs_both_exist",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "a.csv",
+     "text": "1"
+    },
+    {
+     "path": "b.csv",
+     "text": "2"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "a.csv",
+    "--template-output",
+    "b.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: refusing to overwrite existing output without --force: a.csv, b.csv\n",
+   "after": []
+  },
+  {
+   "name": "inventory_invalid_json",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: cannot read inventory JSON inventory.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n",
+   "after": []
+  },
+  {
+   "name": "inventory_invalid_utf8",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "hex": "efbbbf7b22c328227d"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: cannot read inventory JSON inventory.json: 'utf-8' codec can't decode byte 0xc3 in position 2: invalid continuation byte\n",
+   "after": []
+  },
+  {
+   "name": "inventory_no_nodes",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"nodes\": {}}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: inventory JSON has no nodes array\n",
+   "after": []
+  },
+  {
+   "name": "inventory_root_list",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "[]"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: inventory JSON has no nodes array\n",
+   "after": []
+  },
+  {
+   "name": "inventory_bad_schema",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"nodes\": [], \"schema\": [1]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: unsupported inventory schema: [1]\n",
+   "after": []
+  },
+  {
+   "name": "inventory_missing_schema",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"nodes\": []}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: unsupported inventory schema: None\n",
+   "after": []
+  },
+  {
+   "name": "inventory_deep_json",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+   "after": []
+  },
+  {
+   "name": "inventory_no_crsa_nodes",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRip\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: inventory contains no selected CRsa nodes\n",
+   "after": []
+  },
+  {
+   "name": "inventory_node_not_object",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}, \"CRsa\"]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "AttributeError: 'str' object has no attribute 'get'",
+   "after": []
+  },
+  {
+   "name": "node_offset_not_integer",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": \"0x40\", \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: CRsa catalog node has a non-integer offset or extent\n",
+   "after": []
+  },
+  {
+   "name": "node_offset_null",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": null, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: CRsa catalog node has a non-integer offset or extent\n",
+   "after": []
+  },
+  {
+   "name": "node_offset_string_int",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": \" 64 \", \"global_offset\": 64, \"extent\": \"87\"}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"x.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "x.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ]
+  },
+  {
+   "name": "node_offset_float",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64.9, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"x.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "x.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ]
+  },
+  {
+   "name": "node_offset_nan",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": NaN, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: CRsa catalog node has a non-integer offset or extent\n",
+   "after": []
+  },
+  {
+   "name": "node_offset_infinity",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": -Infinity, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "OverflowError: cannot convert float infinity to integer",
+   "after": []
+  },
+  {
+   "name": "node_offset_bool",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": true, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: cannot decode CRsa fixture.rio@0x1: 0x1 is not the expected CRsa record: 00 00 00 00 00 00 00 00 00 00 00\n",
+   "after": []
+  },
+  {
+   "name": "node_extent_missing",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: catalog extent is outside fixture.rio: offset=64 extent=-1\n",
+   "after": []
+  },
+  {
+   "name": "node_offset_negative_big",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": -1000000000000000000000000000000, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: catalog extent is outside fixture.rio: offset=-1000000000000000000000000000000 extent=87\n",
+   "after": []
+  },
+  {
+   "name": "node_extent_past_end",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 1000000}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: catalog extent is outside fixture.rio: offset=64 extent=1000000\n",
+   "after": []
+  },
+  {
+   "name": "node_extent_big",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 1000000000000000000000000000000}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: catalog extent is outside fixture.rio: offset=64 extent=1000000000000000000000000000000\n",
+   "after": []
+  },
+  {
+   "name": "node_missing_binding",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"other.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: missing --volume binding for 'other.rio'\n",
+   "after": []
+  },
+  {
+   "name": "node_volume_missing_key",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: missing --volume binding for ''\n",
+   "after": []
+  },
+  {
+   "name": "node_volume_number",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": 7, \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "7=fixture.rio",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"x.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "x.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\ng:static:7:0000000064:00000021,g,7,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ]
+  },
+  {
+   "name": "node_bad_rio_name",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"a:b\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "a:b=fixture.rio",
+    "--game-id",
+    "g",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: invalid declared RIO filename: 'a:b'\n",
+   "after": []
+  },
+  {
+   "name": "node_wrong_offset_decode_error",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 65, \"global_offset\": 64, \"extent\": 86}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: cannot decode CRsa fixture.rio@0x41: 0x41 is not the expected CRsa record: 05 6e 03 01 00 00 00 00 00 00 34\n",
+   "after": []
+  },
+  {
+   "name": "corrupt_record_checksum",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9914126e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: cannot decode CRsa fixture.rio@0x40: CRsa checksum mismatch at 0x28: EEA1 != E836\n",
+   "after": []
+  },
+  {
+   "name": "game_id_invalid",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "Bad",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: --game-id must contain lowercase ASCII letters, digits, or hyphens\n",
+   "after": []
+  },
+  {
+   "name": "game_id_trailing_newline",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "pf\n",
+    "--local-output",
+    "x.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: --game-id must contain lowercase ASCII letters, digits, or hyphens\n",
+   "after": []
+  },
+  {
+   "name": "two_records_sorted_with_csv_quoting",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"z/second\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"b.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}, {\"logical_path\": \"a, \\\"quoted\\\"\\r\\nline\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"a.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}, {\"logical_path\": \"skip\", \"class\": \"CRio\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "a.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "b.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "b.rio=b.rio",
+    "--volume",
+    "a.rio=a.rio",
+    "--game-id",
+    "pf-2",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 2, \"slots\": 2, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\npf-2:static:a.rio:0000000064:00000021,pf-2,a.rio,\"a, \"\"quoted\"\"\r\nline\",64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\npf-2:static:b.rio:0000000064:00000021,pf-2,b.rio,z/second,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\npf-2:static:a.rio:0000000064:00000021,pf-2,a.rio,\"a, \"\"quoted\"\"\r\nline\",64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\npf-2:static:b.rio:0000000064:00000021,pf-2,b.rio,z/second,64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "limit_one",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"z\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"b.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}, {\"logical_path\": \"y\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"a.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "a.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "b.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "b.rio=b.rio",
+    "--volume",
+    "a.rio=a.rio",
+    "--game-id",
+    "pf",
+    "--limit",
+    "1",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": null, \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\npf:static:a.rio:0000000064:00000021,pf,a.rio,y,64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    }
+   ]
+  },
+  {
+   "name": "duplicate_stable_id",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"one\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}, {\"logical_path\": \"two\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: duplicate extracted stable_id: synthetic:static:fixture.rio:0000000064:00000021\n",
+   "after": [
+    {
+     "path": "l.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "logical_path_surrogate",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"\\ud800\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "encoding with 'utf-8-sig' codec failed",
+   "after": [
+    {
+     "path": "l.csv",
+     "absent": true
+    },
+    {
+     "path": "t.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "template_name_surrogate",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--template-output",
+    "t\ud800.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 166: surrogates not allowed",
+   "after": [
+    {
+     "path": "t\ud800.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,script/menu,64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "seeds_match_existing_slot",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "﻿rio_file,block_offset,payload_offset\r\n\r\nfixture.rio,0x40,33\r\nfixture.rio,64,0X21\r\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: text scan failed for fixture.rio@0x40: unterminated UTF-16LE string at 46\n",
+   "after": [
+    {
+     "path": "l.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "seeds_unused_record",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset,payload_offset\nother.rio,0x10,4\nfixture.rio,64,33\nother.rio,0x2,4\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: text scan failed for fixture.rio@0x40: unterminated UTF-16LE string at 46\n",
+   "after": [
+    {
+     "path": "l.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "seeds_missing_columns",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset\nfixture.rio,64\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed CSV requires columns rio_file,block_offset,payload_offset\n",
+   "after": []
+  },
+  {
+   "name": "seeds_empty_file",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": ""
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed CSV requires columns rio_file,block_offset,payload_offset\n",
+   "after": []
+  },
+  {
+   "name": "seeds_blank_header_line",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "\nrio_file,block_offset,payload_offset\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed CSV requires columns rio_file,block_offset,payload_offset\n",
+   "after": []
+  },
+  {
+   "name": "seeds_invalid_integer",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset,payload_offset\n\nfixture.rio,64,33\nfixture.rio,x40,1\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed row 3: invalid integer 'x40'\n",
+   "after": []
+  },
+  {
+   "name": "seeds_negative_integer",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "payload_offset,rio_file,block_offset\n-1,fixture.rio,64\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed row 2: integer must be non-negative: '-1'\n",
+   "after": []
+  },
+  {
+   "name": "seeds_short_row",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset,payload_offset\nfixture.rio,64\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "AttributeError: 'NoneType' object has no attribute 'lower'",
+   "after": []
+  },
+  {
+   "name": "seeds_none_rio_unused",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "block_offset,payload_offset,rio_file\n0x10,4\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed CSV contains records absent from the selected catalog: None@0x10\n",
+   "after": []
+  },
+  {
+   "name": "seeds_none_and_str_unused",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "block_offset,payload_offset,rio_file\n0x10,4\n0x11,4,x.rio\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "TypeError: '<' not supported between instances of 'str' and 'NoneType'",
+   "after": []
+  },
+  {
+   "name": "seeds_quoted_fields",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "\"rio_file\",block_offset,payload_offset\n\"fixture.rio\",\"6\"\"4\",33\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed row 2: invalid integer '6\"4'\n",
+   "after": []
+  },
+  {
+   "name": "seeds_invalid_utf8",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "hex": "72696f5f66696c652c626c6f636b5f6f66667365742c7061796c6f61645f6f66667365740a666978747572652e72696f2c36342c33330aff0a"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 55: invalid start byte",
+   "after": []
+  },
+  {
+   "name": "seeds_duplicate_columns",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset,payload_offset,block_offset\nfixture.rio,64,33,64\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: text scan failed for fixture.rio@0x40: unterminated UTF-16LE string at 46\n",
+   "after": [
+    {
+     "path": "l.csv",
+     "absent": true
+    }
+   ]
+  },
+  {
+   "name": "seeds_nul_in_rio_name",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    },
+    {
+     "path": "seeds.csv",
+     "text": "rio_file,block_offset,payload_offset\nother\u0000.rio,0x10,4\n"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "seeds.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: seed CSV contains records absent from the selected catalog: other\u0000.rio@0x10\n",
+   "after": []
+  },
+  {
+   "name": "logical_path_nul_and_controls",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"a\\u0000b\\u0001,\\t\\\"\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,\"a\u0000b\u0001,\t\"\"\",64,21,27,31,17,47,counted_unicode_string,inline_length_record,選択肢,選択肢,Choice,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000021,synthetic,fixture.rio,\"a\u0000b\u0001,\t\"\"\",64,21,27,31,17,47,counted_unicode_string,inline_length_record,3,U+0002,1314DF46E150262CF1797420576CAFF5504AA28AD21BC91E68EEDDA134498F41,348484C77CCF3E4693F65C4B632303C80D6119B0B6D4E2C2231DF2687A9FCB79,4D381D7AA36D1FD33AF2F90338A6C15D6947255B6486CFFBF3F5DAD3E9D07FAB,8A33F7AAC4D63C25C9D20219038C28B2C07571F960B8EC2FBAC6712021D67753,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "seeds_missing_file",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "none.csv",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: [WinError 2] The system cannot find the file specified: '{ROOT2}\\\\none.csv'\n",
+   "after": []
+  },
+  {
+   "name": "seeds_is_directory",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [
+    "sd"
+   ],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"source\": {\"ici_name\": \"fixture.rio.ici\", \"main_rio_name\": \"fixture.rio\"}, \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 87}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000034a9d1368f542ec9911426e47d9253bbd6b4b87b6d922ecc94a184bdb9a904937e5cb99fafa48669a1eee21954e21c973aa2b3b595091ff748d6892c1323deb8ee6878d34ab6c9beef52c075756e746f75636865642d7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--seeds",
+    "sd",
+    "--local-output",
+    "l.csv"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "extract_crsa_text: error: cannot read seed CSV sd: [Errno 13] Permission denied: '{ROOT2}\\\\sd'\n",
+   "after": []
+  },
+  {
+   "name": "crsa_text_payload_00",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 133}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001ea9d136df552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66aad8862af24de271518d1cfe3fc1b3d03c007461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 0, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_01",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 137}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001aa9d136ff552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66a8d8862afa4de271518d1cfe1ac1b9d09c0b1ff79c017461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 0, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_02",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 133}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001ea9d136df552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66aad8862af24de271518d1cfe5ae1b3d008027461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 0, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_03",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 61}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000052a9d136bf572ec91d8e518d1cfe3fc1a3e0da0b79f72ea5855e1942d7d1e60d0dce35f3e8d8e92acb75c37159bd1cfe8a017461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 0, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_04",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 233}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e0301000000000000bca9d136cf502ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a5c7de4a42b2d1950d1c9e38c3afd8842ad80fe771548d1cfe3ac1b3d0950b13f748a5ec5e7a42b2d1940db95b9c660a7d238fc41847d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c660a7d238f505447d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66bbd8862a2e4ee271558d1cfe3bc1b3d0b46071c7b8f6b2d47872b3d1940d17b0398d4a8b7f71c8499f0756bd1dfe3ac122087461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000170,synthetic,fixture.rio,script/menu,64,170,182,184,170,200,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,次の台詞。\u0001,次の台詞。<01>,下一句对白。\u0001,6,U+0001,B1AF768D347646BC9DBA8361348CFFE3743B68A16D0DB372AD361852BDD6AF7A,B0561A02F85DA51B0C5AAE0610136A7A9A9B1996ACBE869D1AA9C1009D12234E,30B55F7C639DB1341DD645B3395FEBB69CB18E24DEB92B3CB9BCD0AE2B714410,218F253D2C05321FAD72FB07499793854123536402A10CA0FD774F58B54631D8\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000170,synthetic,fixture.rio,script/menu,64,170,182,184,170,200,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,6,U+0001,B1AF768D347646BC9DBA8361348CFFE3743B68A16D0DB372AD361852BDD6AF7A,B0561A02F85DA51B0C5AAE0610136A7A9A9B1996ACBE869D1AA9C1009D12234E,30B55F7C639DB1341DD645B3395FEBB69CB18E24DEB92B3CB9BCD0AE2B714410,218F253D2C05321FAD72FB07499793854123536402A10CA0FD774F58B54631D8,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_05",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 45}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000006ca9d1364f562ec91d8fab8740fe46c1f0d0fa0b71f73ca5855e1442c7d1f10dca717461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000004,synthetic,fixture.rio,script/menu,64,4,4,8,0,24,counted_unicode_string,inline_length_record,,,Continue,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,101452F8CF62F86A9A3B097F025ADD8FFC9389C3BA9EF4526184B5EEE7630F39,8178C8F0CDE701180E23AE14FFDD9DB412D261E2F8DC886A5FB3D3C225166C99,101452F8CF62F86A9A3B097F025ADD8FFC9389C3BA9EF4526184B5EEE7630F39\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000004,synthetic,fixture.rio,script/menu,64,4,4,8,0,24,counted_unicode_string,inline_length_record,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,101452F8CF62F86A9A3B097F025ADD8FFC9389C3BA9EF4526184B5EEE7630F39,8178C8F0CDE701180E23AE14FFDD9DB412D261E2F8DC886A5FB3D3C225166C99,101452F8CF62F86A9A3B097F025ADD8FFC9389C3BA9EF4526184B5EEE7630F39,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_06",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 143}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000000a9d1362f552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d19fe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238f345847d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66a5d8862a064ee2711e8d4cfe3bc1b3d0b845989249a5ec5e85bdc0187461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,104,106,98,114,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,JP\u0001,JP<01>,中文\u0001,3,U+0001,7D727F6D076125FF9CE8AE2F168CF24C6DE3D678956B37177A44B80BCB175FF1,72ECB417A006546644749151F5177C9443FFFF8BC1F1774DCC43CA90DADF8975,E5233397DAD65BF23EFC87F713E628D9ED17E9AA883B9D3CE5B6606D732A647A,8ECBAB8228654395D5EBD77293793976A2F1EF49BC17A33C3103AAC4E8EFE3A0\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,104,106,98,114,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,3,U+0001,7D727F6D076125FF9CE8AE2F168CF24C6DE3D678956B37177A44B80BCB175FF1,72ECB417A006546644749151F5177C9443FFFF8BC1F1774DCC43CA90DADF8975,E5233397DAD65BF23EFC87F713E628D9ED17E9AA883B9D3CE5B6606D732A647A,8ECBAB8228654395D5EBD77293793976A2F1EF49BC17A33C3103AAC4E8EFE3A0,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_07",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 163}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e0301000000000000f2a9d136bf522ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66bcd8862a2a4ee271518d1cfe3fc1a3e0da0b79f72ea5855e1942d7d1e60d0dce35f3e8d8e92a0a37c37159bd1cfe8a017461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,134,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,\u0005,<05>,\u0005【Officer】「Go!」,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,31F1C79AE4E471D0621902C8A87477616ADD0179B60BE03C2E31D225ADA81ECD,D36C76A92B4CF839E6FF6C63F78A80AB432CA7AD7AE781D7BCFB47FBC05ACCC3,B6D03D9786539CB759FD68CAD58790918D86FF4BB61EB4E658B10DC24E2BEC9A\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,134,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,31F1C79AE4E471D0621902C8A87477616ADD0179B60BE03C2E31D225ADA81ECD,D36C76A92B4CF839E6FF6C63F78A80AB432CA7AD7AE781D7BCFB47FBC05ACCC3,B6D03D9786539CB759FD68CAD58790918D86FF4BB61EB4E658B10DC24E2BEC9A,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_08",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 137}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001aa9d136ff552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66a8d8862afa4de271518d1cfeddbf5eae973b1ff782137461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,110,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,\u0005,<05>,继续。,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,FF227B6956B0E7AC9AA096797F5ABA1A223B651095937D0C1F5C8F12B2EC0521,8F183D5D1471DB9E7D1CA52E842DEB8EF99375B2520B6D908D971F1C278D0755,299DE467027EDCB83685BD690815E6C0CA362CD6CD1BB72FD2FCEA4FF121603C\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,110,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,FF227B6956B0E7AC9AA096797F5ABA1A223B651095937D0C1F5C8F12B2EC0521,8F183D5D1471DB9E7D1CA52E842DEB8EF99375B2520B6D908D971F1C278D0755,299DE467027EDCB83685BD690815E6C0CA362CD6CD1BB72FD2FCEA4FF121603C,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_09",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 133}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001ea9d136df552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66aad8862af24de271518d1cfe1ce1b3d020017461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,106,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,\u0005,<05>,…,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,3097E55A63D8A4063FC3615164C158300C28138908ACBDDD35AB20EB2C910BF7,D774C862B8AEA7816DE63D06520D4627A60ADDA7FD94E7BBFEE4D306A8D6F459,487C49945726C9B4C188B83062A2CC46BC4FE51BE53E4B3EBA43D565EDD7A34B\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,106,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,3097E55A63D8A4063FC3615164C158300C28138908ACBDDD35AB20EB2C910BF7,D774C862B8AEA7816DE63D06520D4627A60ADDA7FD94E7BBFEE4D306A8D6F459,487C49945726C9B4C188B83062A2CC46BC4FE51BE53E4B3EBA43D565EDD7A34B,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_10",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 135}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000018a9d136ef552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1ffe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238ffc5747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66a9d8862af64de271518d1cfe0719330e950b720a7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,108,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,\u0005,<05>,🚀,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,858AE3E3C32AC1EADBE3A106D0596C7B90FB016FBAD5C5E3F62036082A133DCA,E13AF351A701D4785DA60328138BE68428916F75974BACE49B676E67E8A08A8B,0139656B0068FA59D63A51B4B6427347FAB0759CC1C18563D9329C649A02B695\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,100,102,98,108,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,1,U+0005,2921A11F25DADAA24AA79A548E4E81508C2E5E56AF2D833D65E2BCCE448CE2F5,858AE3E3C32AC1EADBE3A106D0596C7B90FB016FBAD5C5E3F62036082A133DCA,E13AF351A701D4785DA60328138BE68428916F75974BACE49B676E67E8A08A8B,0139656B0068FA59D63A51B4B6427347FAB0759CC1C18563D9329C649A02B695,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_11",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 161}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e0301000000000000f0a9d136af522ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1efe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238fe05747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66bdd8862a264ee271548d19fe2af1fcd0f30b79f721a58f5e1f42c0d1853d10ce7ec3c0d8a72a223fef41548dc4007461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,132,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,,,\u0005【Officer】「Go!」,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,ECB67D0F324FB3AA70C13A762015FD423757D108B081E8005056BC6ED429C9C9,486B2DC67B97C8A1FE149E51D3D210B7E3CB9FC935C72BC04B861DAF1F34AC2B,D1B0709B90C6AC49F4A86BDED2F192A15D090178484804FC0CA363BC6207F2FD\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,132,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,ECB67D0F324FB3AA70C13A762015FD423757D108B081E8005056BC6ED429C9C9,486B2DC67B97C8A1FE149E51D3D210B7E3CB9FC935C72BC04B861DAF1F34AC2B,D1B0709B90C6AC49F4A86BDED2F192A15D090178484804FC0CA363BC6207F2FD,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_12",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 135}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e030100000000000018a9d136ef552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1efe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238fe05747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66a9d8862af64de271548dfb80d7bfb1e0950b46137461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,108,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,,,继续。,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,5D3F4A9DFA2E16DA077FB140F11C2127A4418E04A4FDF0EA52FA8873E5561831,2CDDD803EA8740D97B9D5C7F46BB7A44F25D628890BFFA67365E56BD2C949775,6F33C1F6C25854BF18EA6C1C0A21B15CB715224EC4E2674DCA068642953B0A22\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,108,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,5D3F4A9DFA2E16DA077FB140F11C2127A4418E04A4FDF0EA52FA8873E5561831,2CDDD803EA8740D97B9D5C7F46BB7A44F25D628890BFFA67365E56BD2C949775,6F33C1F6C25854BF18EA6C1C0A21B15CB715224EC4E2674DCA068642953B0A22,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_13",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 131}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001ca9d136cf552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1efe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238fe05747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66abd8862aee4de271548d3ade3ac1f8007461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,104,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,,,…,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,8062A46EC9066ED7608BD0139AE0A491FCE5F82F42DDA8DAA30A17ACD22BC937,1399111CAB13A9E288A6AB02B70E75FAD87FE6696B3F745059E4020CE960B26D,5AE57A34761F16D63782406D42AFCA566EBF7F1AC388769C5DF50D9037ADA065\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,104,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,8062A46EC9066ED7608BD0139AE0A491FCE5F82F42DDA8DAA30A17ACD22BC937,1399111CAB13A9E288A6AB02B70E75FAD87FE6696B3F745059E4020CE960B26D,5AE57A34761F16D63782406D42AFCA566EBF7F1AC388769C5DF50D9037ADA065,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_14",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 133}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e03010000000000001ea9d136df552ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d1efe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238fe05747d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66aad8862af24de271548d2126ba1fb3d0400a7461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,106,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,,,🚀,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,2FC19D172FB36F14A84F2F6488DB7B6DDFE03CC25C3E853EC434290BAAAB8C90,4CBC1108E37227CBE62866CA261EA05EAB45756B775F2C055DD9A5842F3DF398,6B535DCE6B0821A951FAD3D7D6220100296EC5CB0849A1CFD4366EE230560F41\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,98,100,98,106,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,0,,E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855,2FC19D172FB36F14A84F2F6488DB7B6DDFE03CC25C3E853EC434290BAAAB8C90,4CBC1108E37227CBE62866CA261EA05EAB45756B775F2C055DD9A5842F3DF398,6B535DCE6B0821A951FAD3D7D6220100296EC5CB0849A1CFD4366EE230560F41,,untranslated\n"
+    }
+   ]
+  },
+  {
+   "name": "crsa_text_payload_15",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "inventory.json",
+     "text": "{\"schema\": \"muvluv-rugp-rio-inventory/v1\", \"mode\": \"read_only\", \"nodes\": [{\"logical_path\": \"script/menu\", \"class\": \"CRsa\", \"kind\": \"script\", \"volume\": \"fixture.rio\", \"volume_offset\": 64, \"global_offset\": 64, \"extent\": 162}]}"
+    },
+    {
+     "path": "fixture.rio",
+     "hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000056e0301000000000000f1a9d136a7522ec91d8e418d1994e0f0ce2f910b1ff749a5ec3e7b42b2d1960d1dfe39c3afd8862ab390e271548d19fe3ac1b3d0950b1ff748a549fbdfe7177431a8b95b9c660a7d238f345847d4f128b95b9f64167530aeba52ed0049fbdfe7177431a8b95b9c66a3d8862a0e4ee2712300d7843bc1b3d0c60b6bf729a5825e1e42b3d1940d7e9757a2dda1ab59e772971732e4645d067461696c"
+    }
+   ],
+   "args": [
+    "--inventory",
+    "inventory.json",
+    "--volume",
+    "fixture.rio=fixture.rio",
+    "--game-id",
+    "synthetic",
+    "--local-output",
+    "l.csv",
+    "--template-output",
+    "t.csv"
+   ],
+   "exit": 0,
+   "stdout": "{\"expected_slots\": null, \"fail_on_warning\": false, \"local_output\": \"l.csv\", \"mode\": \"read_only_inputs\", \"records\": 1, \"slots\": 1, \"status\": \"PASS\", \"template_output\": \"t.csv\", \"warnings\": []}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "l.csv",
+     "text": "﻿stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_text,source_text_visible,existing_translation_text,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,104,106,98,120,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,起立\u0001,起立<01>,Stand\u0001,3,U+0001,E22D046000767F71BDC6469D20337257100AF1AA0525A9486CDC9F6E2770E020,2D6DCEA2555A109857897799AFD8487EFAA82F7C6C55C3FB70E86CD887318761,57485E5ACCAAC04F55E6AB3E065227B7CE3CDB827DF439A751FD8AF7929EEBA7,8827324CFD1C72897E3C3EA11027CC25C71D8D960EEA7C18466A8D556D8E9DA8\n"
+    },
+    {
+     "path": "t.csv",
+     "text": "stable_id,game_id,rio_file,logical_path,block_offset,payload_offset,source_end,translation_offset,identity_start,identity_end,slot_kind,extraction_evidence,source_code_units,control_codes,source_field_sha256,source_identity_sha256,record_sha256,payload_sha256,target_text,review_status\nsynthetic:static:fixture.rio:0000000064:00000098,synthetic,fixture.rio,script/menu,64,98,104,106,98,120,cvmmsg3_indexed_pool,cvmmsg3_exact_reference,3,U+0001,E22D046000767F71BDC6469D20337257100AF1AA0525A9486CDC9F6E2770E020,2D6DCEA2555A109857897799AFD8487EFAA82F7C6C55C3FB70E86CD887318761,57485E5ACCAAC04F55E6AB3E065227B7CE3CDB827DF439A751FD8AF7929EEBA7,8827324CFD1C72897E3C3EA11027CC25C71D8D960EEA7C18466A8D556D8E9DA8,,untranslated\n"
+    }
+   ]
+  }
+ ]
+}

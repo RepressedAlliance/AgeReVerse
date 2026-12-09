@@ -3,6 +3,7 @@
 
 # Generated metadata is reviewable on demand; keep source changes visible in PRs.
 rUGP/evidence/photon/images/static-review-*/catalog.json linguist-generated=true
+rUGP/native/src/common/unicode_tables.h linguist-generated=true
 
 # These runtime-bound CSVs contain meaningful CRLF controls inside quoted
 # fields.  Preserve their exact bytes; generic line-ending normalization would
