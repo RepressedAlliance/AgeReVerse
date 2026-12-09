@@ -57,12 +57,121 @@ python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.e
 
 ## BETA 0.2.1 说话人颜色
 
-正式 0.2.0 的旧档首句表可从对应发行 DLL 读取。准备对应的 0.1.3 基线及 0.2.0 发行 DLL，选择作品后重新链接。
+[PF](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1) 和
+[PM](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1)
+的公开附件清单保留打包时的 `source_commit`
+`ece9c7f14dc736586440afa8a4eb2c1a5ad3035f`。两个公开标签均指向
+`9f2fe6e158f82fcadf4b57db0be026ec36acfae3`。该提交与打包提交的
+`rUGP/runtime` 树完全相同，树对象均为
+`d17bae244feca1de3552d3de125a4b1da9d42bdb`。
+
+### 1. 准备 0.1.3 基线
+
+在 Windows 上准备 Python 3.12、Pillow、锁定的 Zig 0.16.0（x86-64 版）
+及 .NET Framework 4.x 的 64 位 `csc.exe`。下面以 PF 为例。重建 PM 时
+将 `$game` 改为 `'pm'`，使用该作的下载和独立工作目录。
 
 ```powershell
-python rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py --game pf --zig <zig.exe> --output <重新链接的DLL> --previous-dll <0.1.3基线DLL> --save-dialogue-from-020 <0.2.0发行DLL> --slot-chapter-names --speaker-color-candidate
+git worktree add --detach ../photon-021-source 9f2fe6e158f82fcadf4b57db0be026ec36acfae3
+Set-Location ../photon-021-source
+git rev-parse 'HEAD:rUGP/runtime'
+
+$game = 'pf'
+$zig = (Get-Command zig).Source
+$work = [IO.Path]::GetFullPath("../photon-021-$game")
+$rebuild = 'rUGP/runtime/releases/photon-beta-0.1.3/rebuild.py'
+$baseDll = "$work/base/Ages3ResT.dll"
+py -3.12 $rebuild --game $game --zig $zig --output $baseDll
 ```
 
-PM 使用 `--game pm` 及对应 DLL。说话人颜色沿用原版匹配优先的规则，原版查找失败后才会用审过的日文别名在当前样式中重试。
+已有 0.1.3 底包时也可取其中的 `files/Ages3ResT.dll`，按本页开头的
+`pins.json` 对应值核对 SHA-256，再令 `$baseDll` 指向该文件。
 
-上面的输出使用 0.1.3 图片摘要。封包时，从 0.2.0 载荷核对其 PNG 和 RGBA 摘要，并用 `finalize_candidate_runtime` 将校验过的差异应用到重新链接的 DLL。先用同一命令省略 `--speaker-color-candidate` 构建对照 DLL，验证应用图片摘要后可逐字节重现 0.2.0 发行 DLL。
+### 2. 从 0.2.0 取运行库和摘要输入
+
+从 [PF BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0)
+或 [PM BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0)
+把玩家 ZIP、发行清单和 `SHA256SUMS` 下载到 `$work`。用 `SHA256SUMS`
+核对 ZIP 和清单，然后取安装器内嵌的载荷。
+
+```powershell
+$release020 = Get-Content -Raw -Encoding utf8 "$work/$game-release-manifest.json" | ConvertFrom-Json
+$zip020 = Join-Path $work $release020.asset
+if ((Get-FileHash -LiteralPath $zip020).Hash -ne $release020.sha256) { throw '0.2.0 ZIP hash mismatch' }
+Expand-Archive -LiteralPath $zip020 -DestinationPath "$work/020"
+$exe020 = Join-Path "$work/020" $release020.installer
+if ((Get-FileHash -LiteralPath $exe020).Hash -ne $release020.installer_sha256) { throw '0.2.0 installer hash mismatch' }
+py -3.12 -m zipfile -e $exe020 "$work/payload020"
+$dll020 = "$work/payload020/files/Ages3ResT.dll"
+if ((Get-FileHash -LiteralPath $dll020).Hash -ne $release020.runtime_dll_sha256) { throw '0.2.0 runtime hash mismatch' }
+```
+
+以 0.2.0 内嵌清单 `package_manifest.20260910.json` 的 `files[].payload`
+为索引。校对各 PNG 的文件 SHA-256，再用 Pillow 的
+`Image.open(...).convert("RGBA").tobytes()` 计算解码像素的 SHA-256。
+每项摘要为两个按顺序拼接的 32 字节值（PNG 文件、RGBA 像素）。
+
+### 3. 构建 0.2.1 并回填摘要
+
+第一条生成 0.2.0 对照，第二条保留同一份旧档首句表和篇章名修复，同时启用说话人颜色。
+运行时优先按原名查找当前样式，原名未命中时用审过的日文别名重试。
+
+```powershell
+$common = @('--game', $game, '--zig', $zig, '--previous-dll', $baseDll,
+            '--save-dialogue-from-020', $dll020, '--slot-chapter-names')
+py -3.12 $rebuild @common --output "$work/control/Ages3ResT.dll"
+py -3.12 $rebuild @common --speaker-color-candidate --output "$work/linked/Ages3ResT.dll"
+```
+
+对照和 0.2.0 DLL 的长度及只读 `.rdata` 范围应相同。用
+`rebuild.read_only_data_range` 定位该范围，在 0.2.0 DLL 中查找第二步核对过的
+摘要对，逐项比较对照 DLL 同一偏移的 64 字节，只记录有差异的位置。
+按偏移排序去重，PF 应有 340 项，PM 应有 385 项。摘要 JSON 的顶层
+`sha256`、`linked_sha256` 分别是 0.2.0 DLL 和对照 DLL 的小写 SHA-256，
+`image_digests` 各项写入 `offset`（十进制文件偏移）、`before`（对照字节的
+十六进制）、`after`（核对过的摘要对的十六进制）和 `member`（PNG 成员名）。
+
+调用 `rebuild.finalize_candidate_runtime(linked, release, previous)` 回填，
+其中 `release` 为读出的摘要 JSON，`previous` 为 0.2.0 发行 DLL 的字节。
+先传入对照文件的字节，确认返回值与发行 DLL 逐字节一致。再传入开启颜色的
+链接产物，由函数定位迁移后的摘要槽位，将返回值保存为新的 `Ages3ResT.dll`。
+
+### 4. 重新封包
+
+以 0.2.0 安装器为模板，保留成员顺序及其他载荷的原字节，只替换
+`files/Ages3ResT.dll`、`package_manifest.20260910.json` 和
+`package_seal.20260910.json`。更新内嵌清单的版本、`build_id`、`package_id`
+及 DLL 的长度与 SHA-256，把 0.2.0 DLL 保留在 `accepted_bases`。最终版的
+`build_id` 为 `beta-0.2.1-combined-saved-speaker-colors`，包 ID 为
+`Photon-PF-BETA-0.2.1-r3` 或 `Photon-PM-BETA-0.2.1-r3`。若需复刻历史升级名单，
+从已发布 0.2.1 安装器的内嵌清单取早期 0.2.1 DLL 的白名单条目。重算 seal
+中的包 ID、清单长度与 SHA-256，保留原安装脚本的摘要。
+
+将载荷写为 `payload.zip`（DEFLATE，级别 3），用
+[`build_menu_candidate.compile_installer`](../../../evidence/photon/images/menu-r54/build_menu_candidate.py)
+或下列等价命令编译。`$csc` 是对应版本的编译器路径。`$moduleName` 取
+0.2.0 安装器的内部 .NET 模块名，可用同一工具的 `executable_parts` 从
+`#Strings` 读取。编译完成后，按发布清单的文件名将 EXE 与 `使用说明.txt`
+放回玩家 ZIP，更新说明里的版本号，按实际输出生成外部清单和 `SHA256SUMS`。
+
+```powershell
+& $csc /nologo /target:winexe /platform:anycpu /optimize+ `
+  /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll `
+  /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
+  "/out:$work/$moduleName" "/resource:$work/payload.zip,payload.zip" `
+  rUGP/packaging/windows/photon-beta-0.1.3/PhotonInstaller.cs
+```
+
+### 5. 校验
+
+用新安装器执行 `--verify <回执路径>`，等待退出并确认回执的 `verified` 为 `true`。
+比较 0.2.0 和新包的载荷成员，除上述三项外，PF 其余 1,368 项、PM 其余 1,843 项
+的 SHA-256 应相同。用 `executable_parts` 对照安装器的受管代码和用于比较的元数据。
+用 `Get-FileHash -Algorithm SHA256` 对照 0.2.1 公开清单的安装器摘要和
+`SHA256SUMS` 的 ZIP 摘要。整个 ZIP 或 EXE 的摘要会受封包元数据和编译器影响，
+最终运行库应与以下公开摘要逐字节匹配。
+
+| 作品 | 0.2.1 `Ages3ResT.dll` SHA-256 |
+| --- | --- |
+| PF | `A8215379AA310C7BEF58EB57FF6C7154981CDE7F10A022D2A633211F8048BF82` |
+| PM | `409883C4568DD501B021FDE6766562F1E9D52A4060C426F715A0A137F4D63625` |

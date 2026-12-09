@@ -2,6 +2,8 @@
 
 This checklist governs new releases. Historical AGE2 packages remain recorded separately from the current BETA installers; use the current download table and each release's manifest and validation scope in the [player guide](../player/README.md).
 
+For an AGE2 point release built from the current player ZIP, follow the [AGE2 point release procedure](../../AGE2/packaging/releases/point/README.md).
+
 ## 1. Freeze inputs
 
 - Record the game, Steam build/depot identity where available, and SHA-256 of every modified source file. A separately obtained clear-name depot manifest may be checked with [`verify_steam_depot_manifest.py`](../research/localization/tools/verify_steam_depot_manifest.py); the result proves content-map agreement, not Steam-signature authenticity.
