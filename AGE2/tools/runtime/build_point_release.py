@@ -1,10 +1,9 @@
 """Build an AGE2 point release from a published BETA ZIP and a pinned release spec.
 
 The spec under ``AGE2/packaging/releases/point/`` pins the published baseline,
-lists the localized images to replace from the title's tracked ``zh-Hans``
-directory, and can align Chinese GUI image slots or repair missing paths in
-specified layouts (see ``gui_locale_slots``). The runtime script and unrelated
-payload members are carried over byte for byte.
+can update Chinese EGPACK slots from the title's translation CSV, replace
+tracked localized images, or repair Chinese GUI image paths. The runtime
+script and unrelated payload members are carried over byte for byte.
 """
 
 import argparse
@@ -22,6 +21,8 @@ from .build_beta_03_release import HISTORY, RUNTIME, extend_history, json_bytes,
 from .build_maintenance_release import (
     AGE2, build_complete, compile_installer, compiler, file_sha, member_sha, write_member,
 )
+from .point_release_text import edit_text
+from ..text.refresh_translation_evidence import IMPERIAL, translation_path
 
 SPECS = AGE2 / 'packaging/releases/point'
 README = '安装说明.txt'
@@ -77,7 +78,13 @@ def write_payload(source, output, spec, original_layout_root=None):
         raise ValueError('Baseline installer has unexpected resources')
     images = localized_images(spec['game'], spec.get('localized_images', []))
     layouts, layout_changes = edit_layouts(source, spec, original_layout_root)
-    resources = {**images, **layouts}
+    if not isinstance(spec.get('text', False), bool):
+        raise ValueError('Release spec text must be true or false')
+    text = {}
+    if spec.get('text'):
+        game = IMPERIAL if spec['game'] == 'tm' else spec['game']
+        text = edit_text(source, game, AGE2.parent / translation_path(game))
+    resources = {**images, **layouts, **text}
     if not images.keys() <= paths:
         raise ValueError('An image replacement is not part of the baseline payload')
     if RUNTIME in resources:
@@ -119,7 +126,7 @@ def player_readme(old, spec, old_installer, installer):
     return '﻿'.encode() + text.encode('utf-8') if old.startswith(b'\xef\xbb\xbf') else text.encode()
 
 
-def build(spec, published, output, csc, original_layout_root=None):
+def build(spec, published, output, csc, original_layout_root=None, *, skip_installer_verify=False):
     baseline = spec['baseline']
     if file_sha(published) != baseline['archive_sha256']:
         raise ValueError('Published ZIP SHA-256 does not match the pinned baseline')
@@ -159,11 +166,13 @@ def build(spec, published, output, csc, original_layout_root=None):
                     if name in replacements:
                         changes[name] = {'previous_sha256': before, 'sha256': after}
                 unchanged = len(built.namelist()) - len(changes)
-            verify_path = Path(tmp) / 'verify.json'
-            subprocess.run([installer.resolve(), '--verify', verify_path], check=True, timeout=180)
-            verify = json.loads(verify_path.read_bytes())
-            if not verify['verified'] or Path(verify['temporaryRoot']).exists():
-                raise ValueError('Installer verification failed to finish cleanly')
+            verify = None
+            if not skip_installer_verify:
+                verify_path = Path(tmp) / 'verify.json'
+                subprocess.run([installer.resolve(), '--verify', verify_path], check=True, timeout=180)
+                verify = json.loads(verify_path.read_bytes())
+                if not verify['verified'] or Path(verify['temporaryRoot']).exists():
+                    raise ValueError('Installer verification failed to finish cleanly')
             archive_sha = build_complete(archive, payload, installer, manifest, patched, readme)
             with ZipFile(archive, metadata_encoding='utf-8') as built:
                 before_names = set(public.namelist())
@@ -186,9 +195,12 @@ def main():
     parser.add_argument('--published', type=Path, required=True, help='Published baseline ZIP (read as data)')
     parser.add_argument('--output', type=Path, required=True, help='New output directory')
     parser.add_argument('--original-layout-root', type=Path, help='Directory containing extracted, pinned original layouts')
+    parser.add_argument('--skip-installer-verify', action='store_true',
+                        help='Verify ZIP contents offline without executing the built installer')
     parser.add_argument('--csc', type=Path, default=compiler())
     args = parser.parse_args()
-    result = build(read_spec(args.spec), args.published, args.output, args.csc, args.original_layout_root)
+    result = build(read_spec(args.spec), args.published, args.output, args.csc, args.original_layout_root,
+                   skip_installer_verify=args.skip_installer_verify)
     print(json_bytes(result).decode(), end='')
 
 

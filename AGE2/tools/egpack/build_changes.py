@@ -37,7 +37,7 @@ def text_sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest().upper()
 
 
-def _read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         fields = list(reader.fieldnames or ())
@@ -60,7 +60,7 @@ def _read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
 
 
 def _manifest_index(path: Path) -> dict[tuple[str, str, str], dict[str, str]]:
-    fields, rows = _read_csv(path)
+    fields, rows = read_csv(path)
     required = {"relative_path", "id", "slot", "value_sha256", "text"}
     missing = required - set(fields)
     if missing:
@@ -84,7 +84,7 @@ def _manifest_index(path: Path) -> dict[tuple[str, str, str], dict[str, str]]:
 
 
 def _exact_changes(path: Path) -> list[dict[str, str]]:
-    fields, rows = _read_csv(path)
+    fields, rows = read_csv(path)
     if tuple(fields) != CHANGE_COLUMNS:
         raise ChangeBuildError(
             f"{path}: columns must be exactly {','.join(CHANGE_COLUMNS)}"
@@ -113,7 +113,7 @@ def build_changes(
     append: Sequence[Path] = (),
     allow_empty: bool = False,
 ) -> list[dict[str, str]]:
-    fields, rows = _read_csv(translations)
+    fields, rows = read_csv(translations)
     required = {path_column, id_column, translation_column}
     missing = required - set(fields)
     if missing:

@@ -191,6 +191,7 @@ def apply_changes(
     source: str = "<memory>",
     *,
     preserve_native_line_breaks: bool = False,
+    preserve_existing_line_breaks: bool = False,
 ) -> bytes:
     if not changes:
         return data
@@ -241,7 +242,15 @@ def apply_changes(
             and change.replacement_text.count(r"\n") == record.slots["jp"].text.count(r"\n")
             and not has_manual_newline(change.replacement_text.replace(r"\n", ""))
         )
-        if has_manual_newline(change.replacement_text) and not (native_breaks or reviewed_breaks):
+        existing_breaks = (
+            preserve_existing_line_breaks
+            and change.slot == "zh_hans"
+            and extract_control_codes(change.replacement_text) == extract_control_codes(field.text)
+            and not has_manual_newline(change.replacement_text.replace(r"\n", ""))
+        )
+        if has_manual_newline(change.replacement_text) and not (
+            native_breaks or reviewed_breaks or existing_breaks
+        ):
             raise EgpackChangeError(
                 f"{source}: replacement_text for {change.text_id}/{change.slot} contains a manual newline"
             )

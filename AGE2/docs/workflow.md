@@ -1,6 +1,10 @@
 # AGE2 workflow
 
-This is the intended workflow for a version-gated build. The maintained TDA translation snapshots are not themselves the `changes.csv` consumed by the writer; the documented `build_changes.py` join below supplies that text-only bridge from a legal local export. No complete public per-game command yet maps every text/image/font input to the historical Release ZIP, and historical Release alignment is still under audit. Follow each game's README and treat the remaining builder/authority work as an explicit reproducibility gap.
+For an edit to a maintained TDA or Imperial translation CSV, use the
+[point-release workflow](../packaging/releases/point/README.md#改一句译文并构建玩家包).
+It takes the preceding player ZIP and builds a new installer and manual ZIP with the
+changed Simplified Chinese slots. The extraction workflow below serves source inspection
+and field-level writeback experiments with legally installed game files.
 
 From the repository root, install the pinned cross-workflow dependencies first:
 
@@ -20,11 +24,11 @@ Obtain `Scrambler.cs` from the immutable FatePackageManager revision recorded in
 ```powershell
 python AGE2/tools/fpd/fpd_codec.py "X:\game\obb\pack.bin" `
   --scrambler "X:\tools\FatePackageManager\Scrambler.cs" `
-  --contains "assets/data_spec/adv/game/src/localized" --limit 20
+  --contains "assets/data_spec/adv/game/scr/localized" --limit 20
 
 python AGE2/tools/fpd/extract_fpd.py "X:\game\obb\pack.bin" `
   --scrambler "X:\tools\FatePackageManager\Scrambler.cs" `
-  --contains "assets/data_spec/adv/game/src/localized" `
+  --contains "assets/data_spec/adv/game/scr/localized" `
   --output "X:\work\fpd-extract"
 ```
 
@@ -51,7 +55,9 @@ limited to their documented text-table and writer contracts.
 
 ## 3. Prepare exact changes
 
-The example below targets an existing JP slot, as used by historical test patches. Current AGE2 BETA packages use a separate Chinese slot; this field-level join does not create that slot or reproduce the current installers. See the [packaging guide](../packaging/windows/README.md).
+The example below shows the JP-slot writeback used by historical test patches.
+For current BETA point releases, the builder joins against the published payload and
+writes the existing `zh_hans` slot. See the [point-release workflow](../packaging/releases/point/README.md).
 
 The EGPACK writer's change CSV is `relative_path,id,slot,expected_text,replacement_text`. `expected_text` is an optimistic lock; if the installed version differs, the build stops. Preserve the format's control sequences explicitly. Do not pass a game's maintained translation snapshot directly to the repacker; first bind it to the legal local manifest with the strict converter:
 
