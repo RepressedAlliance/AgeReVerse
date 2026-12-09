@@ -21,6 +21,12 @@ alterdec 与 RioX 也在[历史研究参考](../research/references.md)中留有
 实际参考的 alterdec 副本提交及 RioX **1.2.143.810** 的文件身份、用途，已补充至
 [光子之花／光子旋律技术来源分类](../research/photon/provenance.md)。RioX 原始下载渠道及部分历史资料的许可证边界仍未闭合；版本核实不代表取得源码或程序再分发许可，也不将 RioX 列为当前构建依赖。
 
+## 随仓库附带的第三方源码
+
+| 项目 | 许可证 | 用途 |
+| --- | --- | --- |
+| [zlib 1.3.1](https://github.com/madler/zlib/releases/tag/v1.3.1) | zlib License | `third_party/zlib/` 原样附带压缩用到的源码文件。`rUGP/native/` 的 rugp-tools 写 PNG 时用它压缩，输出与此前 Python 版的 `zlib.compress` 逐字节一致。来源、签名校验和每个文件的 SHA-256 见 [`third_party/zlib/INFO.md`](../../third_party/zlib/INFO.md)。 |
+
 ## 汉化思路来源
 
 本项目最初参考了主任保护协会发布的
