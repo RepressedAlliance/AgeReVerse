@@ -62,7 +62,7 @@ jobs:
       - name: Check language balance
         env:
           QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python .github/scripts/check_language_balance.py --report-only
+        run: python .github/scripts/check_language_balance.py
 
   python-windows:
     name: Python / windows-latest
