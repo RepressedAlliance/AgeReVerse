@@ -423,6 +423,7 @@
       "release_name": "再会",
       "release_tag": "kiminozo-1.0.0",
       "asset_name": "KimiNozo-CN-1.0.0.zip",
+      "installer_name": "KimiNozo-CN-1.0.0-Setup.exe",
       "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/kiminozo-1.0.0/KimiNozo-CN-1.0.0.zip",
       "asset_bytes": 951586614,
       "asset_sha256": "9ddba1c665fe2c099fb445064f6c17e67c6ab2a400a371c6cb46227a22c6680b",

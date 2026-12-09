@@ -39,8 +39,8 @@ CRsi 影片的帧间预测、颜色编码及原生交叉验证见[专项规格](
 
 | 游戏 | 已审校文本 | 精确运行时绑定表 | 现行简体中文图片 | 玩家包 |
 | --- | --- | --- | --- | --- |
-| **[光子之花（PF）](games/photonflowers/)**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | [13,025 条章节文本](games/photonflowers/translations/) | [69 行历史合同](games/photonflowers/text-data/runtime/zh-Hans.csv) | [816 张图片](games/photonflowers/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
-| **[光子旋律（PM）](games/photonmelodies/)**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | [44,698 条章节文本](games/photonmelodies/translations/) | [151 行历史合同](games/photonmelodies/text-data/runtime/zh-Hans.csv) | [1,072 张图片和 1 段动画](games/photonmelodies/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
+| **[光子之花（PF）](games/photonflowers/)**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | [13,025 条章节文本](games/photonflowers/translations/) | [69 行历史合同](games/photonflowers/text-data/runtime/zh-Hans.csv) | [816 张图片](games/photonflowers/images/zh-Hans/README.md) | [BETA 0.2.2](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.2) |
+| **[光子旋律（PM）](games/photonmelodies/)**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | [44,698 条章节文本](games/photonmelodies/translations/) | [151 行历史合同](games/photonmelodies/text-data/runtime/zh-Hans.csv) | [1,072 张图片和 1 段动画](games/photonmelodies/images/zh-Hans/README.md) | [BETA 0.2.2](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.2) |
 
 上表按 BETA 0.2.0 的独立图片和动画计数，可在各作 `images/zh-Hans/` 查图、索引和提交历史。
 历史 [V6 研究包](evidence/photon/images/README.md) 与 [1,791 项静态审核选集](evidence/photon/images/static-review-20260909/README.md)各有独立清单。V6 研究包仍有 19 张官方来源同字节图待整改。
