@@ -11,6 +11,8 @@ python -m pip install -r rUGP/requirements.txt
 python -m unittest discover -s rUGP/tests -p "test_*.py" -v
 ```
 
+`tools/images/` 里的 `test_decode_crmti.py`、`test_export_crmt_layers.py` 调用 C 版 `rugp-tools`，要先按 [rUGP/native](../native/README.md) 编译，或用环境变量 `RUGP_TOOLS` 指向可执行文件；CI 在跑这些测试前已编译好。
+
 缺少编译好的 CRsi C 库（环境变量 `RUGP_CRSI_LIBRARY`）、FFmpeg 或可选的 NumPy／Numba 时，相关视频用例会自动跳过。CI 的 Windows 任务会先用 Zig 编译 CRsi 库再跑这部分，见 [`.github/workflows/quality.yml`](../../.github/workflows/quality.yml)。
 
 | 目录 | 覆盖的代码 |

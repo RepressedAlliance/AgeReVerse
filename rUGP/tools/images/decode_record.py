@@ -1,9 +1,11 @@
-#!/usr/bin/env python3
-"""Read one catalogued rUGP image extent and create a review PNG safely."""
+"""Read one catalogued rUGP image extent and create a review PNG safely.
+
+Library helpers shared by other image tools. The command line is
+``rugp-tools decode-record`` (rUGP/native).
+"""
 
 from __future__ import annotations
 
-import argparse
 from dataclasses import asdict
 import hashlib
 import json
@@ -11,7 +13,7 @@ import os
 from pathlib import Path
 import stat
 import tempfile
-from typing import Mapping, Sequence
+from typing import Mapping
 
 from rUGP.formats.images.cr6ti_decode import decode_standard_cr6ti_record, png_rgba_bytes
 from rUGP.formats.images.crmti_decode import decode_crmt
@@ -179,34 +181,3 @@ def write_new_outputs(
         for path in temporaries:
             path.unlink(missing_ok=True)
 
-
-def _integer(value: str) -> int:
-    return int(value, 0)
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", required=True, type=Path)
-    parser.add_argument("--offset", required=True, type=_integer)
-    parser.add_argument("--extent", required=True, type=_integer)
-    parser.add_argument(
-        "--codec", required=True, choices=("cr6ti", "crip007", "crip008", "crmt")
-    )
-    parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--report", type=Path)
-    args = parser.parse_args(argv)
-    report_path = args.report or args.output.with_suffix(args.output.suffix + ".json")
-    try:
-        png, report = build_outputs(
-            args.source, args.offset, args.extent, args.codec, args.output.name
-        )
-        write_new_outputs(args.source, args.output, png, report_path, report)
-        print(json.dumps(report, ensure_ascii=False, sort_keys=True))
-        return 0
-    except Exception as exc:
-        print(json.dumps({"status": "FAIL", "error": str(exc)}, ensure_ascii=False))
-        return 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

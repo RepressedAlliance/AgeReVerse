@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import struct
+import sys
 import zlib
 from dataclasses import dataclass
 from pathlib import Path
@@ -494,9 +495,9 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path)
     args = parser.parse_args()
     # Keep the historical module entry point, but route publication through
-    # the shared create-only decoder so it cannot leak absolute paths or
-    # silently overwrite an earlier review artifact.
-    from rUGP.tools.images.decode_record import main as safe_decode_main
+    # the shared create-only decoder (rugp-tools decode-record) so it cannot
+    # leak absolute paths or silently overwrite an earlier review artifact.
+    from rUGP.tools import native_tools
 
     forwarded = [
         "--source", str(args.source),
@@ -507,7 +508,10 @@ def main() -> int:
     ]
     if args.manifest is not None:
         forwarded.extend(("--report", str(args.manifest)))
-    return safe_decode_main(forwarded)
+    result = native_tools.run("decode-record", *forwarded)
+    sys.stdout.write(result.stdout)
+    sys.stderr.write(result.stderr)
+    return result.returncode
 
 
 if __name__ == "__main__":
