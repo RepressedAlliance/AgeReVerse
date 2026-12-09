@@ -112,7 +112,7 @@ class RebuildResourcePackageTests(unittest.TestCase):
         # Exercise the current installer protocol without installing anything.
         # The installer is Windows-only (it checks paths with backslashes).
         powershell = shutil.which("pwsh")
-        if powershell and os.name == "nt":
+        if powershell and os.name == "nt" and os.environ.get("RUGP_SKIP_PLAYER_INSTALLER") != "1":
             result = subprocess.run([powershell, "-NoProfile", "-NonInteractive", "-File",
                 str(self.output / "Install-PhotonCN.ps1"), "-Action", "VerifyPackage"],
                 capture_output=True, text=True, encoding="utf-8", errors="replace")

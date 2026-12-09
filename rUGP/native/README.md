@@ -7,13 +7,10 @@
 需要 Zig 0.16.0（CI 也用这个版本）。在仓库根目录执行：
 
 ```powershell
-$flags = '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-ffp-contract=off', '-DNO_GZIP', '-Ithird_party/zlib', '-municode'
-$zlib = 'adler32', 'deflate', 'trees', 'zutil' | ForEach-Object { "third_party/zlib/$_.c" }
-zig cc @flags rUGP/native/src/rugp_tools.c @zlib -o rUGP/native/build/rugp-tools.exe
-zig cc @flags rUGP/native/tests/run_tests.c @zlib -o rUGP/native/build/run-tests.exe
+python .github/scripts/check_quality.py --only native
 ```
 
-Linux 和 macOS 去掉 `-municode`，输出文件不带 `.exe`。zlib 用的是 `third_party/zlib` 里附带的 1.3.1 源码，只编译压缩需要的四个文件。`build/` 不进仓库。
+入口会创建 `rUGP/native/build/`，按平台选择编译参数和文件名，再跑 C 测试。zlib 用的是 `third_party/zlib` 里附带的 1.3.1 源码，只编译压缩需要的四个文件。`build/` 不进仓库。[完整检查与选项](../../docs/project/ci-checks.md)
 
 仓库里的 Python 代码经 `rUGP/tools/native_tools.py` 调用它：默认找 `rUGP/native/build/rugp-tools(.exe)`，也可以用环境变量 `RUGP_TOOLS` 指向别处。CI 在跑 Python 测试前先编译好它。
 

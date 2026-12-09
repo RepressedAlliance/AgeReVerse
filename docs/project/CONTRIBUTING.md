@@ -54,18 +54,14 @@ CI 的必要检查仍需通过；[检查范围](ci-checks.md)按文件类型区�
 
 ## 常用检查
 
-修改工具时安装仓库依赖，再运行相关测试；下面是各组入口，不是每个 PR 都必须逐条执行的清单。
+在仓库根目录运行与 CI 共用的检查入口。需要 Python 3.12 和 Zig 0.16.0。
 
 ```powershell
 python -m pip install -r requirements-dev.txt
-python -m unittest discover -s localization/tests -p "test_*.py" -v
-python -m unittest discover -s AGE2/tests -p "test_*.py" -v
-python -m unittest discover -s rUGP/tests -p "test_*.py" -v
-python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
-python .github/scripts/verify_repository.py
+python .github/scripts/check_quality.py
 ```
 
-Photon 原生代码构建按 [runtime README](../../rUGP/runtime/README.md)使用对应工具链；仅改中文文案、文档或共用图片流程不要求编译无关 DLL。
+入口会先构建并测试 `rugp-tools`。仅改文档或共用工具时可用 `--only portable`，只检查 rUGP 时用 `--only rugp`。分组、平台和跳过选项见 [PR 检查](ci-checks.md)。
 
 <details>
 <summary>English · contributing</summary>

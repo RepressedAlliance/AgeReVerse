@@ -37,32 +37,10 @@ jobs:
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
         with:
           version: 0.16.0
-      - name: Build and test rugp-tools
-        run: |
-          flags="-std=c11 -O2 -Wall -Wextra -Werror -ffp-contract=off -DNO_GZIP -Ithird_party/zlib"
-          zlib="third_party/zlib/adler32.c third_party/zlib/deflate.c third_party/zlib/trees.c third_party/zlib/zutil.c"
-          mkdir -p rUGP/native/build
-          zig cc $flags rUGP/native/src/rugp_tools.c $zlib -o rUGP/native/build/rugp-tools
-          zig cc $flags rUGP/native/tests/run_tests.c $zlib -o rUGP/native/build/run-tests
-          rUGP/native/build/run-tests
-      - name: Test AGE2
-        run: python -m unittest discover -s AGE2/tests -p "test_*.py" -v
-      - name: Test rUGP
-        run: python -m unittest discover -s rUGP/tests -p "test_*.py" -v
-      - name: Test localization workflow
-        run: python -m unittest discover -s localization/tests -p "test_*.py" -v
-      - name: Test retained localization research
-        run: python -m unittest discover -s docs/research/localization/tests -p "test_*.py" -v
-      - name: Test repository policy helpers
-        run: python -m unittest discover -s .github/scripts/tests -p "test_*.py" -v
-      - name: Compile Python sources
-        run: python -m compileall -q AGE2 rUGP localization docs/research/localization .github/scripts
-      - name: Verify repository policy
-        run: python .github/scripts/verify_repository.py
-      - name: Check language balance
+      - name: Run portable quality checks
         env:
           QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: python .github/scripts/check_language_balance.py
+        run: python .github/scripts/check_quality.py --only portable
 
   python-windows:
     name: Python / windows-latest
@@ -82,43 +60,8 @@ jobs:
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
         with:
           version: 0.16.0
-      - name: Build and test rugp-tools
-        shell: pwsh
-        run: |
-          $flags = '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-ffp-contract=off', '-DNO_GZIP', '-Ithird_party/zlib', '-municode'
-          $zlib = 'adler32', 'deflate', 'trees', 'zutil' | ForEach-Object { "third_party/zlib/$_.c" }
-          New-Item -ItemType Directory -Force rUGP/native/build | Out-Null
-          zig cc @flags rUGP/native/src/rugp_tools.c @zlib -o rUGP/native/build/rugp-tools.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          zig cc @flags rUGP/native/tests/run_tests.c @zlib -o rUGP/native/build/run-tests.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          rUGP/native/build/run-tests.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Windows regression tests
-        shell: pwsh
-        run: |
-          foreach ($suite in @('AGE2/tests', 'rUGP/tests', 'localization/tests', 'docs/research/localization/tests', '.github/scripts/tests')) {
-            python -m unittest discover -s $suite -p 'test_*.py' -v
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
-      - name: Exercise the player installer with synthetic game files
-        shell: pwsh
-        run: python -m rUGP.packaging.verify_player_installer --output "$env:RUNNER_TEMP/photon-player-installer"
-      - name: Compile the standalone player interface
-        shell: pwsh
-        run: |
-          $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework/v4.0.30319/csc.exe'
-          $response = Join-Path $env:RUNNER_TEMP 'photon-interface.rsp'
-          @(
-            '/nologo', '/target:winexe', '/platform:anycpu',
-            '/r:System.Windows.Forms.dll', '/r:System.Drawing.dll',
-            '/r:System.Web.Extensions.dll', '/r:System.IO.Compression.dll',
-            '/r:System.IO.Compression.FileSystem.dll',
-            ('/out:"' + (Join-Path $env:RUNNER_TEMP 'PhotonInstaller.exe') + '"'),
-            ('"' + (Join-Path $env:GITHUB_WORKSPACE 'rUGP/packaging/windows/PhotonInstaller.cs') + '"')
-          ) | Set-Content -LiteralPath $response -Encoding utf8BOM
-          & $compiler ("@" + $response)
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run Windows quality checks
+        run: python .github/scripts/check_quality.py --only windows --output-dir "$env:RUNNER_TEMP"
 
   photon-runtime:
     name: Photon runtime / Zig 0.16.0
@@ -135,73 +78,7 @@ jobs:
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
         with:
           version: 0.16.0
-      - name: Compile current PF/PM code without pinning it to an old release binary
-        shell: pwsh
-        run: |
-          $zig = (Get-Command zig).Source
-          python rUGP/runtime/build.py --game pf --zig $zig --output "$env:RUNNER_TEMP/pf/Ages3ResT.dll" --authorize-pinned-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python rUGP/runtime/build.py --game pm --zig $zig --output "$env:RUNNER_TEMP/pm/Ages3ResT.dll" --authorize-pinned-build
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Reproduce PM image admission and verify fix with synthetic assets
-        shell: pwsh
-        run: |
-          python -m pip install -r requirements-dev.txt
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $zig = (Get-Command zig).Source
-          python -m rUGP.tools.images.verify_pm_production --zig $zig --output "$env:RUNNER_TEMP/pm-production-regression"
-      - name: Verify decoder reuse and PF Load/Surface binding order
-        shell: pwsh
-        run: |
-          $zig = (Get-Command zig).Source
-          python -m rUGP.tools.images.verify_binding_order --zig $zig --source-root rUGP/runtime/src --include-root rUGP/runtime/include --generated-root rUGP/runtime/generated --output "$env:RUNNER_TEMP/decoder-binding-order"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python -m rUGP.tools.images.verify_pf_load_order --zig $zig --source-root rUGP/runtime/src --include-root rUGP/runtime/include --generated-root rUGP/runtime/generated --output "$env:RUNNER_TEMP/pf-load-order"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Verify PF selector cold-start retry
-        shell: pwsh
-        run: |
-          $zig = (Get-Command zig).Source
-          $source = 'rUGP/runtime/src'
-          $fixture = "$env:RUNNER_TEMP/pf-selector-startup-retry.exe"
-          & $zig cc -target x86-windows-gnu -std=c11 -O2 -Wall -Wextra -Werror `
-            -IrUGP/runtime/include -IrUGP/runtime/generated `
-            -DPHOTON_BUILD_PF=1 -DPHOTON_V6_PRODUCTION_PF=1 `
-            -DPHOTON_V6_PF_SELECTOR_ADAPTER=1 -DPHOTON_V6_PF_SELECTOR_TEST_HOOKS=1 `
-            rUGP/tests/runtime/pf_selector_startup_retry.c `
-            "$source/photon_v6_pf_selector_adapter.c" "$source/photon_v6_pf_native_runtime.c" `
-            "$source/photon_v6_pf_native_runtime.S" "$source/photon_v6_cpu_surface_rgba.c" `
-            "$source/photon_v6_exact_rgba_sidecar_loader.c" "$source/photon_pf_decoder_surface_view.c" `
-            "$source/photon_v6_surface_transaction.c" "$source/photon_v6_internal_route_gate.c" `
-            "$source/photon_v6_exact_overlay_core.c" "$source/photon_v6_special57_sidecar_loader.c" `
-            -o $fixture -ladvapi32 -lwindowscodecs -lole32
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $fixture
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build and test the independent CRsi codec and CLI
-        # The independent video codec uses the same available Zig toolchain.
-        # Production/video integration tests remain optional when FFmpeg/OpenCV
-        # are absent, but the C ABI and synthetic codec checks must run here.
-        shell: pwsh
-        run: |
-          $zig = (Get-Command zig).Source
-          & $zig cc -shared -O2 -ffp-contract=off -Wall -Wextra -Werror rUGP/formats/video/crsi_codec.c rUGP/formats/video/crsi_lossless.c rUGP/formats/video/crsi_container.c -o "$env:RUNNER_TEMP/crsi_codec.dll"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $zig cc -O2 -ffp-contract=off -Wall -Wextra -Werror -municode rUGP/tools/video/crsi_tool.c rUGP/formats/video/crsi_codec.c rUGP/formats/video/crsi_lossless.c rUGP/formats/video/crsi_container.c -o "$env:RUNNER_TEMP/crsi_tool.exe"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $env:RUGP_CRSI_LIBRARY = "$env:RUNNER_TEMP/crsi_codec.dll"
-          python -m unittest discover -s rUGP/tests/formats/video -t . -v
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build current speaker and font candidates separately from installed history
-        shell: pwsh
-        run: |
-          $zig = (Get-Command zig).Source
-          python rUGP/runtime/build.py --game pf --zig $zig --output "$env:RUNNER_TEMP/pf-candidate/Ages3ResT.dll" --authorize-pinned-build --speaker-color-candidate
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python rUGP/runtime/build.py --game pm --zig $zig --output "$env:RUNNER_TEMP/pm-candidate/Ages3ResT.dll" --authorize-pinned-build --speaker-color-candidate --pm-font-candidate
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build both diagnostic variants without installing them
-        shell: pwsh
-        run: |
-          $zig = (Get-Command zig).Source
-          python -m rUGP.tools.images.prepare_native_diagnostics --zig $zig --output "$env:RUNNER_TEMP/diagnostics-ready"
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run Photon runtime quality checks
+        run: python .github/scripts/check_quality.py --only runtime --output-dir "$env:RUNNER_TEMP"

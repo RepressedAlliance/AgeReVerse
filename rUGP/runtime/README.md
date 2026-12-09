@@ -26,17 +26,13 @@ The steps that rebuild the exact BETA 0.2.2 runtime DLLs from the published
 
 ## Build
 
-Install Zig 0.16.0, then build 光子之花 and 光子旋律 separately:
+On Windows with Zig 0.16.0 and the [development dependencies](../../docs/project/ci-checks.md), run the current PF and PM builds and synthetic runtime checks:
 
 ```powershell
-python rUGP/runtime/build.py --game pf --zig "X:\zig\zig.exe" `
-  --output "X:\build\pf\Ages3ResT.dll" `
-  --authorize-pinned-build --verify-release-code
-
-python rUGP/runtime/build.py --game pm --zig "X:\zig\zig.exe" `
-  --output "X:\build\pm\Ages3ResT.dll" `
-  --authorize-pinned-build --verify-release-code
+python .github/scripts/check_quality.py --only runtime
 ```
+
+For the binaries shipped with BETA 0.2.2, follow the [release reconstruction recipe](releases/photon-beta-0.2.2/README.md).
 
 Without `--authorize-pinned-build`, the binary is intentionally unable to install production routes. Authorization only enables checked-in identities; it does not make an arbitrary game version compatible.
 

@@ -9,6 +9,26 @@
 - 运行时、图片构建输入、工作流、未知路径保守地执行全部检查。
 - 删除与重命名按旧、新路径共同判断，不通过改名逃过运行时检查。
 
+## 本地运行
+
+在仓库根目录用 Python 3.12 安装依赖，并把 Zig 0.16.0 加入 PATH（或用 `--zig` 指定可执行文件）。
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python .github/scripts/check_quality.py
+```
+
+默认运行当前平台支持的全部检查。下表各组选项可单独使用，Quality 也调用同一入口。
+
+| 选项 | 覆盖范围 |
+| --- | --- |
+| `--only portable` | Linux 任务，Windows 本机也可运行。构建并测试 `rugp-tools`，跑 AGE2、rUGP、localization、保留的翻译研究及仓库策略测试，再做 Python 编译、仓库策略和语言占比检查。 |
+| `--only windows` | Windows 任务。构建并测试 `rugp-tools`，重跑五套 Python 测试，用合成数据跑 Photon 安装器回归，并编译独立安装界面。 |
+| `--only runtime` | Photon runtime 任务，需要 Windows。编译 PF/PM 默认运行库、候选和诊断变体，跑 PM 图片准入、解码器绑定与 PF 加载顺序、PF 冷启动重试及 CRsi 编解码回归。 |
+| `--only native` / `--only rugp` | 只构建并测试 `rugp-tools`，或在此基础上再跑 rUGP Python 测试。 |
+
+`--skip-zig` 跳过 Zig 构建及依赖它们的 rUGP Python 测试和 Photon runtime 检查。`--skip-player-installer` 跳过运行安装器的合成检查，仍编译独立安装界面。入口会打印跳过的组和原因。Windows 检查产物默认放在 `rUGP/native/build/quality-*`，可用 `--output-dir` 指定父目录。
+
 运行时检查编译当前默认代码和候选，保留合成资源功能回归。不再要求当前 DLL 等于历史安装版本，
 也不在普通 PR 使用 `--verify-release-code` 冻结旧发布代码。历史安装证据不改写，发布验证工具仍可显式使用。
 源记录哈希用于发现原文错配、同步双边哈希用于冲突判断，不是禁止中文改动的批准名单。
