@@ -49,12 +49,12 @@ The Simplified Chinese Windows / Steam patches are published as ordinary release
 
 | Game | Version | Download |
 | --- | --- | --- |
-| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.1** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.1/MuvLuv_PF_CN_Patch_BETA_0.2.1.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1) |
-| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.1** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.1/MuvLuv_PM_CN_Patch_BETA_0.2.1.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1) |
+| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.2** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.2/MuvLuv_PF_CN_Patch_BETA_0.2.2.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.2) |
+| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.2** | [Download Chinese patch](https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/MuvLuv_PM_CN_Patch_BETA_0.2.2.zip) · [release](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.2) |
 
 Set the Steam game language to **English**, wait for downloads to finish, and close the game. Extract the ZIP, run its EXE, and click Install. No earlier patch or manual verification script is required.
 
-**BETA 0.2.1** restores the original dialogue colors for affected Chinese speaker names, including the first line after loading an older save. Players on an unmodified Steam installation or an intact BETA 0.2.0 installation can install directly. See each release page for details, checksums, and known limitations.
+**BETA 0.2.2** remembers the selected Chinese or Japanese image language across launches and uses it for the startup notice, chapter banners, and cockpit graphics. Text language remains independently selectable. Players on an unmodified Steam installation or an intact BETA 0.2.0 or 0.2.1 installation can install directly. See each release page for details, checksums, and known limitations.
 
 光子旋律 **BETA 0.1.1** fixed malformed display directives in 297 special-text entries, using the ordinary font to prevent Japanese leakage, duplicate text, and missing glyphs. Install directly over 光子旋律 BETA 0.1; no uninstall is needed. 光子之花 **BETA 0.1.1** adds 11 missing body/annotation glyphs, including those in 首席女伶 and 亟待收复. It also installs directly over 光子之花 BETA 0.1.
 

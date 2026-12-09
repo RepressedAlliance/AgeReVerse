@@ -9,7 +9,7 @@ terminology_authority = "../../../localization/glossaries/photonflowers.ja-zh-Ha
 terminology_baseline = "terminology/baseline.ja-zh-Hans.csv"
 terminology_evidence = "terminology/history/evidence-20261009.csv"
 development_status = "published-beta"
-player_release_tag = "pf-BETA-0.2.1"
+player_release_tag = "pf-BETA-0.2.2"
 translation_authorities = [
   "translations/樱花盛开之前.csv",
   "translations/和小武在一起！.csv",

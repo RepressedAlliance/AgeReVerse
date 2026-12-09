@@ -224,15 +224,15 @@
       "locale": "zh-Hans",
       "status": "BETA",
       "player_installable": true,
-      "version": "BETA 0.2.1",
+      "version": "BETA 0.2.2",
       "prerelease": false,
-      "release_tag": "pf-BETA-0.2.1",
-      "asset_name": "MuvLuv_PF_CN_Patch_BETA_0.2.1.zip",
-      "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.1/MuvLuv_PF_CN_Patch_BETA_0.2.1.zip",
-      "asset_sha256": "0BDFD4A412600706A5E1DAA4F380AD16F137F0810848A0DD4C953DC2380EB736",
-      "asset_bytes": 164904519,
-      "checksum_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.1/SHA256SUMS",
-      "source_commit": "ece9c7f14dc736586440afa8a4eb2c1a5ad3035f",
+      "release_tag": "pf-BETA-0.2.2",
+      "asset_name": "MuvLuv_PF_CN_Patch_BETA_0.2.2.zip",
+      "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.2/MuvLuv_PF_CN_Patch_BETA_0.2.2.zip",
+      "asset_sha256": "863CF1CD58C4D026C7B507365FC36422F134A7612CC551F711ABBB851666DE0C",
+      "asset_bytes": 164700945,
+      "checksum_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.2/SHA256SUMS",
+      "source_commit": "ad71e9d0458b8c8a78e8df5c5050661482e50349",
       "installer_target": "<SteamLibrary>/steamapps/common/Muv-Luv photonflowers",
       "package_root": ".",
       "archive_entry_count": 2,
@@ -247,7 +247,7 @@
         "Cockpit HUD keeps its image language until the scene reloads, as in the original game"
       ],
       "proofreading_credit": "柚子コショウ",
-      "manifest_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.1/pf-release-manifest.json"
+      "manifest_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.2/pf-release-manifest.json"
     },
     {
       "game_id": "pm",
@@ -256,15 +256,15 @@
       "locale": "zh-Hans",
       "status": "BETA",
       "player_installable": true,
-      "version": "BETA 0.2.1",
+      "version": "BETA 0.2.2",
       "prerelease": false,
-      "release_tag": "pm-BETA-0.2.1",
-      "asset_name": "MuvLuv_PM_CN_Patch_BETA_0.2.1.zip",
-      "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.1/MuvLuv_PM_CN_Patch_BETA_0.2.1.zip",
-      "asset_sha256": "F7D4B906A25EF072611DBEFBB3EE243BE282EB0E34369502D4CBD33AC2DFDBC3",
-      "asset_bytes": 484313671,
-      "checksum_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.1/SHA256SUMS",
-      "source_commit": "ece9c7f14dc736586440afa8a4eb2c1a5ad3035f",
+      "release_tag": "pm-BETA-0.2.2",
+      "asset_name": "MuvLuv_PM_CN_Patch_BETA_0.2.2.zip",
+      "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/MuvLuv_PM_CN_Patch_BETA_0.2.2.zip",
+      "asset_sha256": "9239B0AD7A20F4C37803BF560F16A3A8F1F9FB700CEFE6006020CD5FEE20A743",
+      "asset_bytes": 485959131,
+      "checksum_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/SHA256SUMS",
+      "source_commit": "ad71e9d0458b8c8a78e8df5c5050661482e50349",
       "installer_target": "<SteamLibrary>/steamapps/common/Muv-Luv photonmelodies",
       "package_root": ".",
       "archive_entry_count": 2,
@@ -278,7 +278,7 @@
         "Empty save and load slots always show 无数据"
       ],
       "proofreading_credit": "柚子コショウ",
-      "manifest_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.1/pm-release-manifest.json"
+      "manifest_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/pm-release-manifest.json"
     }
   ],
   "age2_player_packages": [

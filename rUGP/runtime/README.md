@@ -4,14 +4,21 @@ This is a fail-closed 32-bit Windows proxy/runtime for the exact reviewed Steam 
 
 `DllMain` performs no file, registry, font, hook, thread, or loader work. Initialization begins on the first official plugin export call. The runtime verifies the host executable, private DLL, font, generated tables, and game-specific configuration; optional image initialization is shut down on a contract failure.
 
-## PF selector cold-start retry
+## Image language across launches
 
-The selector can retry initial image-language detection once the CRef
-identity is trusted and no transition or write is in flight. The current PF
-player package, BETA 0.2.1, does not include this change. Before publishing the
-next PF package, verify image-language selection after a cold launch on a
-supported Steam installation. The Zig CI fixture exercises the retry and
-identity checks with synthetic inputs.
+Beginning with BETA 0.2.2, PF and PM store the last confirmed in-game image
+selection in separate per-user values at `HKCU\Software\AgeReVerse\Photon`.
+An absent or invalid value retains the patch's existing Chinese default.
+Each runtime restores the preference before the first image selection.
+PF also includes the cold-start retry from PR #77, which waits for a trusted
+CRef identity and a stable selector when the initial read is unavailable.
+The retry alone does not persist a selection.
+
+Japanese startup and chapter images are decoded from the supported Steam
+installation using exact resource identities and source digests. The patch
+contains no copies of those original images. Ordinary save loads keep the
+current image selection on the authenticated image route. Text follows its
+own route, and already-drawn cockpit surfaces refresh on scene reload.
 
 ## Build
 
