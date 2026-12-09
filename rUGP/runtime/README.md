@@ -20,6 +20,10 @@ contains no copies of those original images. Ordinary save loads keep the
 current image selection on the authenticated image route. Text follows its
 own route, and already-drawn cockpit surfaces refresh on scene reload.
 
+The steps that rebuild the exact BETA 0.2.2 runtime DLLs from the published
+0.2.0/0.2.1 packages are in
+[releases/photon-beta-0.2.2](releases/photon-beta-0.2.2/README.md).
+
 ## Build
 
 Install Zig 0.16.0, then build 光子之花 and 光子旋律 separately:
