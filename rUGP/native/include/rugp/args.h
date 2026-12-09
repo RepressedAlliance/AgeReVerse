@@ -10,6 +10,10 @@
  * type_name/check model type=: check(value) returns 0 when the conversion
  * succeeds; on failure the error is "argument --x: invalid <type_name> value:
  * '<repr>'". check = NULL means type=str/Path (never fails).
+ * choices= (on an option without type=): give the option metavar "{a,b,c}" and
+ * type_name "a, b, c", and let check return RUGP_ARG_BAD_CHOICE for any other
+ * value; the error is then "argument --x: invalid choice: '<repr>' (choose
+ * from a, b, c)" as in Python 3.12.10.
  *
  * rugp_args_parse(&parser, argc, argv, &status) follows argparse exactly:
  * option prefixes (allow_abbrev), "--opt=value", "--", negative-number
@@ -65,5 +69,7 @@ int rugp_args_error(const rugp_argparser *parser, const char *format, ...);
 void rugp_args_free(rugp_argparser *parser);
 int rugp_args_check_int(const char *value);
 int rugp_args_check_int0(const char *value);
+
+#define RUGP_ARG_BAD_CHOICE 2
 
 #endif

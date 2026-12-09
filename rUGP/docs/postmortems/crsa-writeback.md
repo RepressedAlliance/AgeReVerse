@@ -18,11 +18,11 @@
 
 光子旋律原生文本采用干净分卷的新副本及固定物理长度写入，配合版本／摘要限定的段补丁。构建器拒绝覆盖输入、沿用未知 RUO、增长记录、区间重叠及修改非目标字节。不要为了统一文件形式，重新把后分卷正文放进独立 RUO。
 
-下面复用仓库中的历史增量契约演示两种构建入口；它们不是将旧增量直接叠加到任意新发布包的命令：
+下面复用仓库中的历史增量契约演示两种构建入口（`rugp-tools` 的编译方法见 [`rUGP/native/README.md`](../../native/README.md)）；它们不是将旧增量直接叠加到任意新发布包的命令：
 
 ```powershell
-python -m rUGP.tools.text.build_crsa_native_volume_patch --spec rUGP/games/photonmelodies/text-data/increments/crsa-native-20260904.json --source-dir "<clean PM game directory>" --output-dir "<new work directory>/pm-native-fixed-volumes"
-python -m rUGP.tools.text.build_crsa_native_increment --spec rUGP/games/photonflowers/text-data/increments/crsa-native-20260904.json --source-dir "<PF game directory>" --base-ruo "<PF game directory>/photonflowers11.rio.ruo1" --output "<new work directory>/pf-native.ruo"
+rUGP/native/build/rugp-tools.exe build-crsa-native-volume-patch --spec rUGP/games/photonmelodies/text-data/increments/crsa-native-20260904.json --source-dir "<clean PM game directory>" --output-dir "<new work directory>/pm-native-fixed-volumes"
+rUGP/native/build/rugp-tools.exe build-crsa-native-increment --spec rUGP/games/photonflowers/text-data/increments/crsa-native-20260904.json --source-dir "<PF game directory>" --base-ruo "<PF game directory>/photonflowers11.rio.ruo1" --output "<new work directory>/pf-native.ruo"
 ```
 
 ## 字体与运行时一起交付

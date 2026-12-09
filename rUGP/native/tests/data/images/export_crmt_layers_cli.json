@@ -1,0 +1,931 @@
+{
+ "tool": "export-crmt-layers",
+ "cases": [
+  {
+   "name": "two_layers",
+   "python_test": "rUGP/tests/tools/images/test_export_crmt_layers.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"sample.rio\", \"offset\": 6, \"extent\": 153, \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\", \"levels\": [{\"level\": 0, \"width\": 5, \"height\": 3, \"file\": \"L00-5x3.png\", \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\", \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"}, {\"level\": 1, \"width\": 3, \"height\": 2, \"file\": \"L01-3x2.png\", \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\", \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"}], \"trailer_bytes\": 6, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "layers/L00-5x3.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000124944415478da63e0320af88f8e1988160400c30117264e32ab410000000049454e44ae426082"
+    },
+    {
+     "path": "layers/L01-3x2.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000030000000208060000009d74661a000000114944415478da6310d1b0f90fc30cc81c0069dd08cbfff8f5030000000049454e44ae426082"
+    },
+    {
+     "path": "layers/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"sample.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "layers/L00-5x3.png",
+    "layers/L01-3x2.png",
+    "layers/manifest.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "lowercase_sha",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "a85ebf47ff9d00819a80f5fe36dafce3babea584d03e78ecd05321f65fd3e3c7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"sample.rio\", \"offset\": 6, \"extent\": 153, \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\", \"levels\": [{\"level\": 0, \"width\": 5, \"height\": 3, \"file\": \"L00-5x3.png\", \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\", \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"}, {\"level\": 1, \"width\": 3, \"height\": 2, \"file\": \"L01-3x2.png\", \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\", \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"}], \"trailer_bytes\": 6, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "layers/L00-5x3.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000124944415478da63e0320af88f8e1988160400c30117264e32ab410000000049454e44ae426082"
+    },
+    {
+     "path": "layers/L01-3x2.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000030000000208060000009d74661a000000114944415478da6310d1b0f90fc30cc81c0069dd08cbfff8f5030000000049454e44ae426082"
+    },
+    {
+     "path": "layers/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"sample.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "layers/L00-5x3.png",
+    "layers/L01-3x2.png",
+    "layers/manifest.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "nested_output",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "a/b/layers"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"sample.rio\", \"offset\": 6, \"extent\": 153, \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\", \"levels\": [{\"level\": 0, \"width\": 5, \"height\": 3, \"file\": \"L00-5x3.png\", \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\", \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"}, {\"level\": 1, \"width\": 3, \"height\": 2, \"file\": \"L01-3x2.png\", \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\", \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"}], \"trailer_bytes\": 6, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "a/b/layers/L00-5x3.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000124944415478da63e0320af88f8e1988160400c30117264e32ab410000000049454e44ae426082"
+    },
+    {
+     "path": "a/b/layers/L01-3x2.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000030000000208060000009d74661a000000114944415478da6310d1b0f90fc30cc81c0069dd08cbfff8f5030000000049454e44ae426082"
+    },
+    {
+     "path": "a/b/layers/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"sample.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "a/b/layers/L00-5x3.png",
+    "a/b/layers/L01-3x2.png",
+    "a/b/layers/manifest.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_exists",
+   "python_test": "rUGP/tests/tools/images/test_export_crmt_layers.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [
+    "layers"
+   ],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"output directory must be new\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_dot",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "."
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"output directory must be new\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_is_file",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "sample.rio"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"output directory must be new\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_parent_is_file",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "sample.rio/layers"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"[WinError 183] Cannot create a file when that file already exists: 'sample.rio'\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "sha_mismatch",
+   "python_test": "rUGP/tests/tools/images/test_export_crmt_layers.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"source record SHA-256 mismatch\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "sha_spaces",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    " A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"source record SHA-256 mismatch\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "not_crmt",
+   "python_test": "rUGP/tests/tools/images/test_export_crmt_layers.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "bad.rio",
+     "text": "bad"
+    }
+   ],
+   "args": [
+    "--source",
+    "bad.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "3",
+    "--sha256",
+    "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+    "--output-dir",
+    "out"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRmt prefix mismatch\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "bad.rio"
+   ]
+  },
+  {
+   "name": "outside_extent",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "163",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "rUGP.tools.images.decode_record.ImageExtractError: requested image extent is outside the source file",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "missing_source",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "none.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "rUGP.tools.images.decode_record.ImageExtractError: source file is missing or inaccessible",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_bad",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "0x",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: export_crmt_layers.py [-h] --source SOURCE --offset OFFSET --extent\n                             EXTENT --sha256 SHA256 --output-dir OUTPUT_DIR\nexport_crmt_layers.py: error: argument --offset: invalid <lambda> value: '0x'\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "missing_args",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "x"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: export_crmt_layers.py [-h] --source SOURCE --offset OFFSET --extent\n                             EXTENT --sha256 SHA256 --output-dir OUTPUT_DIR\nexport_crmt_layers.py: error: the following arguments are required: --offset, --extent, --sha256, --output-dir\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "unicode_names",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "資料.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "資料.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "層"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"資料.rio\", \"offset\": 6, \"extent\": 153, \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\", \"levels\": [{\"level\": 0, \"width\": 5, \"height\": 3, \"file\": \"L00-5x3.png\", \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\", \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"}, {\"level\": 1, \"width\": 3, \"height\": 2, \"file\": \"L01-3x2.png\", \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\", \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"}], \"trailer_bytes\": 6, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "層/L00-5x3.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000124944415478da63e0320af88f8e1988160400c30117264e32ab410000000049454e44ae426082"
+    },
+    {
+     "path": "層/L01-3x2.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000030000000208060000009d74661a000000114944415478da6310d1b0f90fc30cc81c0069dd08cbfff8f5030000000049454e44ae426082"
+    },
+    {
+     "path": "層/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"資料.rio\",\n  \"offset\": 6,\n  \"extent\": 153,\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 5,\n      \"height\": 3,\n      \"file\": \"L00-5x3.png\",\n      \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n      \"rgba_sha256\": \"88035A63BBC4A95BDD1FECD3EE30B0DB77529426BC34FE83655C225B6D49ADAF\"\n    },\n    {\n      \"level\": 1,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L01-3x2.png\",\n      \"png_sha256\": \"4121352B4CD83781D2C145977296A1394C6E75D9828B94707B8E82798E156D95\",\n      \"rgba_sha256\": \"E38A237FBB096544662C7E1A94A281B8EE9BFF45538777823827C7A697F20382\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "層/L00-5x3.png",
+    "層/L01-3x2.png",
+    "層/manifest.json",
+    "資料.rio"
+   ]
+  },
+  {
+   "name": "surrogate_source_name",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "\udc80.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "\udc80.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--sha256",
+    "A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7",
+    "--output-dir",
+    "layers"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"'utf-8' codec can't encode character '\\\\udc80' in position 1: surrogates not allowed\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "layers/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": ",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "layers/L00-5x3.png",
+    "layers/L01-3x2.png",
+    "layers/manifest.json",
+    "\udc80.rio"
+   ]
+  },
+  {
+   "name": "sha_unicode_upper",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "f.rio",
+     "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9f549551973a7f02504152454e54"
+    }
+   ],
+   "args": [
+    "--source",
+    "f.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "107",
+    "--sha256",
+    "c0bc1da38ac49663ec523b0288f5c0c54ebd71a363390ea06710a14159bﬀ208",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"f.rio\", \"offset\": 0, \"extent\": 107, \"record_sha256\": \"C0BC1DA38AC49663EC523B0288F5C0C54EBD71A363390EA06710A14159BFF208\", \"levels\": [{\"level\": 0, \"width\": 3, \"height\": 2, \"file\": \"L00-3x2.png\", \"png_sha256\": \"A5D22F61BB4C46259FD0A8D021E8CA27F364EDFDF9DE1CB2405DA60FBDD2D3FF\", \"rgba_sha256\": \"C1040E4254316FFD9229040339DC13691B4C2336DE4C680511A0EDFBBF490698\"}], \"trailer_bytes\": 6, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "o/L00-3x2.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000030000000208060000009d74661a000000114944415478da63e0d1b0f90fc30cc81c006725089ba687ad0b0000000049454e44ae426082"
+    },
+    {
+     "path": "o/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"f.rio\",\n  \"offset\": 0,\n  \"extent\": 107,\n  \"record_sha256\": \"C0BC1DA38AC49663EC523B0288F5C0C54EBD71A363390EA06710A14159BFF208\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 3,\n      \"height\": 2,\n      \"file\": \"L00-3x2.png\",\n      \"png_sha256\": \"A5D22F61BB4C46259FD0A8D021E8CA27F364EDFDF9DE1CB2405DA60FBDD2D3FF\",\n      \"rgba_sha256\": \"C1040E4254316FFD9229040339DC13691B4C2336DE4C680511A0EDFBBF490698\"\n    }\n  ],\n  \"trailer_bytes\": 6,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "f.rio",
+    "o/L00-3x2.png",
+    "o/manifest.json"
+   ]
+  },
+  {
+   "name": "layout_0",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "80040205c1e60b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489010a8040c0070005000f05050540000000e00000000500b5dc6a81aa62522977934aa9db74aed62755c5d4bbbcbbb95629759bcbb5eaa5aa98aa5dfbddcdb75aabdb5cb9d52755c5d4e7db9dbbb9526b759b6feb5a0000415544495445442d545241494c4552"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "147",
+    "--sha256",
+    "290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"r.rio\", \"offset\": 0, \"extent\": 147, \"record_sha256\": \"290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F\", \"levels\": [{\"level\": 0, \"width\": 7, \"height\": 5, \"file\": \"L00-7x5.png\", \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\", \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"}], \"trailer_bytes\": 15, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "o/L00-7x5.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002090e8dff161211112f2204fec3300351c021c2e27f424606769d011d0eff0b261460974cd8e0f1bf614705862400f6cc29913f2788690000000049454e44ae426082"
+    },
+    {
+     "path": "o/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 147,\n  \"record_sha256\": \"290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\n      \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "o/L00-7x5.png",
+    "o/manifest.json",
+    "r.rio"
+   ]
+  },
+  {
+   "name": "layout_1",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "80040205d4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b010c8040c0070005000f06060648000000e00000000500b5dc6a81aa625a95cadda856abdb74bb7add4b5531f5bbf2bb9beb55a9d46dae5da7faa5aa98aa73b53f77f39d2ab5bacd75aed5b75415535fbe7397bbb94ab55adde62feb7a0100415544495445442d545241494c4552"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "174",
+    "--sha256",
+    "088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"r.rio\", \"offset\": 0, \"extent\": 174, \"record_sha256\": \"088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957\", \"levels\": [{\"level\": 0, \"width\": 7, \"height\": 5, \"file\": \"L00-7x5.png\", \"png_sha256\": \"221505C334F5ACEC2A7FE4FEDA81A7DA62CD6705B72C8C0908DA4DF48FC5E9AA\", \"rgba_sha256\": \"21EF5190A7FDA6DC0CC2A243BB155D965C6068EECA14E7329B375127224F02A0\"}], \"trailer_bytes\": 15, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "o/L00-7x5.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002191e9dff361231112f2204fec3300351c021c6e67f424e0e769d011d2eff0ba61460974cd8e0f1bf614f05862400085729c1882876530000000049454e44ae426082"
+    },
+    {
+     "path": "o/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 174,\n  \"record_sha256\": \"088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"221505C334F5ACEC2A7FE4FEDA81A7DA62CD6705B72C8C0908DA4DF48FC5E9AA\",\n      \"rgba_sha256\": \"21EF5190A7FDA6DC0CC2A243BB155D965C6068EECA14E7329B375127224F02A0\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "o/L00-7x5.png",
+    "o/manifest.json",
+    "r.rio"
+   ]
+  },
+  {
+   "name": "layout_2",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "80040205e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d010e8040c0070005000707070750000000e00000000500ad3b568155465caad56eec955aad5db2eb757ebbe4aaa32bfdd5bfddd9dd4aad56aed9d53aed57f25551955d3ab9f7bbb3eed55aad5db3abddd2bee4aaa32bea7d7bafddd9d54aad56aed9fd6f5d7c80415544495445442d545241494c4552"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "201",
+    "--sha256",
+    "C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"r.rio\", \"offset\": 0, \"extent\": 201, \"record_sha256\": \"C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE\", \"levels\": [{\"level\": 0, \"width\": 7, \"height\": 5, \"file\": \"L00-7x5.png\", \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\", \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"}], \"trailer_bytes\": 15, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "o/L00-7x5.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002391ebdff76527111afa204fec3300351c021cee67f424e0e769d411d2eff0ba61461974cdae0f5bf695f158624001b912a0b8dee8a0b0000000049454e44ae426082"
+    },
+    {
+     "path": "o/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 201,\n  \"record_sha256\": \"C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\n      \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "o/L00-7x5.png",
+    "o/manifest.json",
+    "r.rio"
+   ]
+  },
+  {
+   "name": "layout_3",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "80040206d4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b010d8040c0070005000f07070750000000e00000000500b5dc6a81aa623a55ab7637a95ab5ba4dd7aefeee93aa62eadfd5feddcd5da95ab5bacd55ae5bf597aa62aaaeabf3bdbbf96e55ab56b7b97a77a9ef52554c7df5f5aedfdd5c95aa55abdbfcb5d7f50500415544495445442d545241494c4552"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "182",
+    "--sha256",
+    "3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"r.rio\", \"offset\": 0, \"extent\": 182, \"record_sha256\": \"3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4\", \"levels\": [{\"level\": 0, \"width\": 7, \"height\": 5, \"file\": \"L00-7x5.png\", \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\", \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"}], \"trailer_bytes\": 15, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "o/L00-7x5.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002391ebdff76527111afa204fec3300351c021cee67f424e0e769d411d2eff0ba61461974cdae0f5bf695f158624001b912a0b8dee8a0b0000000049454e44ae426082"
+    },
+    {
+     "path": "o/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 182,\n  \"record_sha256\": \"3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\n      \"rgba_sha256\": \"47EAF98085906699FF368E69318DE496CAEE51FC1C85C9877345A362757F12D9\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "o/L00-7x5.png",
+    "o/manifest.json",
+    "r.rio"
+   ]
+  },
+  {
+   "name": "layout_4",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "80040206e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d010f8040c0070005000f05050540000000e00000000500b5dc6a81aa62522977934aa9db74aed62755c5d4bbbcbbb95629759bcbb5eaa5aa98aa5dfbddcdb75aabdb5cb9d52755c5d4e7db9dbbb9526b759b6feb5a0000415544495445442d545241494c4552"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "185",
+    "--sha256",
+    "1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"r.rio\", \"offset\": 0, \"extent\": 185, \"record_sha256\": \"1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571\", \"levels\": [{\"level\": 0, \"width\": 7, \"height\": 5, \"file\": \"L00-7x5.png\", \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\", \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"}], \"trailer_bytes\": 15, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "o/L00-7x5.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002090e8dff161211112f2204fec3300351c021c2e27f424606769d011d0eff0b261460974cd8e0f1bf614705862400f6cc29913f2788690000000049454e44ae426082"
+    },
+    {
+     "path": "o/manifest.json",
+     "text": "{\n  \"schema\": \"rugp-crmt-inline-layer-export/1\",\n  \"source_file\": \"r.rio\",\n  \"offset\": 0,\n  \"extent\": 185,\n  \"record_sha256\": \"1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571\",\n  \"levels\": [\n    {\n      \"level\": 0,\n      \"width\": 7,\n      \"height\": 5,\n      \"file\": \"L00-7x5.png\",\n      \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\n      \"rgba_sha256\": \"4F3E2EAAC0BF0033A8581DEE0B74F75070D83FAC902E5956A49FFD5344DAAD74\"\n    }\n  ],\n  \"trailer_bytes\": 15,\n  \"input_modified\": false,\n  \"external_image_fetched\": false,\n  \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"\n}\n",
+     "crlf_on_windows": true
+    }
+   ],
+   "listing": [
+    "o/L00-7x5.png",
+    "o/manifest.json",
+    "r.rio"
+   ]
+  },
+  {
+   "name": "bad_profile_bad",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0020002000f040404020000001000000000000000504152454e54"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "95",
+    "--sha256",
+    "70F643B32516ACF70434401A97FD5096548EDA65BF4F7C580141582B8DB3B193",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported CRmti RGB precision profile 0x0404040F\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "r.rio"
+   ]
+  },
+  {
+   "name": "bad_truncated_child",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0020002000f07070702000000100000000000"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "87",
+    "--sha256",
+    "7A65764D1ACA3D3EF9CBC995B243729B2DC7632BB005302436C379C9EA48BB9A",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRmti child 0 blob is truncated\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "r.rio"
+   ]
+  },
+  {
+   "name": "bad_damaged_blob",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "r.rio",
+     "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f0505056c000000500100000500d572ad5aa0aa9854cadda452eaf674aed627c56917954aa152acf2b7aa62ea5ddedd5cab94ba3d976bd54b51ed7371a5d2a4f217abb5aa62aa76ed7737df6aad6ecf955b7d52f4b977dc6a7f934aa152aa8aa9cfb73b7773a5d6eaf67c5bd75254ef1f6a7ff19feaf4b44b01504152454e54"
+    }
+   ],
+   "args": [
+    "--source",
+    "r.rio",
+    "--offset",
+    "0",
+    "--extent",
+    "201",
+    "--sha256",
+    "1A8C90AFA7DC1A659927D43010D833D2CC5A362D0CDC3618098F30EE6E77C29B",
+    "--output-dir",
+    "o"
+   ],
+   "exit": 0,
+   "stdout": "{\"schema\": \"rugp-crmt-inline-layer-export/1\", \"source_file\": \"r.rio\", \"offset\": 0, \"extent\": 201, \"record_sha256\": \"1A8C90AFA7DC1A659927D43010D833D2CC5A362D0CDC3618098F30EE6E77C29B\", \"levels\": [{\"level\": 0, \"width\": 11, \"height\": 5, \"file\": \"L00-11x5.png\", \"png_sha256\": \"DED73B2B2780217990272D12E19261E48FC3D761123A349135D6C79252CF15A2\", \"rgba_sha256\": \"662524E6696B15C1EB682D7ACC529C68A654267E986FFB0DBF86F0682D839081\"}], \"trailer_bytes\": 6, \"input_modified\": false, \"external_image_fetched\": false, \"boundary\": \"All inline layers only. Layer index is not an animation frame or a cross-language size match.\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "o/L00-11x5.png",
+    "o/manifest.json",
+    "r.rio"
+   ]
+  }
+ ]
+}

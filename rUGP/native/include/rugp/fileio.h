@@ -60,6 +60,18 @@
  *   rugp_rmtree_quiet(path)          best-effort shutil.rmtree (cleanup only).
  *   rugp_copyfile_py(src, dst)       shutil.copyfile.
  *   rugp_rename_py(src, dst)         os.rename (never replaces on Windows).
+ *
+ * Create-only image outputs (decode-record, decode-crmti, export-crmt-layers):
+ *   rugp_mkdir_new_py(dir, err)       Path(dir).mkdir(parents=True, exist_ok=False).
+ *   rugp_write_new_py(path, data, n, err)
+ *                                     open(path, "xb").write(data): create-only.
+ *   rugp_link_new_py(path, data, n, err)
+ *                                     tempfile.NamedTemporaryFile(prefix=".<name>.",
+ *                                     suffix=".tmp", dir=<parent>) written and fsynced,
+ *                                     then os.link(temp, path) and the temp removed.
+ *                                     Returns -2 without a message when path already
+ *                                     exists (os.link raised FileExistsError).
+ *   rugp_unlink_quiet(path)           best-effort Path(path).unlink(missing_ok=True).
  */
 #ifndef RUGP_FILEIO_H
 #define RUGP_FILEIO_H
@@ -112,6 +124,10 @@ int rugp_mkdtemp_py(const char *dir, const char *prefix, char **out, rugp_err *e
 void rugp_rmtree_quiet(const char *path);
 int rugp_copyfile_py(const char *src, const char *dst, rugp_err *err);
 int rugp_rename_py(const char *src, const char *dst, rugp_err *err);
+int rugp_mkdir_new_py(const char *dir, rugp_err *err);
+int rugp_write_new_py(const char *path, const void *data, size_t size, rugp_err *err);
+int rugp_link_new_py(const char *path, const void *data, size_t size, rugp_err *err);
+void rugp_unlink_quiet(const char *path);
 
 #define RUGP_MAX_RECORD_BYTES (256LL * 1024 * 1024)
 

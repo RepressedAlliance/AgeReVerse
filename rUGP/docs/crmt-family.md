@@ -78,22 +78,23 @@ untranslated terms in required Chinese regions.
 在仓库根目录安装 `rUGP/requirements.txt`。先使用 [ICI 目录工具](../tools/catalog/README.md) 确认类型、分卷、偏移和长度；
 不要仅搜索可读的 `CRmt` 字样，也不要把扫描命中数量当作解析闭合证明。
 以下 `X:` 路径及数值均为示例，用清单或本机目录核实的值替换。
+`rugp-tools` 是仓库里的 C 命令行工具，先按 [rUGP/native](../native/README.md) 构建。
 
 导出 CRmt 的**全部内嵌层**，要求原记录哈希吻合：
 
 ```powershell
-python -m rUGP.tools.images.export_crmt_layers `
+rUGP/native/build/rugp-tools.exe export-crmt-layers `
   --source "X:\Game\example.rio.002" --offset 0x123400 --extent 0x5678 `
   --sha256 "从公开清单复制64位记录SHA256" --output-dir "X:\Work\source-layers"
 ```
 
 输出每层 PNG 与 manifest，不自动追读外部引用。单张顶层预览可用
-`python -m rUGP.tools.images.decode_record --codec crmt`，但顶层 PNG 不等于完整图片对象。
+`rugp-tools decode-record --codec crmt`，但顶层 PNG 不等于完整图片对象。
 
 当元数据明确给出外部 **CRmti** 的准确范围时，另行读取：
 
 ```powershell
-python -m rUGP.tools.images.decode_crmti `
+rUGP/native/build/rugp-tools.exe decode-crmti `
   --source "X:\Game\example.rio.002" --offset 0x234500 --extent 0x6789 `
   --output "X:\Work\external.png"
 rUGP/native/build/rugp-tools.exe inspect-crimp `
