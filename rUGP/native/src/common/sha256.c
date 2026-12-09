@@ -49,6 +49,62 @@ static void rugp_sha256_block(rugp_sha256_ctx *ctx, const uint8_t *p) {
     ctx->state[7] += h;
 }
 
+/* x86-64 SHA extensions (SHA-NI), used when the CPU has them: whole-volume hashes
+ * then run about as fast as Python's OpenSSL-backed hashlib. Same results as
+ * rugp_sha256_block; the state is converted to and from the ABEF/CDGH lane order
+ * the instructions use. */
+#if defined(__x86_64__) && (defined(__clang__) || defined(__GNUC__))
+#include <cpuid.h>
+#include <immintrin.h>
+#define RUGP_SHA256_NI 1
+
+static int rugp_sha256_ni_available(void) {
+    static int cached = -1;
+    if (cached < 0) {
+        unsigned a, b, c, d;
+        int sse = __get_cpuid(1, &a, &b, &c, &d) && (c & (1u << 9)) && (c & (1u << 19));
+        int sha = __get_cpuid_count(7, 0, &a, &b, &c, &d) && (b & (1u << 29));
+        cached = sse && sha;
+    }
+    return cached;
+}
+
+__attribute__((target("sha,sse4.1,ssse3"))) static void rugp_sha256_blocks_ni(uint32_t state[8], const uint8_t *data,
+                                                                             size_t blocks) {
+    const __m128i mask = _mm_set_epi64x(0x0c0d0e0f08090a0bULL, 0x0405060700010203ULL);
+    __m128i tmp = _mm_loadu_si128((const __m128i *)&state[0]);
+    __m128i state1 = _mm_loadu_si128((const __m128i *)&state[4]);
+    tmp = _mm_shuffle_epi32(tmp, 0xB1);                 /* CDAB */
+    state1 = _mm_shuffle_epi32(state1, 0x1B);           /* EFGH */
+    __m128i state0 = _mm_alignr_epi8(tmp, state1, 8);   /* ABEF */
+    state1 = _mm_blend_epi16(state1, tmp, 0xF0);        /* CDGH */
+    for (; blocks; blocks--, data += 64) {
+        __m128i abef = state0, cdgh = state1, w[4];
+        for (int j = 0; j < 4; j++) w[j] = _mm_shuffle_epi8(_mm_loadu_si128((const __m128i *)(data + 16 * j)), mask);
+        for (int i = 0; i < 16; i++) {
+            /* rounds 4i..4i+3 with W[4i..4i+3] = w[i & 3] */
+            __m128i msg = _mm_add_epi32(w[i & 3], _mm_loadu_si128((const __m128i *)&rugp_sha256_k[4 * i]));
+            state1 = _mm_sha256rnds2_epu32(state1, state0, msg);
+            state0 = _mm_sha256rnds2_epu32(state0, state1, _mm_shuffle_epi32(msg, 0x0E));
+            if (i < 12) {
+                /* W[4i+16..4i+19] from W[4i..4i+15] */
+                __m128i next = _mm_sha256msg1_epu32(w[i & 3], w[(i + 1) & 3]);
+                next = _mm_add_epi32(next, _mm_alignr_epi8(w[(i + 3) & 3], w[(i + 2) & 3], 4));
+                w[i & 3] = _mm_sha256msg2_epu32(next, w[(i + 3) & 3]);
+            }
+        }
+        state0 = _mm_add_epi32(state0, abef);
+        state1 = _mm_add_epi32(state1, cdgh);
+    }
+    tmp = _mm_shuffle_epi32(state0, 0x1B);              /* FEBA */
+    state1 = _mm_shuffle_epi32(state1, 0xB1);           /* DCHG */
+    state0 = _mm_blend_epi16(tmp, state1, 0xF0);        /* DCBA */
+    state1 = _mm_alignr_epi8(state1, tmp, 8);           /* HGFE */
+    _mm_storeu_si128((__m128i *)&state[0], state0);
+    _mm_storeu_si128((__m128i *)&state[4], state1);
+}
+#endif
+
 void rugp_sha256_init(rugp_sha256_ctx *ctx) {
     static const uint32_t initial[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
                                         0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
@@ -62,6 +118,15 @@ void rugp_sha256_update(rugp_sha256_ctx *ctx, const void *data, size_t size) {
     ctx->total += size;
     while (size) {
         if (ctx->used == 0 && size >= 64) {
+#ifdef RUGP_SHA256_NI
+            if (rugp_sha256_ni_available()) {
+                size_t blocks = size / 64;
+                rugp_sha256_blocks_ni(ctx->state, p, blocks);
+                p += blocks * 64;
+                size -= blocks * 64;
+                continue;
+            }
+#endif
             rugp_sha256_block(ctx, p);
             p += 64;
             size -= 64;
