@@ -48,6 +48,10 @@ jobs:
         run: python -m compileall -q AGE2 rUGP localization docs/research/localization .github/scripts
       - name: Verify repository policy
         run: python .github/scripts/verify_repository.py
+      - name: Check language balance
+        env:
+          QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python .github/scripts/check_language_balance.py --report-only
 
   python-windows:
     name: Python / windows-latest
