@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import os
@@ -13,6 +12,7 @@ import sys
 import unicodedata
 
 from .sync_icb_paratranz import canonical_ranks, fetch_snapshot, remote_index, sha, validate_translation
+from AGE2.tools.text import refresh_translation_evidence
 from rUGP.tools.text.chapter_review import decoded, read_chapters
 
 PROFILES = {'pf': (20660, 'photonflowers'), 'pm': (20661, 'photonmelodies'), 'tda': (19505, None)}
@@ -55,7 +55,7 @@ def load_tables(repo, slug):
         if len(paths) != len(set(paths)):
             raise ValueError('Duplicate chapter path')
     else:
-        paths = [Path(f'AGE2/games/tda0{i}/translations/ja-zh-Hans.csv') for i in range(4)]
+        paths = [refresh_translation_evidence.translation_path(game) for game in refresh_translation_evidence.TDA]
     for path in paths:
         raw = (repo/path).read_bytes()
         reader = csv.DictReader(io.StringIO(raw.decode('utf-8-sig'), newline=''))
@@ -199,23 +199,9 @@ def plan(repo, slug, snapshot):
         raise ValueError('No files written: '+json.dumps(errors))
     outputs = {path: csv_bytes(tables[path]) if tables[path]['fields'] else packed(tables[path]['rows']) for path in changed_paths}
     if slug == 'tda':
-        ledger_path = Path('AGE2/evidence/translations/review-ledger/manifest.json')
-        ledger = json.loads((repo/ledger_path).read_text(encoding='utf8'))
-        for i in range(4):
-            game = f'tda0{i}'
-            path = Path(f'AGE2/games/{game}/translations/ja-zh-Hans.csv')
-            if path not in outputs:
-                continue
-            sidepath = Path(f'AGE2/evidence/translations/snapshots/{game}.json')
-            side = json.loads((repo/sidepath).read_text(encoding='utf8'))
-            digest = hashlib.sha256(outputs[path]).hexdigest().upper()
-            side.update(output_bytes=len(outputs[path]),output_sha256=digest)
-            outputs[sidepath] = packed(side)
-            # The pending review rows and statuses are unchanged; only their current input identity moves.
-            ledger['translation_inputs'][game.upper()].update(bytes=len(outputs[path]), sha256=digest)
-        ledger_data = packed(ledger)
-        if ledger_data != (repo/ledger_path).read_bytes():
-            outputs[ledger_path] = ledger_data
+        translations = {game: outputs[path] for game in refresh_translation_evidence.TDA
+                        if (path := refresh_translation_evidence.translation_path(game)) in outputs}
+        outputs.update(refresh_translation_evidence.plan(repo, translations))
     else:
         root = Path('rUGP/games')/PROFILES[slug][1]/'translations'
         overrides = {path.relative_to(root).as_posix(): outputs.get(path, table['raw']) for path,table in tables.items()}
