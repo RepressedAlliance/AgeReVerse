@@ -1,6 +1,6 @@
 # 复用既有 ordinary 运行时绑定
 
-`rUGP.tools.images.existing_binding.authenticate_existing_binding(identity, root)` 只认证既有、排他的 Translation ordinary 入口。历史 `CUSTOM_TRANSLATION_RECORD` 或动态 primary 的实际运行时压缩流不一定等于其 source alias 的原始归档记录；缺少旧运行时字节时，不能把原 alias 流当作替代输入。
+`rUGP.tools.images.integrate_bundle.authenticate_existing_binding(identity, root)`（C 子命令 `rugp-tools existing-binding` 的包装）只认证既有、排他的 Translation ordinary 入口。历史 `CUSTOM_TRANSLATION_RECORD` 或动态 primary 的实际运行时压缩流不一定等于其 source alias 的原始归档记录；缺少旧运行时字节时，不能把原 alias 流当作替代输入。
 
 这个接口不要求重新取得所有历史 payload。它读取实际 BETA012 DLL 的确切表行，再核对内容锁定的历史完整 payload SHA、alias、尺寸和精确 ID→目标证据，返回认证范围以及显式 `payload=None`。它不为新接入、shared、special 或语言关系变化提供豁免，不验证当前 PNG 的采用决定或游戏显示。
 
@@ -76,4 +76,4 @@ alias仅在已有runtime证据中验证归属，不靠图像相似度推测。�
 
 统一入口除了调用此函数，还必须检查外层target确实是`integration=existing`、ordinary、排他Translation，且与identity中的相同字段一致；验证最新PNG的内容、尺寸、clip/alpha、最终生成表和已有采用决定。shared/special、新物理身份、尺寸或语言关系变化仍走完整新接入合同。离线回放若确实需要payload字节，应明确记为不可得，不得从alias原record补一个不相同的流。
 
-回归命令：`python -m unittest rUGP.tests.tools.images.test_existing_binding -v`。测试使用合成DLL/历史JSON并在测试内替换固定基线profile，不包含实际游戏派生物。
+回归命令：`python -m unittest rUGP.tests.tools.images.test_existing_binding -v`（经包装调用 C 版）和 `rUGP/native/build/run-tests.exe existing_binding`。测试使用合成DLL/历史JSON并在测试内替换固定基线profile，不包含实际游戏派生物。
