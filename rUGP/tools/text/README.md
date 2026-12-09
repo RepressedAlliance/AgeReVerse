@@ -155,11 +155,15 @@ The [native-field guide](../../docs/postmortems/crsa-fields.md) explains the
 field roles and exclusions. The historical scoped work comprises 40 dialogue/prompt fields plus 265 annotation
 fields; 260 armament-name parameters remain byte-identical and are excluded from
 omission counts and write actions. The superseded 40-item manifests are rejected
-by their old builder. `build_crsa_native_increment` builds the reviewed 光子之花
-cumulative RUO. `build_crsa_native_volume_patch` stages the reviewed fixed-extent
+by their old builder. `rugp-tools build-crsa-native-increment` builds the reviewed 光子之花
+cumulative RUO. `rugp-tools build-crsa-native-volume-patch` stages the reviewed fixed-extent
 光子旋律 records in new copies of the affected clean volumes; it rejects inherited RUOs,
 record growth and changes outside the selected record extents. The shared writer
 uses fixed native or zero-filled pool storage first; a non-empty orphan slot or
 pool extension must be named explicitly in the entry and is checked during full
-native readback. The reviewed manifests and writeback contract are documented in the
+native readback. `rugp-tools rebase-speaker-prefix-repairs` rebinds reviewed speaker-prefix
+repairs to the current record text before either writer. The C sources are in
+[`rUGP/native/src/tools/`](../../native/src/tools/); build them as
+[`rUGP/native/README.md`](../../native/README.md) describes. The reviewed manifests and
+writeback contract are documented in the
 [native writeback guide](../../docs/postmortems/crsa-writeback.md).

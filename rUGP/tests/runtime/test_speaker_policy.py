@@ -3,8 +3,6 @@ import json
 import re
 import unittest
 
-from rUGP.tools.text.rebase_speaker_prefix_repairs import rebase_delimiters
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -24,19 +22,8 @@ class SpeakerPolicyTests(unittest.TestCase):
             alignment = json.loads((ROOT/'evidence/photon/text/speaker-alignment-20260909.json').read_text(encoding='utf-8'))
             self.assertEqual(compiled, [tuple(p) for p in alignment[title]] + expected)
 
-    def test_all_reviewed_prefix_repairs_are_only_structural_and_idempotent(self):
-        counts = []
-        for title in ['photonflowers', 'photonmelodies']:
-            spec = json.loads((ROOT/'games'/title/'text-data/increments/speaker-prefixes-20260906.json').read_text(encoding='utf-8'))
-            count = 0
-            for block in spec['blocks']:
-                for row in block['entries']:
-                    before, target = row['before_text'], row['target_text']
-                    self.assertEqual(rebase_delimiters(before, before, target), target)
-                    self.assertEqual(rebase_delimiters(target, before, target), target)
-                    count += 1
-            counts.append(count)
-        self.assertEqual(counts, [53, 1])
+    # The reviewed speaker-prefix repairs (structural only and idempotent, 53 PF + 1 PM)
+    # are checked by rUGP/native/tests/test_rebase_speaker_prefix_repairs.c.
 
 
 if __name__ == '__main__':

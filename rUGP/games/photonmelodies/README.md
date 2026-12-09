@@ -29,7 +29,7 @@ BETA 0.1.2 中；BETA 0.2.0 已汉化《时空的欠片》回顾影片和《再�
 原生 CRsa 写回还有一条独立边界：后续分卷中的记录即使做内容完全相同的
 RUO 重定向，实机仍会触发 `InternalError(831)`；相同字节写回原分卷的固定范围则通过。
 因此光子旋律原生 CRsa 不再由 RUO 构建器输出，而由
-[`build_crsa_native_volume_patch.py`](../../tools/text/build_crsa_native_volume_patch.py)
+`rugp-tools build-crsa-native-volume-patch`（[C 源码](../../native/src/tools/build_crsa_native_volume_patch.c)）
 从哈希锁定的干净原卷生成新分卷副本，发布时再转换为安装用区段补丁。当前玩家安装器不创建备份，可移除汉化文件；恢复原版按玩家指南操作。
 写回方式、适用范围和 831／8311 的区别见
 [CRsa 原生写回](../../docs/postmortems/crsa-writeback.md)。
