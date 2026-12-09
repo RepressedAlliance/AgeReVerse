@@ -112,6 +112,13 @@ uint32_t rugp_le32(const uint8_t *p) {
     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
 
+void rugp_put_le32(uint8_t *p, uint32_t value) {
+    p[0] = (uint8_t)value;
+    p[1] = (uint8_t)(value >> 8);
+    p[2] = (uint8_t)(value >> 16);
+    p[3] = (uint8_t)(value >> 24);
+}
+
 void rugp_hex_spaced(rugp_sb *sb, const uint8_t *data, size_t size) {
     static const char digits[] = "0123456789abcdef";
     for (size_t i = 0; i < size; i++) {
@@ -171,6 +178,8 @@ int rugp_err_is_value_error(rugp_err_kind kind) {
     case RUGP_E_CVM_POOL:
     case RUGP_E_CRIMP:
     case RUGP_E_CRSA_TEXT_EXTRACT:
+    case RUGP_E_VM_STREAM:
+    case RUGP_E_RIO_REBUILD:
         return 1;
     default:
         return 0;

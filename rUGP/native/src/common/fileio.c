@@ -918,6 +918,242 @@ int rugp_read_exact_extent(const char *path, const rugp_pyint *offset, const rug
     return 0;
 }
 
+/* ---------- writeback helpers ---------- */
+
+#include "../../include/rugp/sha256.h"
+
+#ifndef _WIN32
+#include <dirent.h>
+#endif
+
+int rugp_decode_utf8_text_py(const uint8_t *data, size_t len, int translate, rugp_sb *out, rugp_err *err) {
+    if (rugp_utf8_validate_py(data, len, err) < 0) return -1;
+    rugp_sb_reserve(out, len);
+    for (size_t i = 0; i < len; i++) {
+        char c = (char)data[i];
+        if (translate && c == '\r') {
+            if (i + 1 < len && data[i + 1] == '\n') i++;
+            c = '\n';
+        }
+        rugp_sb_putc(out, c);
+    }
+    out->data[out->len] = '\0';
+    return 0;
+}
+
+int rugp_read_text_utf8_py(const char *path, rugp_sb *out, rugp_err *err) {
+    rugp_sb raw;
+    rugp_sb_init(&raw);
+    if (rugp_read_file_py(path, &raw, err) < 0) {
+        rugp_sb_free(&raw);
+        return -1;
+    }
+    int result = rugp_decode_utf8_text_py((const uint8_t *)raw.data, raw.len, 1, out, err);
+    rugp_sb_free(&raw);
+    return result;
+}
+
+static int rugp_write_all(const char *path, const void *data, size_t size, rugp_err *err) {
+    FILE *file = rugp_fopen(path, "wb");
+    if (!file) return rugp_oserror_errno(err, errno, path);
+    int failed = size && fwrite(data, 1, size, file) != size;
+    int saved = errno;
+    failed = fclose(file) != 0 || failed;
+    if (failed) return rugp_oserror_errno(err, saved ? saved : EIO, NULL);
+    return 0;
+}
+
+int rugp_write_bytes_py(const char *path, const void *data, size_t size, rugp_err *err) {
+    return rugp_write_all(path, data, size, err);
+}
+
+int rugp_write_text_py(const char *path, const char *text, size_t len, rugp_err *err) {
+#ifdef _WIN32
+    const int crlf = 1;
+#else
+    const int crlf = 0;
+#endif
+    FILE *file = rugp_fopen(path, "wb");
+    if (!file) return rugp_oserror_errno(err, errno, path);
+    if (rugp_py_utf8_encodable(text, len, crlf, err) < 0) {
+        fclose(file);
+        return -1;
+    }
+    rugp_sb sb;
+    rugp_sb_init(&sb);
+    for (size_t i = 0; i < len; i++) {
+        if (crlf && text[i] == '\n') rugp_sb_putc(&sb, '\r');
+        rugp_sb_putc(&sb, text[i]);
+    }
+    int failed = sb.len && fwrite(sb.data, 1, sb.len, file) != sb.len;
+    int saved = errno;
+    rugp_sb_free(&sb);
+    failed = fclose(file) != 0 || failed;
+    if (failed) return rugp_oserror_errno(err, saved ? saved : EIO, NULL);
+    return 0;
+}
+
+int rugp_hash_file_py(const char *path, char hex[65], int upper, rugp_err *err) {
+    FILE *file = rugp_fopen(path, "rb");
+    if (!file) return rugp_oserror_errno(err, errno, path);
+    rugp_sha256_ctx ctx;
+    rugp_sha256_init(&ctx);
+    size_t cap = 8u * 1024 * 1024;
+    unsigned char *buffer = (unsigned char *)rugp_xmalloc(cap);
+    size_t n;
+    while ((n = fread(buffer, 1, cap, file)) > 0) rugp_sha256_update(&ctx, buffer, n);
+    int failed = ferror(file);
+    int saved = errno;
+    free(buffer);
+    fclose(file);
+    if (failed) return rugp_oserror_errno(err, saved ? saved : EIO, NULL);
+    uint8_t digest[32];
+    rugp_sha256_final(&ctx, digest);
+    static const char lower_digits[] = "0123456789abcdef", upper_digits[] = "0123456789ABCDEF";
+    const char *digits = upper ? upper_digits : lower_digits;
+    for (int i = 0; i < 32; i++) {
+        hex[2 * i] = digits[digest[i] >> 4];
+        hex[2 * i + 1] = digits[digest[i] & 15];
+    }
+    hex[64] = '\0';
+    return 0;
+}
+
+int rugp_is_dir_py(const char *display, rugp_err *err) {
+    rugp_stat_info info;
+    int found = rugp_stat_or_missing_py(display, &info, err);
+    return found < 0 ? -1 : found && info.is_dir;
+}
+
+int rugp_mkdir_py(const char *path, rugp_err *err) {
+    int not_found = 0;
+    return rugp_os_mkdir(path, err, &not_found);
+}
+
+int rugp_mkdtemp_py(const char *dir, const char *prefix, char **out, rugp_err *err) {
+    static const char letters[] = "abcdefghijklmnopqrstuvwxyz0123456789_";
+    static unsigned long long counter = 0;
+    unsigned long long state = (unsigned long long)time(NULL) ^ ((unsigned long long)(uintptr_t)&counter << 12) ^
+                               ((unsigned long long)clock() << 32);
+    for (int attempt = 0; attempt < 10000; attempt++) {
+        char random[9];
+        state = state * 6364136223846793005ULL + 1442695040888963407ULL + (++counter);
+        for (int i = 0; i < 8; i++) random[i] = letters[(state >> (8 + 5 * i)) % 37];
+        random[8] = '\0';
+        char *base = rugp_strprintf("%s%s", prefix, random);
+        char *candidate = rugp_path_join2(dir, base);
+        free(base);
+        int not_found = 0;
+        if (rugp_os_mkdir(candidate, err, &not_found) == 0) {
+            *out = candidate;
+            return 0;
+        }
+        int exists = rugp_exists_py(candidate, NULL) == 1;
+        free(candidate);
+        if (!exists) return -1;
+        rugp_err_clear(err);
+    }
+    return rugp_fail(err, RUGP_E_OS, "[Errno %d] No usable temporary directory name found", EEXIST);
+}
+
+void rugp_rmtree_quiet(const char *path) {
+#ifdef _WIN32
+    char *pattern = rugp_path_join2(path, "*");
+    wchar_t *wide = rugp_win_widen(pattern);
+    free(pattern);
+    WIN32_FIND_DATAW data;
+    HANDLE find = FindFirstFileW(wide, &data);
+    free(wide);
+    if (find != INVALID_HANDLE_VALUE) {
+        do {
+            if (!wcscmp(data.cFileName, L".") || !wcscmp(data.cFileName, L"..")) continue;
+            char *name = rugp_win_narrow(data.cFileName, wcslen(data.cFileName));
+            char *child = rugp_path_join2(path, name);
+            free(name);
+            if ((data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && !(data.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT)) {
+                rugp_rmtree_quiet(child);
+            } else {
+                wchar_t *wchild = rugp_win_widen(child);
+                if (data.dwFileAttributes & FILE_ATTRIBUTE_READONLY)
+                    SetFileAttributesW(wchild, data.dwFileAttributes & ~(DWORD)FILE_ATTRIBUTE_READONLY);
+                if (data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) RemoveDirectoryW(wchild);
+                else DeleteFileW(wchild);
+                free(wchild);
+            }
+            free(child);
+        } while (FindNextFileW(find, &data));
+        FindClose(find);
+    }
+    wchar_t *wpath = rugp_win_widen(path);
+    RemoveDirectoryW(wpath);
+    free(wpath);
+#else
+    DIR *dir = opendir(path);
+    if (dir) {
+        struct dirent *entry;
+        while ((entry = readdir(dir)) != NULL) {
+            if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
+            char *child = rugp_path_join2(path, entry->d_name);
+            struct stat st;
+            if (lstat(child, &st) == 0 && S_ISDIR(st.st_mode)) rugp_rmtree_quiet(child);
+            else unlink(child);
+            free(child);
+        }
+        closedir(dir);
+    }
+    rmdir(path);
+#endif
+}
+
+int rugp_copyfile_py(const char *src, const char *dst, rugp_err *err) {
+    FILE *in = rugp_fopen(src, "rb");
+    if (!in) return rugp_oserror_errno(err, errno, src);
+    FILE *out = rugp_fopen(dst, "wb");
+    if (!out) {
+        int saved = errno;
+        fclose(in);
+        return rugp_oserror_errno(err, saved, dst);
+    }
+    size_t cap = 1024u * 1024;
+    unsigned char *buffer = (unsigned char *)rugp_xmalloc(cap);
+    size_t n;
+    int failed = 0;
+    while (!failed && (n = fread(buffer, 1, cap, in)) > 0) failed = fwrite(buffer, 1, n, out) != n;
+    failed = failed || ferror(in);
+    int saved = errno;
+    free(buffer);
+    fclose(in);
+    failed = fclose(out) != 0 || failed;
+    if (failed) return rugp_oserror_errno(err, saved ? saved : EIO, NULL);
+    return 0;
+}
+
+int rugp_rename_py(const char *src, const char *dst, rugp_err *err) {
+#ifdef _WIN32
+    wchar_t *ws = rugp_win_widen(src), *wt = rugp_win_widen(dst);
+    BOOL ok = MoveFileExW(ws, wt, 0);
+    DWORD code = ok ? 0 : GetLastError();
+    free(ws);
+    free(wt);
+    if (ok) return 0;
+    rugp_sb sb;
+    rugp_sb_init(&sb);
+    rugp_sb_printf(&sb, "[WinError %lu] ", (unsigned long)code);
+    rugp_win_message(&sb, code);
+#else
+    if (rename(src, dst) == 0) return 0;
+    int code = errno;
+    rugp_sb sb;
+    rugp_sb_init(&sb);
+    rugp_sb_printf(&sb, "[Errno %d] %s", code, strerror(code));
+#endif
+    rugp_sb_puts(&sb, ": ");
+    rugp_py_repr_str(&sb, src, strlen(src));
+    rugp_sb_puts(&sb, " -> ");
+    rugp_py_repr_str(&sb, dst, strlen(dst));
+    return rugp_fail_owned(err, RUGP_E_OS, rugp_sb_take(&sb));
+}
+
 /* ---------- create-only outputs (decode_record.write_new_outputs, export_crmt_layers) ---------- */
 
 int rugp_mkdir_new_py(const char *dir, rugp_err *err) {

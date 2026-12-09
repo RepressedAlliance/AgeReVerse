@@ -9,6 +9,9 @@
  *                                    file is shorter, the "truncated" error is
  *                                    produced from the file size without reading
  *                                    past it (Python reads the short tail).
+ * rugp_crsa_encode_encrypted         encode_crsa_encrypted(plaintext, key, template_header):
+ *                                    template_header (8 bytes or NULL) keeps its low three
+ *                                    size-field bits; every chunk, partial or not, gets a checksum.
  * rugp_crsa_decode_count             _decode_count (8/16/32-bit length field).
  * rugp_crsa_parse_unicode_string_at  parse_unicode_string_at.
  * Errors are RUGP_E_CRSA (CrsaRebuildError) with the Python messages, or
@@ -46,6 +49,8 @@ int rugp_crsa_decode_encrypted(const uint8_t *data, size_t len, uint32_t key, ru
                                rugp_err *err);
 int rugp_crsa_read_record(const char *path, int64_t block_offset, rugp_crsa_record *out, rugp_err *err);
 void rugp_crsa_record_free(rugp_crsa_record *record);
+int rugp_crsa_encode_encrypted(const uint8_t *plaintext, size_t size, uint32_t key, const uint8_t *template_header,
+                               rugp_sb *out, rugp_err *err);
 int rugp_crsa_decode_count(const uint8_t *data, size_t len, size_t offset, uint64_t *value, size_t *size,
                            rugp_err *err);
 int rugp_crsa_parse_unicode_string_at(const uint8_t *data, size_t len, size_t marker_offset,

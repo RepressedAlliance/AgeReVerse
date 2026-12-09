@@ -97,7 +97,7 @@ rUGP/native/build/rugp-tools.exe export-crmt-layers `
 rUGP/native/build/rugp-tools.exe decode-crmti `
   --source "X:\Game\example.rio.002" --offset 0x234500 --extent 0x6789 `
   --output "X:\Work\external.png"
-python -m rUGP.tools.images.inspect_crimp `
+rUGP/native/build/rugp-tools.exe inspect-crimp `
   --source "X:\Game\example.rio.002" --offset 0x345600 --extent 64
 ```
 

@@ -132,6 +132,12 @@ static const char *rugp_err_kind_name(rugp_err_kind kind) {
     case RUGP_E_IMAGE_EXTRACT: return "ImageExtractError";
     case RUGP_E_ROUTE: return "RouteError";
     case RUGP_E_CRSA_TEXT_EXTRACT: return "CrsaTextExtractError";
+    case RUGP_E_KEY: return "KeyError";
+    case RUGP_E_INDEX: return "IndexError";
+    case RUGP_E_STOP_ITERATION: return "StopIteration";
+    case RUGP_E_STRUCT: return "struct.error";
+    case RUGP_E_VM_STREAM: return "VmStreamError";
+    case RUGP_E_RIO_REBUILD: return "RioRebuildError";
     case RUGP_E_MEMORY: return "MemoryError";
     case RUGP_E_EOF: return "EOFError";
     default: return "Exception";

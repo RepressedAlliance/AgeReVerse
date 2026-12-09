@@ -104,10 +104,10 @@ separate. See the [runtime validation guide](../../docs/postmortems/runtime-vali
 - `rugp-tools decode-record` ([rUGP/native](../../native/README.md)) is the read-only first-step tool: combine an exact ICI-catalogued volume/offset/extent with the matching supported codec and create a review PNG plus portable JSON evidence. [`decode_record.py`](decode_record.py) keeps the shared Python helpers (`read_exact_extent`, `decode_record`, `write_new_outputs`).
 - `rugp-tools export-crmt-layers` exports **all inline CRmti layers** from an exact, SHA-256-locked CRmt extent to a new directory. It does not fetch external references or treat mips as animation frames.
 - `rugp-tools decode-crmti` handles a class-confirmed standalone CRmti extent at its full serialized dimensions; its framing differs from an inline child.
-- [`inspect_crimp.py`](inspect_crimp.py) reports typed properties from one exact CRimp extent. It never generates a PNG or infers an owner from adjacency.
+- `rugp-tools inspect-crimp` ([C source](../../native/src/tools/inspect_crimp.c)) reports typed properties from one exact CRimp extent. It never generates a PNG or infers an owner from adjacency.
 - [`check_localized_image.py`](check_localized_image.py) measures dimensions, transparency and RGBA changes outside explicitly allowed text regions. Mechanical success is not translation or runtime acceptance.
 - [`replace_crmt.py`](replace_crmt.py) regenerates all template mips, checks native capacity and independently decodes a new standalone replacement. It does not install or inject it.
-- [`verify_route_closure.py`](verify_route_closure.py) verifies the frozen 1,490-row Photon route closure.
+- `rugp-tools verify-route-closure` ([C source](../../native/src/tools/verify_route_closure.c)) verifies the frozen 1,490-row Photon route closure.
 - [`audit_installed_routes.py`](audit_installed_routes.py) reads both locale banks from the installed ICI/RIO and current RUO. It compares those exact records with the approved sidecars and native textures in the image bundle.
 - [`build_saved_route_table.py`](build_saved_route_table.py) emits the compatible bidirectional save-reference table. It leaves conflicting art, class changes and different placements in its report for review.
 - [`verify_pm_production.py`](verify_pm_production.py) reproduces the 光子旋律 7/9-hook admission failure and verifies the repair using only a synthetic Windows host and artwork.

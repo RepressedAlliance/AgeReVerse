@@ -18,11 +18,12 @@ from rUGP.formats.rio.ruo import read_footer
 from rUGP.tools.catalog.rio_inventory import parse_ici
 from rUGP.tools.images.integrate_bundle import digest, safe_target
 from rUGP.tools.images.replay_shared_surfaces import fnv1a64
-from rUGP.tools.images.verify_route_closure import TRANSLATION, verify
+from rUGP.tools import native_tools
 
 
 ASSET = re.compile(r"(pf|pm):rio(000|00[2-9]):0x([0-9a-f]+)")
 RIO = {"pf": "photonflowers11.rio", "pm": "photonmelodies11.rio"}
+TRANSLATION = "translation_peer_native_range"
 
 
 def read_json(path: Path) -> dict:
@@ -134,7 +135,6 @@ def declared_stock_assets(target: dict) -> set[str]:
 
 def audit(roots: dict[str, Path], manifest: dict, ledger: dict,
           catalog: dict, image_catalog: dict) -> dict:
-    verify(catalog, image_catalog)
     installed_png = {}
     stock_groups = defaultdict(set)
     group_rows = defaultdict(dict)
@@ -276,6 +276,9 @@ def main() -> None:
     for name in ("pm", "pf", "manifest", "ledger", "catalog", "image-catalog", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     args = parser.parse_args()
+    closure = native_tools.run("verify-route-closure", args.catalog, args.image_catalog)
+    if closure.returncode:
+        raise SystemExit(closure.stdout + closure.stderr)
     report = audit({"pm": args.pm, "pf": args.pf}, read_json(args.manifest),
                    read_json(args.ledger), read_json(args.catalog), read_json(args.image_catalog))
     with args.output.open("x", encoding="utf-8") as output:

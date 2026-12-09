@@ -8,6 +8,11 @@
  * null where Python ends in an uncaught traceback), the exit code and files to
  * check afterwards. "{ROOT}", "{ROOT2}" and "{ROOT4}" stand for the case
  * directory as an absolute path, with each backslash written 1, 2 or 4 times.
+ * An "after" entry gives the file's text/hex (tokens expanded when "expand" is
+ * true), its uppercase "sha256", or "absent": true.
+ *
+ * The write-back suites (data/writeback/) switch rugp_test_data_dir and
+ * rugp_test_tmp_dir with rugp_test_use_data() and restore them afterwards.
  *
  * Adding a test file: write tests/test_<name>.c defining
  * `void rugp_test_<name>(void)`, add one #include and one table row below.
@@ -21,6 +26,17 @@
 
 #define RUGP_TEST_DATA "rUGP/native/tests/data/groupA/"
 #define RUGP_TEST_TMP "rUGP/native/build/test-tmp/groupA"
+#define RUGP_TEST_WRITEBACK_DATA "rUGP/native/tests/data/writeback/"
+#define RUGP_TEST_WRITEBACK_TMP "rUGP/native/build/test-tmp/writeback"
+
+static const char *rugp_test_data_dir = RUGP_TEST_DATA;
+static const char *rugp_test_tmp_dir = RUGP_TEST_TMP;
+
+/* Selects the fixture directory (with a trailing slash) and the scratch root; NULLs restore group A's. */
+static void rugp_test_use_data(const char *data_dir, const char *tmp_dir) {
+    rugp_test_data_dir = data_dir ? data_dir : RUGP_TEST_DATA;
+    rugp_test_tmp_dir = tmp_dir ? tmp_dir : RUGP_TEST_TMP;
+}
 
 static long rugp_test_checks = 0, rugp_test_failures = 0, rugp_test_skipped = 0;
 static const char *rugp_test_suite = "";
@@ -83,7 +99,7 @@ static void rugp_test_blob(const rugp_json *entry, rugp_sb *out) {
 }
 
 static rugp_json *rugp_test_load(const char *name) {
-    char *path = rugp_strprintf("%s%s", RUGP_TEST_DATA, name);
+    char *path = rugp_strprintf("%s%s", rugp_test_data_dir, name);
     rugp_sb text;
     rugp_sb_init(&text);
     rugp_err err = RUGP_ERR_INIT;
@@ -296,6 +312,15 @@ static char *rugp_test_repeat_backslashes(const char *root, int times) {
     return rugp_sb_take(&sb);
 }
 
+/* Case-insensitive comparison of two hexadecimal digests. */
+static int rugp_test_hex_equal(const char *a, const char *b) {
+    for (; *a && *b; a++, b++) {
+        int x = (*a >= 'a' && *a <= 'f') ? *a - 32 : *a, y = (*b >= 'a' && *b <= 'f') ? *b - 32 : *b;
+        if (x != y) return 0;
+    }
+    return *a == *b;
+}
+
 static void rugp_test_expand(rugp_sb *out, const rugp_json *value, const char *root) {
     out->len = 0;
     rugp_sb_put(out, value->u.string.data, value->u.string.len);
@@ -322,7 +347,7 @@ static void rugp_test_cli_case(const char *tool, const char *stem, const rugp_js
 #endif
     const char *cwd_kind = rugp_test_str(c, "cwd");
     int in_repo = cwd_kind && strcmp(cwd_kind, "repo") == 0;
-    char *dir = rugp_strprintf("%s/%s/%s", RUGP_TEST_TMP, stem, name);
+    char *dir = rugp_strprintf("%s/%s/%s", rugp_test_tmp_dir, stem, name);
     if (!in_repo) {
         rugp_test_rmtree(dir);
         rugp_err err = RUGP_ERR_INIT;
@@ -399,8 +424,26 @@ static void rugp_test_cli_case(const char *tool, const char *stem, const rugp_js
             RUGP_CHECK(!present, "%s/%s: %s should not exist", stem, name, path);
         } else {
             RUGP_CHECK(present, "%s/%s: %s is missing", stem, name, path);
-            if (present) {
+            const char *want_sha = rugp_test_str(entry, "sha256");
+            if (present && want_sha) {
+                char hex[65];
+                rugp_sha256_hex_upper(actual.data ? actual.data : "", actual.len, hex);
+                RUGP_CHECK(rugp_test_hex_equal(hex, want_sha), "%s/%s: %s has SHA-256 %s, expected %s", stem, name,
+                           path, hex, want_sha);
+            } else if (present) {
                 rugp_test_blob(entry, &expected);
+                if (rugp_json_truthy(rugp_json_get(entry, "expand"))) {
+                    rugp_json text_value;
+                    memset(&text_value, 0, sizeof text_value);
+                    text_value.type = RUGP_JSON_STRING;
+                    text_value.u.string.data = expected.data;
+                    text_value.u.string.len = expected.len;
+                    rugp_sb expanded;
+                    rugp_sb_init(&expanded);
+                    rugp_test_expand(&expanded, &text_value, root);
+                    rugp_sb_free(&expected);
+                    expected = expanded;
+                }
                 if (!actual.data) rugp_sb_put(&actual, "", 0);
                 label = rugp_strprintf("%s/%s file %s", stem, name, path);
                 rugp_test_check_bytes(__FILE__, __LINE__, label, expected.data, expected.len, actual.data, actual.len);
@@ -427,7 +470,7 @@ static void rugp_test_cli_case(const char *tool, const char *stem, const rugp_js
     rugp_sb_free(&expected);
 }
 
-/* Runs every case of tests/data/groupA/<file>; returns the number of cases. */
+/* Runs every case of <rugp_test_data_dir>/<file>; returns the number of cases. */
 static size_t rugp_test_cli_file(const char *file, rugp_test_command command) {
     rugp_json *doc = rugp_test_load(file);
     if (!doc) return 0;
@@ -448,6 +491,12 @@ static size_t rugp_test_cli_file(const char *file, rugp_test_command command) {
 #include "test_verify_route_closure.c"
 #include "test_inspect_crimp.c"
 #include "test_extract_crsa_text.c"
+#include "test_rio_core.c"
+#include "test_crsa_vm_stream.c"
+#include "test_crsa_vm_edit.c"
+#include "test_build_crsa_native_increment.c"
+#include "test_build_crsa_native_volume_patch.c"
+#include "test_rebase_speaker_prefix_repairs.c"
 #include "test_decode_record.c"
 #include "test_decode_crmti.c"
 #include "test_export_crmt_layers.c"
@@ -484,6 +533,12 @@ static const rugp_test_entry rugp_tests[] = {
     {"verify_route_closure", rugp_test_verify_route_closure},
     {"inspect_crimp", rugp_test_inspect_crimp},
     {"extract_crsa_text", rugp_test_extract_crsa_text},
+    {"rio_core", rugp_test_rio_core},
+    {"crsa_vm_stream", rugp_test_crsa_vm_stream},
+    {"crsa_vm_edit", rugp_test_crsa_vm_edit},
+    {"build_crsa_native_increment", rugp_test_build_crsa_native_increment},
+    {"build_crsa_native_volume_patch", rugp_test_build_crsa_native_volume_patch},
+    {"rebase_speaker_prefix_repairs", rugp_test_rebase_speaker_prefix_repairs},
     {"decode_record", rugp_test_decode_record},
     {"decode_crmti", rugp_test_decode_crmti},
     {"export_crmt_layers", rugp_test_export_crmt_layers},
@@ -508,7 +563,7 @@ static int rugp_test_main(int argc, char **argv) {
         long before = rugp_test_failures, checks = rugp_test_checks;
         rugp_test_suite = rugp_tests[i].name;
         rugp_tests[i].run();
-        rugp_io_printf(RUGP_STDOUT, "%-22s %6ld checks, %ld failed\n", rugp_tests[i].name, rugp_test_checks - checks,
+        rugp_io_printf(RUGP_STDOUT, "%-31s %6ld checks, %ld failed\n", rugp_tests[i].name, rugp_test_checks - checks,
                        rugp_test_failures - before);
     }
     rugp_io_printf(RUGP_STDOUT, "total: %ld checks, %ld failed, %ld cases skipped on this platform\n", rugp_test_checks,

@@ -1,0 +1,2097 @@
+{
+ "cases": [
+  {
+   "name": "three_language_columns",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000c02aba02d680ae682b360e60f04000000000000000700020003000100000000000000000000000300000010000000210000002c0000000000000000000000310000000000050000004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a007400720061006e0073006c006100740069006f006e0000006e0061006d0065003a00760061006c007500650000007651d64eed8b008a00000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 1,
+    "pool_base": 95,
+    "pool_end": 193,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 3,
+    "names": [
+     "CVmMsg3"
+    ],
+    "strings": []
+   },
+   "commands": [
+    {
+     "object_offset": 24,
+     "body_offset": 41,
+     "end_offset": 91,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 7,
+     "string_index": 2,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       3,
+       16,
+       33
+      ],
+      [
+       44,
+       0,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 95,
+   "inventory": {
+    "base": 95,
+    "end": 193,
+    "declared_units": 49,
+    "cells": [
+     [
+      0,
+      95,
+      97,
+      ""
+     ],
+     [
+      1,
+      97,
+      101,
+      "\u0005"
+     ],
+     [
+      3,
+      101,
+      127,
+      "Example note"
+     ],
+     [
+      16,
+      127,
+      161,
+      "note:translation"
+     ],
+     [
+      33,
+      161,
+      183,
+      "name:value"
+     ],
+     [
+      44,
+      183,
+      193,
+      "\u5176\u4ed6\u8bed\u8a00"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      55,
+      97,
+      97,
+      true,
+      "\u0005",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      3,
+      67,
+      101,
+      101,
+      true,
+      "Example note",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      16,
+      71,
+      127,
+      127,
+      true,
+      "note:translation",
+      null
+     ],
+     [
+      1,
+      1,
+      "directive",
+      33,
+      75,
+      161,
+      161,
+      true,
+      "name:value",
+      null
+     ],
+     [
+      1,
+      2,
+      "message",
+      44,
+      79,
+      183,
+      183,
+      true,
+      "\u5176\u4ed6\u8bed\u8a00",
+      null
+     ]
+    ],
+    "annotations": [
+     [
+      127,
+      1,
+      1,
+      16,
+      127,
+      71,
+      "exact_native_reference",
+      [
+       [
+        "note",
+        "translation"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [],
+    "issues": []
+   }
+  },
+  {
+   "name": "cstrings_and_object_cache",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c178563412000000000000000200010000000b48696464656e206e6f746501000000fffeff022d4e87650001000000000001000400",
+   "game": "pf",
+   "parse": {
+    "command_count": 1,
+    "pool_base": 110,
+    "pool_end": 112,
+    "suffix_refs": 1,
+    "zero_padding": 0,
+    "cache_entries": 5,
+    "names": [
+     "CVmCall"
+    ],
+    "strings": [
+     [
+      1,
+      "48696464656e206e6f7465",
+      "call.argument.0"
+     ],
+     [
+      2,
+      "e4b8ade69687",
+      "call.argument.1"
+     ]
+    ]
+   },
+   "commands": [],
+   "base": 110,
+   "inventory": {
+    "base": 110,
+    "end": 112,
+    "declared_units": 1,
+    "cells": [
+     [
+      0,
+      110,
+      112,
+      ""
+     ]
+    ],
+    "refs": [],
+    "annotations": [],
+    "unclaimed": [],
+    "issues": []
+   }
+  },
+  {
+   "name": "unknown_command",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15001c02aba02da80adc82b4a02d800bd882b2a02d280bdc02baa02c20fb03040000000000000068696464656effff15000c02aba02d680ae682b360e60f0100000000000000",
+   "game": "pf",
+   "exception": "VmStreamError: 0x41 command_1:CVmUnimplemented: unimplemented command CVmUnimplemented"
+  },
+  {
+   "name": "zero_padding",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000a02aba02d900aca02ba3f04000000000000000100000000000000000000000000000000000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 1,
+    "pool_base": 51,
+    "pool_end": 53,
+    "suffix_refs": 0,
+    "zero_padding": 12,
+    "cache_entries": 3,
+    "names": [
+     "CVmRet"
+    ],
+    "strings": []
+   },
+   "commands": [],
+   "base": 51,
+   "inventory": {
+    "base": 51,
+    "end": 53,
+    "declared_units": 1,
+    "cells": [
+     [
+      0,
+      51,
+      53,
+      ""
+     ]
+    ],
+    "refs": [],
+    "annotations": [],
+    "unclaimed": [],
+    "issues": []
+   }
+  },
+  {
+   "name": "nonzero_trailing",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000a02aba02d900aca02ba3f040000000000000001000000000000006f727068616e65642074657874",
+   "game": "pf",
+   "exception": "VmStreamError: 0x37 suffix: nonzero trailing 13 bytes"
+  },
+  {
+   "name": "archive_preamble",
+   "payload": "310001000000ffff12000000001000000100000000000000ffff15000a02aba02d900aca02ba3f04000000000000000100000000000000",
+   "game": "pf",
+   "exception": "VmStreamError: 0x4 header: unsupported archive preamble 49/1"
+  },
+  {
+   "name": "geometry_buffer",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000c02aba02d180ac202b680ed0f0400000000000000000000010000000000ffff02001a02a2602c080ace82b2602e680ade02b2a02c600ba282b980ea0f400001040000000000000000000000000000000e000000fffeff05470068006f007300740000000000000000000000000000000000000100000000000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 1,
+    "pool_base": 147,
+    "pool_end": 149,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 5,
+    "names": [
+     "CVmCall"
+    ],
+    "strings": []
+   },
+   "commands": [],
+   "base": 147,
+   "inventory": {
+    "base": 147,
+    "end": 149,
+    "declared_units": 1,
+    "cells": [
+     [
+      0,
+      147,
+      149,
+      ""
+     ]
+    ],
+    "refs": [],
+    "annotations": [],
+    "unclaimed": [],
+    "issues": []
+   }
+  },
+  {
+   "name": "mfc_easing_cache",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000c02aba02d180ac202b680ed0f0400000000000000000000010000000000ffff03001682a6e02db00bca82a0602c980b9e02b7e02c280bdcfe400000000000000000000000000003020000000000000000000000000000ffff00000b00434d4e5f54696d655f3247010000000302000000000000000000000000000005800200000003020000000000000000000000000000060070000000000000000000000000000000000100000000000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 1,
+    "pool_base": 197,
+    "pool_end": 199,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 8,
+    "names": [
+     "CVmCall"
+    ],
+    "strings": []
+   },
+   "commands": [],
+   "base": 197,
+   "inventory": {
+    "base": 197,
+    "end": 199,
+    "declared_units": 1,
+    "cells": [
+     [
+      0,
+      197,
+      199,
+      ""
+     ]
+    ],
+    "refs": [],
+    "annotations": [],
+    "unclaimed": [],
+    "issues": []
+   }
+  },
+  {
+   "name": "edit_fixture",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000270000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 2,
+    "pool_base": 203,
+    "pool_end": 347,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 6,
+    "names": [
+     "CVmCall",
+     "CVmMsg3"
+    ],
+    "strings": [
+     [
+      2,
+      "53796e74686574696320746f6f6c",
+      "call.argument.2"
+     ]
+    ]
+   },
+   "commands": [
+    {
+     "object_offset": 144,
+     "body_offset": 161,
+     "end_offset": 199,
+     "command_offset": 16,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       38,
+       39,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 203,
+   "inventory": {
+    "base": 203,
+    "end": 347,
+    "declared_units": 72,
+    "cells": [
+     [
+      0,
+      203,
+      205,
+      ""
+     ],
+     [
+      1,
+      205,
+      235,
+      "Source example"
+     ],
+     [
+      16,
+      235,
+      279,
+      "Source:source reading"
+     ],
+     [
+      38,
+      279,
+      307,
+      "\u0005Example note"
+     ],
+     [
+      52,
+      307,
+      347,
+      "note:old annotation"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      175,
+      205,
+      205,
+      true,
+      "Source example",
+      null
+     ],
+     [
+      1,
+      0,
+      "annotation",
+      2,
+      179,
+      207,
+      205,
+      false,
+      "ource example",
+      "interior_string_reference"
+     ],
+     [
+      1,
+      1,
+      "message",
+      38,
+      187,
+      279,
+      279,
+      true,
+      "\u0005Example note",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      39,
+      191,
+      281,
+      279,
+      false,
+      "Example note",
+      "interior_string_reference"
+     ]
+    ],
+    "annotations": [
+     [
+      235,
+      1,
+      0,
+      2,
+      207,
+      179,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "Source",
+        "source reading"
+       ]
+      ],
+      [
+       true
+      ]
+     ],
+     [
+      307,
+      1,
+      1,
+      39,
+      281,
+      191,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "note",
+        "old annotation"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [],
+    "issues": [
+     "command_1:language_0:annotation:interior_string_reference",
+     "command_1:language_1:annotation:interior_string_reference"
+    ]
+   }
+  },
+  {
+   "name": "edit_fixture_pm",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000270000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+   "game": "pm",
+   "parse": {
+    "command_count": 2,
+    "pool_base": 203,
+    "pool_end": 347,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 6,
+    "names": [
+     "CVmCall",
+     "CVmMsg3"
+    ],
+    "strings": [
+     [
+      2,
+      "53796e74686574696320746f6f6c",
+      "call.argument.2"
+     ]
+    ]
+   },
+   "commands": [
+    {
+     "object_offset": 144,
+     "body_offset": 161,
+     "end_offset": 199,
+     "command_offset": 16,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       38,
+       39,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 203,
+   "inventory": {
+    "base": 203,
+    "end": 347,
+    "declared_units": 72,
+    "cells": [
+     [
+      0,
+      203,
+      205,
+      ""
+     ],
+     [
+      1,
+      205,
+      235,
+      "Source example"
+     ],
+     [
+      16,
+      235,
+      279,
+      "Source:source reading"
+     ],
+     [
+      38,
+      279,
+      307,
+      "\u0005Example note"
+     ],
+     [
+      52,
+      307,
+      347,
+      "note:old annotation"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      175,
+      205,
+      205,
+      true,
+      "Source example",
+      null
+     ],
+     [
+      1,
+      0,
+      "annotation",
+      2,
+      179,
+      207,
+      205,
+      false,
+      "ource example",
+      "interior_string_reference"
+     ],
+     [
+      1,
+      1,
+      "message",
+      38,
+      187,
+      279,
+      279,
+      true,
+      "\u0005Example note",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      39,
+      191,
+      281,
+      279,
+      false,
+      "Example note",
+      "interior_string_reference"
+     ]
+    ],
+    "annotations": [
+     [
+      235,
+      1,
+      0,
+      2,
+      207,
+      179,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "Source",
+        "source reading"
+       ]
+      ],
+      [
+       true
+      ]
+     ],
+     [
+      307,
+      1,
+      1,
+      39,
+      281,
+      191,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "note",
+        "old annotation"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [],
+    "issues": [
+     "command_1:language_0:annotation:interior_string_reference",
+     "command_1:language_1:annotation:interior_string_reference"
+    ]
+   }
+  },
+  {
+   "name": "edit_fixture_plain",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000000000000000000026000000000000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 2,
+    "pool_base": 203,
+    "pool_end": 347,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 6,
+    "names": [
+     "CVmCall",
+     "CVmMsg3"
+    ],
+    "strings": [
+     [
+      2,
+      "53796e74686574696320746f6f6c",
+      "call.argument.2"
+     ]
+    ]
+   },
+   "commands": [
+    {
+     "object_offset": 144,
+     "body_offset": 161,
+     "end_offset": 199,
+     "command_offset": 16,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       38,
+       0,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 203,
+   "inventory": {
+    "base": 203,
+    "end": 347,
+    "declared_units": 72,
+    "cells": [
+     [
+      0,
+      203,
+      205,
+      ""
+     ],
+     [
+      1,
+      205,
+      235,
+      "Source example"
+     ],
+     [
+      16,
+      235,
+      279,
+      "Source:source reading"
+     ],
+     [
+      38,
+      279,
+      307,
+      "\u0005Example note"
+     ],
+     [
+      52,
+      307,
+      347,
+      "note:old annotation"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      175,
+      205,
+      205,
+      true,
+      "Source example",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      38,
+      187,
+      279,
+      279,
+      true,
+      "\u0005Example note",
+      null
+     ]
+    ],
+    "annotations": [],
+    "unclaimed": [
+     235,
+     307
+    ],
+    "issues": []
+   }
+  },
+  {
+   "name": "edit_fixture_plain_pm",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000000000000000000026000000000000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+   "game": "pm",
+   "parse": {
+    "command_count": 2,
+    "pool_base": 203,
+    "pool_end": 347,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 6,
+    "names": [
+     "CVmCall",
+     "CVmMsg3"
+    ],
+    "strings": [
+     [
+      2,
+      "53796e74686574696320746f6f6c",
+      "call.argument.2"
+     ]
+    ]
+   },
+   "commands": [
+    {
+     "object_offset": 144,
+     "body_offset": 161,
+     "end_offset": 199,
+     "command_offset": 16,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       38,
+       0,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 203,
+   "inventory": {
+    "base": 203,
+    "end": 347,
+    "declared_units": 72,
+    "cells": [
+     [
+      0,
+      203,
+      205,
+      ""
+     ],
+     [
+      1,
+      205,
+      235,
+      "Source example"
+     ],
+     [
+      16,
+      235,
+      279,
+      "Source:source reading"
+     ],
+     [
+      38,
+      279,
+      307,
+      "\u0005Example note"
+     ],
+     [
+      52,
+      307,
+      347,
+      "note:old annotation"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      175,
+      205,
+      205,
+      true,
+      "Source example",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      38,
+      187,
+      279,
+      279,
+      true,
+      "\u0005Example note",
+      null
+     ]
+    ],
+    "annotations": [],
+    "unclaimed": [
+     235,
+     307
+    ],
+    "issues": []
+   }
+  },
+  {
+   "name": "edit_fixture_orphan",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f10000000000000000100000002000100000002000000000000002600000027000000000000004f000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000006f0072007000680061006e0000000000",
+   "game": "pf",
+   "parse": {
+    "command_count": 2,
+    "pool_base": 203,
+    "pool_end": 361,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 6,
+    "names": [
+     "CVmCall",
+     "CVmMsg3"
+    ],
+    "strings": [
+     [
+      2,
+      "53796e74686574696320746f6f6c",
+      "call.argument.2"
+     ]
+    ]
+   },
+   "commands": [
+    {
+     "object_offset": 144,
+     "body_offset": 161,
+     "end_offset": 199,
+     "command_offset": 16,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       38,
+       39,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 203,
+   "inventory": {
+    "base": 203,
+    "end": 361,
+    "declared_units": 79,
+    "cells": [
+     [
+      0,
+      203,
+      205,
+      ""
+     ],
+     [
+      1,
+      205,
+      235,
+      "Source example"
+     ],
+     [
+      16,
+      235,
+      279,
+      "Source:source reading"
+     ],
+     [
+      38,
+      279,
+      307,
+      "\u0005Example note"
+     ],
+     [
+      52,
+      307,
+      347,
+      "note:old annotation"
+     ],
+     [
+      72,
+      347,
+      361,
+      "orphan"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      175,
+      205,
+      205,
+      true,
+      "Source example",
+      null
+     ],
+     [
+      1,
+      0,
+      "annotation",
+      2,
+      179,
+      207,
+      205,
+      false,
+      "ource example",
+      "interior_string_reference"
+     ],
+     [
+      1,
+      1,
+      "message",
+      38,
+      187,
+      279,
+      279,
+      true,
+      "\u0005Example note",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      39,
+      191,
+      281,
+      279,
+      false,
+      "Example note",
+      "interior_string_reference"
+     ]
+    ],
+    "annotations": [
+     [
+      235,
+      1,
+      0,
+      2,
+      207,
+      179,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "Source",
+        "source reading"
+       ]
+      ],
+      [
+       true
+      ]
+     ],
+     [
+      307,
+      1,
+      1,
+      39,
+      281,
+      191,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "note",
+        "old annotation"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [
+     347
+    ],
+    "issues": [
+     "command_1:language_0:annotation:interior_string_reference",
+     "command_1:language_1:annotation:interior_string_reference"
+    ]
+   }
+  },
+  {
+   "name": "edit_fixture_orphan_pm",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f10000000000000000100000002000100000002000000000000002600000027000000000000004f000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000006f0072007000680061006e0000000000",
+   "game": "pm",
+   "parse": {
+    "command_count": 2,
+    "pool_base": 203,
+    "pool_end": 361,
+    "suffix_refs": 0,
+    "zero_padding": 0,
+    "cache_entries": 6,
+    "names": [
+     "CVmCall",
+     "CVmMsg3"
+    ],
+    "strings": [
+     [
+      2,
+      "53796e74686574696320746f6f6c",
+      "call.argument.2"
+     ]
+    ]
+   },
+   "commands": [
+    {
+     "object_offset": 144,
+     "body_offset": 161,
+     "end_offset": 199,
+     "command_offset": 16,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       38,
+       39,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 203,
+   "inventory": {
+    "base": 203,
+    "end": 361,
+    "declared_units": 79,
+    "cells": [
+     [
+      0,
+      203,
+      205,
+      ""
+     ],
+     [
+      1,
+      205,
+      235,
+      "Source example"
+     ],
+     [
+      16,
+      235,
+      279,
+      "Source:source reading"
+     ],
+     [
+      38,
+      279,
+      307,
+      "\u0005Example note"
+     ],
+     [
+      52,
+      307,
+      347,
+      "note:old annotation"
+     ],
+     [
+      72,
+      347,
+      361,
+      "orphan"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      175,
+      205,
+      205,
+      true,
+      "Source example",
+      null
+     ],
+     [
+      1,
+      0,
+      "annotation",
+      2,
+      179,
+      207,
+      205,
+      false,
+      "ource example",
+      "interior_string_reference"
+     ],
+     [
+      1,
+      1,
+      "message",
+      38,
+      187,
+      279,
+      279,
+      true,
+      "\u0005Example note",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      39,
+      191,
+      281,
+      279,
+      false,
+      "Example note",
+      "interior_string_reference"
+     ]
+    ],
+    "annotations": [
+     [
+      235,
+      1,
+      0,
+      2,
+      207,
+      179,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "Source",
+        "source reading"
+       ]
+      ],
+      [
+       true
+      ]
+     ],
+     [
+      307,
+      1,
+      1,
+      39,
+      281,
+      191,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "note",
+        "old annotation"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [
+     347
+    ],
+    "issues": [
+     "command_1:language_0:annotation:interior_string_reference",
+     "command_1:language_1:annotation:interior_string_reference"
+    ]
+   }
+  },
+  {
+   "name": "truncated_4",
+   "payload": "30000100",
+   "game": "pf",
+   "exception": "VmStreamError: 0x4 header: read beyond payload (4)"
+  },
+  {
+   "name": "truncated_12",
+   "payload": "300001000000ffff12000000",
+   "game": "pf",
+   "exception": "VmStreamError: 0xc header: read beyond payload (4)"
+  },
+  {
+   "name": "truncated_20",
+   "payload": "300001000000ffff120000000010000002000000",
+   "game": "pf",
+   "exception": "VmStreamError: 0x14 header: read beyond payload (4)"
+  },
+  {
+   "name": "truncated_40",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed",
+   "game": "pf",
+   "exception": "VmStreamError: 0x1d header: read beyond payload (12)"
+  },
+  {
+   "name": "truncated_60",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08",
+   "game": "pf",
+   "exception": "VmStreamError: 0x37 command_1:CVmCall: read beyond payload (7)"
+  },
+  {
+   "name": "truncated_174",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f10000000000000000100000002",
+   "game": "pf",
+   "exception": "VmStreamError: 0xae command_2:CVmMsg3: read beyond payload (1)"
+  },
+  {
+   "name": "truncated_343",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000270000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f00",
+   "game": "pf",
+   "exception": "VmStreamError: 0xcb pool: read beyond payload (144)"
+  },
+  {
+   "name": "truncated_347",
+   "payload": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000270000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e000000",
+   "game": "pf",
+   "exception": "VmStreamError: 0x15b suffix: read beyond payload (2)"
+  },
+  {
+   "name": "cp932_cstring_ok",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c178563412000000000000000200010000000493fa967b01000000048140889f0001000000000001000400",
+   "game": "pf",
+   "parse": {
+    "command_count": 1,
+    "pool_base": 100,
+    "pool_end": 102,
+    "suffix_refs": 1,
+    "zero_padding": 0,
+    "cache_entries": 5,
+    "names": [
+     "CVmCall"
+    ],
+    "strings": [
+     [
+      1,
+      "93fa967b",
+      "call.argument.0"
+     ],
+     [
+      1,
+      "8140889f",
+      "call.argument.1"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "cp932_cstring",
+   "payload": "300001000000ffff12000000001000000100000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c178563412000000000000000200010000000493fa967b010000000281200001000000000001000400",
+   "game": "pf",
+   "exception": "VmStreamError: 0x5d command_1:CVmCall: invalid CString: 'cp932' codec can't decode byte 0x81 in position 0: illegal multibyte sequence"
+  },
+  {
+   "name": "stale_index",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       99999,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "inventory": {
+    "base": 128,
+    "end": 192,
+    "declared_units": 32,
+    "cells": [
+     [
+      0,
+      128,
+      130,
+      ""
+     ],
+     [
+      1,
+      130,
+      136,
+      "\u539f\u6587"
+     ],
+     [
+      4,
+      136,
+      152,
+      "Example"
+     ],
+     [
+      12,
+      152,
+      174,
+      "Example:\u6ce8\u91ca"
+     ],
+     [
+      23,
+      174,
+      192,
+      "Other:\u5176\u4ed6"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      16,
+      130,
+      130,
+      true,
+      "\u539f\u6587",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      4,
+      28,
+      136,
+      136,
+      true,
+      "Example",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      99999,
+      32,
+      200126,
+      null,
+      false,
+      null,
+      "outside_declared_pool"
+     ]
+    ],
+    "annotations": [
+     [
+      152,
+      1,
+      1,
+      99999,
+      200126,
+      32,
+      "adjacent_to_owned_message_stale_index",
+      [
+       [
+        "Example",
+        "\u6ce8\u91ca"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [
+     174
+    ],
+    "issues": [
+     "command_1:language_1:annotation:outside_declared_pool"
+    ]
+   }
+  },
+  {
+   "name": "conflicting_annotation",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       23,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "inventory": {
+    "base": 128,
+    "end": 192,
+    "declared_units": 32,
+    "cells": [
+     [
+      0,
+      128,
+      130,
+      ""
+     ],
+     [
+      1,
+      130,
+      136,
+      "\u539f\u6587"
+     ],
+     [
+      4,
+      136,
+      152,
+      "Example"
+     ],
+     [
+      12,
+      152,
+      174,
+      "Example:\u6ce8\u91ca"
+     ],
+     [
+      23,
+      174,
+      192,
+      "Other:\u5176\u4ed6"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      16,
+      130,
+      130,
+      true,
+      "\u539f\u6587",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      4,
+      28,
+      136,
+      136,
+      true,
+      "Example",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      23,
+      32,
+      174,
+      174,
+      true,
+      "Other:\u5176\u4ed6",
+      null
+     ]
+    ],
+    "annotations": [
+     [
+      174,
+      1,
+      1,
+      23,
+      174,
+      32,
+      "exact_native_reference",
+      [
+       [
+        "Other",
+        "\u5176\u4ed6"
+       ]
+      ],
+      [
+       false
+      ]
+     ]
+    ],
+    "unclaimed": [
+     152
+    ],
+    "issues": [
+     "command_1:language_1:annotation:native_reference_conflicts_with_adjacent_annotation"
+    ]
+   }
+  },
+  {
+   "name": "exact_annotation",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       12,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "inventory": {
+    "base": 128,
+    "end": 192,
+    "declared_units": 32,
+    "cells": [
+     [
+      0,
+      128,
+      130,
+      ""
+     ],
+     [
+      1,
+      130,
+      136,
+      "\u539f\u6587"
+     ],
+     [
+      4,
+      136,
+      152,
+      "Example"
+     ],
+     [
+      12,
+      152,
+      174,
+      "Example:\u6ce8\u91ca"
+     ],
+     [
+      23,
+      174,
+      192,
+      "Other:\u5176\u4ed6"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      1,
+      16,
+      130,
+      130,
+      true,
+      "\u539f\u6587",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      4,
+      28,
+      136,
+      136,
+      true,
+      "Example",
+      null
+     ],
+     [
+      1,
+      1,
+      "annotation",
+      12,
+      32,
+      152,
+      152,
+      true,
+      "Example:\u6ce8\u91ca",
+      null
+     ]
+    ],
+    "annotations": [
+     [
+      152,
+      1,
+      1,
+      12,
+      152,
+      32,
+      "exact_native_reference",
+      [
+       [
+        "Example",
+        "\u6ce8\u91ca"
+       ]
+      ],
+      [
+       true
+      ]
+     ]
+    ],
+    "unclaimed": [
+     174
+    ],
+    "issues": []
+   }
+  },
+  {
+   "name": "zero_primary_index",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       0,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "inventory": {
+    "base": 128,
+    "end": 192,
+    "declared_units": 32,
+    "cells": [
+     [
+      0,
+      128,
+      130,
+      ""
+     ],
+     [
+      1,
+      130,
+      136,
+      "\u539f\u6587"
+     ],
+     [
+      4,
+      136,
+      152,
+      "Example"
+     ],
+     [
+      12,
+      152,
+      174,
+      "Example:\u6ce8\u91ca"
+     ],
+     [
+      23,
+      174,
+      192,
+      "Other:\u5176\u4ed6"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      0,
+      16,
+      128,
+      128,
+      true,
+      "",
+      null
+     ],
+     [
+      1,
+      1,
+      "message",
+      4,
+      28,
+      136,
+      136,
+      true,
+      "Example",
+      null
+     ]
+    ],
+    "annotations": [],
+    "unclaimed": [
+     130,
+     152,
+     174
+    ],
+    "issues": []
+   }
+  },
+  {
+   "name": "bad_pool_0",
+   "payload": "0200000000d80000",
+   "commands": [],
+   "base": 4,
+   "exception": "CvmPoolError: pool cell at 4 is invalid UTF-16LE"
+  },
+  {
+   "name": "bad_pool_1",
+   "payload": "010000004100",
+   "commands": [],
+   "base": 4,
+   "exception": "CvmPoolError: pool cell at 4 lacks a NUL terminator"
+  },
+  {
+   "name": "invalid_base",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       12,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 2,
+   "exception": "CvmPoolError: invalid pool base"
+  },
+  {
+   "name": "pool_overlaps_stream",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 200,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "exception": "CvmPoolError: pool overlaps the message stream"
+  },
+  {
+   "name": "declared_pool_too_long",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       4,
+       12,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "exception": "CvmPoolError: declared pool exceeds the payload"
+  },
+  {
+   "name": "interior_reference",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000009f53876500004500780061006d0070006c00650000004500780061006d0070006c0065003a00e86cca9100004f0074006800650072003a007651d64e0000",
+   "commands": [
+    {
+     "object_offset": 0,
+     "body_offset": 2,
+     "end_offset": 40,
+     "command_offset": 4,
+     "flags": 0,
+     "string_group": 1,
+     "string_index": 0,
+     "first_records": [
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       5,
+       0,
+       0
+      ]
+     ],
+     "second_records": []
+    }
+   ],
+   "base": 128,
+   "inventory": {
+    "base": 128,
+    "end": 192,
+    "declared_units": 32,
+    "cells": [
+     [
+      0,
+      128,
+      130,
+      ""
+     ],
+     [
+      1,
+      130,
+      136,
+      "\u539f\u6587"
+     ],
+     [
+      4,
+      136,
+      152,
+      "Example"
+     ],
+     [
+      12,
+      152,
+      174,
+      "Example:\u6ce8\u91ca"
+     ],
+     [
+      23,
+      174,
+      192,
+      "Other:\u5176\u4ed6"
+     ]
+    ],
+    "refs": [
+     [
+      1,
+      0,
+      "message",
+      2,
+      16,
+      132,
+      130,
+      false,
+      "\u6587",
+      "interior_string_reference"
+     ],
+     [
+      1,
+      1,
+      "message",
+      5,
+      28,
+      138,
+      136,
+      false,
+      "xample",
+      "interior_string_reference"
+     ]
+    ],
+    "annotations": [],
+    "unclaimed": [
+     130,
+     136,
+     152,
+     174
+    ],
+    "issues": [
+     "command_1:language_0:message:interior_string_reference",
+     "command_1:language_1:message:interior_string_reference"
+    ]
+   }
+  },
+  {
+   "name": "bad_pool_middle",
+   "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600000000004100000000d842000000",
+   "commands": [],
+   "base": 128,
+   "exception": "CvmPoolError: pool cell at 134 is invalid UTF-16LE"
+  }
+ ]
+}

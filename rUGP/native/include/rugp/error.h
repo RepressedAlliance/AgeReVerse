@@ -41,6 +41,12 @@ typedef enum rugp_err_kind {
     RUGP_E_IMAGE_EXTRACT,    /* ImageExtractError (RuntimeError) */
     RUGP_E_ROUTE,            /* RouteError (RuntimeError) */
     RUGP_E_CRSA_TEXT_EXTRACT, /* CrsaTextExtractError (ValueError) */
+    RUGP_E_KEY,              /* KeyError (message is repr(key)) */
+    RUGP_E_INDEX,            /* IndexError */
+    RUGP_E_STOP_ITERATION,   /* StopIteration (empty message) */
+    RUGP_E_STRUCT,           /* struct.error */
+    RUGP_E_VM_STREAM,        /* VmStreamError (ValueError) */
+    RUGP_E_RIO_REBUILD,      /* RioRebuildError (ValueError) */
     RUGP_E_MEMORY,           /* MemoryError (str() is usually "") */
     RUGP_E_EOF               /* EOFError */
 } rugp_err_kind;

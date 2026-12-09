@@ -1,0 +1,1449 @@
+{
+ "tool": "rebase-speaker-prefix-repairs",
+ "cases": [
+  {
+   "name": "bracket_repair",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"entries\": 1, \"rebound\": 1, \"payload_sha256\": \"1847763126E5AA829ED266F12389DD1A0BE158CA682CF7B502C848EB03C70108\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "rebound.json",
+     "text": "[\r\n  {\r\n    \"stable_id\": \"synthetic:rebase\",\r\n    \"status\": \"reviewed\",\r\n    \"review_status\": \"revise\",\r\n    \"action\": \"replace_display_message\",\r\n    \"command_order\": 2,\r\n    \"command_target\": 16,\r\n    \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\",\r\n    \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\",\r\n    \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\n\u5c0f\u6b66\u3002\u300d\",\r\n    \"source_message_index\": 1,\r\n    \"display_message_index\": 6,\r\n    \"display_message_sha256\": \"C910ACCDAC95829EB68319E797AD713711BCB38B1F2C6F1548D050BD5CDA8D77\"\r\n  }\r\n]\r\n",
+     "expand": true
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ],
+   "platform": "win32"
+  },
+  {
+   "name": "missing_prefix",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e03010000000000009ba9d136f7512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad0b3d0950b1f681b2289ae298f39d1949a677877c19fd28621b255ac503f004d0ab1c383d1950b1ff748b725"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\u7b97\u4e86\u3002\u4e0b\u6b21\u518d\u8bf4\u3002\\u0001\", \"target_text\": \"\u3010\u6b66\u3011\u300c\u7b97\u4e86\u3002\u4e0b\u6b21\u518d\u8bf4\u3002\u300d\\u0001\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"entries\": 1, \"rebound\": 1, \"payload_sha256\": \"47132871DB72E1AC3638A883B4DF2BBA58073859C38A1A743501B393CF9BD5E9\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "258E0432CE1CADCC2423D3C712C233DAE8FD6F87726A885D3E62A67E3D666052"
+    },
+    {
+     "path": "rebound.json",
+     "text": "[\r\n  {\r\n    \"stable_id\": \"synthetic:rebase\",\r\n    \"status\": \"reviewed\",\r\n    \"review_status\": \"revise\",\r\n    \"action\": \"replace_display_message\",\r\n    \"command_order\": 2,\r\n    \"command_target\": 16,\r\n    \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\",\r\n    \"before_text\": \"\u7b97\u4e86\u3002\u4e0b\u6b21\u518d\u8bf4\u3002\\u0001\",\r\n    \"target_text\": \"\u3010\u6b66\u3011\u300c\u7b97\u4e86\u3002\\n\u4e0b\u6b21\u518d\u8bf4\u3002\u300d\\u0001\",\r\n    \"source_message_index\": 1,\r\n    \"display_message_index\": 6,\r\n    \"display_message_sha256\": \"E9827F9635D579CD54764BB445FC5B1371E6669444DC6CB2E4A304C62ED06697\"\r\n  }\r\n]\r\n",
+     "expand": true
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "CC59754F51D025168C8765098F6B5D599C6B6E76576B100E4676CD8413183F22"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ],
+   "platform": "win32"
+  },
+  {
+   "name": "already_repaired",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000081a9d13627512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad5b3d0950b1f681b2289ae298f39d1941d2c9852d29fd4b64aba4fad0c0d81e3f43a6ecddfcc092ffa78a4ec5e7a42b24241"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\u6b66\u3010\u4f60\u597d\uff0c\u7eaf\u590f\u3002\u3011\\u0001\", \"target_text\": \"\u3010\u6b66\u3011\u300c\u4f60\u597d\uff0c\u7eaf\u590f\u3002\u300d\\u0001\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"entries\": 1, \"rebound\": 0, \"payload_sha256\": \"5F26D064B8708AC16B6456476CB01252C24321D44078F1890CD7B864BE8F3B2D\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "42AD47AFACDFAA0479B6CACDD3C4F5DF39CF9CC9B69CA9B4233B59C2BA5EED71"
+    },
+    {
+     "path": "rebound.json",
+     "text": "[]\r\n",
+     "expand": true
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "1F4719F311E04DB93BCC2C2083DE913B608F44B00C1A99B59F9CD3E15E95DAA5"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ],
+   "platform": "win32"
+  },
+  {
+   "name": "new_wording",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e03010000000000009da9d136c7512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3acfb3d0950b1f681b2289ae298f39d1946b77ee094efe190f28a955d260648c1cfe3ac1b38e03"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\u6b66\u3010\u4f60\u597d\u3002\u3011\\u0001\", \"target_text\": \"\u3010\u6b66\u3011\u300c\u4f60\u597d\u3002\u300d\\u0001\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: wording or non-layout controls changed; review speaker repair again",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: wording or non-layout controls changed; review speaker repair again\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "A2280AB2C0447B064512A25DC18C2656C4CA00ECE8ADBD093AA021F233626718"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "3CB7930F1889A5E5999921A3B1805D307BE1579EFE7B7A068A841A6837C64FDA"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "target_without_prefix",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e03010000000000009da9d136c7512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3acfb3d0950b1f681b2289ae298f39d1946b77ee094efe190f28a955d260648c1cfe3ac1b38e03"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\u6b66\u3010\u518d\u89c1\u3002\u3011\\u0001\", \"target_text\": \"\u6b66\uff1a\u518d\u89c1\u3002\\u0001\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: reviewed target has no native speaker prefix",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: reviewed target has no native speaker prefix\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "35C36E1A837F505088A33C702C6DBE067BE78E5B3791883E8D2E5A66FB98C3F2"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "3CB7930F1889A5E5999921A3B1805D307BE1579EFE7B7A068A841A6837C64FDA"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "malformed_changes_more",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e03010000000000009da9d136c7512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3acfb3d0950b1f681b2289ae298f39d1946b77ee09a3e0a5df289453d260648c1cfe3ac1b38e03"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\u6b66\u3010\u4f60\u597d\u3002\u3011\\u0001\", \"target_text\": \"\u3010\u6587\u3011\u300c\u4f60\u597d\u3002\u300d\\u0001\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: speaker repair changes more than delimiters",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: speaker repair changes more than delimiters\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "4BB2FFD750860DC373CA8BC2743A87434F708C56B25C3312EF36A932993172CA"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "A723CD0C7E19F7530E2DA0A9D283BB88F57245005A7AA3B347B8FD25EFCA5ADD"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "surrogate_speaker",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e03010000000000009da9d136c7512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3acfb3d0950b1f681b2289ae298f39d1949a677877c19fd286216755ac503f8f2cfe3ac1b3af07"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u7b97\\u4e86\\u3002\\u4e0b\\u6b21\\u3002\", \"target_text\": \"\\u3010\\ud800\\u3011\\u300c\\u7b97\\u4e86\\u3002\\u4e0b\\u6b21\\u3002\\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 348: surrogates not allowed",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 348: surrogates not allowed\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "84E587405EFD2F695A94AE4D4322AFE4FACDD96F13C0C73AAE1767BA5DE351EA"
+    },
+    {
+     "path": "rebound.json",
+     "text": "",
+     "expand": true
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "86618043584F6C63CD195E04105AD2B48EB01B7F65A9E45A0FD394495577DC5E"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ],
+   "platform": "win32"
+  },
+  {
+   "name": "two_entries_same_command",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}, {\"stable_id\": \"b\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"entries\": 2, \"rebound\": 2, \"payload_sha256\": \"1847763126E5AA829ED266F12389DD1A0BE158CA682CF7B502C848EB03C70108\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "3D5A302375FD542AFCBFF751BAD8B07AE2E52217CAD60CB18E26D55F4049AF52"
+    },
+    {
+     "path": "rebound.json",
+     "text": "[\r\n  {\r\n    \"stable_id\": \"synthetic:rebase\",\r\n    \"status\": \"reviewed\",\r\n    \"review_status\": \"revise\",\r\n    \"action\": \"replace_display_message\",\r\n    \"command_order\": 2,\r\n    \"command_target\": 16,\r\n    \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\",\r\n    \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\",\r\n    \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\n\u5c0f\u6b66\u3002\u300d\",\r\n    \"source_message_index\": 1,\r\n    \"display_message_index\": 6,\r\n    \"display_message_sha256\": \"C910ACCDAC95829EB68319E797AD713711BCB38B1F2C6F1548D050BD5CDA8D77\"\r\n  },\r\n  {\r\n    \"stable_id\": \"b\",\r\n    \"status\": \"reviewed\",\r\n    \"review_status\": \"revise\",\r\n    \"action\": \"replace_display_message\",\r\n    \"command_order\": 2,\r\n    \"command_target\": 16,\r\n    \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\",\r\n    \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\",\r\n    \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\n\u5c0f\u6b66\u3002\u300d\",\r\n    \"source_message_index\": 1,\r\n    \"display_message_index\": 6,\r\n    \"display_message_sha256\": \"C910ACCDAC95829EB68319E797AD713711BCB38B1F2C6F1548D050BD5CDA8D77\"\r\n  }\r\n]\r\n",
+     "expand": true
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ],
+   "platform": "win32"
+  },
+  {
+   "name": "source_changed",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: source identity changed",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: source identity changed\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "D0AAAF8CDF99E9A1A70DA61CB0ACF88246C8227E7752AB5396B17142A0D8821C"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "source_hash_lowercase",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7de8a30e012fd1c02a2e75b80326485e0aa384d86ea22835fa6adc454f874cd6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: source identity changed",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: source identity changed\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "2E211C5235DCEE3F3D09EE274B60EE1FD93F853FADB2C4C6C489E4997BA1D732"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_target_changed",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 8, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: native command identity changed",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: native command identity changed\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "20DAE046410C6F8585BB2ECEA611B56483729D607252EDAF9D990FB8D90B43CD"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_zero",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 0, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "KeyError: 0",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: KeyError: 0\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "538D3B2CEE3F1AC13DB250CD3AAA3D848D5060B2C0D106D524F693D7386479DE"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_first",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 1, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: native command identity changed",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: native command identity changed\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "CE1A298610B5F21F8BAD9E1FB1D2BC71A837F0C53E3A5A4F5C8CAD15B333602B"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_true",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": true, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: native command identity changed",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: native command identity changed\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "1F02176CF07CEF6F8580D04599E0CA1D554DBF502A6DA3BF45FA8F8B474EE03A"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_out_of_range",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 5, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "IndexError: list index out of range",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: IndexError: list index out of range\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "2C5EE9C401C1556CD87C30D3BF643C229D4F9D9073F2A89EA27A06B475C55B5A"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_huge",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 1180591620717411303424, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "IndexError: cannot fit 'int' into an index-sized integer",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: IndexError: cannot fit 'int' into an index-sized integer\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "85FE3B21F6832E7ECCE0EFB272AF68B11CAFD9C4F6ABB40253D35C776CBC1C6C"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_text",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": \"2\", \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "TypeError: unsupported operand type(s) for -: 'str' and 'int'",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: TypeError: unsupported operand type(s) for -: 'str' and 'int'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "405BE8508D4D8028789AA5892F914D346595020E6D3E8DD96F9FDD349056E5B3"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "command_order_float",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2.0, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "TypeError: list indices must be integers or slices, not float",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: TypeError: list indices must be integers or slices, not float\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "1AA9CE24D76696BF3ACBB90F165E9D241F93662834DE91D3BB02FD58D063E811"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "before_missing",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "KeyError: 'before_text'",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: KeyError: 'before_text'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "BFD79B3531F51BACEB9002F1FBBBBC720D33351A4AC5A9024C55E5422210D5C6"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "target_int",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": 5}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "AttributeError: 'int' object has no attribute 'replace'",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: AttributeError: 'int' object has no attribute 'replace'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "909A10E65E337D6C2A24A4B924B56341096258C753B67868F07C45AE2FBAFB24"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "before_none",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": null, \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "AttributeError: 'NoneType' object has no attribute 'replace'",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: AttributeError: 'NoneType' object has no attribute 'replace'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "25999062BB69A078BDCF8AE7F32AB3C561C4A0E46F0BE8926D32E7913ED50472"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "entries_dict",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "{}"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"entries\": 0, \"rebound\": 0, \"payload_sha256\": \"1847763126E5AA829ED266F12389DD1A0BE158CA682CF7B502C848EB03C70108\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+    },
+    {
+     "path": "rebound.json",
+     "text": "[]\r\n",
+     "expand": true
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ],
+   "platform": "win32"
+  },
+  {
+   "name": "entries_text",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "\"ab\""
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "TypeError: string indices must be integers, not 'str'",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: TypeError: string indices must be integers, not 'str'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "782BEB2948D61C6B50AE083A2C63328C5C4D6F41C746C2FC6061D3DAC370BC92"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "entries_int",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "7"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "TypeError: 'int' object is not iterable",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: TypeError: 'int' object is not iterable\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "7902699BE42C8A8E46FBBB4501726517E86B22C56A189F7625A6DA49081B2451"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "existing_output",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    },
+    {
+     "path": "rebound.json",
+     "text": "old"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: output must be a new file",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: output must be a new file\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "rebound.json",
+     "sha256": "CBA06B5736FAF67E54B07B561EAE94395E774C517A7D910A54369E1263CCFBD4"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "rebound.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "unknown_game",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "xx",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: unsupported CRsa schema: xx",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: unsupported CRsa schema: xx\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "not_a_record",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "3",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "CrsaRebuildError: 0x3 is not the expected CRsa record: 00 00 00 00 00 00 00 00 00 00 00",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: CrsaRebuildError: 0x3 is not the expected CRsa record: 00 00 00 00 00 00 00 00 00 00 00\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "negative_offset",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "-4",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "OSError: [Errno 22] Invalid argument",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: OSError: [Errno 22] Invalid argument\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "huge_offset",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "18446744073709551616",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "ValueError: cannot fit 'int' into an offset-sized integer",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: ValueError: cannot fit 'int' into an offset-sized integer\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "record_missing",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[{\"stable_id\": \"synthetic:rebase\", \"status\": \"reviewed\", \"review_status\": \"revise\", \"action\": \"replace_display_message\", \"command_order\": 2, \"command_target\": 16, \"source_message_sha256\": \"7DE8A30E012FD1C02A2E75B80326485E0AA384D86EA22835FA6ADC454F874CD6\", \"before_text\": \"\\u0005\u7eaf\u590f\u3010\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u3011\", \"target_text\": \"\\u0005\u3010\u7eaf\u590f\u3011\u300c\u4f60\u597d\uff0c\\u0003\u5c0f\u6b66\u3002\u300d\"}]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "none.rio",
+    "--block-offset",
+    "0x10",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 1,
+   "stdout": "",
+   "python_exception": "OSError: [Errno 2] No such file or directory: 'none.rio'",
+   "stderr": "rebase_speaker_prefix_repairs.py: internal error: OSError: [Errno 2] No such file or directory: 'none.rio'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "0BB1CD6D108FAAD12426BF334D859BD5B1E2496E63609D082A60CEC7E000CBBC"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "argparse_bad_int",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--record-file",
+    "volume.rio",
+    "--block-offset",
+    "zz",
+    "--game",
+    "pf",
+    "--entries",
+    "entries.json",
+    "--output",
+    "rebound.json"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: rebase_speaker_prefix_repairs.py [-h] --record-file RECORD_FILE\n                                        --block-offset BLOCK_OFFSET --game\n                                        GAME --entries ENTRIES --output OUTPUT\nrebase_speaker_prefix_repairs.py: error: argument --block-offset: invalid <lambda> value: 'zz'\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  },
+  {
+   "name": "argparse_missing",
+   "files": [
+    {
+     "path": "volume.rio",
+     "hex": "0000000000000000000000000000000000056e030100000000000087a9d13617512ec9d271558d1cfec53ea1d0950b1fe748a5ee5e7a42b2d1940de3012cc3a3da2d8a864dcf695e4f1e48ba2cbcd4950b1ff748a5ec5e85bdb7d1930fb59e17cb54db8eeb64823eb8604b1cfe3ac1b3d0950c1ff548a5ec5c7a42b2d0940d1c01c73ca18b8653d164e21f54f91c963aa4b3a495621f944885ec2a7a2db2be94611cfc39c3afd8862adb60e271548d1cfe3ac1b3d0950b1ff748a513a16f42bed33fad319633252d6be6ccbc3bed61548d1cfe3ac1b3d1950b1ff548a4ec5e7a42b2d1940d1cfe39c5afd8862a3c04e271548d1cfe3ad2b3d0950b1f681b2289ae298f39d194081c5147ccf6c8b64ad550ad0c0d81e3f43aceefb6fe092fe678a5ec5e7aea33"
+    },
+    {
+     "path": "entries.json",
+     "text": "[]"
+    }
+   ],
+   "dirs": [],
+   "args": [
+    "--game",
+    "pf"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: rebase_speaker_prefix_repairs.py [-h] --record-file RECORD_FILE\n                                        --block-offset BLOCK_OFFSET --game\n                                        GAME --entries ENTRIES --output OUTPUT\nrebase_speaker_prefix_repairs.py: error: the following arguments are required: --record-file, --block-offset, --entries, --output\n",
+   "after": [
+    {
+     "path": "entries.json",
+     "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+     "path": "volume.rio",
+     "sha256": "0B9F3DE64987A65F3B6B63EE6A44A5E2C46C18729027567DFAFC0404467BB491"
+    }
+   ],
+   "listing": [
+    "entries.json",
+    "volume.rio"
+   ]
+  }
+ ]
+}

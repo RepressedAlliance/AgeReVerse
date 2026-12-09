@@ -1,0 +1,2113 @@
+{
+ "payloads": {
+  "base": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000270000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+  "plain": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000000000000000000026000000000000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+  "controls": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f10000000000000000100000002000100000000000000000000001a00000000000000000000003c000000000005000a00000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000",
+  "orphan": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000270000000000000065000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000007200650076006900650077006500640020006f0072007000680061006e002000730074006f0072006100670065002000630065006c006c0000000000",
+  "missing": "300001000000ffff12000000001000000200000000000000ffff15000c02aba02d180ac202b680ed0f040000000000000000ffff05000702a9602e08fb0308c1dcc934c6000000000000000700020000000200000001000000fffeff0e530079006e00740068006500740069006300200074006f006f006c000200000000000000000000000000000000000000000000ffff15000c02aba02d680ae682b360e60f100000000000000001000000020001000000020000000000000026000000000000000000000048000000000053006f00750072006300650020006500780061006d0070006c006500000053006f0075007200630065003a0073006f0075007200630065002000720065006100640069006e006700000005004500780061006d0070006c00650020006e006f007400650000006e006f00740065003a006f006c006400200061006e006e006f0074006100740069006f006e0000000000"
+ },
+ "cases": [
+  {
+   "name": "longer_speaker_prefix_needs_storage",
+   "payload": "plain",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u0005\u3010\u8bf4\u8bdd\u4eba\u3011\u300c\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u300d"
+    }
+   ],
+   "expected": "6741E65BCE53BBD109B61FAA324B9F7F1164DE3B135D7ADC1D0185CEA9181746",
+   "exception": "ValueError: target has no native pool storage; explicit storage contract required"
+  },
+  {
+   "name": "longer_speaker_prefix_append",
+   "payload": "plain",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u0005\u3010\u8bf4\u8bdd\u4eba\u3011\u300c\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u4e2d\u6587\u53f0\u8bcd\u300d",
+     "storage": {
+      "kind": "append"
+     }
+    }
+   ],
+   "expected": "6741E65BCE53BBD109B61FAA324B9F7F1164DE3B135D7ADC1D0185CEA9181746",
+   "payload_sha256": "16DEB82ADE263AD913038F421784CCBC59D9DEE54D68BD9F566C18151C3F6A64",
+   "report": "{\"before_sha256\": \"6741E65BCE53BBD109B61FAA324B9F7F1164DE3B135D7ADC1D0185CEA9181746\", \"after_sha256\": \"16DEB82ADE263AD913038F421784CCBC59D9DEE54D68BD9F566C18151C3F6A64\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:display\", \"action\": \"replace_display_message\", \"command_order\": 2, \"storage\": {\"kind\": \"explicit_append\", \"index\": 72, \"capacity_units\": 56, \"target_units\": 56}}], \"changed_indices\": 1, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 129, \"appended_pool_units\": 57, \"storage_placements\": {\"explicit_append\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": false, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "rebinds_both_annotations",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "payload_sha256": "6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38",
+   "report": "{\"before_sha256\": \"3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F\", \"after_sha256\": \"6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"native_display_annotation_slot\", \"index\": 52, \"capacity_units\": 19, \"target_units\": 9}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 72, \"appended_pool_units\": 0, \"storage_placements\": {\"native_display_annotation_slot\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "source_controls_only",
+   "payload": "controls",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "81D090DD4337585C6EAE5127BEBEAECA86341206FC6F700CAFE6F0456274625B",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 26,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u0005\u4e2d\u6587\u63d0\u793a"
+    }
+   ],
+   "expected": "CDA76710F586FC129ADFE91D59B71BE7AD242D9AAA6534B56AF9F78AC418BCAF",
+   "payload_sha256": "B5FBF3F0D5C834D4D664BF32AB4E2412DF4837E66AD05C7B069B609173E94392",
+   "report": "{\"before_sha256\": \"CDA76710F586FC129ADFE91D59B71BE7AD242D9AAA6534B56AF9F78AC418BCAF\", \"after_sha256\": \"B5FBF3F0D5C834D4D664BF32AB4E2412DF4837E66AD05C7B069B609173E94392\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:display\", \"action\": \"replace_display_message\", \"command_order\": 2, \"storage\": {\"kind\": \"native_display_message_slot\", \"index\": 26, \"capacity_units\": 13, \"target_units\": 5}}], \"changed_indices\": 0, \"changed_cstrings\": 0, \"old_pool_units\": 60, \"new_pool_units\": 60, \"appended_pool_units\": 0, \"storage_placements\": {\"native_display_message_slot\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "missing_chinese_annotation_added",
+   "payload": "missing",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 0,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "A6B3E02F97DA27A6FFC3B768FF0121D18332AB1C44E42FE1529D05295D9F77B9",
+   "payload_sha256": "6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38",
+   "report": "{\"before_sha256\": \"A6B3E02F97DA27A6FFC3B768FF0121D18332AB1C44E42FE1529D05295D9F77B9\", \"after_sha256\": \"6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"native_display_annotation_slot\", \"index\": 52, \"capacity_units\": 19, \"target_units\": 9}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 72, \"appended_pool_units\": 0, \"storage_placements\": {\"native_display_annotation_slot\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "unreviewed_translated",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "translated",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: native writer requires resolved, reviewed entries"
+  },
+  {
+   "name": "unreviewed_question",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "question",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: native writer requires resolved, reviewed entries"
+  },
+  {
+   "name": "unreviewed_blocked",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "blocked",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: native writer requires resolved, reviewed entries"
+  },
+  {
+   "name": "payload_hash_changed",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "0000000000000000000000000000000000000000000000000000000000000000",
+   "exception": "ValueError: CRsa payload: source hash changed"
+  },
+  {
+   "name": "changed_source_hash",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: source message: source hash changed"
+  },
+  {
+   "name": "changed_command_target",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 8,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: native command target changed"
+  },
+  {
+   "name": "changed_annotation_cell_offset",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 0,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: annotation ownership binding changed"
+  },
+  {
+   "name": "bad_target_0",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u0000\u586b\u5145"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: target requires visible text and no embedded NUL"
+  },
+  {
+   "name": "bad_target_1",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u2060"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: target requires visible text and no embedded NUL"
+  },
+  {
+   "name": "bad_target_2",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: annotation key absent from current display message"
+  },
+  {
+   "name": "bad_target_3",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\n\u5b57\u6bb5"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: annotation key absent from current display message"
+  },
+  {
+   "name": "annotation_key_absent",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "stale key:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: annotation key absent from current display message"
+  },
+  {
+   "name": "annotation_recovery_hash",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: annotation: source hash changed"
+  },
+  {
+   "name": "control_sequence_changed",
+   "payload": "plain",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u4e2d\u6587\u63d0\u793a"
+    }
+   ],
+   "expected": "6741E65BCE53BBD109B61FAA324B9F7F1164DE3B135D7ADC1D0185CEA9181746",
+   "exception": "ValueError: display control sequence changed"
+  },
+  {
+   "name": "duplicate_target",
+   "payload": "plain",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u0005\u4e2d\u6587\u63d0\u793a"
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u0005\u4e2d\u6587\u63d0\u793a"
+    }
+   ],
+   "expected": "6741E65BCE53BBD109B61FAA324B9F7F1164DE3B135D7ADC1D0185CEA9181746",
+   "exception": "ValueError: duplicate stable ID"
+  },
+  {
+   "name": "astral_annotation",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u6a21\u62df\ud840\udc00\u5668\u6750"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "payload_sha256": "22BDF5300D04DFB8666413227FB01F1B9E28975B4D6E5EA590C8A5CFB9476554",
+   "report": "{\"before_sha256\": \"3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F\", \"after_sha256\": \"22BDF5300D04DFB8666413227FB01F1B9E28975B4D6E5EA590C8A5CFB9476554\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"native_display_annotation_slot\", \"index\": 52, \"capacity_units\": 19, \"target_units\": 11}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 72, \"appended_pool_units\": 0, \"storage_placements\": {\"native_display_annotation_slot\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "pool_growth_needs_storage",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: target has no native pool storage; explicit storage contract required"
+  },
+  {
+   "name": "pool_growth_append",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "append"
+     }
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "payload_sha256": "D7B527612B434468F3440CB2F4B7818CC0599DB1450D77B362BD0317CD9031FA",
+   "report": "{\"before_sha256\": \"3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F\", \"after_sha256\": \"D7B527612B434468F3440CB2F4B7818CC0599DB1450D77B362BD0317CD9031FA\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"explicit_append\", \"index\": 72, \"capacity_units\": 53, \"target_units\": 53}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 126, \"appended_pool_units\": 54, \"storage_placements\": {\"explicit_append\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": false, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "orphan_reuse",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "reuse_unclaimed_cell",
+      "index": 72,
+      "sha256": "4BBFE07FA6E00CEFCC19DBB2BDA41BCE780959C7BC7680D5F01024D8B7980BF9",
+      "capacity_units": 28
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "payload_sha256": "0042F5B50ED883831FC4CF45FA439B19A817D455E88C120FDD9F91B2D76BF780",
+   "report": "{\"before_sha256\": \"1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E\", \"after_sha256\": \"0042F5B50ED883831FC4CF45FA439B19A817D455E88C120FDD9F91B2D76BF780\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"reviewed_unclaimed_cell\", \"index\": 72, \"capacity_units\": 28, \"target_units\": 25}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 101, \"new_pool_units\": 101, \"appended_pool_units\": 0, \"storage_placements\": {\"reviewed_unclaimed_cell\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "orphan_reuse_hash",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "reuse_unclaimed_cell",
+      "index": 72,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "capacity_units": 28
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "ValueError: reviewed orphan cell: source hash changed"
+  },
+  {
+   "name": "orphan_reuse_capacity",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "reuse_unclaimed_cell",
+      "index": 72,
+      "sha256": "4BBFE07FA6E00CEFCC19DBB2BDA41BCE780959C7BC7680D5F01024D8B7980BF9",
+      "capacity_units": 3
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "ValueError: reviewed orphan cell capacity changed"
+  },
+  {
+   "name": "orphan_reuse_claimed",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "reuse_unclaimed_cell",
+      "index": 1,
+      "sha256": "4BBFE07FA6E00CEFCC19DBB2BDA41BCE780959C7BC7680D5F01024D8B7980BF9",
+      "capacity_units": 28
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "ValueError: reviewed orphan cell is no longer unclaimed"
+  },
+  {
+   "name": "orphan_reuse_extra_field",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "reuse_unclaimed_cell",
+      "index": 72,
+      "sha256": "4BBFE07FA6E00CEFCC19DBB2BDA41BCE780959C7BC7680D5F01024D8B7980BF9",
+      "capacity_units": 28,
+      "extra": 1
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "ValueError: incomplete unclaimed-cell storage contract"
+  },
+  {
+   "name": "append_extra_field",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "append",
+      "x": 1
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "ValueError: unexpected append storage fields"
+  },
+  {
+   "name": "storage_unknown_kind",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": {
+      "kind": "other"
+     }
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "ValueError: unsupported native pool storage contract"
+  },
+  {
+   "name": "storage_list",
+   "payload": "orphan",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e\u4e2d\u6587\u8bf4\u660e",
+     "storage": [
+      "append"
+     ]
+    }
+   ],
+   "expected": "1B1F7DB41235EE8B161E3B5CA2D25C68821770E65E5E1FE84C24CB374FB0457E",
+   "exception": "AttributeError: 'list' object has no attribute 'get'"
+  },
+  {
+   "name": "game_pm",
+   "payload": "base",
+   "game": "pm",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "payload_sha256": "6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38",
+   "report": "{\"before_sha256\": \"3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F\", \"after_sha256\": \"6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"native_display_annotation_slot\", \"index\": 52, \"capacity_units\": 19, \"target_units\": 9}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 72, \"appended_pool_units\": 0, \"storage_placements\": {\"native_display_annotation_slot\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "game_unknown",
+   "payload": "base",
+   "game": "xx",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: unsupported native game"
+  },
+  {
+   "name": "game_list",
+   "payload": "base",
+   "game": [
+    "pf"
+   ],
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "TypeError: unhashable type: 'list'"
+  },
+  {
+   "name": "entries_empty",
+   "payload": "base",
+   "game": "pf",
+   "entries": [],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: no reviewed native edits"
+  },
+  {
+   "name": "entries_text",
+   "payload": "base",
+   "game": "pf",
+   "entries": "abc",
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "AttributeError: 'str' object has no attribute 'get'"
+  },
+  {
+   "name": "expected_int",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": 5,
+   "exception": "AttributeError: 'int' object has no attribute 'upper'"
+  },
+  {
+   "name": "expected_lowercase",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:source-ruby",
+     "action": "repair_source_annotation",
+     "annotation_source": {
+      "language": 0,
+      "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+      "native_index": 2,
+      "cell_offset": 235,
+      "index_field_offset": 179,
+      "binding": "adjacent_to_owned_message_stale_index"
+     }
+    },
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display-ruby",
+     "action": "set_display_annotation",
+     "annotation_sources": [
+      {
+       "language": 0,
+       "sha256": "62D5D876C4F858FD1270F3A1E3AB32C6928A03A11CF87F8669E88ED3E3A6C130",
+       "native_index": 2,
+       "cell_offset": 235,
+       "index_field_offset": 179,
+       "binding": "adjacent_to_owned_message_stale_index"
+      },
+      {
+       "language": 1,
+       "sha256": "CFE7780E3250AC2CC87637BAB9DB1EAD3976715217E16ADBD2F18B2909CA372D",
+       "native_index": 39,
+       "cell_offset": 307,
+       "index_field_offset": 191,
+       "binding": "adjacent_to_owned_message_stale_index"
+      }
+     ],
+     "display_annotation_index": 39,
+     "target_text": "note:\u4e2d\u6587\u8bf4\u660e"
+    }
+   ],
+   "expected": "3bf575fad5ed9442055ae45ac00adc6fddf6d200536801c3a8a26b105bbe549f",
+   "payload_sha256": "6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38",
+   "report": "{\"before_sha256\": \"3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F\", \"after_sha256\": \"6994955703DD221CAAF6724938BA251290B1945941EB35A9BE464C1196C74F38\", \"commands\": 2, \"actions\": [{\"stable_id\": \"synthetic:source-ruby\", \"action\": \"repair_source_annotation\", \"command_order\": 2}, {\"stable_id\": \"synthetic:display-ruby\", \"action\": \"set_display_annotation\", \"command_order\": 2, \"storage\": {\"kind\": \"native_display_annotation_slot\", \"index\": 52, \"capacity_units\": 19, \"target_units\": 9}}], \"changed_indices\": 2, \"changed_cstrings\": 0, \"old_pool_units\": 72, \"new_pool_units\": 72, \"appended_pool_units\": 0, \"storage_placements\": {\"native_display_annotation_slot\": 1}, \"serialized_prefix_delta\": 0, \"validation\": {\"full_native_readback\": true, \"non_target_command_semantics_preserved\": true, \"only_reviewed_pool_storage_changed\": true, \"pool_size_preserved\": true, \"all_source_messages_preserved\": true, \"suffix_and_voices_preserved\": true, \"edited_annotation_keys_bound\": true}}"
+  },
+  {
+   "name": "replace_on_annotated",
+   "payload": "base",
+   "game": "pf",
+   "entries": [
+    {
+     "status": "reviewed",
+     "review_status": "keep",
+     "command_order": 2,
+     "command_target": 16,
+     "source_message_sha256": "457472B48E82139BEFD5EEC47155A0083408810E38A7F0553B4E2C0CA4F4FBA5",
+     "display_message_sha256": "3732B6B3F48906ECDEC6B65DEE2D06F1CCDEBC3186FE9BB5349C2C7A2AFDAD6E",
+     "source_message_index": 1,
+     "display_message_index": 38,
+     "stable_id": "synthetic:display",
+     "action": "replace_display_message",
+     "target_text": "\u0005\u4e2d\u6587\u63d0\u793a"
+    }
+   ],
+   "expected": "3BF575FAD5ED9442055AE45AC00ADC6FDDF6D200536801C3A8A26B105BBE549F",
+   "exception": "ValueError: message replacement with auxiliaries needs an explicit combined contract"
+  }
+ ]
+}

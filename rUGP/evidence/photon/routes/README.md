@@ -14,7 +14,7 @@ locale 对象，而是在不同语言间共用同一逻辑端点。JSON 保存 R
 验证：
 
 ```powershell
-python rUGP/tools/images/verify_route_closure.py `
+rUGP/native/build/rugp-tools.exe verify-route-closure `
   rUGP/evidence/photon/routes/routes.json `
   rUGP/evidence/photon/images/manifest.json `
   --expect-routes-sha256 FCF0BF5CFA30836567722BA3E23D37F7B543D73901163E61E1CC5F5EC2FED579 `
