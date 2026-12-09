@@ -5,6 +5,7 @@
 rUGP/evidence/photon/images/static-review-*/catalog.json linguist-generated=true
 rUGP/native/src/common/unicode_tables.h linguist-generated=true
 rUGP/native/src/rio/crsa_vm_cp932.h linguist-generated=true
+rUGP/native/src/rio/rio_inventory_tables.h linguist-generated=true
 
 # These runtime-bound CSVs contain meaningful CRLF controls inside quoted
 # fields.  Preserve their exact bytes; generic line-ending normalization would
