@@ -539,6 +539,8 @@ def main() -> int:
     parser.add_argument("--authorize-pinned-build", action="store_true")
     parser.add_argument("--slot-chapter-names", action="store_true",
                         help="Normalize historical PF/PM UUC chapter titles on the pinned Steam hosts")
+    parser.add_argument("--empty-slot-label", action="store_true",
+                        help="Localize the empty-slot label in a staged Photon 0.2.2 runtime")
     parser.add_argument("--speaker-color-candidate", action="store_true",
                         help="Opt in to the unapproved speaker-name lookup candidate for live sampling")
     parser.add_argument('--pm-font-candidate', action='store_true',
@@ -560,6 +562,10 @@ def main() -> int:
         if not args.authorize_pinned_build or args.verify_release_code:
             raise BuildError("slot chapter names require a new authorized pinned build")
         COMPILE_FLAGS = (*COMPILE_FLAGS[:-1], "-DPHOTON_SLOT_CHAPTER_NAMES=1", COMPILE_FLAGS[-1])
+    if args.empty_slot_label:
+        if not args.authorize_pinned_build or args.verify_release_code:
+            raise BuildError("empty-slot localization requires a new authorized pinned build")
+        COMPILE_FLAGS = (*COMPILE_FLAGS[:-1], "-DPHOTON_EMPTY_SLOT_LABEL=1", COMPILE_FLAGS[-1])
     if args.diagnostic_native_trace:
         if args.verify_release_code:
             raise BuildError("diagnostic build cannot verify as an approved release")

@@ -229,10 +229,10 @@
       "release_tag": "pf-BETA-0.2.2",
       "asset_name": "MuvLuv_PF_CN_Patch_BETA_0.2.2.zip",
       "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.2/MuvLuv_PF_CN_Patch_BETA_0.2.2.zip",
-      "asset_sha256": "863CF1CD58C4D026C7B507365FC36422F134A7612CC551F711ABBB851666DE0C",
-      "asset_bytes": 164700945,
+      "asset_sha256": "EC7D222C6507E7DD68B8BEE7AFAD5CF107719FE0FF9E1B2A121B4111014C2576",
+      "asset_bytes": 164701262,
       "checksum_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pf-BETA-0.2.2/SHA256SUMS",
-      "source_commit": "ad71e9d0458b8c8a78e8df5c5050661482e50349",
+      "source_commit": "bf7c17790817254f2d1ebf0b6ac74f06f8340243",
       "installer_target": "<SteamLibrary>/steamapps/common/Muv-Luv photonflowers",
       "package_root": ".",
       "archive_entry_count": 2,
@@ -243,7 +243,6 @@
         "Windows Steam English route only",
         "No full-route exhaustive gameplay claim",
         "No automatic rollback",
-        "Empty save and load slots always show 无数据",
         "Cockpit HUD keeps its image language until the scene reloads, as in the original game"
       ],
       "proofreading_credit": "柚子コショウ",
@@ -261,10 +260,10 @@
       "release_tag": "pm-BETA-0.2.2",
       "asset_name": "MuvLuv_PM_CN_Patch_BETA_0.2.2.zip",
       "asset_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/MuvLuv_PM_CN_Patch_BETA_0.2.2.zip",
-      "asset_sha256": "9239B0AD7A20F4C37803BF560F16A3A8F1F9FB700CEFE6006020CD5FEE20A743",
-      "asset_bytes": 485959131,
+      "asset_sha256": "80ED93C07DBC4EDB1309E93D371C9E55604AE350AB648E89F73D35677A970ADC",
+      "asset_bytes": 485959412,
       "checksum_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/SHA256SUMS",
-      "source_commit": "ad71e9d0458b8c8a78e8df5c5050661482e50349",
+      "source_commit": "bf7c17790817254f2d1ebf0b6ac74f06f8340243",
       "installer_target": "<SteamLibrary>/steamapps/common/Muv-Luv photonmelodies",
       "package_root": ".",
       "archive_entry_count": 2,
@@ -274,8 +273,7 @@
       "known_limitations": [
         "Windows Steam English route only",
         "No full-route exhaustive gameplay claim",
-        "No automatic rollback",
-        "Empty save and load slots always show 无数据"
+        "No automatic rollback"
       ],
       "proofreading_credit": "柚子コショウ",
       "manifest_url": "https://github.com/RepressedAlliance/AgeReVerse/releases/download/pm-BETA-0.2.2/pm-release-manifest.json"
