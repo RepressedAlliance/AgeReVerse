@@ -34,7 +34,6 @@
 
 - [研究索引](research/README.md)：结论、证据、工具与尚未解决的边界
 - [参考项目与前人工作](research/references.md)
-- [仓库与引擎边界](research/repository-architecture.md)
 - [AGE2 技术文档](../AGE2/docs/README.md) · [技术案例](../AGE2/docs/postmortems/README.md) · [适用范围与未解决事项](../AGE2/docs/limitations.md)
 - [Photon 技术文档](../rUGP/docs/README.md) · [技术案例](../rUGP/docs/postmortems/README.md) · [适用范围与未解决事项](../rUGP/docs/limitations.md)
 - [术语取舍、原文保留与源槽关联实例](research/localization/README.md)
@@ -42,6 +41,7 @@
 ## 项目维护
 
 - [参与贡献](project/CONTRIBUTING.md)
+- [仓库目录地图与引擎边界](research/repository-architecture.md)
 - [贡献者与致谢](project/CONTRIBUTORS.md)
 - [发布流程](project/release-process.md)
 - [PR 自动检查的范围](project/ci-checks.md)
