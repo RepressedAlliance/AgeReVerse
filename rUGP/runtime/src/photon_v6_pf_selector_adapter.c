@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "photon_v6_pf_selector_adapter.h"
+#include "photon_image_language_preference.h"
 
 #if !defined(PHOTON_V6_PRODUCTION_PF)
 #error photon_v6_pf_selector_adapter requires PHOTON_V6_PRODUCTION_PF
@@ -3115,16 +3116,18 @@ static int scan_unique_live_image_language(void **object_out,
     return 1;
 }
 
-static int apply_resume_image_default(void *object, void *owner, LONG *value) {
-    if (!InterlockedCompareExchange(&resume_language_pending,0,0)) return 1;
-    if (*value == PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE) {
+static int apply_startup_image_preference(void *object, void *owner,
+    LONG *value, int resume) {
+    LONG preferred=(LONG)photon_image_language_preference(
+        L"PF",resume?PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION:(uint32_t)*value);
+    if (*value!=preferred) {
         void *actual_owner;
         LONG actual;
         if (!image_language_live_candidate_exact(object,&actual_owner,&actual) ||
             actual_owner!=owner || actual!=*value) return 0;
-        real_cint_setter(object,PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
+        real_cint_setter(object,(uint32_t)preferred);
         if (!image_language_live_candidate_exact(object,&actual_owner,&actual) ||
-            actual_owner!=owner || actual!=PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION) return 0;
+            actual_owner!=owner || actual!=preferred) return 0;
         *value=actual;
     }
     InterlockedExchange(&resume_language_pending,0);
@@ -3157,7 +3160,8 @@ static int refresh_live_image_language(int force_scan) {
         }
         if (value==current && !resume) return 1;
         if (!begin_language_transition_checked(current,resume)) return 0;
-        exact=apply_resume_image_default(known_this,known_owner,&value);
+        exact=!resume || apply_startup_image_preference(
+            known_this,known_owner,&value,1);
         return finish_language_transition(
             value,exact,0,known_this,known_owner);
     }
@@ -3177,7 +3181,7 @@ static int refresh_live_image_language(int force_scan) {
     exact=scan_unique_live_image_language(
         &found_this,&found_owner,&value);
     if (exact==1 && begin_language_bootstrap()) {
-        exact=apply_resume_image_default(found_this,found_owner,&value);
+        exact=apply_startup_image_preference(found_this,found_owner,&value,resume);
         exact=finish_language_transition(
             value,exact,1,found_this,found_owner);
     } else {
@@ -4708,9 +4712,8 @@ int __attribute__((cdecl)) photon_v6_pf_selector_adapter_language_query(
 
 int photon_v6_saved_route_language(void) {
     int first_load = InterlockedExchange(&story_graph_loaded, 1) == 0;
-    /* Auto resume skips the title's Translation default. The image CInt can
-     * be created by the saved graph itself. Prepare its locale addresses now
-     * and apply the same default when that exact CInt becomes live. */
+    /* Auto resume can skip startup initialization and create the image CInt
+     * from the saved graph itself. Use the same choice for both operations. */
     if (first_load && !InterlockedCompareExchange(&image_language_initialized_by_game,0,0))
         InterlockedExchange(&resume_language_pending,1);
     (void)refresh_live_image_language(first_load);
@@ -4723,7 +4726,8 @@ int photon_v6_saved_route_language(void) {
             value = -1;
         if (value < 0 && first_load && selector_semantics_enabled() &&
             InterlockedCompareExchange(&resume_language_pending,0,0))
-            value = PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION;
+            value = (int)photon_image_language_preference(
+                L"PF",PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION);
     }
     ReleaseSRWLockShared(&state_lock);
     return value;
@@ -6928,6 +6932,7 @@ hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
     int bootstrap_candidate=0,action_candidate=0,known_anomaly=0;
     int live_setter_candidate=0;
     int relevant_call=0;
+    int preference_action=0;
     void *known_this,*known_owner,*sealed_owner=NULL;
     LONG sealed_value=PHOTON_V6_PF_SELECTOR_LANGUAGE_UNKNOWN;
     if (InterlockedCompareExchange(&lifecycle_admission_revoked,0,0) &&
@@ -7007,6 +7012,16 @@ hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
     }
     if (relevant_call && !transition_started)
         return relevant_setter_hard_failure(previous);
+    if (transition_started && bootstrap_owner_exact) {
+        preference_action=vm_command==UINT32_C(0x237) && vm_opcode==0 &&
+            vm_target==cint_owner &&
+            main_rva(vm_vtable)==PF_CVM_FLAG_OP_VTABLE_RVA &&
+            main_rva(vm_exec)==PF_CVM_FLAG_OP_EXEC_RVA;
+        if (!preference_action && (bootstrap_exact || bootstrap_candidate) &&
+            !InterlockedCompareExchange(
+                &image_language_initialized_by_game,0,0))
+            value=photon_image_language_preference(L"PF",value);
+    }
     result=real_cint_setter(self,value);
     stored=safe_u32(self,0x10);
 #if defined(PHOTON_V6_NATIVE_DIAGNOSTIC_TRACE)
@@ -7045,6 +7060,8 @@ hook_cint_setter_dispatch(void *self, uint32_t value, uintptr_t vm_this) {
         if (!finish_language_transition((LONG)value,exact,
                 bootstrap_candidate,self,(void *)(uintptr_t)cint_owner))
             return relevant_setter_hard_failure(previous);
+        if (preference_action)
+            photon_remember_image_language(L"PF",value);
     } else if (known_anomaly || bootstrap_candidate || action_candidate) {
         return relevant_setter_hard_failure(previous);
     }
