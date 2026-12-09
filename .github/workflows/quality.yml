@@ -158,6 +158,26 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m rUGP.tools.images.verify_pf_load_order --zig $zig --source-root rUGP/runtime/src --include-root rUGP/runtime/include --generated-root rUGP/runtime/generated --output "$env:RUNNER_TEMP/pf-load-order"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify PF selector cold-start retry
+        shell: pwsh
+        run: |
+          $zig = (Get-Command zig).Source
+          $source = 'rUGP/runtime/src'
+          $fixture = "$env:RUNNER_TEMP/pf-selector-startup-retry.exe"
+          & $zig cc -target x86-windows-gnu -std=c11 -O2 -Wall -Wextra -Werror `
+            -IrUGP/runtime/include -IrUGP/runtime/generated `
+            -DPHOTON_BUILD_PF=1 -DPHOTON_V6_PRODUCTION_PF=1 `
+            -DPHOTON_V6_PF_SELECTOR_ADAPTER=1 -DPHOTON_V6_PF_SELECTOR_TEST_HOOKS=1 `
+            rUGP/tests/runtime/pf_selector_startup_retry.c `
+            "$source/photon_v6_pf_selector_adapter.c" "$source/photon_v6_pf_native_runtime.c" `
+            "$source/photon_v6_pf_native_runtime.S" "$source/photon_v6_cpu_surface_rgba.c" `
+            "$source/photon_v6_exact_rgba_sidecar_loader.c" "$source/photon_pf_decoder_surface_view.c" `
+            "$source/photon_v6_surface_transaction.c" "$source/photon_v6_internal_route_gate.c" `
+            "$source/photon_v6_exact_overlay_core.c" "$source/photon_v6_special57_sidecar_loader.c" `
+            -o $fixture -ladvapi32 -lwindowscodecs -lole32
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build and test the independent CRsi codec and CLI
         # The independent video codec uses the same available Zig toolchain.
         # Production/video integration tests remain optional when FFmpeg/OpenCV

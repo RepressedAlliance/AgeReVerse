@@ -22,6 +22,9 @@
      defined(PHOTON_V6_PM_SELECTOR_ADAPTER) && \
      PHOTON_V6_PM_SELECTOR_ADAPTER)
 #define PHOTON_NATIVE_SELECTOR_ENABLED 1
+#include "photon_cr6ti_menu_decode.h"
+#include "photon_image_language_preference.h"
+#include "photon_japanese_menu_routes.h"
 #include "photon_v6_pf_selector_adapter.h"
 #include "photon_v6_saved_routes.h"
 #include "photon_v6_special57_sidecar_loader.h"
@@ -870,7 +873,7 @@ static uint64_t fnv1a64(const BYTE *data, SIZE_T bytes) {
     return value;
 }
 
-#if (PHOTON_NATIVE_HAS_CRIP008_EXACT_OVERLAY && \
+#if PHOTON_NATIVE_SELECTOR_ENABLED || (PHOTON_NATIVE_HAS_CRIP008_EXACT_OVERLAY && \
      !PHOTON_NATIVE_CRIP008_ORDINARY_TABLE) || PHOTON_NATIVE_SHARED_IMAGES
 static int native_sha256_bytes(const BYTE *data, DWORD bytes,
                                BYTE output[32]) {
@@ -913,6 +916,97 @@ static int verify_image(void) {
             (uint32_t)(uintptr_t)(main_base + PF_SECURITY_COOKIE_RVA) &&
         memcmp(decoder + sizeof(prefix) + 4, suffix, sizeof(suffix)) == 0;
 }
+
+#if PHOTON_NATIVE_SELECTOR_ENABLED
+static int japanese_menu_selected(const PhotonJapaneseMenuRoute *route,
+    uint32_t *generation) {
+    int32_t state;
+    uint32_t allow_translation;
+    if (route->target_bytes == UINT32_C(101980)) {
+        *generation = 0;
+        return photon_image_language_preference(
+            PHOTON_NATIVE_ROUTE_GAME == PHOTON_V6_ROUTE_GAME_PF ? L"PF" : L"PM",
+            PHOTON_V6_PF_SELECTOR_LANGUAGE_TRANSLATION) ==
+                PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE;
+    }
+    (void)photon_v6_pf_selector_adapter_language_query(
+        &state, generation, &allow_translation);
+    return state == PHOTON_V6_PF_SELECTOR_LANGUAGE_JAPANESE && *generation > 0;
+}
+
+static int read_japanese_menu_record(const PhotonJapaneseMenuRoute *route,
+    BYTE *record) {
+    wchar_t path[MAX_PATH], *filename;
+    DWORD length, read = 0;
+    LARGE_INTEGER offset;
+    BYTE sha[32];
+    HANDLE file;
+    int exact;
+    length = GetModuleFileNameW(NULL, path, ARRAYSIZE(path));
+    if (!length || length >= ARRAYSIZE(path)) return 0;
+    filename = wcsrchr(path, L'\\');
+    if (!filename) return 0;
+    ++filename;
+    if (wcslen(route->source_volume) >= ARRAYSIZE(path) - (size_t)(filename - path))
+        return 0;
+    wcscpy(filename, route->source_volume);
+    file = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL,
+                       OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file == INVALID_HANDLE_VALUE) return 0;
+    offset.QuadPart = route->source_offset;
+    exact = SetFilePointerEx(file, offset, NULL, FILE_BEGIN) &&
+        ReadFile(file, record, route->source_bytes, &read, NULL) &&
+        read == route->source_bytes;
+    CloseHandle(file);
+    return exact && native_sha256_bytes(record, route->source_bytes, sha) &&
+        memcmp(sha, route->source_sha, sizeof(sha)) == 0;
+}
+
+static int prepare_japanese_menu(const PhotonV6ExactOverlayRequest *request,
+    const ObjectBinding *binding, PhotonV6ExactOverlayPrepared *prepared,
+    PhotonV6ExactOverlayReport *report, const PhotonJapaneseMenuRoute **selected,
+    uint32_t *selected_generation) {
+    const PhotonJapaneseMenuRoute *route = NULL;
+    BYTE sha[32], *record;
+    PhotonCr6Pixel *pixels;
+    uint32_t canvas_bytes, generation;
+    int exact = 0;
+    for (size_t i = 0; i < ARRAYSIZE(japanese_menu_routes); ++i) {
+        const PhotonJapaneseMenuRoute *candidate = &japanese_menu_routes[i];
+        if (binding->payload_bytes == candidate->target_bytes &&
+            binding->payload_fnv1a64 == candidate->target_fnv) {
+            route = candidate;
+            break;
+        }
+    }
+    if (!route || !japanese_menu_selected(route, &generation))
+        return 0;
+    if (request->source_crop || route->width != request->expected_width ||
+        route->height != request->expected_height ||
+        !native_sha256_bytes(binding->payload, binding->payload_bytes, sha) ||
+        memcmp(sha, route->target_sha, sizeof(sha)) != 0)
+        return -1;
+    canvas_bytes = route->width * route->height * sizeof(*pixels);
+    record = HeapAlloc(GetProcessHeap(), 0, route->source_bytes);
+    pixels = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY,
+        canvas_bytes + route->width * sizeof(*pixels));
+    if (record && pixels && read_japanese_menu_record(route, record) &&
+        photon_cr6_decode_menu(record + 0x2C, route->source_bytes - 0x2E,
+            record[0x12], route->width, route->height, pixels,
+            pixels + route->width * route->height)) {
+        exact = photon_v6_cr6ti_surface_prepare_rgba(request->surface,
+            request->rect_x, request->rect_y, route->width, route->height,
+            (const BYTE *)pixels, canvas_bytes, request->decoder_flags,
+            prepared, report) == PHOTON_V6_EXACT_OVERLAY_OK;
+    }
+    if (pixels) HeapFree(GetProcessHeap(), 0, pixels);
+    if (record) HeapFree(GetProcessHeap(), 0, record);
+    if (!exact) return -1;
+    *selected = route;
+    *selected_generation = generation;
+    return 1;
+}
+#endif
 
 static int protection_exact(const void *address, DWORD expected) {
     MEMORY_BASIC_INFORMATION info;
@@ -2425,6 +2519,8 @@ typedef struct PhotonV6PfPreparedDecode {
 #endif
 #if PHOTON_NATIVE_SELECTOR_ENABLED
     PhotonV6PfSelectorDecision selector_decision;
+    const PhotonJapaneseMenuRoute *japanese_menu;
+    uint32_t menu_language_generation;
 #endif
 } PhotonV6PfPreparedDecode;
 
@@ -2678,6 +2774,20 @@ void *__attribute__((cdecl)) photon_v6_pf_decode_prepare(
      * neither needed nor reliable here.  The 57 shared/conflicting identities
      * above remain selector-dominated and never reach this branch. Explicit
      * shared-source additions are separately lease-gated just above. */
+#if PHOTON_NATIVE_SELECTOR_ENABLED
+    int menu_result = prepare_japanese_menu(&request, &prepared->binding,
+        &prepared->ordinary, &prepared->report,
+        &prepared->japanese_menu, &prepared->menu_language_generation);
+    if (menu_result > 0) return prepared;
+    if (menu_result < 0) {
+#if PHOTON_NATIVE_SHARED_IMAGES && defined(PHOTON_BUILD_PF)
+        shared_language_release(&prepared->shared_lease);
+#endif
+        HeapFree(GetProcessHeap(), 0, prepared);
+        telemetry_increment(&untargeted_decodes);
+        return NULL;
+    }
+#endif
 #if PHOTON_NATIVE_SELECTOR_ENABLED && defined(PHOTON_V6_NATIVE_TEST_HOOKS)
     InterlockedIncrement(&native_test_ordinary_gate_attempts);
 #endif
@@ -2753,6 +2863,17 @@ void __attribute__((cdecl)) photon_v6_pf_decode_commit(void *opaque) {
 #endif
         photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
         HeapFree(GetProcessHeap(), 0, prepared);
+        return;
+    }
+#endif
+#if PHOTON_NATIVE_SELECTOR_ENABLED
+    uint32_t generation;
+    if (prepared->japanese_menu &&
+        (!japanese_menu_selected(prepared->japanese_menu, &generation) ||
+         prepared->menu_language_generation != generation)) {
+        photon_v6_exact_overlay_prepared_free(&prepared->ordinary);
+        HeapFree(GetProcessHeap(), 0, prepared);
+        telemetry_increment(&untargeted_decodes);
         return;
     }
 #endif
