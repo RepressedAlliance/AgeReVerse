@@ -1,6 +1,7 @@
 """Rebuild and verify a Photon 0.2.2 candidate from verified player packages."""
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
 import json
 import mmap
 from pathlib import Path
@@ -12,8 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from prepare import build, digest, root, zig
 
 repo = root / "repo"
-runtime = repo / "rUGP/runtime"
-historical = runtime / "releases/photon-beta-0.1.3"
+historical = repo / "rUGP/runtime/releases/photon-beta-0.1.3"
 sys.path[:0] = [str(historical), str(repo / "rUGP/evidence/photon/images/menu-r54")]
 from rebuild import finalize_candidate_runtime, read_only_data_range, sha256
 from save_dialogue import enable, read_published_table
@@ -23,6 +23,11 @@ from build_menu_candidate import (
 )
 
 csc = Path("C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe")
+# Previously installed 0.2.2 candidates can be upgraded in place.
+previous_022 = {
+    "pf": (1700864, "EC54D1F04750A33DE5760E5521DCEED5DFB76E95EE1AA2F6FAD4AA3303E8D4D9"),
+    "pm": (3891712, "657787EE1F03F8FFD941071624159FBBC10C9C7471D96C1FDF83311EC131DA0A"),
+}
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -55,8 +60,9 @@ def image_digests(installer, published, control, game):
     assert finalize_candidate_runtime(control, snapshot, published) == published
     return snapshot
 
-def build_runtime(game, stage, control, previous, snapshot):
-    pins = read_json(historical / "pins.json")
+def build_runtime(game, stage, control, previous, snapshot, current_runtime):
+    current_release = current_runtime / "releases/photon-beta-0.1.3"
+    pins = read_json(current_release / "pins.json")
     assert digest(zig) == pins["zig_sha256"].upper()
     pin = pins[game]
     source = stage / "source"
@@ -71,10 +77,10 @@ def build_runtime(game, stage, control, previous, snapshot):
             new = source / name
             new.parent.mkdir(parents=True, exist_ok=True)
             new.write_bytes(old.read_bytes().replace(b"\r\n", b"\n"))
-    subprocess.run(["git", "apply", str(historical / f"{game}.sources.patch")],
+    subprocess.run(["git", "apply", str(current_release / f"{game}.sources.patch")],
                    cwd=source, check=True)
     for name in files:
-        old, current, staged = original / name, runtime / name, source / name
+        old, current, staged = original / name, current_runtime / name, source / name
         if not old.is_file() or not current.is_file():
             continue
         old_data = old.read_bytes().replace(b"\r\n", b"\n")
@@ -92,8 +98,8 @@ def build_runtime(game, stage, control, previous, snapshot):
                                 capture_output=True, check=True)
         staged.write_bytes(merged.stdout)
     for name in ("photon_image_language_preference.h", "photon_japanese_menu_routes.h",
-                 "photon_cr6ti_menu_decode.h"):
-        header = runtime / "include" / name
+                 "photon_cr6ti_menu_decode.h", "photon_empty_slot_label.h"):
+        header = current_runtime / "include" / name
         if header.is_file():
             (source / "include" / name).write_bytes(header.read_bytes().replace(b"\r\n", b"\n"))
     table = pin["beta_020_save_dialogue"]
@@ -103,7 +109,7 @@ def build_runtime(game, stage, control, previous, snapshot):
     linked = stage / "linked/Ages3ResT.dll"
     subprocess.run([sys.executable, str(source / "build.py"), "--game", game, "--zig", str(zig),
                     "--output", str(linked), "--authorize-pinned-build", "--slot-chapter-names",
-                    "--speaker-color-candidate"], cwd=repo, check=True)
+                    "--speaker-color-candidate", "--empty-slot-label"], cwd=repo, check=True)
     raw = linked.read_bytes()
     baseline = (build / "controls" / game / "013/Ages3ResT.dll").read_bytes()
     raw = finalize_candidate_runtime(raw, pin, baseline)
@@ -112,7 +118,7 @@ def build_runtime(game, stage, control, previous, snapshot):
     print(game, "runtime", digest(result), flush=True)
     return result
 
-def seal_payload(base, payload, dll, extra_base=None):
+def seal_payload(base, payload, dll, game):
     with ZipFile(base) as old:
         manifest = json.loads(old.read(MANIFEST))
         seal = json.loads(old.read(SEAL))
@@ -123,13 +129,13 @@ def seal_payload(base, payload, dll, extra_base=None):
         prior = {"exists": True, "bytes": row["payload"]["bytes"], "sha256": row["payload"]["sha256"]}
         if prior not in row["accepted_bases"]:
             row["accepted_bases"].append(prior)
-        if extra_base is not None:
-            previous = {"exists": True, "bytes": extra_base.stat().st_size, "sha256": digest(extra_base)}
-            if previous not in row["accepted_bases"]:
-                row["accepted_bases"].append(previous)
+        size, prior_hash = previous_022[game]
+        previous = {"exists": True, "bytes": size, "sha256": prior_hash}
+        if previous not in row["accepted_bases"]:
+            row["accepted_bases"].append(previous)
         new_dll = dll.read_bytes()
         row["payload"] = describe(DLL, new_dll)
-        manifest.update(version="BETA 0.2.2", build_id="beta-0.2.2-image-language",
+        manifest.update(version="BETA 0.2.2", build_id="beta-0.2.2-empty-slot-label",
                         package_id=f"Photon-{manifest['game']}-BETA-0.2.2")
         manifest_data = json_bytes(manifest)
         seal.update(package_id=manifest["package_id"], manifest=describe(MANIFEST, manifest_data))
@@ -144,22 +150,26 @@ def seal_payload(base, payload, dll, extra_base=None):
                         copyfileobj(stream, target, CHUNK)
         return replacements, manifest
 
-def candidate(game, destination, source_commit):
-    base = build / "baseline" / game
+def stage_runtime(game, stage, current_runtime):
     previous = build / "baseline" / (game + "020")
-    m021 = read_json(base / f"{game}-release-manifest.json")
     m020 = read_json(previous / f"{game}-release-manifest.json")
-    original_installer = base / m021["installer"]
     installer020 = previous / m020["installer"]
     release020 = (previous / "Ages3ResT.dll").read_bytes()
     control020 = (build / "controls" / game / "020/Ages3ResT.dll").read_bytes()
-    stage = destination / game
     stage.mkdir(parents=True)
     snapshot = image_digests(installer020, release020, control020, game)
     (stage / "image-digests.json").write_bytes(json_bytes(snapshot))
-    dll = build_runtime(game, stage, control020, release020, snapshot)
+    return build_runtime(game, stage, control020, release020, snapshot, current_runtime)
+
+
+def candidate(game, destination, source_commit, current_runtime):
+    stage = destination / game
+    dll = stage_runtime(game, stage, current_runtime)
+    base = build / "baseline" / game
+    m021 = read_json(base / f"{game}-release-manifest.json")
+    original_installer = base / m021["installer"]
     payload = stage / "payload.zip"
-    replacements, manifest = seal_payload(original_installer, payload, dll)
+    replacements, manifest = seal_payload(original_installer, payload, dll, game)
     with original_installer.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as mapped:
         strings = executable_parts(mapped)[3][b"#Strings"]
     module, = (item.decode("utf-8") for item in strings.split(b"\0") if item.endswith(b".exe"))
@@ -195,11 +205,37 @@ def candidate(game, destination, source_commit):
                                     encoding="utf-8", newline="\n")
     print(game, "verified", asset.name, release["sha256"], flush=True)
 
+def release_source(ref, destination):
+    commit = subprocess.check_output(
+        ["git", "rev-parse", "--verify", f"{ref}^{{commit}}"], cwd=repo, text=True).strip()
+    archive = subprocess.check_output(
+        ["git", "archive", "--format=zip", commit, "rUGP/runtime"], cwd=repo)
+    with ZipFile(BytesIO(archive)) as source:
+        source.extractall(destination / "checkout")
+    return commit, destination / "checkout/rUGP/runtime"
+
+
+def repro_check(game, destination, commit, current_runtime):
+    candidate_dir = build / "out" / game
+    manifest = read_json(candidate_dir / f"{game}-release-manifest.json")
+    expected = candidate_dir / "Ages3ResT.dll"
+    if manifest["source_commit"] != commit or digest(expected) != manifest["runtime_dll_sha256"]:
+        raise ValueError(f"{game}: candidate DLL does not match the requested commit and manifest")
+    actual = stage_runtime(game, destination / game, current_runtime)
+    if actual.read_bytes() != expected.read_bytes():
+        raise ValueError(f"{game}: rebuilt runtime differs from the candidate")
+    print(game, "reproduced", digest(actual), flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", help="Output directory, or repro-check to compare with build/out")
     parser.add_argument("source_commit")
     parser.add_argument("game", nargs="+", choices=("pf", "pm"))
     args = parser.parse_args()
+    reproduce = args.output == "repro-check"
+    destination = (build / args.output).resolve()
+    commit, current_runtime = release_source(args.source_commit, destination)
+    action = repro_check if reproduce else candidate
     with ThreadPoolExecutor(max_workers=len(args.game)) as workers:
-        list(workers.map(lambda game: candidate(game, args.output.resolve(), args.source_commit), args.game))
+        list(workers.map(lambda game: action(game, destination, commit, current_runtime), args.game))
