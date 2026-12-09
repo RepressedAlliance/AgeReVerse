@@ -1,5 +1,7 @@
 # PF Chronicles Inheritance title
 
+The scripts named here were archived on 2026-12-09; their last version is at [commit `4309290`](https://github.com/RepressedAlliance/AgeReVerse/tree/4309290513a766701d35b7c60f792832f031ef23/rUGP/evidence/photon/images/menu-r54/pf-inheritance). `parameters.json` and the PNGs stay here.
+
 `render_inheritance.py` renders the PF chapter title and selection thumbnail from
 the supplied Japanese originals and the prepared textless PNGs. It uses the
 project's Noto Serif SC variable font and the settings in `parameters.json`.

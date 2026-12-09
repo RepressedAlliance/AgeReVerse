@@ -6,6 +6,8 @@ This delta updates the PF and PM menu/footer state artwork and the PF chapter ba
 - PM baseline: `光子旋律_汉化补丁_BETA_0.1.3_r53.exe`.
 - The expected installer hashes and member mappings are in `PF.json` and `PM.json`.
 
+The build and render scripts named below were archived on 2026-12-09 because the releases they rebuild have been superseded. The manifests and PNGs stay here and are still checked by the repository policy. To rerun a step, check out [commit `4309290`](https://github.com/RepressedAlliance/AgeReVerse/tree/4309290513a766701d35b7c60f792832f031ef23/rUGP/evidence/photon/images/menu-r54) (`git switch --detach 4309290513a766701d35b7c60f792832f031ef23`).
+
 On Windows, run `build_menu_candidate.py` with Python and Pillow. Pass the matching installer to `--baseline`, the manifest to `--delta`, and the existing installer C# source to `--source`. The PF source is `rUGP/packaging/windows/PhotonInstaller.cs`. The PM source is `rUGP/packaging/windows/photon-beta-0.1.3/PhotonInstaller.cs`. Pass a directory that already exists to `--output` and a new path to `--work`.
 
 The builder reuses the original package member list and validates the new PNGs, the corresponding runtime integrity table entries, the installer code, and the untouched payloads. It runs the installer’s offline verifier before delivering the executable. For an integrated release, carry over the individual image changes and rebuild the image checksum table against the integrated payload.
