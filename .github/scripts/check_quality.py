@@ -106,6 +106,13 @@ def runtime_checks(zig, output):
         "-o", selector, "-ladvapi32", "-lwindowscodecs", "-lole32")
     run("Test PF selector cold-start retry", selector)
 
+    for game in ("PF", "PM"):
+        fixture = output / f"{game.lower()}-empty-slot-label.exe"
+        run(f"Build {game} empty-slot label fixture", zig, "cc", "-target", "x86-windows-gnu",
+            "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-IrUGP/runtime/include",
+            f"-DPHOTON_BUILD_{game}=1", "rUGP/tests/runtime/photon_empty_slot_label.c", "-o", fixture)
+        run(f"Test {game} empty-slot label", fixture)
+
     crsi_flags = ("-O2", "-ffp-contract=off", "-Wall", "-Wextra", "-Werror")
     crsi_sources = [f"rUGP/formats/video/crsi_{name}.c" for name in ("codec", "lossless", "container")]
     library = output / "crsi_codec.dll"
