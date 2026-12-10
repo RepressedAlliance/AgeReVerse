@@ -1,5 +1,7 @@
 # 光子旋律 BETA 0.2.2
 
+> 这一版尚未发布。说明会在发布前随后续修复更新。
+
 适用游戏 **光子旋律** · [Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)
 
 Muv-Luv 光子旋律 **BETA 0.2.2**，完整独立简体中文补丁。

@@ -6,7 +6,7 @@ steam_app_id = 2630300
 target_locales = ["zh-Hans"]
 terminology_common_authority = "../../../localization/glossaries/muv-luv.ja-zh-Hans.csv"
 development_status = "published-beta"
-player_release_tag = "imperial-capital-burns-BETA-0.3.2"
+player_release_tag = "imperial-capital-burns-BETA-0.3.1"
 translation_authorities = [
   "translations/main.ja-zh-Hans.csv",
   "translations/speakers.ja-zh-Hans.csv",

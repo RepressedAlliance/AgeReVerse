@@ -12,18 +12,21 @@ This page distinguishes current player packages, repository work and historical 
 | **TDA01**<br><sub>[\[TDA01\] Muv-Luv Unlimited: THE DAY AFTER - Episode 01 REMASTERED](https://store.steampowered.com/app/1407090/)</sub> | **BETA 0.4.0** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda01-BETA-0.4.0) |
 | **TDA02**<br><sub>[\[TDA02\] Muv-Luv Unlimited: THE DAY AFTER - Episode 02 REMASTERED](https://store.steampowered.com/app/1342410/)</sub> | **BETA 0.3.0** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda02-BETA-0.3.0) |
 | **TDA03**<br><sub>[\[TDA03\] Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED](https://store.steampowered.com/app/789830/)</sub> | **BETA 0.3.0** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/tda03-BETA-0.3.0) |
-| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.3.2** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.2) |
-| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.2** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.2) |
-| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.2** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.2) |
+| **帝都燃烧篇**<br><sub>[The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)</sub> | **BETA 0.3.1** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.1) |
+| **光子之花（PF）**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | **BETA 0.2.1** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1) |
+| **光子旋律（PM）**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | **BETA 0.2.1** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1) |
 | **君望／你所期望的永远 + AEC+**<br><sub>[Kimi ga Nozomu Eien: Enhanced Edition](https://store.steampowered.com/app/1777440/)<br>[Kimi ga Nozomu Eien Enhanced Edition another episode collection+](https://store.steampowered.com/app/3112140/)</sub> | **1.0.0** | [发布说明 / Release notes](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/kiminozo-1.0.0) |
 
 君望 1.0.0「再会」覆盖 EE、可选社区 EER 1.0 及 AEC+。公开仓库中的新文本、图片、视频或运行时改动，不会自动更新玩家已经下载的版本。
 
 Kiminozo EE, optional community EER 1.0 and AEC+ are available in 1.0.0. New text, images, videos or runtime work in Git is not automatically part of an existing download.
 
-## 光子之花、光子旋律 BETA 0.2.2
+## 尚未发布 / Unreleased
 
-保存玩家选择的游戏内图像语言，并在冷启动时按所选语言显示启动声明、篇章横幅及对应图像。游戏内的文本语言仍独立选择，已画出的驾驶舱 HUD 会在场景重载时刷新。
+下面的修复已进入仓库，等收集到更多问题后随下一版一起发布，现有下载不包含它们。
+
+- 帝都燃烧篇：中文模式下，竖版读档画面右下角重新显示「BACK／返回」。
+- 光子之花、光子旋律：退出游戏后保留「游戏内图像语言」的选择，再次启动时声明、篇章横幅及对应图像按所选语言显示。
 
 ## 2026-10-24 · 君望 1.0.0「再会」
 

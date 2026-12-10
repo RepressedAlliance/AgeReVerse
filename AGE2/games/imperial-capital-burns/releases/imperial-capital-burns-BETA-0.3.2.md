@@ -1,3 +1,5 @@
+> 这一版尚未发布。说明会在发布前随后续修复更新。
+
 适用游戏：**帝都燃烧篇** · [The Imperial Capital Burns - Muv-Luv Alternative Total Eclipse](https://store.steampowered.com/app/2630300/)
 
 帝都燃烧篇 简体中文汉化补丁 **BETA 0.3.2**，适用于 Windows x64 Steam 版。
