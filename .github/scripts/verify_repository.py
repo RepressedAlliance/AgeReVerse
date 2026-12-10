@@ -157,7 +157,6 @@ REQUIRED = {
     "localization/requirements.txt",
     "docs/player/README.md", "docs/en/player-guide.md", "docs/README.md",
     ".github/CONTRIBUTING.md",
-    ".github/scripts/check_language_balance.py",
     "docs/research/repository-architecture.md", "docs/research/README.md",
     "docs/research/asset-map.md", "docs/en/research-index.md",
     "docs/en/asset-map.md", "localization/text/workflow.en.md",

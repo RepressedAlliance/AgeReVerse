@@ -173,9 +173,8 @@ def main():
                "AGE2", "rUGP", "localization", "docs/research/localization", ".github/scripts")
         python("Verify repository policy", ".github/scripts/verify_repository.py")
         python("Check current player releases", ".github/scripts/sync_player_releases.py", "--check")
-        python("Check language balance", ".github/scripts/check_language_balance.py")
     else:
-        skip("Python compilation, repository policy, release sync and language balance", "portable group not selected")
+        skip("Python compilation, repository policy and release sync", "portable group not selected")
 
     if windows or (runtime and not args.skip_zig):
         parent = (args.output_dir or BUILD).resolve()

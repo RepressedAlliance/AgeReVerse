@@ -22,7 +22,7 @@ python .github/scripts/check_quality.py
 
 | 选项 | 覆盖范围 |
 | --- | --- |
-| `--only portable` | Linux 任务，Windows 本机也可运行。构建并测试 `rugp-tools`，跑 AGE2、rUGP、localization、保留的翻译研究及仓库策略测试，再做 Python 编译、仓库策略、玩家版本同步和语言占比检查。 |
+| `--only portable` | Linux 任务，Windows 本机也可运行。构建并测试 `rugp-tools`，跑 AGE2、rUGP、localization、保留的翻译研究及仓库策略测试，再做 Python 编译、仓库策略、玩家版本同步检查。 |
 | `--only windows` | Windows 任务。构建并测试 `rugp-tools`，重跑五套 Python 测试，用合成数据跑 Photon 安装器回归，并编译独立安装界面。 |
 | `--only runtime` | Photon runtime 任务，需要 Windows。编译 PF/PM 默认运行库、候选和诊断变体，跑 PM 图片准入、解码器绑定与 PF 加载顺序、PF 冷启动重试、两作空档提示及 CRsi 编解码回归。 |
 | `--only native` / `--only rugp` | 只构建并测试 `rugp-tools`，或在此基础上再跑 rUGP Python 测试。 |

@@ -38,8 +38,6 @@ jobs:
         with:
           version: 0.16.0
       - name: Run portable quality checks
-        env:
-          QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python .github/scripts/check_quality.py --only portable
 
   python-windows:

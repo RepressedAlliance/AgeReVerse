@@ -59,4 +59,4 @@ python .github/scripts/check_quality.py --only native
 
 `src/rio/rio_inventory_tables.h` 由 `generators/gen_rio_inventory_tables.py` 生成，记录 Python `cp932` 的 `replace` 解码和 `str.casefold()` 与 `lower()` 不同的码位，供 RIO 清单读取 CString 和匹配分卷名。同样不要手改。
 
-这三个表都在 `.gitattributes` 里标了 `linguist-generated`，不计入语言统计。
+这三个表都在 `.gitattributes` 里标为生成文件（`linguist-generated`），GitHub 的差异视图默认折叠。
