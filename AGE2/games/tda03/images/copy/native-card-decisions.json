@@ -262,7 +262,7 @@
     "source_sha256": "9fc8ad8e4000b388991c7dfa0a16308229efe64d11f1a928f37f2d8a0b007aa8",
     "action": "translate_text_only",
     "reason": "按原图字号层级保留单位说明与姓名的区别；同级文字字号相同。",
-    "zh_cn": "地球低轨道1400km",
+    "zh_cn": "地球低轨道1400Km",
     "font_sizes": [
       44
     ],
