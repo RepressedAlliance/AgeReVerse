@@ -44,6 +44,7 @@
 - [仓库目录地图与引擎边界](research/repository-architecture.md)
 - [贡献者与致谢](project/CONTRIBUTORS.md)
 - [发布流程](project/release-process.md)
+- [下次发版待办](project/next-release.md)：已在仓库、尚未发布的修复，以及发版时要做的事
 - [PR 自动检查的范围](project/ci-checks.md)
 - [内容与发布政策](project/asset-and-release-policy.md)
 - [路线图](project/ROADMAP.md)
