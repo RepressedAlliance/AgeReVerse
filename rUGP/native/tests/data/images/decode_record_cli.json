@@ -1,0 +1,2551 @@
+{
+ "tool": "decode-record",
+ "cases": [
+  {
+   "name": "cr6ti_kind2_small",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d50000007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "50",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"cr6ti\", \"extent\": 50, \"header\": {\"depth\": 6, \"draw_height\": 1, \"draw_width\": 2, \"flags\": 7, \"header_size\": 44, \"height\": 1, \"kind\": 2, \"payload_length\": 4, \"trailer_size\": 2, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 71, \"png_sha256\": \"C79008BD0845AD4642F75F714DE37BD7CC6386147C4C98ABB5C0B485D4944090\", \"record_sha256\": \"8E08A92F2D10CDD60FAF5C1D073ABC23CBB738DDA2A950333A278AE56705F238\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a0000000e4944415478da639013e1fa0fc20008830277bcfdf6e20000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"cr6ti\",\n  \"extent\": 50,\n  \"header\": {\n    \"depth\": 6,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flags\": 7,\n    \"header_size\": 44,\n    \"height\": 1,\n    \"kind\": 2,\n    \"payload_length\": 4,\n    \"trailer_size\": 2,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 71,\n  \"png_sha256\": \"C79008BD0845AD4642F75F714DE37BD7CC6386147C4C98ABB5C0B485D4944090\",\n  \"record_sha256\": \"8E08A92F2D10CDD60FAF5C1D073ABC23CBB738DDA2A950333A278AE56705F238\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "cr6ti_kind2",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697800044500000007000400000000000700040002030000070000000000000000004e0000000000000000000000af6ad7aa49aad9b56a52aad9b56a926a4f9f7bd75cee54b3564dee54b3524dee54b356ede9db7daee32ed7aa49aad9b56a52aad9b56a926a4fddbb6adf73d5ee54b3564dee54b3524dee54b3560d00007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "124",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"cr6ti\", \"extent\": 124, \"header\": {\"depth\": 3, \"draw_height\": 4, \"draw_width\": 7, \"flags\": 7, \"header_size\": 44, \"height\": 4, \"kind\": 2, \"payload_length\": 78, \"trailer_size\": 2, \"width\": 7, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 184, \"png_sha256\": \"B5E699A763CCEB921AE26257F361B6F419152631D50C14065509A1A49B94BBB4\", \"record_sha256\": \"6C83A4710EF02611B62367C00949E028E4ED3B9EA8E5CCDBFF141CE70E5CE202\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000700000004080600000042c6257d0000007f4944415478da0174008bff00000000ff241200ff4a2616ff6e3816ff944c2effb85e2effde7244ff000a1c06ff303006ff54421eff7a561eff9e6834ffc47c34ffe88e4cff00163a0eff3a4c0eff606024ff847224ffaa863cffce983cfff4ac52ff00205614ff466a14ff6a7c2cff90902cffb4a242ffdab642fffec85affabfd390d1621fe790000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"cr6ti\",\n  \"extent\": 124,\n  \"header\": {\n    \"depth\": 3,\n    \"draw_height\": 4,\n    \"draw_width\": 7,\n    \"flags\": 7,\n    \"header_size\": 44,\n    \"height\": 4,\n    \"kind\": 2,\n    \"payload_length\": 78,\n    \"trailer_size\": 2,\n    \"width\": 7,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 184,\n  \"png_sha256\": \"B5E699A763CCEB921AE26257F361B6F419152631D50C14065509A1A49B94BBB4\",\n  \"record_sha256\": \"6C83A4710EF02611B62367C00949E028E4ED3B9EA8E5CCDBFF141CE70E5CE202\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "cr6ti_kind3",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697800044500000006000500000000000600050003030000070000000000000000007a000000000000000000000054154db56bd5ae22a976c5ae55eb0a29d5fe63d7aa55a5e973efda15973bd5bac25ab5ffc89d6a4755a1da95ea54154ddfee739dffb8cbb56a4755a1ce95ea5cc5b552ed8a5dab4655d174b7bb779dabb82fadda15b953ad2bac54fb8fdca95695a6efdc97eb72c557bb56ad2b24d5fe63d7aa1d55853abfea0000007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "168",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"cr6ti\", \"extent\": 168, \"header\": {\"depth\": 3, \"draw_height\": 5, \"draw_width\": 6, \"flags\": 7, \"header_size\": 44, \"height\": 5, \"kind\": 3, \"payload_length\": 122, \"trailer_size\": 2, \"width\": 6, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 181, \"png_sha256\": \"4CB5BB13576D642CD66DE92CF7CE13AB3DDA5B964FA456B47034AC87BC79E1B5\", \"record_sha256\": \"5B4D31B5738A43DD4999B592E3130A0F1BEE987B64F0832265ED270BF27E066D\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000600000005080600000066589de60000007c4944415478da63600002152186ff5e6a620d7916620e537cf4feef88d31360e092616b30306073087192fb5f152627005278a4c6e43f839815df7f2b1f3eb0404b91caff556d360de766d83880f80c6e5922ffb36a741a264cd071d8b2c8e9ffad6d4e020c3a25320d016d320e65b38cfecf5a6304d6f9e492d77f008b1f2787b9727e640000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"cr6ti\",\n  \"extent\": 168,\n  \"header\": {\n    \"depth\": 3,\n    \"draw_height\": 5,\n    \"draw_width\": 6,\n    \"flags\": 7,\n    \"header_size\": 44,\n    \"height\": 5,\n    \"kind\": 3,\n    \"payload_length\": 122,\n    \"trailer_size\": 2,\n    \"width\": 6,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 181,\n  \"png_sha256\": \"4CB5BB13576D642CD66DE92CF7CE13AB3DDA5B964FA456B47034AC87BC79E1B5\",\n  \"record_sha256\": \"5B4D31B5738A43DD4999B592E3130A0F1BEE987B64F0832265ED270BF27E066D\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "cr6ti_kind3_draw_rect",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697800044500000008000600020001000500040003030000070000000000000000005a00000000000000000000005545537daed2b98abf5dab76454ab5aeb06bd5fe23a956a5e82edf795de1eedca9f61f2bd58eaa429d5f754a51d55f9f2f4755e1aefdaa731577ae55bb22f9fbab8aa6aefe2a77bb8aeb72a7da152bd5ba42ee54fb8fb5bf1f0000007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "136",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"cr6ti\", \"extent\": 136, \"header\": {\"depth\": 3, \"draw_height\": 4, \"draw_width\": 5, \"flags\": 7, \"header_size\": 44, \"height\": 6, \"kind\": 3, \"payload_length\": 90, \"trailer_size\": 2, \"width\": 8, \"x_offset\": 2, \"y_offset\": 1}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 155, \"png_sha256\": \"5516A813DAF41CBA0EA045247A8590870E82812B0A4481B8AFD064FC46CE1251\", \"record_sha256\": \"EFAC24164A8C42FB6C17203AED0C43C9AEF9ADF144FD9C7421601ED37C122570\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000008000000060806000000fe05dffb000000624944415478da6360201644f8e8fcaf89d3695854e4e270acc5e5ff9b195102280a92324c1c3a6a4cfeafe9f3024b7cdb92f41f45415e9b155862c79aa0ff77f60535305dca70405150b1c8e9ffbc6d4e0d874e4438bcb813f19fe75d8100516e030073822480e05168000000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"cr6ti\",\n  \"extent\": 136,\n  \"header\": {\n    \"depth\": 3,\n    \"draw_height\": 4,\n    \"draw_width\": 5,\n    \"flags\": 7,\n    \"header_size\": 44,\n    \"height\": 6,\n    \"kind\": 3,\n    \"payload_length\": 90,\n    \"trailer_size\": 2,\n    \"width\": 8,\n    \"x_offset\": 2,\n    \"y_offset\": 1\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 155,\n  \"png_sha256\": \"5516A813DAF41CBA0EA045247A8590870E82812B0A4481B8AFD064FC46CE1251\",\n  \"record_sha256\": \"EFAC24164A8C42FB6C17203AED0C43C9AEF9ADF144FD9C7421601ED37C122570\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crip007",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697800044500000008000400000000000800040002068100030000010808080400003d00000000000000a8ac2ff0bfc2ff0bfc2ff0bfc2ff1515f05fe17f85fe17f85fe17f85fe2a2afc2ff0bfc2ff0bfc2ff0bfc3faac545f505fe17f85fe17f85fe17f87f5587461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "101",
+    "--codec",
+    "crip007",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip007\", \"extent\": 101, \"header\": {\"b_bits\": 8, \"draw_height\": 4, \"draw_width\": 8, \"g_bits\": 8, \"height\": 4, \"kind\": 2, \"payload_length\": 61, \"pred_flag\": 1, \"q\": 3, \"r_bits\": 8, \"width\": 8}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 187, \"png_sha256\": \"F7E5856566E3828C606B14BEDC2152E9B7B11A298AC4A10F3B6204EEB7521F3E\", \"record_sha256\": \"0199519C9D90F4C1E2AD6647E1E2ED094CF3DEBE16B177DFFE2DD76BFF60ECBD\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000008000000040806000000b3cd7ef0000000824944415478da05c1b10980301440c1df38804d26103281602f640221bd9009047b211308f6814c10b0173281903ee004820b3cefa4691abaae631c47e67966db3642085cd745ad15514ad1f73dd334b12c0bfbbe9352e2be6fdef745b4d6186370cee1bd27c648ce99e7791011641806acb5acebca711c9ce7492985effb68db961f23c94e01520aaa6b0000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip007\",\n  \"extent\": 101,\n  \"header\": {\n    \"b_bits\": 8,\n    \"draw_height\": 4,\n    \"draw_width\": 8,\n    \"g_bits\": 8,\n    \"height\": 4,\n    \"kind\": 2,\n    \"payload_length\": 61,\n    \"pred_flag\": 1,\n    \"q\": 3,\n    \"r_bits\": 8,\n    \"width\": 8\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 187,\n  \"png_sha256\": \"F7E5856566E3828C606B14BEDC2152E9B7B11A298AC4A10F3B6204EEB7521F3E\",\n  \"record_sha256\": \"0199519C9D90F4C1E2AD6647E1E2ED094CF3DEBE16B177DFFE2DD76BFF60ECBD\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crip008_kind3",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crip008_kind2",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000500030000000000050003000203000002080808000000300000000000000000000000b02fb55cfa1573e855cfa1573e965feeb95f1cab9f42ae7d0ab9f42ae7d2cbfe75d2be8eab55cfa1573e855cfa1573e87461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "89",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 89, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 3, \"draw_width\": 5, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 3, \"kind\": 2, \"payload_length\": 48, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 5, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 131, \"png_sha256\": \"474AFC1AFB2617A866AAA7B2F4D54EA063B86F2717AF3D4F17D8ADE5365A0C0E\", \"record_sha256\": \"9C9BF612DC6637C1E444BE263894D412C7679B340DB66C903A153929CF782EF0\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f80000004a4944415478da013f00c0ff00000000ff112f1dff225e3aff338d57ff44bc74ff00350d1fff463c3cff576b59ff689a76ff79c993ff006a1a3eff7b495bff8c7878ff9da795ffaed6b2ff58021f87e578c1570000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 89,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 3,\n    \"draw_width\": 5,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 3,\n    \"kind\": 2,\n    \"payload_length\": 48,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 5,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 131,\n  \"png_sha256\": \"474AFC1AFB2617A866AAA7B2F4D54EA063B86F2717AF3D4F17D8ADE5365A0C0E\",\n  \"record_sha256\": \"9C9BF612DC6637C1E444BE263894D412C7679B340DB66C903A153929CF782EF0\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crip008_kind3_draw_rect",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697800044500000006000400010001000400020003030000020808080000001a00000000000000000000002aa8cbae772b9d51dd0ff05fecaafa772b9ff95543efc7d47d607461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "67",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 67, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 2, \"draw_width\": 4, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 4, \"kind\": 3, \"payload_length\": 26, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 6, \"x_offset\": 1, \"y_offset\": 1}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 100, \"png_sha256\": \"203C725BCD057BA73E6B4EBADEDACB249BDB8A1444225C886BE84F2B33D1D5F9\", \"record_sha256\": \"CA6874A1148AAC7E6DA13DA6CF45333D91EA99AE1E836C034D6070C0B69619B6\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000006000000040806000000ad044e430000002b4944415478da636020046c348cfe47b905b456a4e4f1c105a735f5fc05d197f69df8ffe1ce3337bc260000504c0d53cd6e806f0000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 67,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 2,\n    \"draw_width\": 4,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 4,\n    \"kind\": 3,\n    \"payload_length\": 26,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 6,\n    \"x_offset\": 1,\n    \"y_offset\": 1\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 100,\n  \"png_sha256\": \"203C725BCD057BA73E6B4EBADEDACB249BDB8A1444225C886BE84F2B33D1D5F9\",\n  \"record_sha256\": \"CA6874A1148AAC7E6DA13DA6CF45333D91EA99AE1E836C034D6070C0B69619B6\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_0707070F",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f07070790000000500100000500d572ad5aa0aa984ed5aadd4daa56ad6e4fd7aefeee93e253ef3aba54ad9a54ad9a55edefaa2aa6fe5deddfdddc95aa55abdb7395eb56fda5a87af7bb9abf55ad9a54edafb3aa55ab2aa6eaba3adfbb9bef56b56a757baede5deabb14ddefae5c7397aafdfd56b56a52b56a55c5d4575feffaddcd55a95ab5ba3d7fed757d29aaafbf86aafdd5feebeaae3fba54ad1a00504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "237",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 237, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 185, \"png_sha256\": \"E0E9DC0B917D47CEFADEF27E3CCBBD0184964AE3A3C7D6010940BD2A8DEE9574\", \"record_sha256\": \"7BFC9D0EBC3A5333AF3C9EE2DF4301AA644472FCAE224EEFCD78B542DD43AC61\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000b00000005080600000093a61656000000804944415478da63600002391ebdff76527111afa204fec3f02e3fa9ff37a23cfeffc8a8f82f56b2ec3f0359c021cee67f424e0e8ac9771668fcffb526ecbfd4aeb6ff16c7b6204c0eea70f95f30a50845f19b137aff79aec5fdd77ad4f3dfebc31e84e2a40d5eff9bf655a128fef7c9ecbfccbf94ff363c53fe47491c022b06006a8c52afce5b1df10000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 237,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0707070F\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 185,\n  \"png_sha256\": \"E0E9DC0B917D47CEFADEF27E3CCBBD0184964AE3A3C7D6010940BD2A8DEE9574\",\n  \"record_sha256\": \"7BFC9D0EBC3A5333AF3C9EE2DF4301AA644472FCAE224EEFCD78B542DD43AC61\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_0606060F",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f0606067e000000500100000500d572ad5aa0aa9856a57237aad5eaf674bb7add4bf16ad774aad5a44ac5aafc9daa62ea77e57737d7ab52a9db73ed3ad52f4575be5cf1af4a856a7f8d6ab5aa62aaced5fedccd77aad4eaf65ce75a7d4bd197bb5ddca9f6f7a856912a95aa62eacb77ee723757a956abdbf39775bd14d5e76fa8f657fc97ead64fa74a0500504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "219",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 219, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0606060F\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 185, \"png_sha256\": \"AE3BC512FCDD5E3BA0CDC2BD84EE1CA793A3AB902ACEA0FA8C48C419E26DC460\", \"record_sha256\": \"FDF7C68827EDAE129523AF89003B531FC85BD715FBB4D104D66F441FE35B71F7\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000b00000005080600000093a61656000000804944415478da63600002191e9dff361231112f2204fec3f00e1f89ff37223cfeffc8a8f82f52b2e43f0359c021c6e67f424e0e8ac9771668fcffb126e4bfc48e96ff1647b6204c0ee870f95f30a50045f19b133aff79aec4fcd778d0f3dfe3c31e84e2840d1eff1bf654a028fef3c1e4bfcc9f94ff363c53fe47481c002b0600392e5235a3bb0ef10000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 219,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0606060F\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 185,\n  \"png_sha256\": \"AE3BC512FCDD5E3BA0CDC2BD84EE1CA793A3AB902ACEA0FA8C48C419E26DC460\",\n  \"record_sha256\": \"FDF7C68827EDAE129523AF89003B531FC85BD715FBB4D104D66F441FE35B71F7\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_0505050F",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f0505056c000000500100000500d572ad5aa0aa9854cadda452eaf674aed627c56917954aa152acf2b7aa62ea5ddedd5cab94ba3d976bd54b51ed7371a5d2a4f217abb5aa62aa76ed7737df6aad6ecf955b7d52f4b977dc6a7f934aa152aa8aa9cfb73b7773a5d6eaf67c5bd75254ef1f6a7ff19feaf4b44a01504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "201",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 201, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0505050F\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 184, \"png_sha256\": \"214D5141D955C91586FCC4DC810521A082E3EF109CD805F1ABBF34EEBCEE6B41\", \"record_sha256\": \"163468FC55D7EE4F11182E62EAEAE7DD06A8E5CCEB266D805993A56B10E70569\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000b00000005080600000093a616560000007f4944415478da9dcca10e83301485616425f23e42e56425b21279656565251289e4119093c84ae4e424721289acfbb72c5948edfee4b82fa7693e89b138513db4e5b7ec855d3d250eb469a1f9ab4e1d21c6ea795f2ce5de2379c46debf5dc4f1d694e153e1e16f354ec6bc29ff9c261f58c79a870396f48093833a3b27df11bff6b51a1fcf1e4050000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 201,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0505050F\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 184,\n  \"png_sha256\": \"214D5141D955C91586FCC4DC810521A082E3EF109CD805F1ABBF34EEBCEE6B41\",\n  \"record_sha256\": \"163468FC55D7EE4F11182E62EAEAE7DD06A8E5CCEB266D805993A56B10E70569\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_07070707",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000707070792000000500100000500ab4eb55a05551972ab55bbb2556ab576f2eb757ebbe4a3e57bae2e955aac955aacd55bfba555195feeadfeeeceea556ab576f3aa75daafe4a2abddfbab3fb556ab2556feb8d55aad55465574eae7deeecfbb556ab576f3abddd2bee4a2efddd4eb3ba556fefcd55aac955aad554657d4faf75fbbb3aa955aad5dbcfeb7aebe4a2afa7f58556feacffad5772fe2e955aac000504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "239",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 239, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x07070707\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 185, \"png_sha256\": \"E0E9DC0B917D47CEFADEF27E3CCBBD0184964AE3A3C7D6010940BD2A8DEE9574\", \"record_sha256\": \"581576BB4E2E8098CC069AE55A3D907EF34E858B33D28615B796C1BCE2F1144B\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000b00000005080600000093a61656000000804944415478da63600002391ebdff76527111afa204fec3f02e3fa9ff37a23cfeffc8a8f82f56b2ec3f0359c021cee67f424e0e8ac9771668fcffb526ecbfd4aeb6ff16c7b6204c0eea70f95f30a50845f19b137aff79aec5fdd77ad4f3dfebc31e84e2a40d5eff9bf655a128fef7c9ecbfccbf94ff363c53fe47491c022b06006a8c52afce5b1df10000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 239,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x07070707\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 185,\n  \"png_sha256\": \"E0E9DC0B917D47CEFADEF27E3CCBBD0184964AE3A3C7D6010940BD2A8DEE9574\",\n  \"record_sha256\": \"581576BB4E2E8098CC069AE55A3D907EF34E858B33D28615B796C1BCE2F1144B\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_06060607",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b000500070606067e000000500100000500ab4eb55a0555196aa54eec55ab576f2edd5ebbd28f56eb2e55ab2552a3553fb9554657eea7eeecebd54a95dbceb75cabf4a2ae7d3a8ff552a156feb156ad55465573ab7f3bb3ee552b576f3ae75abed28be9ddba3b956fef156a8954a9554657d3ee774eecea956ad5dbcfe9aebd28abe7f6156fea3fe9576bf2e552a000504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "219",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 219, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x06060607\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 185, \"png_sha256\": \"AE3BC512FCDD5E3BA0CDC2BD84EE1CA793A3AB902ACEA0FA8C48C419E26DC460\", \"record_sha256\": \"2BF6BB0461F6579D1BD300FCA8298C45FD2F140F175CF054F128B153D6E524BD\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000b00000005080600000093a61656000000804944415478da63600002191e9dff361231112f2204fec3f00e1f89ff37223cfeffc8a8f82f52b2e43f0359c021c6e67f424e0e8ac9771668fcffb126e4bfc48e96ff1647b6204c0ee870f95f30a50045f19b133aff79aec4fcd778d0f3dfe3c31e84e2840d1eff1bf654a028fef3c1e4bfcc9f94ff363c53fe47481c002b0600392e5235a3bb0ef10000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 219,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x06060607\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 185,\n  \"png_sha256\": \"AE3BC512FCDD5E3BA0CDC2BD84EE1CA793A3AB902ACEA0FA8C48C419E26DC460\",\n  \"record_sha256\": \"2BF6BB0461F6579D1BD300FCA8298C45FD2F140F175CF054F128B153D6E524BD\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_two_layers",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000020c8040c0050003000f07070718000000a000000003003550551a5deb779752551a5deb779752551a5deb779702000c8040c0030002000f0707070e0000006000000002000d5565d4a5ce9d549551973a7702504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "153",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 153, \"header\": {\"level_count\": 2, \"top_active_row_count\": 3, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 75, \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\", \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d49484452000000050000000308060000005b36c5f8000000124944415478da63e0320af88f8e1988160400c30117264e32ab410000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 153,\n  \"header\": {\n    \"level_count\": 2,\n    \"top_active_row_count\": 3,\n    \"top_meta_hex\": \"0x0707070F\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 75,\n  \"png_sha256\": \"45444B91AE6A9DE0A840DBF3FC6F1BE3FD8C089AAD9483895AC88D3495EA6CF4\",\n  \"record_sha256\": \"A85EBF47FF9D00819A80F5FE36DAFCE3BABEA584D03E78ECD05321F65FD3E3C7\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_empty_active_row",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00c0003000f07070712000000900000000300a5775aaa4aa8d39ffa4e5519f5dd7dbbab02504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "111",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 111, \"header\": {\"level_count\": 1, \"top_active_row_count\": 3, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 6}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 85, \"png_sha256\": \"9C7F394869FB521D41CCA560789CE1DE4C0B92C4C287D59831EC2FE43D690583\", \"record_sha256\": \"3238A875CB2F948493969FC65B0B4784586B5A8099D4BB27A29C00511E3C86F8\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d494844520000000c000000030806000000a723ee320000001c4944415478da6360c0034e8804fc0761068a81c896a8ff304c482d00e2900abadf5a74b20000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 111,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 3,\n    \"top_meta_hex\": \"0x0707070F\",\n    \"trailer_bytes\": 6\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 85,\n  \"png_sha256\": \"9C7F394869FB521D41CCA560789CE1DE4C0B92C4C287D59831EC2FE43D690583\",\n  \"record_sha256\": \"3238A875CB2F948493969FC65B0B4784586B5A8099D4BB27A29C00511E3C86F8\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_layout_0",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697880040205c1e60b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489010a8040c0070005000f05050540000000e00000000500b5dc6a81aa62522977934aa9db74aed62755c5d4bbbcbbb95629759bcbb5eaa5aa98aa5dfbddcdb75aabdb5cb9d52755c5d4e7db9dbbb9526b759b6feb5a0000415544495445442d545241494c45527461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "147",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 147, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0505050F\", \"trailer_bytes\": 15}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 113, \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\", \"record_sha256\": \"290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002090e8dff161211112f2204fec3300351c021c2e27f424606769d011d0eff0b261460974cd8e0f1bf614705862400f6cc29913f2788690000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 147,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0505050F\",\n    \"trailer_bytes\": 15\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 113,\n  \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\n  \"record_sha256\": \"290BA7928E27E89B5E05B3550E8173E5976526F81059C2E10CA259800205A38F\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_layout_1",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697880040205d4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b010c8040c0070005000f06060648000000e00000000500b5dc6a81aa625a95cadda856abdb74bb7add4b5531f5bbf2bb9beb55a9d46dae5da7faa5aa98aa73b53f77f39d2ab5bacd75aed5b75415535fbe7397bbb94ab55adde62feb7a0100415544495445442d545241494c45527461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "174",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 174, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0606060F\", \"trailer_bytes\": 15}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 113, \"png_sha256\": \"221505C334F5ACEC2A7FE4FEDA81A7DA62CD6705B72C8C0908DA4DF48FC5E9AA\", \"record_sha256\": \"088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002191e9dff361231112f2204fec3300351c021c6e67f424e0e769d011d2eff0ba61460974cd8e0f1bf614f05862400085729c1882876530000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 174,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0606060F\",\n    \"trailer_bytes\": 15\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 113,\n  \"png_sha256\": \"221505C334F5ACEC2A7FE4FEDA81A7DA62CD6705B72C8C0908DA4DF48FC5E9AA\",\n  \"record_sha256\": \"088466C344FE152CBC542F945640CC83C671686D6317E0BAA3F792B35F28F957\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_layout_2",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697880040205e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d010e8040c0070005000707070750000000e00000000500ad3b568155465caad56eec955aad5db2eb757ebbe4aaa32bfdd5bfddd9dd4aad56aed9d53aed57f25551955d3ab9f7bbb3eed55aad5db3abddd2bee4aaa32bea7d7bafddd9d54aad56aed9fd6f5d7c80415544495445442d545241494c45527461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "201",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 201, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x07070707\", \"trailer_bytes\": 15}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 113, \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\", \"record_sha256\": \"C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002391ebdff76527111afa204fec3300351c021cee67f424e0e769d411d2eff0ba61461974cdae0f5bf695f158624001b912a0b8dee8a0b0000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 201,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x07070707\",\n    \"trailer_bytes\": 15\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 113,\n  \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\n  \"record_sha256\": \"C2154F2CEFF1D1EB9844A3981239327E82C51728B5288CFEBA59BFB40BA92CBE\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_layout_3",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697880040206d4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b010d8040c0070005000f07070750000000e00000000500b5dc6a81aa623a55ab7637a95ab5ba4dd7aefeee93aa62eadfd5feddcd5da95ab5bacd55ae5bf597aa62aaaeabf3bdbbf96e55ab56b7b97a77a9ef52554c7df5f5aedfdd5c95aa55abdbfcb5d7f50500415544495445442d545241494c45527461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "182",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 182, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 15}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 113, \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\", \"record_sha256\": \"3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002391ebdff76527111afa204fec3300351c021cee67f424e0e769d411d2eff0ba61461974cdae0f5bf695f158624001b912a0b8dee8a0b0000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 182,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0707070F\",\n    \"trailer_bytes\": 15\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 113,\n  \"png_sha256\": \"221830B4D04674119B9807EE06819FB205EDC5D1B08ED654BF10F77EE3F057F0\",\n  \"record_sha256\": \"3E6576E5D88A56210B021F0D2243C381736C94A48F008C9CF4CD5C5B7DE6BAF4\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "crmt_layout_4",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697880040206e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d010f8040c0070005000f05050540000000e00000000500b5dc6a81aa62522977934aa9db74aed62755c5d4bbbcbbb95629759bcbb5eaa5aa98aa5dfbddcdb75aabdb5cb9d52755c5d4e7db9dbbb9526b759b6feb5a0000415544495445442d545241494c45527461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "185",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crmt\", \"extent\": 185, \"header\": {\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0505050F\", \"trailer_bytes\": 15}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 113, \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\", \"record_sha256\": \"1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000007000000050806000000899af6d8000000384944415478da63600002090e8dff161211112f2204fec3300351c021c2e27f424606769d011d0eff0b261460974cd8e0f1bf614705862400f6cc29913f2788690000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crmt\",\n  \"extent\": 185,\n  \"header\": {\n    \"level_count\": 1,\n    \"top_active_row_count\": 5,\n    \"top_meta_hex\": \"0x0505050F\",\n    \"trailer_bytes\": 15\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 113,\n  \"png_sha256\": \"D69740B29CA30E619C42BC17E5AC82442BEBA6CB8A090F81A138291BFFE75C6D\",\n  \"record_sha256\": \"1F36E2394D59175811C84CEF899B82BC2D5508BD0F66B94D964C1CB22C5C2571\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "report_explicit_nested",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "out/sub/review.png",
+    "--report",
+    "rep/x/r.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "out/sub/review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "rep/x/r.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "out/sub/review.png",
+    "rep/x/r.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "report_empty_string",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--report",
+    ""
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"refusing to overwrite existing image evidence\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_hex",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "0x6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_forms",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    " +0b110 ",
+    "--extent",
+    "0x30",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_underscore",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "0_6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: argument --offset: invalid _integer value: '0_6'\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_fullwidth_digit",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "６",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_bad",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "x",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: argument --offset: invalid _integer value: 'x'\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_too_many_digits",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: argument --offset: invalid _integer value: '11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_4300_digits",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "codec_bad",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "png",
+    "--output",
+    "review.png"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: argument --codec: invalid choice: 'png' (choose from cr6ti, crip007, crip008, crmt)\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "codec_abbrev",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip",
+    "--output",
+    "review.png"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: argument --codec: invalid choice: 'crip' (choose from cr6ti, crip007, crip008, crmt)\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "missing_args",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: the following arguments are required: --offset, --extent, --codec, --output\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "no_args",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: the following arguments are required: --source, --offset, --extent, --codec, --output\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "unknown_arg",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--bogus"
+   ],
+   "exit": 2,
+   "stdout": "",
+   "stderr": "usage: decode_record.py [-h] --source SOURCE --offset OFFSET --extent EXTENT\n                        --codec {cr6ti,crip007,crip008,crmt} --output OUTPUT\n                        [--report REPORT]\ndecode_record.py: error: unrecognized arguments: --bogus\n",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "prefix_args",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--sou",
+    "sample.rio",
+    "--off",
+    "6",
+    "--ext",
+    "48",
+    "--cod",
+    "crip008",
+    "--out",
+    "review.png",
+    "--rep",
+    "r.json"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "r.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "r.json",
+    "review.png",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "equals_args",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source=sample.rio",
+    "--offset=6",
+    "--extent=48",
+    "--codec=crip008",
+    "--output=review.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"review.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"sample.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "review.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"review.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"sample.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "review.png",
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "missing_source",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "missing.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"source file is missing or inaccessible\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "source_is_directory",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [
+    "adir"
+   ],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "adir",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "offset_negative",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "-1",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "extent_zero",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "0",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "extent_over_limit",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "268435457",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"offset/extent is invalid or exceeds the safety limit\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "extent_outside",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "53",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"requested image extent is outside the source file\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "declared_length_mismatch",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "52",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRip008 extent must equal the declared record length: 52 != 48\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_exists",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    },
+    {
+     "path": "review.png",
+     "text": "old"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"refusing to overwrite existing image evidence\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "review.png",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "report_exists",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    },
+    {
+     "path": "review.png.json",
+     "text": "old"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"refusing to overwrite existing image evidence\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "review.png.json",
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_equals_report",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--report",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"PNG and report must resolve to different files\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_equals_report_relative",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--report",
+    "./x/../review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"PNG and report must resolve to different files\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_aliases_source",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "sample.rio"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"outputs must not alias the RIO/source input\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "report_aliases_source",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--report",
+    "sample.rio"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"outputs must not alias the RIO/source input\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_aliases_source_case",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "SAMPLE.RIO"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"outputs must not alias the RIO/source input\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_dot",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "."
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "ValueError: WindowsPath('.') has an empty name",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_empty",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    ""
+   ],
+   "exit": 1,
+   "stdout": "",
+   "stderr": null,
+   "python_exception": "ValueError: WindowsPath('.') has an empty name",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_parent_is_file",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "sample.rio/x.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"[WinError 183] Cannot create a file when that file already exists: 'sample.rio'\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "report_parent_is_file_rolls_back",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--report",
+    "sample.rio/r.json"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"[WinError 183] Cannot create a file when that file already exists: 'sample.rio'\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "review.png",
+     "absent": true
+    }
+   ],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "unicode_names",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "資料.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "資料.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "出力/画像.png"
+   ],
+   "exit": 0,
+   "stdout": "{\"codec\": \"crip008\", \"extent\": 48, \"header\": {\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}, \"input_modified\": false, \"offset\": 6, \"output_file\": \"画像.png\", \"png_bytes\": 74, \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\", \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\", \"schema\": \"rugp-read-only-image-decode/1\", \"source_file\": \"資料.rio\"}\n",
+   "stderr": "",
+   "after": [
+    {
+     "path": "出力/画像.png",
+     "hex": "89504e470d0a1a0a0000000d4948445200000002000000010806000000f4227f8a000000114944415478da63e01291fbaf6164f31f00094102d1696760540000000049454e44ae426082"
+    },
+    {
+     "path": "出力/画像.png.json",
+     "text": "{\n  \"codec\": \"crip008\",\n  \"extent\": 48,\n  \"header\": {\n    \"b_bits\": 8,\n    \"compress_flags\": 2,\n    \"depth\": 3,\n    \"draw_height\": 1,\n    \"draw_width\": 2,\n    \"flag7\": false,\n    \"flag8\": false,\n    \"flag_c\": false,\n    \"g_bits\": 8,\n    \"header_version\": 0,\n    \"height\": 1,\n    \"kind\": 3,\n    \"payload_length\": 7,\n    \"payload_start\": 41,\n    \"predict_green\": false,\n    \"predict_red_blue\": true,\n    \"r_bits\": 8,\n    \"width\": 2,\n    \"x_offset\": 0,\n    \"y_offset\": 0\n  },\n  \"input_modified\": false,\n  \"offset\": 6,\n  \"output_file\": \"画像.png\",\n  \"png_bytes\": 74,\n  \"png_sha256\": \"A319C033CE63E7A518B1B2B0B9DB891F7E6EF32E8E05CAB7096337176B732A19\",\n  \"record_sha256\": \"8AB13FB3871D8C0E5E1CF28C592F4571951AEA3A655A528D131A6966E103B150\",\n  \"schema\": \"rugp-read-only-image-decode/1\",\n  \"source_file\": \"資料.rio\"\n}\n"
+    }
+   ],
+   "listing": [
+    "出力/画像.png",
+    "出力/画像.png.json",
+    "資料.rio"
+   ]
+  },
+  {
+   "name": "surrogate_output_name",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "\udc80.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"'utf-8' codec can't encode character '\\\\udc80' in position 533: surrogates not allowed\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "surrogate_source_name",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "\udc80.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "\udc80.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"'utf-8' codec can't encode character '\\\\udc80' in position 799: surrogates not allowed\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "\udc80.rio"
+   ]
+  },
+  {
+   "name": "output_report_unicode_case",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "Ä.png",
+    "--report",
+    "ä.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"PNG and report must resolve to different files\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "output_report_ascii_case",
+   "platform": "win32",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png",
+    "--report",
+    "REVIEW.PNG"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"PNG and report must resolve to different files\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_as_cr6ti",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"Cr6Ti payload length at 0x20 is zero\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_as_crip007",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip007",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"scoped encoder requires opaque kind 2, got 3\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_as_crmt",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRmt prefix mismatch\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_cr6ti_as_crip008",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d50000007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "50",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRip008 extent must equal the declared record length: 50 != 67108905\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_kind4",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000403000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"unsupported CRip008 kind: 4\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_bad_magic",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780005450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee807461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "48",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"not a CRip008 resource: magic=000545\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_truncated_header",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "text": "prefix\u0000\u0004E\u0000\u0000\u0000\u0002\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0002\u0000\u0001\u0000\u0003\u0003\u0000\u0000\u0002\b\b\b\u0000\u0000\u0000\u0007\u0000\u0000tail"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "32",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRip008 header is truncated\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip008_kind2_truncated",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000500030000000000050003000203000002080808000000300000000000000000000000b02fb55cfa1573e855cfa1573e965feeb95f1cab9f42ae7d0ab9f42ae7d2cbfe75d2be8eab55cfa1573e855cfa15737461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "88",
+    "--codec",
+    "crip008",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRip008 extent must equal the declared record length: 88 != 89\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_cr6ti_trailer",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d50000017461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "50",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"standard Cr6Ti trailer is 0001, not 0000\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_cr6ti_extra_byte",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "7072656669780004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d5000000007461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "51",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"record extent 51 does not equal the standard Cr6Ti formula 0x2c + 4 + 2 = 50\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crip007_truncated",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "70726566697800044500000008000400000000000800040002068100030000010808080400003d00000000000000a8ac2ff0bfc2ff0bfc2ff0bfc2ff1515f05fe17f85fe17f85fe17f85fe2a2afc2ff0bfc2ff0bfc2ff0bfc3faac545f505fe17f85fe17f85fe17f87f57461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "100",
+    "--codec",
+    "crip007",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"legacy record extent is not exactly 0x28 + payload length\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crmt_truncated",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f07070790000000500100000500d572ad5aa0aa984ed5aadd4daa56ad6e4fd7aefeee93e253ef3aba54ad9a54ad9a55edefaa2aa6fe5deddfdddc95aa55abdb7395eb56fda5a87af7bb9abf55ad9a54edafb3aa55ab2aa6eaba3adfbb9bef56b56a757baede5deabb14ddefae5c7397aafdfd56b56a52b56a55c5d4575feffaddcd55a95ab5ba3d7fed757d29aaafbf7461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "217",
+    "--codec",
+    "crmt",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"CRmti child 0 blob is truncated\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  },
+  {
+   "name": "bad_crmt_as_cr6ti",
+   "platform": "any",
+   "cwd": "case",
+   "dirs": [],
+   "files": [
+    {
+     "path": "sample.rio",
+     "hex": "707265666978800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f07070790000000500100000500d572ad5aa0aa984ed5aadd4daa56ad6e4fd7aefeee93e253ef3aba54ad9a54ad9a55edefaa2aa6fe5deddfdddc95aa55abdb7395eb56fda5a87af7bb9abf55ad9a54edafb3aa55ab2aa6eaba3adfbb9bef56b56a757baede5deabb14ddefae5c7397aafdfd56b56a52b56a55c5d4575feffaddcd55a95ab5ba3d7fed757d29aaafbf86aafdd5feebeaae3fba54ad1a00504152454e547461696c"
+    }
+   ],
+   "args": [
+    "--source",
+    "sample.rio",
+    "--offset",
+    "6",
+    "--extent",
+    "237",
+    "--codec",
+    "cr6ti",
+    "--output",
+    "review.png"
+   ],
+   "exit": 1,
+   "stdout": "{\"status\": \"FAIL\", \"error\": \"not an AGES image object: magic=800402\"}\n",
+   "stderr": "",
+   "after": [],
+   "listing": [
+    "sample.rio"
+   ]
+  }
+ ]
+}

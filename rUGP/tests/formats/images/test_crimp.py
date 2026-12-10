@@ -1,19 +1,51 @@
 from __future__ import annotations
 
-from contextlib import redirect_stdout
+from collections import Counter
 from dataclasses import replace
-import io
-import json
-from pathlib import Path
 import struct
-import tempfile
+from typing import Any
 import unittest
 
 from rUGP.formats.images.crimp import (
     CrimpDecodeError, CrimpProperty, CrimpRecord, CrimpValue, decode_value, parse_crimp,
 )
-from rUGP.tools.images.inspect_crimp import inspect_record, main
-from rUGP.tools.provenance.export_crmt_structure_trigger_evidence import compact_crimp, compact_crimp_section
+
+
+# The CRmt evidence exporter that published these projections moved to the
+# private development archive on 2026-12-09. Its two projection helpers are
+# kept here so the tests still guard the rule they encode: re-decode preserved
+# wire bytes and never republish the old fixed16 or unit-vector guesses.
+def compact_crimp(record: dict[str, Any]) -> dict[str, Any]:
+    properties = []
+    for prop in record["property_envelope"]["properties"]:
+        raw = bytes.fromhex(prop["value_hex"])
+        value, end = decode_value(raw)
+        if end != len(raw):
+            raise ValueError("CRimp property has trailing value bytes")
+        properties.append({"name": prop["name"], "value_kind": value.kind,
+                           "value_hex": raw.hex(" "), "decoded_value": value.as_dict()})
+    return {
+        "game": record["game"],
+        "volume": record["volume"],
+        "offset_hex": record["offset_hex"],
+        "extent": record["extent"],
+        "sha256": record["sha256"],
+        "property_value_decoder": "native_tagged_values_v1",
+        "properties": properties,
+        "declared_occurrence_count": record["declared_occurrence_count"],
+        "catalog_node_count": record["catalog_node_count"],
+    }
+
+
+def compact_crimp_section(document: dict[str, Any]) -> dict[str, Any]:
+    records = [compact_crimp(record) for record in document["records"]]
+    summary = {key: value for key, value in document["summary"].items()
+               if key not in {"decoded_value_kind_distribution", "unit_vector_norm_range"}}
+    summary["decoded_value_kind_distribution"] = dict(Counter(
+        prop["value_kind"] for record in records for prop in record["properties"]))
+    summary["property_value_decoder"] = "native_tagged_values_v1"
+    summary["scene_coordinate_units_established"] = False
+    return {"summary": summary, "records": records}
 
 
 def example_record() -> CrimpRecord:
@@ -99,30 +131,6 @@ class CrimpCodecTests(unittest.TestCase):
         invalid = replace(source, properties=(source.properties[0], source.properties[0]))
         with self.assertRaisesRegex(CrimpDecodeError, "duplicate"):
             invalid.to_bytes()
-
-    def test_cli_reads_exact_extent_and_writes_nothing(self):
-        with tempfile.TemporaryDirectory() as raw:
-            root = Path(raw)
-            source = root / "sample.rio"
-            data = b"BEFORE" + example_record().to_bytes() + b"AFTER"
-            source.write_bytes(data)
-            output = io.StringIO()
-            with redirect_stdout(output):
-                status = main(["--source", str(source), "--offset", "6", "--extent", "64"])
-            self.assertEqual(status, 0)
-            report = json.loads(output.getvalue())
-            self.assertFalse(report["is_raster_image"])
-            self.assertEqual(report["files_written"], 0)
-            self.assertEqual(source.read_bytes(), data)
-            self.assertEqual(list(root.iterdir()), [source])
-
-    def test_cli_rejects_bad_extent(self):
-        with tempfile.TemporaryDirectory() as raw:
-            source = Path(raw) / "sample.rio"
-            source.write_bytes(example_record().to_bytes())
-            with redirect_stdout(io.StringIO()):
-                status = main(["--source", str(source), "--offset", "0", "--extent", "65"])
-            self.assertEqual(status, 1)
 
     def test_exporter_redecodes_wire_bytes_not_legacy_numeric_projection(self):
         record = {"game": "PF", "volume": "sample.rio", "offset_hex": "0x0", "extent": 64,

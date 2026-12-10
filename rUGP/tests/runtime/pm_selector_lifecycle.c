@@ -124,6 +124,7 @@ int main(void) {
     reset_state();
     initialized = 1;
     language.object[4] = 0;
+    photon_test_image_language = UINT32_MAX;
     CHECK(!photon_v6_pf_selector_adapter_language_query(&observed, &generation, &allow));
     CHECK(observed == 0 && generation == 1 && allow == 0 && language_cint_this == language.object);
     CHECK(photon_v6_saved_route_language() == 1 && language.object[4] == 1);
@@ -131,6 +132,25 @@ int main(void) {
     CHECK(observed == 1 && generation == 2 && allow == 1);
     CHECK(write_flag(&language, 0) == 0x12345678);
     CHECK(photon_v6_saved_route_language() == 0 && language.object[4] == 0);
+
+    /* An explicit Japanese choice survives a new selector session. A native
+     * startup assignment consumes it without writing a new preference. */
+    CHECK(photon_test_image_language == 0);
+    reset_state();
+    initialized = 1;
+    language.vm[2] = 0x22;
+    language.vm[3] = 0x06;
+    CHECK(write_flag(&language, 1) == 0x12345678);
+    CHECK(language.object[4] == 0 && language_state == 0);
+    CHECK(photon_v6_saved_route_language() == 0 && photon_test_image_language == 0);
+
+    language.vm[2] = 0x237;
+    CHECK(write_flag(&language, 1) == 0x12345678);
+    CHECK(photon_test_image_language == 1);
+    reset_state();
+    initialized = 1;
+    language.object[4] = 0;
+    CHECK(photon_v6_saved_route_language() == 1 && language.object[4] == 1);
 
     reset_state();
     initialized = 1;

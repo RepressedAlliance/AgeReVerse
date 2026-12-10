@@ -39,8 +39,8 @@ CRsi 影片的帧间预测、颜色编码及原生交叉验证见[专项规格](
 
 | 游戏 | 已审校文本 | 精确运行时绑定表 | 现行简体中文图片 | 玩家包 |
 | --- | --- | --- | --- | --- |
-| **[光子之花（PF）](games/photonflowers/)**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | [13,025 条章节文本](games/photonflowers/translations/) | [69 行历史合同](games/photonflowers/text-data/runtime/zh-Hans.csv) | [816 张图片](games/photonflowers/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.0) |
-| **[光子旋律（PM）](games/photonmelodies/)**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | [44,698 条章节文本](games/photonmelodies/translations/) | [151 行历史合同](games/photonmelodies/text-data/runtime/zh-Hans.csv) | [1,072 张图片和 1 段动画](games/photonmelodies/images/zh-Hans/README.md) | [BETA 0.2.0](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.0) |
+| **[光子之花（PF）](games/photonflowers/)**<br><sub>[Muv-Luv photonflowers\*](https://store.steampowered.com/app/889700/)</sub> | [13,025 条章节文本](games/photonflowers/translations/) | [69 行历史合同](games/photonflowers/text-data/runtime/zh-Hans.csv) | [816 张图片](games/photonflowers/images/zh-Hans/README.md) | [BETA 0.2.1](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1) |
+| **[光子旋律（PM）](games/photonmelodies/)**<br><sub>[Muv-Luv photonmelodies♮](https://store.steampowered.com/app/889710/)</sub> | [44,698 条章节文本](games/photonmelodies/translations/) | [151 行历史合同](games/photonmelodies/text-data/runtime/zh-Hans.csv) | [1,072 张图片和 1 段动画](games/photonmelodies/images/zh-Hans/README.md) | [BETA 0.2.1](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1) |
 
 上表按 BETA 0.2.0 的独立图片和动画计数，可在各作 `images/zh-Hans/` 查图、索引和提交历史。
 历史 [V6 研究包](evidence/photon/images/README.md) 与 [1,791 项静态审核选集](evidence/photon/images/static-review-20260909/README.md)各有独立清单。V6 研究包仍有 19 张官方来源同字节图待整改。
@@ -61,7 +61,6 @@ CRsi 影片的帧间预测、颜色编码及原生交叉验证见[专项规格](
 - [`evidence/`](evidence/)：公开清单、哈希、路由闭环和可复核结论。
 - [`docs/`](docs/README.md)：架构、工作流、图片与视频专题等技术文档索引；[`docs/postmortems/`](docs/postmortems/README.md) 是 8311、CRsa、RUO、Cr6Ti、CRip007/008、字体、shared/common 图片等完整攻克记录。
 - [`tests/`](tests/README.md)：只用合成样本的回归测试，按上面的目录分组。
-- `examples/`：`crmt_review_fixture.py` 生成完全合成的 CRmt 审核输入样例，用法见 [CRmt 审核导出器](docs/crmt-review-inputs.md)。
 
 完整设计见[架构](docs/architecture.md)、[工作流](docs/workflow.md)、[质量门](docs/quality.md)和[来源模型](docs/provenance.md)。
 

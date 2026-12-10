@@ -1,0 +1,960 @@
+{
+ "decode": [
+  {
+   "name": "cr6ti_exact_standard_record",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_decode.py",
+   "codec": "cr6ti",
+   "hex": "0004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d5000000",
+   "width": 2,
+   "height": 1,
+   "rgba_sha256": "FA6B9A08CCE8FCDA43CC6B16A1E5B6CDB5DF585A03ED5E952339C2C0356F325F",
+   "header": "{\"depth\": 6, \"draw_height\": 1, \"draw_width\": 2, \"flags\": 7, \"header_size\": 44, \"height\": 1, \"kind\": 2, \"payload_length\": 4, \"trailer_size\": 2, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}"
+  },
+  {
+   "name": "cr6ti_crip008_length_field",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_decode.py",
+   "codec": "cr6ti",
+   "hex": "00044500000001000100000000000100010002000000000000000000000300000000000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "Cr6Ti payload length at 0x20 is zero"
+  },
+  {
+   "name": "cr6ti_extent_strict",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_decode.py",
+   "codec": "cr6ti",
+   "hex": "0004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d500000000",
+   "error_kind": "ValueError",
+   "error": "record extent 51 does not equal the standard Cr6Ti formula 0x2c + 4 + 2 = 50"
+  },
+  {
+   "name": "cr6ti_trailer_strict",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_decode.py",
+   "codec": "cr6ti",
+   "hex": "0004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d5000001",
+   "error_kind": "ValueError",
+   "error": "standard Cr6Ti trailer is 0001, not 0000"
+  },
+  {
+   "name": "cr6ti_nonzero_padding",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_decode.py",
+   "codec": "cr6ti",
+   "hex": "0004450000000200010000000000020001000206810007070707000800000000040000000000000000000000d4b9d5040000",
+   "error_kind": "ValueError",
+   "error": "Cr6Ti padding contains a set bit at payload bit 26"
+  },
+  {
+   "name": "cr6ti_kind2",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_encode.py",
+   "codec": "cr6ti",
+   "hex": "00044500000007000400000000000700040002030000070000000000000000004e0000000000000000000000af6ad7aa49aad9b56a52aad9b56a926a4f9f7bd75cee54b3564dee54b3524dee54b356ede9db7daee32ed7aa49aad9b56a52aad9b56a926a4fddbb6adf73d5ee54b3564dee54b3524dee54b3560d0000",
+   "width": 7,
+   "height": 4,
+   "rgba_sha256": "82C01CB6B836F23FAA076233663065BF6DA28CE749DBEDA7D08EB41740E2E9E0",
+   "header": "{\"depth\": 3, \"draw_height\": 4, \"draw_width\": 7, \"flags\": 7, \"header_size\": 44, \"height\": 4, \"kind\": 2, \"payload_length\": 78, \"trailer_size\": 2, \"width\": 7, \"x_offset\": 0, \"y_offset\": 0}"
+  },
+  {
+   "name": "cr6ti_kind3",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_encode.py",
+   "codec": "cr6ti",
+   "hex": "00044500000006000500000000000600050003030000070000000000000000007a000000000000000000000054154db56bd5ae22a976c5ae55eb0a29d5fe63d7aa55a5e973efda15973bd5bac25ab5ffc89d6a4755a1da95ea54154ddfee739dffb8cbb56a4755a1ce95ea5cc5b552ed8a5dab4655d174b7bb779dabb82fadda15b953ad2bac54fb8fdca95695a6efdc97eb72c557bb56ad2b24d5fe63d7aa1d55853abfea000000",
+   "width": 6,
+   "height": 5,
+   "rgba_sha256": "B5A0FFB2573CECEF517483A1B1A209C407377CFD8A014613210952914A19EC29",
+   "header": "{\"depth\": 3, \"draw_height\": 5, \"draw_width\": 6, \"flags\": 7, \"header_size\": 44, \"height\": 5, \"kind\": 3, \"payload_length\": 122, \"trailer_size\": 2, \"width\": 6, \"x_offset\": 0, \"y_offset\": 0}"
+  },
+  {
+   "name": "cr6ti_kind3_draw_rect",
+   "python_test": "rUGP/tests/formats/images/test_cr6ti_encode.py",
+   "codec": "cr6ti",
+   "hex": "00044500000008000600020001000500040003030000070000000000000000005a00000000000000000000005545537daed2b98abf5dab76454ab5aeb06bd5fe23a956a5e82edf795de1eedca9f61f2bd58eaa429d5f754a51d55f9f2f4755e1aefdaa731577ae55bb22f9fbab8aa6aefe2a77bb8aeb72a7da152bd5ba42ee54fb8fb5bf1f000000",
+   "width": 8,
+   "height": 6,
+   "rgba_sha256": "4725579F6253E05613BDB2C38EC746DEF4B95E026496753F77387262C06B5706",
+   "header": "{\"depth\": 3, \"draw_height\": 4, \"draw_width\": 5, \"flags\": 7, \"header_size\": 44, \"height\": 6, \"kind\": 3, \"payload_length\": 90, \"trailer_size\": 2, \"width\": 8, \"x_offset\": 2, \"y_offset\": 1}"
+  },
+  {
+   "name": "crip007_opaque_black_rows",
+   "python_test": "rUGP/tests/formats/images/test_crip007_decode.py",
+   "codec": "crip007",
+   "hex": "000445000000010005000000000001000500020000000000000106060600000002000000000000000205",
+   "width": 1,
+   "height": 5,
+   "rgba_sha256": "BC18BA9C8118CD97FC759CA0CE9A46727FF6BD57D8EAAF78293032ECDEA0A114",
+   "header": "{\"b_bits\": 6, \"draw_height\": 5, \"draw_width\": 1, \"g_bits\": 6, \"height\": 5, \"kind\": 2, \"payload_length\": 2, \"pred_flag\": 1, \"q\": 0, \"r_bits\": 6, \"width\": 1}"
+  },
+  {
+   "name": "crip007_bgr32_opacity",
+   "python_test": "rUGP/tests/formats/images/test_crip007_decode.py",
+   "codec": "crip007",
+   "hex": "000445000000010004000000000001000400020000000000000106060600000002000000000000002081",
+   "width": 1,
+   "height": 4,
+   "rgba_sha256": "03CE9FBD667E2ED3A03299C0EB86C7D6EFFB18D76E9613A8351108DA35D33689",
+   "header": "{\"b_bits\": 6, \"draw_height\": 4, \"draw_width\": 1, \"g_bits\": 6, \"height\": 4, \"kind\": 2, \"payload_length\": 2, \"pred_flag\": 1, \"q\": 0, \"r_bits\": 6, \"width\": 1}"
+  },
+  {
+   "name": "crip007_all_gray_levels",
+   "python_test": "rUGP/tests/formats/images/test_crip007_encode.py",
+   "codec": "crip007",
+   "hex": "00044500000000010c000000000000010c000206810003000001080808040000dd03000000000000aaaa02082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082082155545fff861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861861862aaa80820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820820855553fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeaaa9000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000aaaa7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd5553fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeaaa9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff5554ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffaaaa7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd5553fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeaaa9ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000",
+   "width": 256,
+   "height": 12,
+   "rgba_sha256": "7D670853F21ADF7A851CEC8D3E659486868EB2B6E8E07C300BA8EBB560F048A2",
+   "header": "{\"b_bits\": 8, \"draw_height\": 12, \"draw_width\": 256, \"g_bits\": 8, \"height\": 12, \"kind\": 2, \"payload_length\": 989, \"pred_flag\": 1, \"q\": 3, \"r_bits\": 8, \"width\": 256}"
+  },
+  {
+   "name": "crip007_high_byte_opaque",
+   "python_test": "rUGP/tests/formats/images/test_crip007_encode.py",
+   "codec": "crip007",
+   "hex": "00044500000008000400000000000800040002068100030000010808080400001400000000000000a8082fff83fff000ffac3a152000000153fea7f0",
+   "width": 8,
+   "height": 4,
+   "rgba_sha256": "4EAF9ED7E7FD692F6907C7A1EB204D29830925D909711608B200412AC1B64C2E",
+   "header": "{\"b_bits\": 8, \"draw_height\": 4, \"draw_width\": 8, \"g_bits\": 8, \"height\": 4, \"kind\": 2, \"payload_length\": 20, \"pred_flag\": 1, \"q\": 3, \"r_bits\": 8, \"width\": 8}"
+  },
+  {
+   "name": "crip007_extent_strict",
+   "python_test": "rUGP/tests/formats/images/test_crip007_encode.py",
+   "codec": "crip007",
+   "hex": "0004450000000100010000000000010001000206810003000001060606040000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "legacy record extent is not exactly 0x28 + payload length"
+  },
+  {
+   "name": "crip007_eof",
+   "python_test": "rUGP/tests/formats/images/test_crip007_encode.py",
+   "codec": "crip007",
+   "hex": "00044500000002000200000000000200020002000000000000010606060000000100000000000000ff",
+   "error_kind": "EOFError",
+   "error": "CRip007 bitstream ended early"
+  },
+  {
+   "name": "crip008_kind2_roundtrip",
+   "python_test": "rUGP/tests/formats/images/test_crip008_encode.py",
+   "codec": "crip008",
+   "hex": "0004450000000500030000000000050003000203000002080808000000300000000000000000000000b02fb55cfa1573e855cfa1573e965feeb95f1cab9f42ae7d0ab9f42ae7d2cbfe75d2be8eab55cfa1573e855cfa1573e8",
+   "width": 5,
+   "height": 3,
+   "rgba_sha256": "79BF81A0B9F8844603F9B8959E7795AE297F4FBD6C5C3EC2804C1568CBC66ADD",
+   "header": "{\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 3, \"draw_width\": 5, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 3, \"kind\": 2, \"payload_length\": 48, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 5, \"x_offset\": 0, \"y_offset\": 0}"
+  },
+  {
+   "name": "crip008_kind3_draw_rect_alpha",
+   "python_test": "rUGP/tests/formats/images/test_crip008_encode.py",
+   "codec": "crip008",
+   "hex": "00044500000006000400010001000400020003030000020808080000001a00000000000000000000002aa8cbae772b9d51dd0ff05fecaafa772b9ff95543efc7d47d60",
+   "width": 6,
+   "height": 4,
+   "rgba_sha256": "19792377CAF2580BB9AE0EE8B0D28AF60398392883DF5D9F11B94C22DF4AB93E",
+   "header": "{\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 2, \"draw_width\": 4, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 4, \"kind\": 3, \"payload_length\": 26, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 6, \"x_offset\": 1, \"y_offset\": 1}"
+  },
+  {
+   "name": "crip008_exact_extent",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "0004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee80",
+   "width": 2,
+   "height": 1,
+   "rgba_sha256": "3376C46676754B0EFCC0E8F57D28EBD514459EEF38F772F099FE9D2B8541AB63",
+   "header": "{\"b_bits\": 8, \"compress_flags\": 2, \"depth\": 3, \"draw_height\": 1, \"draw_width\": 2, \"flag7\": false, \"flag8\": false, \"flag_c\": false, \"g_bits\": 8, \"header_version\": 0, \"height\": 1, \"kind\": 3, \"payload_length\": 7, \"payload_start\": 41, \"predict_green\": false, \"predict_red_blue\": true, \"r_bits\": 8, \"width\": 2, \"x_offset\": 0, \"y_offset\": 0}"
+  },
+  {
+   "name": "crip008_empty_payload_kind2",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "0004450000000200020000000000020002000206000002080808000000000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "CRip008 payload length must be positive"
+  },
+  {
+   "name": "crip008_empty_payload_kind3",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "0004450000000200020000000000020002000303000002080808000000000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "CRip008 payload length must be positive"
+  },
+  {
+   "name": "crip008_payload_ended",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "000445000000040001000000000004000100020600000208080800000001000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "CRip008 payload ended while decoding: need 1 bits with 0 remaining"
+  },
+  {
+   "name": "crip008_safety_limit",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "000445000000ffffffff00000000ffffffff020600000208080800000001000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "CRip008 canvas exceeds the review decoder safety limit: 65535x65535 > 16777216 pixels"
+  },
+  {
+   "name": "crip008_unknown_flags",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "000445000000020001000000000002000100030300008008080800000001000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "unsupported CRip008 compression flags: 0x80"
+  },
+  {
+   "name": "crip008_unknown_version",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "000445000000020001000000000002000100030302000208080800000001000000000000000000000000",
+   "error_kind": "ValueError",
+   "error": "unsupported CRip008 header version: 2"
+  },
+  {
+   "name": "crip008_trailing_payload",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "0004450000000200010000000000020001000303000002080808000000080000000000000000000000aaa48bf9dcee8000",
+   "error_kind": "ValueError",
+   "error": "excess CRip008 payload padding: 9 bits"
+  },
+  {
+   "name": "crip008_padding_set_bit",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "0004450000000200010000000000020001000303000002080808000000070000000000000000000000aaa48bf9dcee81",
+   "error_kind": "ValueError",
+   "error": "CRip008 payload padding contains a set bit at payload bit 55"
+  },
+  {
+   "name": "crmt_top_mip_parent_metadata",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crmt",
+   "hex": "80040205000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0050003000f0707071a000000a000000003003550551a5da7abfdad549546d7e96a7f2b55a5d175badadf0a00504152454e54",
+   "width": 5,
+   "height": 3,
+   "rgba_sha256": "F774FC7EFD0A0CD5FE30A986E1A9EA3EE3465682648C0B950908164D864FBA97",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 3, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crip008_kind4",
+   "python_test": "rUGP/tests/tools/images/test_decode_record.py",
+   "codec": "crip008",
+   "hex": "0004450000000200010000000000020001000403000002080808000000070000000000000000000000aaa48bf9dcee80",
+   "error_kind": "ImageExtractError",
+   "error": "unsupported CRip008 kind: 4"
+  },
+  {
+   "name": "crmti_profile_0707070F",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f07070790000000500100000500d572ad5aa0aa984ed5aadd4daa56ad6e4fd7aefeee93e253ef3aba54ad9a54ad9a55edefaa2aa6fe5deddfdddc95aa55abdb7395eb56fda5a87af7bb9abf55ad9a54edafb3aa55ab2aa6eaba3adfbb9bef56b56a757baede5deabb14ddefae5c7397aafdfd56b56a52b56a55c5d4575feffaddcd55a95ab5ba3d7fed757d29aaafbf86aafdd5feebeaae3fba54ad1a00504152454e54",
+   "width": 11,
+   "height": 5,
+   "rgba_sha256": "6E260A534DC23B2A0E186F24EB24F7A06680761B9077CF07FD979FD1E3BE6643",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_profile_07070707",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000707070792000000500100000500ab4eb55a05551972ab55bbb2556ab576f2eb757ebbe4a3e57bae2e955aac955aacd55bfba555195feeadfeeeceea556ab576f3aa75daafe4a2abddfbab3fb556ab2556feb8d55aad55465574eae7deeecfbb556ab576f3abddd2bee4a2efddd4eb3ba556fefcd55aac955aad554657d4faf75fbbb3aa955aad5dbcfeb7aebe4a2afa7f58556feacffad5772fe2e955aac000504152454e54",
+   "width": 11,
+   "height": 5,
+   "rgba_sha256": "6E260A534DC23B2A0E186F24EB24F7A06680761B9077CF07FD979FD1E3BE6643",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x07070707\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_profile_0606060F",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f0606067e000000500100000500d572ad5aa0aa9856a57237aad5eaf674bb7add4bf16ad774aad5a44ac5aafc9daa62ea77e57737d7ab52a9db73ed3ad52f4575be5cf1af4a856a7f8d6ab5aa62aaced5fedccd77aad4eaf65ce75a7d4bd197bb5ddca9f6f7a856912a95aa62eacb77ee723757a956abdbf39775bd14d5e76fa8f657fc97ead64fa74a0500504152454e54",
+   "width": 11,
+   "height": 5,
+   "rgba_sha256": "5A2211564B7B80D140DC41E5A104A86B403DF888E032045B1E218F7AE271879E",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0606060F\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_profile_06060607",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b000500070606067e000000500100000500ab4eb55a0555196aa54eec55ab576f2edd5ebbd28f56eb2e55ab2552a3553fb9554657eea7eeecebd54a95dbceb75cabf4a2ae7d3a8ff552a156feb156ad55465573ab7f3bb3ee552b576f3ae75abed28be9ddba3b956fef156a8954a9554657d3ee774eecea956ad5dbcfe9aebd28abe7f6156fea3fe9576bf2e552a000504152454e54",
+   "width": 11,
+   "height": 5,
+   "rgba_sha256": "5A2211564B7B80D140DC41E5A104A86B403DF888E032045B1E218F7AE271879E",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x06060607\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_profile_0505050F",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b0005000f0505056c000000500100000500d572ad5aa0aa9854cadda452eaf674aed627c56917954aa152acf2b7aa62ea5ddedd5cab94ba3d976bd54b51ed7371a5d2a4f217abb5aa62aa76ed7737df6aad6ecf955b7d52f4b977dc6a7f934aa152aa8aa9cfb73b7773a5d6eaf67c5bd75254ef1f6a7ff19feaf4b44a01504152454e54",
+   "width": 11,
+   "height": 5,
+   "rgba_sha256": "CD69A3AC373F808D7232C1AB18679126C54E5B2E03C8720B2DB53DD6665E230A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0505050F\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_profile_05050507",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00b000500070505056c000000500100000500ab4eb55a0555192a53bb254a576f2e756be4a396e8a952854a354fed554657ba7bbb3ad5295dbce9d6abd28ab7ce8ea54b254fe8d5ad5546556eb7eeecfb56b576f3a9dabe4a2f9dee3b56fec952854a555195f3eddceecea56b576f3edaeb4a2af7f856fe8ff9572f2d5280504152454e54",
+   "width": 11,
+   "height": 5,
+   "rgba_sha256": "CD69A3AC373F808D7232C1AB18679126C54E5B2E03C8720B2DB53DD6665E230A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x05050507\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_empty_active_row_reset",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00c0003000f07070712000000900000000300a5775aaa4aa8d39ffa4e5519f5dd7dbbab02504152454e54",
+   "width": 12,
+   "height": 3,
+   "rgba_sha256": "E5339F8BDDC0218F1971C8ADD21C6C06B56BCAA613B8146B8B5C4BB68F731189",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 3, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 6}"
+  },
+  {
+   "name": "crmti_parent_child_fields",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0040003000f060606160000008c00000003001550550ad5addb9755954275ebf66555a550ddba7d199182545241494c4552",
+   "width": 4,
+   "height": 3,
+   "rgba_sha256": "C0DB3DA53F7C125321177B5E46A71F7A4F834AF152E45A88A170849D417ECDF7",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 3, \"top_meta_hex\": \"0x0606060F\", \"trailer_bytes\": 9}"
+  },
+  {
+   "name": "crmti_nonzero_tail",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0050002000f07070712000000800000000200355495467fa92b772955a5d15feaca5d4a00504152454e54",
+   "error_kind": "ValueError",
+   "error": "CRmti non-zero padding at mip 0, payload bit 134"
+  },
+  {
+   "name": "crmti_bad_profile",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0020002000f040404020000001000000000000000504152454e54",
+   "error_kind": "ValueError",
+   "error": "unsupported CRmti RGB precision profile 0x0404040F"
+  },
+  {
+   "name": "crmti_bad_flags",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c00200020001070707020000001000000000000000504152454e54",
+   "error_kind": "ValueError",
+   "error": "unsupported CRmti codec flags in profile 0x07070701"
+  },
+  {
+   "name": "crmti_truncated_child",
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "codec": "crmt",
+   "hex": "800402054b4545500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010c8040c0020002000f07070702000000100000000000",
+   "error_kind": "ValueError",
+   "error": "CRmti child 0 blob is truncated"
+  },
+  {
+   "name": "crmt_layout_0",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040205c1e60b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489010a8040c0070005000f050505140000001801000005003d0055e58153551e3855e58153551e3855e58103415544495445442d545241494c4552",
+   "width": 7,
+   "height": 5,
+   "rgba_sha256": "3957236455D5BEFC513321B54222C48F168471BA09FAADC9D4D8854812B88C0A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0505050F\", \"trailer_bytes\": 15}"
+  },
+  {
+   "name": "crmt_layout_1",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040205d4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b010c8040c0070005000f060606140000001801000005003d0055e58153551e3855e58153551e3855e58103415544495445442d545241494c4552",
+   "width": 7,
+   "height": 5,
+   "rgba_sha256": "3957236455D5BEFC513321B54222C48F168471BA09FAADC9D4D8854812B88C0A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0606060F\", \"trailer_bytes\": 15}"
+  },
+  {
+   "name": "crmt_layout_2",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040205e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d010e8040c0070005000707070714000000180100000500bc00aaa781caaa781caaa781caaa781caaa781c0415544495445442d545241494c4552",
+   "width": 7,
+   "height": 5,
+   "rgba_sha256": "3957236455D5BEFC513321B54222C48F168471BA09FAADC9D4D8854812B88C0A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x07070707\", \"trailer_bytes\": 15}"
+  },
+  {
+   "name": "crmt_layout_3",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040206d4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d52779cc1e60b30557a9fc4e90e33587da2c7ec11365b010d8040c0070005000f070707140000001801000005003d0055e58153551e3855e58153551e3855e58103415544495445442d545241494c4552",
+   "width": 7,
+   "height": 5,
+   "rgba_sha256": "3957236455D5BEFC513321B54222C48F168471BA09FAADC9D4D8854812B88C0A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0707070F\", \"trailer_bytes\": 15}"
+  },
+  {
+   "name": "crmt_layout_4",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040206e70c31567ba0c5ea0f34597ea3c8ed12375c81a6cbf0153a5f84a9cef3183d6287acd1f61b40658aafd4f91e43688db2d7fc21466b90b5daff24496e93b8dd02274c7196bbe0052a4f7499bee3082d010f8040c0070005000f050505140000001801000005003d0055e58153551e3855e58153551e3855e58103415544495445442d545241494c4552",
+   "width": 7,
+   "height": 5,
+   "rgba_sha256": "3957236455D5BEFC513321B54222C48F168471BA09FAADC9D4D8854812B88C0A",
+   "header": "{\"level_count\": 1, \"top_active_row_count\": 5, \"top_meta_hex\": \"0x0505050F\", \"trailer_bytes\": 15}"
+  },
+  {
+   "name": "crmt_unobserved_wrapper",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040205c1e60b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489017f8040c0070005000f050505020000008c00000000000000415544495445442d545241494c4552",
+   "error_kind": "ValueError",
+   "error": "CRmt record has no audited child-table layout"
+  },
+  {
+   "name": "crmt_unobserved_prefix",
+   "python_test": "rUGP/tests/tools/images/test_crmti_layout_variants.py",
+   "codec": "crmt",
+   "hex": "80040207c1e60b30557a9fc4e90e33587da2c7ec11365b80a5caef14395e83a8cdf2173c6186abd0f51a3f6489010a8040c0070005000f050505020000008c00000000000000415544495445442d545241494c4552",
+   "error_kind": "ValueError",
+   "error": "CRmt prefix mismatch"
+  },
+  {
+   "name": "standalone_roundtrip",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "width": 5,
+   "height": 3,
+   "rgba_sha256": "21772D9D626D0CBC6057C40C20F6EE4BC2E7F8A1BEB9D453B9DC747A030243C9",
+   "header": "{\"active_pixels\": 10, \"active_rows\": 2, \"consumed_bits\": 117, \"copied_from_above\": 0, \"delta_pixels\": 2, \"payload_bits\": 128, \"repeated_pixels\": 8, \"transparent_pixels\": 0, \"zero_padding_bits\": 11}"
+  },
+  {
+   "name": "standalone_transparent",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001020002000f070707020000003930000000000000",
+   "width": 2,
+   "height": 2,
+   "rgba_sha256": "374708FFF7719DD5979EC875D56CD2286F6D3CF7EC317A3B25632AAB28EC37BB",
+   "header": "{\"active_pixels\": 0, \"active_rows\": 0, \"consumed_bits\": 0, \"copied_from_above\": 0, \"delta_pixels\": 0, \"payload_bits\": 16, \"repeated_pixels\": 0, \"transparent_pixels\": 0, \"zero_padding_bits\": 16}"
+  },
+  {
+   "name": "standalone_truncated_0",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_1",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "00",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_2",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_3",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "000105",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_4",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "00010500",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_5",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_6",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "000105000300",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_7",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_8",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f07",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_9",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_10",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f070707",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_11",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f07070710",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_12",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_13",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f070707100000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_14",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f07070710000000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_15",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_16",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f070707100000003930",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_17",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f07070710000000393000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_18",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_19",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f070707100000003930000002",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_20",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f07070710000000393000000200",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti extent outside supported bounds"
+  },
+  {
+   "name": "standalone_truncated_21",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_22",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f070707100000003930000002003554",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_23",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f07070710000000393000000200355495",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_24",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_25",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_26",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e9",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_27",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_28",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_29",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_30",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_31",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a1",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_32",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15e",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_33",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_34",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a3",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_truncated_35",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a300",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_trailing_byte",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a3000000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_prefix_0004",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0004050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti compact header"
+  },
+  {
+   "name": "standalone_prefix_8001",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "8001050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti compact header"
+  },
+  {
+   "name": "standalone_prefix_0c8040c0",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0c8040c0050003000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti compact header"
+  },
+  {
+   "name": "standalone_meta_07070707",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "000105000300070707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti channel profile"
+  },
+  {
+   "name": "standalone_meta_0505050F",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0505051000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti channel profile"
+  },
+  {
+   "name": "standalone_meta_0606060F",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0606061000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti channel profile"
+  },
+  {
+   "name": "standalone_meta_0808080F",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0808081000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "unsupported standalone CRmti channel profile"
+  },
+  {
+   "name": "standalone_dims_0x2",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001000002000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "invalid standalone CRmti dimensions"
+  },
+  {
+   "name": "standalone_dims_2x0",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001020000000f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "invalid standalone CRmti dimensions"
+  },
+  {
+   "name": "standalone_dims_65535x65535",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001ffffffff0f0707071000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti canvas exceeds pixel safety limit"
+  },
+  {
+   "name": "standalone_active_rows",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707071000000039300000040035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti active row count exceeds height"
+  },
+  {
+   "name": "standalone_blob_length_0",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707070000000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti blob is empty"
+  },
+  {
+   "name": "standalone_blob_length_1",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707070100000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_blob_length_36",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f0707072400000039300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_blob_length_4294967295",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001050003000f070707ffffffff39300000020035549546d7e96a7f2b55a15ee7a30000",
+   "error_kind": "ValueError",
+   "error": "standalone CRmti declared blob does not exactly fill the record extent"
+  },
+  {
+   "name": "standalone_invalid_pixels",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001010001000f07070701000000000000000100ff",
+   "error_kind": "ValueError",
+   "error": "CRmti bitstream ended at bit 8 of 8"
+  },
+  {
+   "name": "standalone_nonzero_tail",
+   "python_test": "rUGP/tests/formats/images/test_crmti_record.py",
+   "codec": "standalone",
+   "hex": "0001010001000f070707020000003930000000000080",
+   "error_kind": "ValueError",
+   "error": "CRmti non-zero padding at mip 0, payload bit 15"
+  }
+ ],
+ "bit_reader": [
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "fd3f",
+   "read": 127
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "ff3f",
+   "read": -127
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "0100",
+   "read": 1
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "0300",
+   "read": -1
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "0000",
+   "read": 0
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "fd0f",
+   "read": 63
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": true,
+   "hex": "5715",
+   "read": -64
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "bffc",
+   "read": 127
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "fffc",
+   "read": -127
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "8000",
+   "read": 1
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "c000",
+   "read": -1
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "0000",
+   "read": 0
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "bff0",
+   "read": 63
+  },
+  {
+   "python_test": "rUGP/tests/formats/images/test_crmti_codec.py",
+   "lsb_first": false,
+   "hex": "eaa8",
+   "read": -64
+  }
+ ]
+}

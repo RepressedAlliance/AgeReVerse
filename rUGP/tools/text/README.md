@@ -19,7 +19,7 @@ files remain reviewable. Exact commands and source identities are in the
 
 ## Read-only CRsa extraction
 
-`extract_crsa_text.py` turns catalogued CRsa records into two deliberately different outputs:
+`rugp-tools extract-crsa-text` ([C source](../../native/src/tools/extract_crsa_text.c); build it as [`rUGP/native/README.md`](../../native/README.md) describes) turns catalogued CRsa records into two deliberately different outputs:
 
 - a **local audit CSV** containing source text and the existing adjacent/translation value for legal local review;
 - a **portable translation template** containing stable identities, offsets, control metadata and source hashes, but no official source text.
@@ -46,7 +46,7 @@ Do not publish a generated catalog or source audit until its content rights and 
 Bind every declared volume name explicitly. The left side must match `nodes[].volume` in the catalog; the local file may have any filename:
 
 ```powershell
-python -m rUGP.tools.text.extract_crsa_text `
+rUGP/native/build/rugp-tools.exe extract-crsa-text `
   --inventory "X:\Work\crsa-catalog.json" `
   --volume "example.rio=X:\Game\example.rio" `
   --volume "example.rio.002=X:\Game\example.rio.002" `
@@ -66,7 +66,7 @@ overwriting an inventory, seed, or RIO input.
 For a repeatable extraction of a pinned game build, add both automation gates:
 
 ```powershell
-python -m rUGP.tools.text.extract_crsa_text `
+rUGP/native/build/rugp-tools.exe extract-crsa-text `
   --inventory "X:\Work\crsa-catalog.json" `
   --volume "example.rio=X:\Game\example.rio" `
   --game-id example `
@@ -120,85 +120,57 @@ All tests construct synthetic payloads, encrypted CRsa records, catalogs and RIO
 
 ```powershell
 python -m unittest rUGP.tests.formats.rio.test_crsa_text -v
-python -m unittest rUGP.tests.text.test_extract_crsa_text -v
+rUGP/native/build/run-tests.exe extract_crsa_text
 ```
 
 No real RIO or official Japanese script is stored in the test tree.
 
 ## CRsa display-gap audit and incremental candidates
 
-`audit_crsa_display_gaps` scans every six-byte CRsa signature in all explicitly
-bound volumes, independently of ICI membership. It records invalid signatures,
-decoded payload identities, both UTF-16 parities, counted fields, exact CVMMsg3
-references, unsupported cached-command shapes and class declarations. Its
-outputs contain retail text and must stay in an ignored local directory.
+`rugp-tools audit-crsa-display-gaps --root DIR --output DIR` scans every six-byte
+CRsa signature in the ICI's main volume and its `.002`-`.009` volumes,
+independently of ICI membership. It records invalid signatures, decoded payload
+identities, both UTF-16 parities, counted fields, exact CVMMsg3 references,
+unsupported cached-command shapes and class declarations, and writes the RIO
+inventory beside the census. Volumes are read in chunks rather than mapped
+whole. Its outputs contain retail text and must stay in an ignored local
+directory.
 
-`summarize_crsa_display_audit` re-evaluates that cache after parser changes and
-exports a per-candidate decision ledger. A byte-pattern hit or unreferenced pool
-string is not an authorized translation. It does not prove full Ocean cache
-replay or gameplay reachability.
+A byte-pattern hit or unreferenced pool string is not an authorized translation,
+and the scan does not prove full Ocean cache replay or gameplay reachability.
 
-`build_crsa_display_increment` accepts a hash-bound JSON increment and produces
-a new cumulative candidate RUO. It appends display strings, changes only selected
-translation indices, preserves the original source/pool/suffix and inherited
-routes, and checks the encrypted record and RUO readback. It never installs.
-Use a current, reconciled base; a frozen overlay must not silently replace newer
-routes. Existing reviewed IDs describe their original payload generation: do
-not join them to new extraction coordinates without matching source hashes.
+`rugp-tools build-crsa-display-increment --spec JSON --source RIO --base-ruo RUO --output RUO`
+accepts a hash-bound JSON increment and produces a new cumulative candidate
+RUO. It appends display strings, changes only selected translation indices,
+preserves the original source/pool/suffix and inherited routes, and checks the
+encrypted record and RUO readback. It never installs. Use a current, reconciled
+base; a frozen overlay must not silently replace newer routes. Existing reviewed
+IDs describe their original payload generation: do not join them to new
+extraction coordinates without matching source hashes. Both commands are C
+subcommands in
+[`rUGP/native/src/tools/`](../../native/src/tools/); build them as
+[`rUGP/native/README.md`](../../native/README.md) describes.
 
-## Complete native-field audit for the pinned 光子之花/光子旋律 builds
+## Native-field writeback
 
-`audit_crsa_native_text` sequentially parses every command, native operation,
-shared object cache, CString, pool cell and trailing reference. It consumes the
-decrypted `.plain` files and `census.json` from the full-volume display-gap scan,
-checks their exact block set, lengths and hashes, and uses the executable-bound
-光子之花/光子旋律 descriptor catalog in `crsa_vm_schema.json`. Unknown classes, versions,
-field types, invalid primary references or unexplained nonzero suffix bytes
-fail the audit without resynchronizing to a later readable string.
-
-```powershell
-python -X utf8 -m rUGP.tools.text.audit_crsa_native_text `
-  --game pf `
-  --cache "X:\Work\crsa-gap\pf-before" `
-  --overlay-cache "X:\Work\crsa-deep\pf-effective" `
-  --overlay-manifest "X:\Work\crsa-deep\current-overlays.json" `
-  --output "X:\Work\crsa-complete\PF"
-
-python -X utf8 -m rUGP.tools.text.audit_crsa_native_text `
-  --game pm `
-  --cache "X:\Work\crsa-gap\pm-before" `
-  --output "X:\Work\crsa-complete\PM"
-```
-
-The optional overlay cache must contain the current effective CRsa records and
-their hash-bound manifest; a frozen overlay is not a substitute for current
-routes. Use a dedicated generated-output directory. The auditor refreshes its
-own ledgers on rerun and first marks `audit.json` incomplete, so a failed refresh
-cannot leave an older complete result next to partially rewritten output.
-
-`all-native-text.jsonl` preserves the original strings, including empty and
-control fields. CSV ledgers distinguish current display-review candidates,
-source-language annotations, inline fields, previously reviewed foreign text,
-and unreferenced old pool cells. Every message language's primary, annotation
-and directive fields are accounted for. Adjacent annotation recovery retains
-the stale native index, its actual target, and body-key matching evidence; it
-does not silently repair bindings or prove runtime reachability.
-
-All generated ledgers contain retail text and belong in ignored local storage.
-The default reviewed inputs are the six maintained 光子之花/光子旋律 CSVs. Their identities
-are checked against genuine source fields in the same block using the original
-UTF-8/control-escaping hash contracts. New audit `field_id` values do not replace
-existing stable IDs. The tool changes neither reviewed files nor game files.
+The one-off audits that located the fields below (`audit_crsa_native_text`,
+`summarize_crsa_display_audit` and `verify_crsa_extraction_corpus`) were archived
+on 2026-12-09 after the full-volume census for the pinned builds was finished.
+Their last version, with usage notes, is at [commit `4309290`](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/text/README.md).
 
 The [native-field guide](../../docs/postmortems/crsa-fields.md) explains the
 field roles and exclusions. The historical scoped work comprises 40 dialogue/prompt fields plus 265 annotation
 fields; 260 armament-name parameters remain byte-identical and are excluded from
 omission counts and write actions. The superseded 40-item manifests are rejected
-by their old builder. `build_crsa_native_increment` builds the reviewed 光子之花
-cumulative RUO. `build_crsa_native_volume_patch` stages the reviewed fixed-extent
+by their old builder. `rugp-tools build-crsa-native-increment` builds the reviewed 光子之花
+cumulative RUO. `rugp-tools build-crsa-native-volume-patch` stages the reviewed fixed-extent
 光子旋律 records in new copies of the affected clean volumes; it rejects inherited RUOs,
 record growth and changes outside the selected record extents. The shared writer
 uses fixed native or zero-filled pool storage first; a non-empty orphan slot or
 pool extension must be named explicitly in the entry and is checked during full
-native readback. The reviewed manifests and writeback contract are documented in the
+native readback. `rugp-tools rebase-speaker-prefix-repairs` rebinds reviewed speaker-prefix
+repairs to the current record text before either writer. The C sources are in
+[`rUGP/native/src/tools/`](../../native/src/tools/); build them as
+[`rUGP/native/README.md`](../../native/README.md) describes. The reviewed manifests and
+writeback contract are documented in the
 [native writeback guide](../../docs/postmortems/crsa-writeback.md).

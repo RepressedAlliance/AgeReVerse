@@ -377,7 +377,7 @@ class PmWatermelonTimerRouteTests(unittest.TestCase):
         self.assertIn("fields[8] == PM_IMAGE_LANGUAGE_ARCHIVE_KEY", owner_check.group("body"))
         self.assertIn("fields[9] == UINT32_C(0xE7B699FE)", owner_check.group("body"))
         self.assertIn("PM_IMAGE_LANGUAGE_ARCHIVE_KEY UINT32_C(0xA2FD964A)", selector)
-        self.assertIn("if (!object && !target_is_translation_witness(target_index)) return 0;", selector)
+        self.assertIn("if (!object && (!target_is_translation_witness(target_index) ||", selector)
         self.assertIn("target_is_translation_witness", selector)
         self.assertIsNotNone(
             re.search(

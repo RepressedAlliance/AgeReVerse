@@ -23,6 +23,8 @@ python -m AGE2.tests.packaging.check_maintenance_upgrade --game tda00 --installe
 安装器源码和历史清单重建；提供原版 EXE 时还重生程序差分。图片、汉化文本、字体及第三方
 运行库等外部输入沿用对应候选。安装器自动跑 `--verify`。PE 比对核对资源原始字节，并将
 新旧 EXE 的比较范围精确定位到 C# 编译器生成的 COFF 时间戳及 CLR 模块 ID（MVID）。
+
+在已封包版本上修改仓库译文时，使用[小版本构建流程](../point/README.md)，按 CSV 更新正式 ZIP 里的中文槽。
 升级测试使用隔离目录及真实的上一公开版，检查全量活动文件、退役文件、卸载恢复、
 同名未知文件、存档和语言选择。
 

@@ -32,6 +32,9 @@
 #if defined(PHOTON_SLOT_CHAPTER_NAMES)
 #include "photon_slot_chapter_hook.h"
 #endif
+#if defined(PHOTON_EMPTY_SLOT_LABEL)
+#include "photon_empty_slot_label.h"
+#endif
 #if defined(PHOTON_BUILD_PM)
 #include "photon_pm_ruo_base_fix.h"
 #endif
@@ -570,6 +573,9 @@ static int initialize_guard(void) {
         append_text(package_root, MAX_PATH, L"PhotonR2Assets\\v6"))
         start_optional_image_runtime(package_root);
 
+#if defined(PHOTON_EMPTY_SLOT_LABEL)
+    photon_install_empty_slot_label();
+#endif
     if (!start_guardian()) return GUARD_THREAD_START_FAILED;
     return GUARD_OK;
 }

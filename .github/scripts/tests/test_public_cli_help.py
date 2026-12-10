@@ -20,14 +20,9 @@ SCRIPT_COMMANDS = (
     "AGE2/games/imperial-capital-burns/tools/build_phase1.py",
     "rUGP/packaging/build_photon_cn_beta01.py",
     "rUGP/runtime/build.py",
-    "rUGP/tools/images/verify_route_closure.py",
-    "rUGP/tools/provenance/verify_photon_images_v6.py",
-    "rUGP/tools/provenance/export_portable_photon_snapshot.py",
-    "rUGP/tools/provenance/audit_photon_locale_bindings.py",
 )
 
 MODULE_COMMANDS = (
-    "rUGP.examples.crmt_review_fixture",
     "localization.tools.terminology",
     "localization.tools.extend_font_subset",
     "localization.tools.sync_icb_paratranz",
@@ -43,21 +38,11 @@ MODULE_COMMANDS = (
     "rUGP.tools.catalog.rio_inventory",
     "rUGP.tools.video.crsi_workflow",
     "rUGP.tools.video.subtitle_track",
-    "rUGP.tools.images.decode_record",
-    "rUGP.tools.images.decode_crmti",
-    "rUGP.tools.images.export_crmt_layers",
-    "rUGP.tools.images.inspect_crimp",
     "rUGP.tools.images.check_localized_image",
     "rUGP.tools.images.replace_crmt",
-    "rUGP.tools.provenance.export_crmt_review_catalog",
-    "rUGP.tools.provenance.export_crmt_localization_evidence",
-    "rUGP.tools.provenance.export_crmt_structure_trigger_evidence",
     "rUGP.tools.text.export_reviewed_translation",
     "rUGP.tools.text.split_reviewed_translation",
-    "rUGP.tools.text.extract_crsa_text",
     "rUGP.tools.images.verify_pm_production",
-    "rUGP.tools.images.build_static_review",
-    "rUGP.tools.provenance.export_static_review",
 )
 
 

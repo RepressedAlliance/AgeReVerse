@@ -1,7 +1,7 @@
 binding_id,kind,translated_text,cn_annotations,review_scope,jp_utf8_sha256,en_utf8_sha256
 pm:cstring:photonmelodies11.rio:637744:444,cstring,\Aバックログを閉じる,[],,4a3c51621f4facff5427f7d7d0fc401ae05cfc92c8113087125e2db3218c5faa,
 pm:cstring:photonmelodies11.rio:1339066040:3415,cstring,Muv-Luv photonmelodies,[],,1408a2dfbc04cd96e179e231229bea632bc5aa4da0cd24f84813f2c13f649ac4,
-pm:cstring:photonmelodies11.rio:1339066040:3500,cstring,返回至游戏标题菜单界面,[],,aad8b191d7878fc19580d7855384448c274ad8f4440624c3babff46a726ac6bb,
+pm:cstring:photonmelodies11.rio:1339066040:3500,cstring,タイトルメニューへ戻る,[],,aad8b191d7878fc19580d7855384448c274ad8f4440624c3babff46a726ac6bb,
 pm:cstring:photonmelodies11.rio:1339179508:415,cstring,樱花盛开之前,[],,ab81097ab0342c031a05bb4653e143ae728a1c780569a026ab940803b5398932,77f03f677438ebc00f5460034a9c227f523424803d751c10eb104c124935f0f6
 pm:cstring:photonmelodies11.rio:1339179508:523,cstring,和小武在一起！,[],,3396be9c718d8a4b9cd7d2407e39d3419f3cd35151ef544b1be7ab362b300097,ea684da2bd9caff263f37a76a58d4ea3b008d0241c33f09adceab0d3300b17cb
 pm:cstring:photonmelodies11.rio:1339179508:649,cstring,小武哥的尾巴,[],,718df85ded900a37305b736c0b1e7d9abd561045c4fe0edef4c78ac64745b4c0,b9d5da98e27665fac92c6f4a278fa4eb5750b7720d9fbdb6008956acd01edb7c
@@ -18,8 +18,8 @@ pm:cstring:photonmelodies11.rio:1339179508:1715,cstring,时空的欠片,[],,d196
 pm:cstring:photonmelodies11.rio:1339179508:1825,cstring,编年史～憧憬～,[],,fb96dbbfe7be40a10ed2ddbf313e4539f9c188431a83abb720bca53ddff091a9,1f43e34b07fcbbc9393399fb9d6860348faa6863f95120c24094d0c1f8a210fb
 pm:cstring:photonmelodies11.rio:1339179508:1923,cstring,编年史～再诞～,[],,bba00186882fbcff4da543111c0aeb32203a0f97eb8cbc9cb0bfa2f4cf7e66cf,7f65e66d7b992f00e39bd0933f6ed9732c99bf22e061c0fbf46af3aeb1c52bc0
 pm:cstring:photonmelodies11.rio:1685841352:433,cstring,正在检查<0A>系统数据。,[],,8088f8057945d082b65a219cc85154a5e73bfdb9df9e9e35ca8894ec63212edd,e1c59fa2eac61063b31662f44477fd76c39d63944b01fdd904405998a68b26c8
-pm:cstring:photonmelodies11.rio:1685841352:712,cstring,该系统数据属于其他用户。请退出游戏，并删除“,[],,c013ec93ec7a8f8dfd3c780fbce21db4cbad9b1a1837cb5e2046e66c1f9983ed,
-pm:cstring:photonmelodies11.rio:1685841352:881,cstring,”的存档数据。,[],,edfe87bcb989de2cdb91a00ac81cde0c09c03dbabbfa14b37af027f85694f216,
+pm:cstring:photonmelodies11.rio:1685841352:712,cstring,このシステムデータは別のユーザーのものです。ゲームを終了して、『,[],,c013ec93ec7a8f8dfd3c780fbce21db4cbad9b1a1837cb5e2046e66c1f9983ed,
+pm:cstring:photonmelodies11.rio:1685841352:881,cstring,』のセーブデータを削除してください。,[],,edfe87bcb989de2cdb91a00ac81cde0c09c03dbabbfa14b37af027f85694f216,
 pm:cstring:photonmelodies11.rio:1685841352:987,cstring,该系统数据属于其他用户。请退出游戏，并删除“,[],,db59b91d1bf60ea514718de989bae4b9f79b90c18690d1050b824a2425fe2f96,
 pm:cstring:photonmelodies11.rio:1685841352:1223,cstring,”的存档数据。,[],,d80945a45a731d09848b64f7f02f0de1e1ee1ca4e945ae7b3b0030e6ce98801a,
 pm:cstring:photonmelodies11.rio:1685841352:1315,cstring,如果继续开始游戏，将无法获得成就。,[],,d5d1b9cd8cce69ffed9b2ad39ae203455b147faa3f78b8097b365cb603dfaefa,9b3c207b48706816d9c02e388269b7930f92da0288e460dfc34e83d2139d8bd9
@@ -30,7 +30,7 @@ pm:cstring:photonmelodies11.rio:1685841352:2450,cstring,系统数据已损坏。
 pm:cstring:photonmelodies11.rio:1685841352:2687,cstring,以初始状态开始游戏,[],,4ff89e72274233c2c8ee1966f80eec6323423f18e1c4a553b7e144b39120921a,8892eff514291d2952f4daec93071761a8d42e49e6ca6bae40036547cad1ecc4
 pm:cstring:photonmelodies11.rio:1685841352:2866,cstring,系统数据读取失败。要重新读取吗？,[],,576485240e8724d6e7fa9534b1f4f8efdcf73935d204d34e2f57b17b04cc23af,73cbd3b14b7d4791f96c7fe1c24a603ed36fbccd7f044b6c39abae921956cadf
 pm:cstring:photonmelodies11.rio:1685841352:3109,cstring,以初始状态开始游戏,[],,4ff89e72274233c2c8ee1966f80eec6323423f18e1c4a553b7e144b39120921a,8892eff514291d2952f4daec93071761a8d42e49e6ca6bae40036547cad1ecc4
-pm:cstring:photonmelodies11.rio:1688114244:1211,cstring,无数据,[],,775d6f99bdddbd9ced6c132a93407a767da7f1eec0fe0ee8138012ec9794cf91,
+pm:cstring:photonmelodies11.rio:1688114244:1211,cstring,NO DATA,[],,775d6f99bdddbd9ced6c132a93407a767da7f1eec0fe0ee8138012ec9794cf91,
 pm:cstring:photonmelodies11.rio:1688114244:89802,cstring,存档时间,[],,bd6a386a3139ce3fe24bc9dd36f9ec1f6f84677a3a2374bf692ac0356ee8e05a,1faaaba346b39ca8231b182483104fa929175cace17634b063169e42ca7b5d61
 pm:cstring:photonmelodies11.rio:1688114244:90700,cstring,%H时%M分%S秒,[],,825f002d9d7b1008b0a5527f125ab5fa82fe48c37be44a8d8b83aa09e34c0d49,16e212372fa49717d8014a587cddce532417071b7e4f3f9977dc7b38cdc434b4
 pm:cstring:photonmelodies11.rio:1688114244:94454,cstring,存档时间,[],,bd6a386a3139ce3fe24bc9dd36f9ec1f6f84677a3a2374bf692ac0356ee8e05a,1faaaba346b39ca8231b182483104fa929175cace17634b063169e42ca7b5d61

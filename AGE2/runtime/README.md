@@ -68,8 +68,6 @@
 - `../tools/runtime/build_script.py`：`build_script(game, ready_rva, hooks)`，其中
   `ready_rva` 来自 `embed_runtime` 的返回元数据，不能任意填写。
 - `../tools/runtime/build_installers.py`：从已有、已审定 staging 构建安装器。
-- `python -m AGE2.tools.runtime.build_window_title_candidate --help`：从固定的正式发布 ZIP
-  构建窗口标题候选安装器，并校验原包和候选的载荷。
 - `../tools/runtime/verify_release_resources.py --help`：按提取的原版检查语言隔离。
 - `../packaging/windows/README.md`：安装器布局、备份与失败恢复。
 - `../tools/images/`：保留原英文主体的 UI 副标题、字幕、说明与语音标签绘制。

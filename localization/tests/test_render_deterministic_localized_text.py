@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -209,7 +210,10 @@ class DeterministicLocalizedTextTest(unittest.TestCase):
             source, background, old = self.fixture(directory)
             profile_path = self.profile(directory)
             profile = json.loads(profile_path.read_text(encoding="utf-8"))
-            profile["render"]["font_path"] = os.path.relpath(FONT, directory)
+            font_path = directory / "fonts" / FONT.name
+            font_path.parent.mkdir()
+            shutil.copyfile(FONT, font_path)
+            profile["render"]["font_path"] = font_path.relative_to(directory).as_posix()
             profile_path.write_text(json.dumps(profile), encoding="utf-8")
             report = MODULE.render_localized(
                 source_path=source,

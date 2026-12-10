@@ -8,13 +8,13 @@
 locale 对象，而是在不同语言间共用同一逻辑端点。JSON 保存 RIO 定位、哈希、编解码/
 几何信息、成功状态与证明身份，不保存官方图片字节或原生范围附件。
 
-公开文件经过 [`sanitize_route_closure.py`](../../../tools/images/sanitize_route_closure.py)
+公开文件经过 [`sanitize_route_closure.py`](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/images/sanitize_route_closure.py)（已移出主分支，链接为提交 `4309290` 的最后版本）
 清除本地 staging 路径，同时保留逻辑卷名、偏移、extent、字节数和 SHA-256。
 
 验证：
 
 ```powershell
-python rUGP/tools/images/verify_route_closure.py `
+rUGP/native/build/rugp-tools.exe verify-route-closure `
   rUGP/evidence/photon/routes/routes.json `
   rUGP/evidence/photon/images/manifest.json `
   --expect-routes-sha256 FCF0BF5CFA30836567722BA3E23D37F7B543D73901163E61E1CC5F5EC2FED579 `

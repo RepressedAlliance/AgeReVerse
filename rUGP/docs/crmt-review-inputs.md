@@ -2,6 +2,11 @@
 
 [CRmt 家族指南](crmt-family.md) · [当前公开清单](../evidence/photon/crmt/README.md)
 
+> 导出器 `export_crmt_review_catalog`、合成样例 `crmt_review_fixture` 和它们的测试已于 2026-12-09 移出主分支：
+> 主分支只保留维护补丁要用的工具，公开清单已经生成，不需要再导出。下面的命令要在提交 `4309290` 上运行，
+> 先执行 `git switch --detach 4309290513a766701d35b7c60f792832f031ef23`；也可以直接查看[当时的源码](https://github.com/RepressedAlliance/AgeReVerse/tree/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/provenance)。
+> 输入契约和公开清单的含义不变。
+
 `rUGP.tools.provenance.export_crmt_review_catalog` 是 **113／114 阶段账本格式的发布适配器**，
 不是扫描器、自动语言识别器或安装器。输入需来自相同版本的目录普查及已经完成的人工审核。
 它验证输入之间的一致性，不会凭空证明目录是全游戏的完整目录，也不会重新判断翻译是否获批。

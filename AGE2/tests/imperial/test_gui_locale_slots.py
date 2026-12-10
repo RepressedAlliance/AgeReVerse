@@ -35,6 +35,27 @@ class GuiLocaleSlotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no Chinese image'):
             gui_locale_slots.align(LAYOUT, raw, set())
 
+    def test_repairs_stray_greater_than_with_webp_peer(self):
+        member = 'root/assets/data_spec/gui/layers/load_v.gut'
+        prefix = '../../../data_spec/gui/textures/'
+        target = prefix + 'common/11_back000_zh.png'
+        members = {'root/assets/data_spec/gui/textures/common/11_back000_zh.webp'}
+        for stray in ('&gt;', '>'):
+            with self.subTest(stray=stray):
+                old = prefix + stray + 'common/11_back000_zh.png'
+                raw = layout(('11_back000_ja', prefix + 'common/11_back000_ja.png'), ('11_back000_zh', old))
+                fixed, changes = gui_locale_slots.repair_missing(member, raw, members)
+                self.assertEqual(fixed, raw.replace(old.encode(), target.encode()))
+                self.assertEqual(changes, [('11_back000', old, target)])
+
+    def test_missing_repair_keeps_valid_paths_and_slots_without_a_peer(self):
+        raw = layout(('one_ja', SPEC + 'one_ja.png'), ('one_zh', 'main/one_zh.png'),
+                     ('two_ja', SPEC + 'two_ja.png'), ('two_zh', SPEC + 'typo/two_zh.png'),
+                     ('three_zh', 'main/three_zh.png'))
+        members = {'root/assets/data/gui/textures/main/one_zh.webp',
+                   'root/assets/data_spec/gui/textures/main/one_zh.webp'}
+        self.assertEqual(gui_locale_slots.repair_missing(LAYOUT, raw, members), (raw, []))
+
     def test_layout_members(self):
         self.assertTrue(gui_locale_slots.is_layout(LAYOUT))
         self.assertTrue(gui_locale_slots.is_layout('root/assets/data_spec02/gui/layers/save_v.gut'))

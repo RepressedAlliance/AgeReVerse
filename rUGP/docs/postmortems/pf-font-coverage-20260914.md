@@ -37,7 +37,7 @@ BETA 0.1 fixed files for direct upgrades; backups remain disabled.
 
 ## Reproduce
 
-Run from the repository root with the exact old public ZIP and licensed donor:
+The builder `rUGP/packaging/build_pf_beta011.py` was archived on 2026-12-09 because BETA 0.1.1 has been superseded; its last version is at [commit `4309290`](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/packaging/build_pf_beta011.py). Check out that commit (`git switch --detach 4309290513a766701d35b7c60f792832f031ef23`) and run from the repository root with the exact old public ZIP and licensed donor:
 
 ```powershell
 python -m rUGP.packaging.build_pf_beta011 --old-zip "X:/inputs/MuvLuv_PF_CN_Patch_BETA_0.1.zip" --donor "X:/fonts/NotoSansSC-VF.ttf" --output "X:/build/pf-beta011" --csc "C:/Windows/Microsoft.NET/Framework/v4.0.30319/csc.exe"

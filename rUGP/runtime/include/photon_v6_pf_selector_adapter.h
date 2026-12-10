@@ -218,6 +218,7 @@ enum {
 void photon_v6_pf_selector_test_reset(void);
 int photon_v6_pf_selector_test_resource_kind_predicate(uint32_t kind);
 int photon_v6_pf_selector_test_bootstrap_predicate(uint32_t mutation_mask);
+int photon_v6_pf_selector_test_initial_unknown_cref_retry_predicate(void);
 int photon_v6_pf_selector_test_set_language(int32_t language_state);
 int photon_v6_pf_selector_test_set_language_live(int32_t language_state);
 int photon_v6_pf_selector_test_use_payload(

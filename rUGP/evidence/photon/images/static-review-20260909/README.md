@@ -26,7 +26,7 @@
 
 ## 从本地输入生成审阅页
 
-先用 [export_static_review.py](../../../../tools/provenance/export_static_review.py) 投影资源身份，再用 [build_static_review.py](../../../../tools/images/build_static_review.py) 和显式资产映射生成分类页与长 PNG。摘要、尺寸或声明的同像素关系不符会拒绝生成；缩略概览仍需配合原尺寸画面。
+这份目录是 2026-09-09 的审核记录。当时先用 [export_static_review.py](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/provenance/export_static_review.py) 投影资源身份，再用 [build_static_review.py](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/tools/images/build_static_review.py) 和显式资产映射生成分类页与长 PNG。两个工具已于 2026-12-09 移出主分支，链接指向最后版本（提交 `4309290`）。摘要、尺寸或声明的同像素关系不符会拒绝生成；缩略概览仍需配合原尺寸画面。
 
 ## 供工具使用的数据
 

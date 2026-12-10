@@ -49,7 +49,7 @@ class SeriesSyncTests(unittest.TestCase):
                 row=dict(id='t1',egpack='scene.egpack',source_text_sha256=sync.sha('原文\\p'),record_kind='text',cn_text='旧文\\p')
                 self.csv(path,[row])
                 data=(self.repo/path).read_bytes()
-                self.save(Path(f'AGE2/evidence/translations/snapshots/{game}.json'),sync.packed(dict(output_bytes=len(data),output_sha256=sync.sha(data.decode()).upper(),source_sha256='preserve')))
+                self.save(Path(f'AGE2/evidence/translations/snapshots/{game}.json'),sync.packed(dict(output_bytes=len(data),output_sha256=sync.sha(data.decode()).upper(),source_sha256='preserve',rows=1)))
                 ledger['translation_inputs'][game.upper()]=dict(bytes=len(data),sha256=sync.sha(data.decode()).upper(),rows=1)
                 originals.append(dict(key=f'{game.upper()}|scene.egpack|t1',original='原文\\p',translation='旧文\\p',stage=1))
                 if i==0:self.path=path
@@ -96,7 +96,8 @@ class SeriesSyncTests(unittest.TestCase):
         self.assertEqual(len(outputs[self.path]),side['output_bytes'])
         self.assertEqual('preserve',side['source_sha256'])
         ledger=json.loads(outputs[Path('AGE2/evidence/translations/review-ledger/manifest.json')])
-        self.assertEqual(side['output_sha256'],ledger['translation_inputs']['TDA00']['sha256'])
+        self.assertEqual(side['output_sha256'],ledger['current_translation_inputs']['TDA00']['sha256'])
+        self.assertNotEqual(side['output_sha256'],ledger['translation_inputs']['TDA00']['sha256'])
         self.assertEqual({},self.apply()[0])
 
     def test_tda_supplement_updates_review_only_table(self):

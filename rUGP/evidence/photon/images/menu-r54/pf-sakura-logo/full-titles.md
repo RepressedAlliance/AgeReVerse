@@ -18,6 +18,6 @@ G1272「其名为武」与 G1273「我名为冥夜」沿用已审定横幅 G449�
 
 G1273 上一版 `80857cd` 的 SHA-256 为 `740376178D7B9E72F5E1ADDD921423ADBFD85F43583BA31F9A6FC6F62CF29ED7`。若合包方已导入上一版，只替换 G1273 指向的两个成员。JSON 的 `before_sha256` 继续对应 r58 基线。G1272 和两张无字底与上次交付逐字节一致。
 
-复现时将日版、`-imagegen.png` 全图参考及 `-imagegen-crop.png` 局部参考放在同一输入目录，运行 `python render_sakura_titles.py INPUT OUTPUT --fonts GLOW_SANS_DIRECTORY`。脚本依赖 Pillow、NumPy、SciPy，复用同目录横幅脚本里的轮廓排版参数。
+当时的 `render_sakura_titles.py` 已于 2026-12-09 移出主分支，最后版本见[提交 `4309290`](https://github.com/RepressedAlliance/AgeReVerse/blob/4309290513a766701d35b7c60f792832f031ef23/rUGP/evidence/photon/images/menu-r54/pf-sakura-logo/render_sakura_titles.py)；现行配方在 [PF 篇章标题配方](../../../../../tools/images/photon_chapter_titles/README.md)。复现时将日版、`-imagegen.png` 全图参考及 `-imagegen-crop.png` 局部参考放在同一输入目录，运行 `python render_sakura_titles.py INPUT OUTPUT --fonts GLOW_SANS_DIRECTORY`。脚本依赖 Pillow、NumPy、SciPy，复用同目录横幅脚本里的轮廓排版参数。
 
 ImageGen 两轮都指定只擦除日文整行以及蓝边、投影，延续原有明暗。G1272 明确要求接好冥夜的发丝、街道透视和窗台边线，G1273 明确要求接好雪地、远山和虚焦树枝。第一轮使用全图保持整体关系，第二轮使用标题位置的日文原图裁块补充局部细节。

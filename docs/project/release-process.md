@@ -1,17 +1,20 @@
 # Release process
 
-This checklist governs new releases. Historical AGE2 packages remain recorded separately from the current BETA installers; use the current download table and each release's manifest and validation scope in the [player guide](../player/README.md).
+This checklist governs new player releases. Find the current downloads and supported game builds in the [player guide](../player/README.md).
+
+For an AGE2 point release built from the current player ZIP, follow the [AGE2 point release procedure](../../AGE2/packaging/releases/point/README.md).
 
 ## 1. Freeze inputs
 
 - Record the game, Steam build/depot identity where available, and SHA-256 of every modified source file. A separately obtained clear-name depot manifest may be checked with [`verify_steam_depot_manifest.py`](../research/localization/tools/verify_steam_depot_manifest.py); the result proves content-map agreement, not Steam-signature authenticity.
-- Freeze canonical translation/image manifests and the source commit.
+- Freeze the translation and image manifests and record the full Git SHA used to build the package. Use that SHA as `source_commit` in the release manifest and [release index](../player/release-index.json).
 - Build in a fresh staging directory; never package a live game directory directly.
 
 ## 2. Build and verify
 
-- Run the AGE2, rUGP, and engine-neutral localization test suites plus repository hygiene checks.
+- Run `python .github/scripts/check_quality.py` with the [Quality prerequisites](ci-checks.md).
 - Run the engine-specific builder with all version gates enabled.
+- For an AGE2 point release, follow the [point-release recipe](../../AGE2/packaging/releases/point/README.md). For a Photon rebuild, start with the [packaging guide](../../rUGP/packaging/README.md) and the recipe for the intended release.
 - Rebuild in a second clean directory and compare normalized outputs.
 - Verify every archive member against the generated manifest.
 
@@ -22,24 +25,59 @@ This checklist governs new releases. Historical AGE2 packages remain recorded se
 - Confirm the installer touches only the named game and that restoration is documented.
 - For 光子之花/光子旋律, require the confirmed Steam locale/app-ID preflight and revalidate its in-memory manifest seal immediately before the first write; a saved report alone is not authorization.
 
-## 4. Publish
+## 4. Prepare the tag and attachments
 
-- Use a game-specific tag; do not use one Photon game's approval to publish the other.
-- Attach the player package, SHA-256 list, support matrix, known limitations, and source commit.
-- Update the matching current section of [`release-index.json`](../player/release-index.json): `age2_player_packages` for AGE2 or `photon_player_packages` for Photon. Record the new version, tag, immutable asset name/URL, size, SHA-256, install roots and actual limitations. Keep `player_packages` for historical AGE2 identities; do not insert a new current release there.
-- Update the root download table, the English overview's download table, both player guides, the current-package table in the changelog and the game project's release reference (`player_release_tag` in `project.toml` and the 「当前玩家包」 line in its README). Run `python .github/scripts/verify_repository.py`; it checks current versions and links against the index without pinning them to old version numbers.
-- Use the Chinese community name followed by the full Steam title in the Release title and identify the matching Steam app in the notes. The repository About link should lead to the player download table, rather than the mixed Release list.
-- Keep the Git tree free of the generated ZIP/DLL/archive.
+- Use `<game-id>-BETA-<major>.<minor>.<patch>` for BETA and `<game-id>-<major>.<minor>.<patch>` for stable. For example, use `imperial-capital-burns-BETA-0.3.2`, `pf-BETA-0.2.2`, `pm-BETA-0.2.2` or `kiminozo-1.0.0`. PF and PM each need their own reviewed artifacts and tag.
+- Merge a PR that contains the release source with a merge commit. Squash and rebase merges replace the original commit IDs and can leave the recorded `source_commit` outside the history of `main`. Tag the recorded build commit, which may precede the merge or documentation commit.
+- Upload the verified player ZIP, checksum list and JSON release manifest. Use the exact basenames emitted by the release recipe, including case. For example, the Imperial Capital Burns upload consists of `TM-CN-BETA-0.3.2-Patch.zip`, `tm-SHA256SUMS.txt` and `tm-release-manifest.json`. PF uses `MuvLuv_PF_CN_Patch_BETA_0.2.2.zip`, `SHA256SUMS` and `pf-release-manifest.json`. The names in the checksum list and the index URLs must match the uploaded files. The generated ZIP and binaries belong with the release attachments.
+- Save the notes in the game's `releases/<tag>.md`, for example [the PF notes](../../rUGP/games/photonflowers/releases/pf-BETA-0.2.2.md). Include the Steam title and App ID, supported build and route, main changes, installation and restore steps, known limitations, credits and the build SHA. In the GitHub title use “Chinese community name or abbreviation｜full Steam title｜patch version”. Keep the repository About link pointed at the player download table.
 
-## 5. Post-release
+## 5. Create a draft and publish
 
-- Install the downloaded asset, not the local staging copy, onto a clean supported game.
-- Record full-route testing and triage feedback by game/version/resource identity.
-- Preserve superseded releases for provenance unless they expose unsafe or unauthorized material; mark them obsolete rather than silently replacing bytes under the same tag.
+Set the variables to the reviewed values and the actual local attachment paths. Fetch `main` and check that the recorded source is reachable there before tagging.
 
+```powershell
+$releaseTag = '<release_tag>'
+$sourceCommit = '<source_commit>'
+$releaseZip = '<staging>/<asset_name>'
+$releaseChecksums = '<staging>/<checksum_filename>'
+$releaseManifest = '<staging>/<manifest_filename>'
+$releaseNotes = '<game-directory>/releases/<release_tag>.md'
+$releaseTitle = '<Chinese title>｜<full Steam title>｜<patch version>'
 
-## 更新版本信息 / Keeping release information in sync
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw 'Could not fetch main' }
+git merge-base --is-ancestor $sourceCommit FETCH_HEAD
+if ($LASTEXITCODE -ne 0) { throw 'The build commit is outside main' }
+git tag -a $releaseTag $sourceCommit -m $releaseTag
+if ($LASTEXITCODE -ne 0) { throw 'Could not create the release tag' }
+git push origin "refs/tags/$releaseTag"
+if ($LASTEXITCODE -ne 0) { throw 'Could not push the release tag' }
 
-发布新版本时，在 `age2_player_packages` 或 `photon_player_packages` 更新当前条目，再同步首页和英文概览的下载表、中文／英文玩家指南、变更记录的当前版本表和游戏项目的发布引用。`player_packages` 保存历史 AGE2 测试包，不用于登记新下载。
+gh release create $releaseTag $releaseZip $releaseChecksums $releaseManifest `
+  --repo RepressedAlliance/AgeReVerse --verify-tag --draft `
+  --title $releaseTitle --notes-file $releaseNotes
+if ($LASTEXITCODE -ne 0) { throw 'Could not create the draft release' }
+```
 
-运行 `python .github/scripts/verify_repository.py` 检查当前版本号、附件链接和发布说明链接是否一致。检查不固定旧版本号，不要求未来包复用历史文件摘要。Release 标题采用“中文圈常用名或简称｜完整 Steam 名称｜汉化补丁版本”，正文标明适用的 Steam 作品；侧栏下载入口指向首页下载表。
+Add `--prerelease` to the create command when the reviewed index entry has `prerelease: true`. BETA in the tag and GitHub's prerelease flag are separate. If the tag already exists, verify the remote tag resolves to the recorded commit before using it. A draft left by an interrupted upload can be completed through the draft's asset list.
+
+Check the draft's title, notes, attachment names, sizes and checksums. Publish the draft once those match.
+
+```powershell
+gh release view $releaseTag --repo RepressedAlliance/AgeReVerse --json isDraft,isPrerelease,assets,url
+gh release edit $releaseTag --repo RepressedAlliance/AgeReVerse --verify-tag --draft=false
+```
+
+## 6. Sync the repository and record the release
+
+1. After publishing, update the matching game in [`release-index.json`](../player/release-index.json), under `age2_player_packages` or `photon_player_packages`. Record the version, tag, exact attachment names and URLs, byte count, ZIP SHA-256, `source_commit`, supported Steam build and install roots, and the actual limitations. For the unified Kiminozo package, record the installer basename as `installer_name`. Keep historical AGE2 entries under `player_packages`.
+2. Run the commands below. The sync tool updates the four README download tables, both player guides, the changelog's current table, project manifests, game pages and other current release references. Review the generated diff with the index change.
+
+   ```powershell
+   python .github/scripts/sync_player_releases.py
+   python .github/scripts/sync_player_releases.py --check
+   ```
+
+3. In `docs/project/patch-distribution-history.md`, insert one row per published player tag in descending GitHub `published_at` order, using the UTC date, game name and Release link. Get the date with `gh api "repos/RepressedAlliance/AgeReVerse/releases/tags/$releaseTag" --jq .published_at`. Add verified public mirror or announcement links under the relevant platform.
+4. Verify the download on a clean supported installation using the public attachment. Record full-route testing and triage feedback by game, version and resource identity. Preserve superseded release records and publish fixes under a new tag so players can identify exactly which bytes they received.

@@ -103,7 +103,7 @@ class RebuildResourcePackageTests(unittest.TestCase):
         self.assertEqual(actual["status"], STATUS)
         self.assertEqual(actual["game_acceptance"], "AWAITING_USER_GAME_ACCEPTANCE")
         self.assertNotIn(str(self.root), (self.output / MANIFEST).read_text())
-        self.assertEqual(Path(json.loads(self.receipt.read_text())["baseline_root"]), self.base.resolve())
+        self.assertEqual(Path(json.loads(self.receipt.read_text(encoding="utf-8"))["baseline_root"]), self.base.resolve())
         self.assertEqual((self.output / "Install-PhotonCN.ps1").read_bytes(), INSTALLER.read_bytes())
         seal = json.loads((self.output / SEAL).read_text())
         self.assertEqual(seal["manifest"], artifact(self.output / MANIFEST, self.output))
@@ -112,7 +112,7 @@ class RebuildResourcePackageTests(unittest.TestCase):
         # Exercise the current installer protocol without installing anything.
         # The installer is Windows-only (it checks paths with backslashes).
         powershell = shutil.which("pwsh")
-        if powershell and os.name == "nt":
+        if powershell and os.name == "nt" and os.environ.get("RUGP_SKIP_PLAYER_INSTALLER") != "1":
             result = subprocess.run([powershell, "-NoProfile", "-NonInteractive", "-File",
                 str(self.output / "Install-PhotonCN.ps1"), "-Action", "VerifyPackage"],
                 capture_output=True, text=True, encoding="utf-8", errors="replace")

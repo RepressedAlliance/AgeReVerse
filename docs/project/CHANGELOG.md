@@ -21,6 +21,18 @@ This page distinguishes current player packages, repository work and historical 
 
 Kiminozo EE, optional community EER 1.0 and AEC+ are available in 1.0.0. New text, images, videos or runtime work in Git is not automatically part of an existing download.
 
+## 尚未发布 / Unreleased
+
+下面的修复已进入仓库，等收集到更多问题后随下一版一起发布，现有下载不包含它们。发版时要做的事见[下次发版待办](next-release.md)。
+
+- 帝都燃烧篇：中文模式下，竖版读档画面右下角重新显示「BACK／返回」。
+- 光子之花、光子旋律：退出游戏后保留「游戏内图像语言」的选择，再次启动时声明、篇章横幅及对应图像按所选语言显示。
+- 光子之花、光子旋律：存档、读档页的空档位恢复原版的 `NO DATA`（原版日文模式也是这行英文）。
+- 光子之花、光子旋律：“系统数据属于其他用户”提示的日文半段、返回标题时写入的存档头说明等几条日文和中文共用的系统文字恢复日文原文，日文模式不再显示中文；中文模式的提示不受影响。
+- TDA00：章节名恢复原版的英文 Day 91～Day 100。
+- TDA00～03：片尾职员表里原版写英文 Special Thanks 的那一行照原版保留英文（日文写「スペシャルサンクス」的仍译作「特别鸣谢」）。
+- TDA02、TDA03：原文只有省略号或问号的无字台词恢复原样，不再补「嗯」；TDA03 两次核爆倒数恢复为纯数字，其中一句被误译成「嗯……」的倒数改回「2……1……」。
+
 ## 2026-10-24 · 君望 1.0.0「再会」
 
 发布 EE、可选社区 EER 1.0 与 AEC+ 统一中文安装器，完成文本人工校对、UI 与图片汉化，以及中文菜单共同字号、基线与左缘修正。普通 EE 无需安装 EER；完整 EER 1.0 由三个依赖文件摘要自动识别，未知／残缺版本在写入前拒绝。

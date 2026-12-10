@@ -97,9 +97,26 @@ AGE2 的松散覆盖假设。共享一个仓库不代表共享容器、编码器
 “编译可重复”不等于“生成其配置的研究过程可重复”；“能解码”不等于“能安全写回”；
 “一台机器实机成功”也不等于“已有玩家可发布包”。文档必须保留这些边界。
 
+## 新增文件放哪
+
+光子两作的运行库和 CRsi 视频编解码器是 C，安装器是 C#，出包、做图和日常维护工具是 Python。
+新增内容按下面放：
+
+1. 译文、术语、图片、字体、清单和证据结果用 JSON、CSV、TSV、Markdown 或图片。
+2. 玩家实际运行的代码（运行库、DLL）用 C。格式级命令行工具写成 `rUGP/native/` 里
+   `rugp-tools` 的子命令，和已有的解码、写回代码放在一起，做法见
+   [`rUGP/native/README.md`](../../rUGP/native/README.md)。
+3. 出包、做图、字体、视频、译文同步和日常维护工具可以用 Python。
+4. 大段数据放进 JSON 或 CSV 由代码读取，不写成 `.py` 里的字面量。
+5. 一次性排查、审计和证据导出脚本不放进主分支，只提交它们产出的证据，并在证据旁写明生成它的
+   脚本和版本。2026-12-09 移出的这类脚本，最后版本见提交 `4309290`。
+6. 审图 HTML 和笔记本不提交；确需保留的生成页，以及 C 代码里由脚本生成的大表，在
+   `.gitattributes` 里标 `linguist-generated`。生成脚本放在 `rUGP/native/generators/`。
+7. 第三方源码放 `third_party/`，附许可说明。
+
 ## English summary
 
 The root README puts Chinese player downloads first and exposes the reusable localization guide separately. `localization/` owns
 engine-neutral human workflow and QA; `AGE2/` and `rUGP/` independently own
 their game-bound text, image identities, formats, tools, tests, and incident
-records. Git stores maintainable source, evidence, and the seven indexed Simplified Chinese image sets. Players download installers from Releases. Lawful proprietary inputs and transient production output stay local.
+records. Git stores maintainable source, evidence, and the seven indexed Simplified Chinese image sets. Players download installers from Releases. Lawful proprietary inputs and transient production output stay local. The Photon runtimes and the CRsi codec are C, the installers are C#, and packaging and maintenance tools are Python. Format-level command-line tools are C subcommands of `rugp-tools` in `rUGP/native/`. One-off audit and evidence-export scripts stay out of the main branch; only their outputs are committed.

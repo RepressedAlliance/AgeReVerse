@@ -4,19 +4,35 @@ This is a fail-closed 32-bit Windows proxy/runtime for the exact reviewed Steam 
 
 `DllMain` performs no file, registry, font, hook, thread, or loader work. Initialization begins on the first official plugin export call. The runtime verifies the host executable, private DLL, font, generated tables, and game-specific configuration; optional image initialization is shut down on a contract failure.
 
+## Image language across launches
+
+Beginning with BETA 0.2.2, PF and PM store the last confirmed in-game image
+selection in separate per-user values at `HKCU\Software\AgeReVerse\Photon`.
+An absent or invalid value retains the patch's existing Chinese default.
+Each runtime restores the preference before the first image selection.
+PF also includes the cold-start retry from PR #77, which waits for a trusted
+CRef identity and a stable selector when the initial read is unavailable.
+The retry alone does not persist a selection.
+
+Japanese startup and chapter images are decoded from the supported Steam
+installation using exact resource identities and source digests. The patch
+contains no copies of those original images. Ordinary save loads keep the
+current image selection on the authenticated image route. Text follows its
+own route, and already-drawn cockpit surfaces refresh on scene reload.
+
+The steps that rebuild the exact BETA 0.2.2 runtime DLLs from the published
+0.2.0/0.2.1 packages are in
+[releases/photon-beta-0.2.2](releases/photon-beta-0.2.2/README.md).
+
 ## Build
 
-Install Zig 0.16.0, then build 光子之花 and 光子旋律 separately:
+On Windows with Zig 0.16.0 and the [development dependencies](../../docs/project/ci-checks.md), run the current PF and PM builds and synthetic runtime checks:
 
 ```powershell
-python rUGP/runtime/build.py --game pf --zig "X:\zig\zig.exe" `
-  --output "X:\build\pf\Ages3ResT.dll" `
-  --authorize-pinned-build --verify-release-code
-
-python rUGP/runtime/build.py --game pm --zig "X:\zig\zig.exe" `
-  --output "X:\build\pm\Ages3ResT.dll" `
-  --authorize-pinned-build --verify-release-code
+python .github/scripts/check_quality.py --only runtime
 ```
+
+For the binaries shipped with BETA 0.2.2, follow the [release reconstruction recipe](releases/photon-beta-0.2.2/README.md).
 
 Without `--authorize-pinned-build`, the binary is intentionally unable to install production routes. Authorization only enables checked-in identities; it does not make an arbitrary game version compatible.
 

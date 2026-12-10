@@ -6,5 +6,29 @@
     "before": "贝尔纳黛特·勒·迪格雷·德·拉·丽维埃尔　高橋美佳子",
     "after": "贝尔纳黛特·勒·迪格雷·德·拉·里维埃　高橋美佳子",
     "reason": "角色姓氏与正文、角色名和语音界面统一；保留正式长名及声优原名。"
+  },
+  {
+    "game": "tda00",
+    "id": "game_staff00195",
+    "source_text_sha256": "CB4A5BF0E6D6FA89AA74A9C7576CD513F3311EC1E866AD490005AB9F22385C1E",
+    "before": "特别鸣谢",
+    "after": "Special Thanks",
+    "reason": "日文原版此行就是英文 Special Thanks，照原版保留；日文写「スペシャルサンクス」的行才译作「特别鸣谢」。"
+  },
+  {
+    "game": "tda01",
+    "id": "game_staff00222",
+    "source_text_sha256": "CB4A5BF0E6D6FA89AA74A9C7576CD513F3311EC1E866AD490005AB9F22385C1E",
+    "before": "特别鸣谢",
+    "after": "Special Thanks",
+    "reason": "日文原版此行就是英文 Special Thanks，照原版保留；日文写「スペシャルサンクス」的行才译作「特别鸣谢」。"
+  },
+  {
+    "game": "tda03",
+    "id": "tda03_staff00200",
+    "source_text_sha256": "CB4A5BF0E6D6FA89AA74A9C7576CD513F3311EC1E866AD490005AB9F22385C1E",
+    "before": "特别鸣谢",
+    "after": "Special Thanks",
+    "reason": "日文原版此行就是英文 Special Thanks，照原版保留；日文写「スペシャルサンクス」的行才译作「特别鸣谢」。"
   }
 ]

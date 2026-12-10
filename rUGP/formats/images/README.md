@@ -27,10 +27,10 @@ CRip008 kind 2 output is deliberately large and opaque; kind 3 supports draw rec
 
 ## First read-only decode
 
-Use the ICI [catalog tool](../../tools/catalog/README.md) first; do not guess an offset from readable bytes. Then pass the catalogued volume, `volume_offset`, exact `extent` and exact class/codec to the safe review decoder:
+Use the ICI [catalog tool](../../tools/catalog/README.md) first; do not guess an offset from readable bytes. Then pass the catalogued volume, `volume_offset`, exact `extent` and exact class/codec to the safe review decoder, `rugp-tools decode-record` (build it as [rUGP/native](../../native/README.md) describes):
 
 ```powershell
-python -m rUGP.tools.images.decode_record `
+rUGP/native/build/rugp-tools.exe decode-record `
   --source "X:\Game\example.rio.002" `
   --offset 0x123400 `
   --extent 0x5678 `

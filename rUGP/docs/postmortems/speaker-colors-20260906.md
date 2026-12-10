@@ -25,7 +25,7 @@ With saved-dialogue repair and speaker colours enabled together, the archive hoo
 
 ## Rebind text repairs instead of overwriting whole records
 
-Malformed `姓名【正文】` must be restored to `【姓名】「正文」`; a missing speaker wrapper must also be restored. Use `rebase_speaker_prefix_repairs.rebind_entries` against effective destination plaintext before `edit_native_fields`. It preserves current body wording and U+0003/U+000A decisions, rejects other drift, and treats already repaired fields as no-ops.
+Malformed `姓名【正文】` must be restored to `【姓名】「正文」`; a missing speaker wrapper must also be restored. Run `rugp-tools rebase-speaker-prefix-repairs` on the effective destination record and give its output entries to the native-field writer (`rugp-tools build-crsa-native-increment` or `build-crsa-native-volume-patch`). It preserves current body wording and U+0003/U+000A decisions, rejects other drift, and treats already repaired fields as no-ops.
 
 Do not copy an old complete RIO/RUO over newer layout work. PM later-volume edits retain the fixed-extent storage route. The known JP/EN speaker discrepancy is still separate from colour matching; see [source alignment](../../../docs/research/localization/source-alignment.md).
 

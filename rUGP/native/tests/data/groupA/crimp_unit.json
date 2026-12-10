@@ -1,0 +1,950 @@
+{
+ "example_record_hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+ "example_offsets": [
+  [
+   4,
+   16,
+   20
+  ],
+  [
+   20,
+   28,
+   55
+  ]
+ ],
+ "example_report": "{\"lossless_readback\": true, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\"}",
+ "decode": [
+  {
+   "name": "tagged_integer_not_fixed16",
+   "python_test": "CrimpCodecTests.test_four_bytes_are_tagged_integer_not_fixed16",
+   "hex": "3a04d401",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 7667982
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}",
+   "to_bytes": "3a04d401"
+  },
+  {
+   "name": "signed_boundary_-536870912",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "hex": "02000080",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": -536870912
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x80000002\", \"type\": \"tagged_integer\", \"value\": -536870912}",
+   "to_bytes": "02000080"
+  },
+  {
+   "name": "signed_boundary_-1",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "hex": "feffffff",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": -1
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0xFFFFFFFE\", \"type\": \"tagged_integer\", \"value\": -1}",
+   "to_bytes": "feffffff"
+  },
+  {
+   "name": "signed_boundary_0",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "hex": "02000000",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 0
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x00000002\", \"type\": \"tagged_integer\", \"value\": 0}",
+   "to_bytes": "02000000"
+  },
+  {
+   "name": "signed_boundary_1",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "hex": "06000000",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 1
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x00000006\", \"type\": \"tagged_integer\", \"value\": 1}",
+   "to_bytes": "06000000"
+  },
+  {
+   "name": "signed_boundary_536870911",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "hex": "feffff7f",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 536870911
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x7FFFFFFE\", \"type\": \"tagged_integer\", \"value\": 536870911}",
+   "to_bytes": "feffff7f"
+  },
+  {
+   "name": "vector_struct_roundtrip",
+   "python_test": "CrimpCodecTests.test_struct_components_are_preserved_without_unit_claim",
+   "hex": "040000001a2f00000a005f43566563746f723332ffffffff0000010000000080",
+   "offset": 0,
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CVector32",
+    "components": [
+     -1,
+     65536,
+     -2147483648
+    ]
+   },
+   "end": 32,
+   "as_dict": "{\"component_units\": \"not_established\", \"components_i32\": [-1, 65536, -2147483648], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CVector32\", \"type\": \"inline_struct\"}",
+   "to_bytes": "040000001a2f00000a005f43566563746f723332ffffffff0000010000000080"
+  },
+  {
+   "name": "unknown_tag_0",
+   "python_test": "CrimpCodecTests.test_unknown_tags_fail_instead_of_scalar_fallback",
+   "hex": "00000000",
+   "offset": 0,
+   "error": "unsupported CRimp value tag 0x00000000"
+  },
+  {
+   "name": "unknown_tag_1",
+   "python_test": "CrimpCodecTests.test_unknown_tags_fail_instead_of_scalar_fallback",
+   "hex": "01000000",
+   "offset": 0,
+   "error": "unsupported CRimp value tag 0x00000001"
+  },
+  {
+   "name": "unknown_tag_3",
+   "python_test": "CrimpCodecTests.test_unknown_tags_fail_instead_of_scalar_fallback",
+   "hex": "03000000",
+   "offset": 0,
+   "error": "unsupported CRimp value tag 0x00000003"
+  },
+  {
+   "name": "unknown_tag_8",
+   "python_test": "CrimpCodecTests.test_unknown_tags_fail_instead_of_scalar_fallback",
+   "hex": "08000000",
+   "offset": 0,
+   "error": "unsupported CRimp value tag 0x00000008"
+  },
+  {
+   "name": "changed_descriptor",
+   "python_test": "CrimpCodecTests.test_changed_inline_descriptor_or_type_fails",
+   "hex": "040000001b2f000009005f43506f696e74333200010e01e4d17500",
+   "offset": 0,
+   "error": "unsupported inline descriptor profile"
+  },
+  {
+   "name": "changed_struct_type",
+   "python_test": "CrimpCodecTests.test_changed_inline_descriptor_or_type_fails",
+   "hex": "040000001a2f000009005f556e6b6e6f776e3300010e01e4d17500",
+   "offset": 0,
+   "error": "unsupported inline struct type"
+  },
+  {
+   "name": "exporter_value_exact",
+   "python_test": "CrimpCodecTests.test_exporter_redecodes_wire_bytes_not_legacy_numeric_projection",
+   "hex": "3a04d401",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 7667982
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}",
+   "to_bytes": "3a04d401"
+  },
+  {
+   "name": "exporter_value_trailing",
+   "python_test": "CrimpCodecTests.test_exporter_redecodes_wire_bytes_not_legacy_numeric_projection",
+   "hex": "3a04d40100",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 7667982
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}",
+   "to_bytes": "3a04d401"
+  },
+  {
+   "name": "point_struct",
+   "hex": "040000001a2f000009005f43506f696e74333200010e01e4d17500",
+   "offset": 0,
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CPoint32",
+    "components": [
+     17694976,
+     7721444
+    ]
+   },
+   "end": 27,
+   "as_dict": "{\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}",
+   "to_bytes": "040000001a2f000009005f43506f696e74333200010e01e4d17500"
+  },
+  {
+   "name": "offset_inside_buffer",
+   "hex": "0000040000001a2f000009005f43506f696e74333200010e01e4d17500aa",
+   "offset": 2,
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CPoint32",
+    "components": [
+     17694976,
+     7721444
+    ]
+   },
+   "end": 29,
+   "as_dict": "{\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}",
+   "to_bytes": "040000001a2f000009005f43506f696e74333200010e01e4d17500"
+  },
+  {
+   "name": "negative_tag_word",
+   "hex": "feffffff",
+   "offset": 0,
+   "value": {
+    "kind": "tagged_integer",
+    "integer": -1
+   },
+   "end": 4,
+   "as_dict": "{\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0xFFFFFFFE\", \"type\": \"tagged_integer\", \"value\": -1}",
+   "to_bytes": "feffffff"
+  },
+  {
+   "name": "point_truncated_0",
+   "hex": "",
+   "offset": 0,
+   "error": "truncated CRimp value tag"
+  },
+  {
+   "name": "point_truncated_3",
+   "hex": "040000",
+   "offset": 0,
+   "error": "truncated CRimp value tag"
+  },
+  {
+   "name": "point_truncated_4",
+   "hex": "04000000",
+   "offset": 0,
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "point_truncated_9",
+   "hex": "040000001a2f000009",
+   "offset": 0,
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "point_truncated_10",
+   "hex": "040000001a2f00000900",
+   "offset": 0,
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "point_truncated_18",
+   "hex": "040000001a2f000009005f43506f696e7433",
+   "offset": 0,
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "point_truncated_26",
+   "hex": "040000001a2f000009005f43506f696e74333200010e01e4d175",
+   "offset": 0,
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "offset_past_end",
+   "hex": "040000001a2f000009005f43506f696e74333200010e01e4d17500",
+   "offset": 27,
+   "error": "truncated CRimp value tag"
+  },
+  {
+   "name": "offset_near_end",
+   "hex": "040000001a2f000009005f43506f696e74333200010e01e4d17500",
+   "offset": 24,
+   "error": "truncated CRimp value tag"
+  },
+  {
+   "name": "name_length_zero",
+   "hex": "040000001a2f000000005f43506f696e74333200010e01e4d17500",
+   "offset": 0,
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "name_length_65",
+   "hex": "040000001a2f000041005f43506f696e74333200010e01e4d175000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "offset": 0,
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "name_non_ascii",
+   "hex": "040000001a2f00000900ff43506f696e74333200010e01e4d17500",
+   "offset": 0,
+   "error": "non-ASCII inline type name"
+  },
+  {
+   "name": "name_vector_point_body",
+   "hex": "040000001a2f000009005f43566563746f723300010e01e4d175",
+   "offset": 0,
+   "error": "unsupported inline struct type"
+  }
+ ],
+ "encode": [
+  {
+   "name": "integer_out_of_range_-536870913",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "value": {
+    "kind": "tagged_integer",
+    "integer": -536870913
+   },
+   "error": "integer does not fit the signed 30-bit tagged representation"
+  },
+  {
+   "name": "integer_out_of_range_536870912",
+   "python_test": "CrimpCodecTests.test_signed_integer_boundaries",
+   "value": {
+    "kind": "tagged_integer",
+    "integer": 536870912
+   },
+   "error": "integer does not fit the signed 30-bit tagged representation"
+  },
+  {
+   "name": "integer_min",
+   "value": {
+    "kind": "tagged_integer",
+    "integer": -536870912
+   },
+   "hex": "02000080"
+  },
+  {
+   "name": "vector",
+   "python_test": "CrimpCodecTests.test_struct_components_are_preserved_without_unit_claim",
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CVector32",
+    "components": [
+     -1,
+     65536,
+     -2147483648
+    ]
+   },
+   "hex": "040000001a2f00000a005f43566563746f723332ffffffff0000010000000080"
+  },
+  {
+   "name": "component_too_large",
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CPoint32",
+    "components": [
+     2147483648,
+     0
+    ]
+   },
+   "error": "invalid raw struct components"
+  },
+  {
+   "name": "component_count_wrong",
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CVector32",
+    "components": [
+     1,
+     2
+    ]
+   },
+   "error": "invalid raw struct components"
+  },
+  {
+   "name": "unknown_struct",
+   "value": {
+    "kind": "inline_struct",
+    "struct_name": "_CRect32",
+    "components": [
+     1,
+     2
+    ]
+   },
+   "error": "unsupported CRimp value kind"
+  }
+ ],
+ "parse": [
+  {
+   "name": "example_roundtrip",
+   "python_test": "CrimpCodecTests.test_record_exact_byte_roundtrip_and_offsets",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "report": "{\"lossless_readback\": true, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"0D9835D933C02A9F980DC201E4688CD9691DB2A49FC255CDDC948263533567E3\", \"schema\": \"rugp-crimp-typed-properties/1\"}"
+  },
+  {
+   "name": "truncated_0",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_1",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_2",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "0004",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_3",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "000402",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_4",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_5",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200ff",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_6",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffe",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_7",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_8",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_9",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff0419",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_10",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_11",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a96",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_12",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e",
+   "error": "CRimp record size outside supported bounds"
+  },
+  {
+   "name": "truncated_13",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e96",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_14",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_15",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_16",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b970",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_17",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_18",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_19",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d4",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_20",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_21",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401ff",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_22",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffe",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_23",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_24",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff02",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_25",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_26",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_27",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b9",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_28",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_29",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b97004",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_30",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b9700400",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_31",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_32",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b97004000000",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "truncated_33",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a",
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "truncated_34",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f",
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "truncated_35",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f00",
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "truncated_36",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f0000",
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "truncated_37",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009",
+   "error": "truncated inline descriptor"
+  },
+  {
+   "name": "truncated_38",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f00000900",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_39",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_40",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_41",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f4350",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_42",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_43",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f69",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_44",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_45",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_46",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e7433",
+   "error": "invalid inline type name length"
+  },
+  {
+   "name": "truncated_47",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e743332",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_48",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_49",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e7433320001",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_50",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_51",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_52",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_53",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d1",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_54",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175",
+   "error": "truncated inline struct body"
+  },
+  {
+   "name": "truncated_55",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d17500",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_56",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d1750000",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_57",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_58",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d17500000005",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_59",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d1750000000500",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_60",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_61",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000ff",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_62",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffe",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "truncated_63",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "trailing_nul",
+   "python_test": "CrimpCodecTests.test_truncation_and_trailing_bytes_fail",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff0000",
+   "error": "unexpected post-map extent or trailing data"
+  },
+  {
+   "name": "header_mutation_1_3",
+   "python_test": "CrimpCodecTests.test_header_count_and_terminal_fail_closed",
+   "hex": "00030200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "error": "unsupported CRimp header profile"
+  },
+  {
+   "name": "header_mutation_2_3",
+   "python_test": "CrimpCodecTests.test_header_count_and_terminal_fail_closed",
+   "hex": "00040300fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "error": "missing short Unicode property name"
+  },
+  {
+   "name": "header_mutation_63_1",
+   "python_test": "CrimpCodecTests.test_header_count_and_terminal_fail_closed",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff01",
+   "error": "truncated Unicode property name"
+  },
+  {
+   "name": "marker_inside_struct",
+   "python_test": "CrimpCodecTests.test_marker_inside_struct_data_is_not_a_property_boundary",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e743332fffeff00070000000000050000fffeff00",
+   "report": "{\"lossless_readback\": true, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"標準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [16776959, 7], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 ff fe ff 00 07 00 00 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"1AA344C59DA93632AD5CCBA4F75CE45B4EBAAB16C4B331A0005C673675896797\", \"schema\": \"rugp-crimp-typed-properties/1\"}"
+  },
+  {
+   "name": "duplicate_names_in_wire",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff04196a966e9689b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "error": "empty or duplicate property name"
+  },
+  {
+   "name": "empty_name_in_wire",
+   "hex": "00040200fffeff003a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "error": "empty or duplicate property name"
+  },
+  {
+   "name": "extended_name_length",
+   "hex": "00040200fffeffff196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "error": "extended property-name length is outside this profile"
+  },
+  {
+   "name": "odd_surrogate_name",
+   "hex": "00040200fffeff0400d8966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "error": "invalid UTF-16 property name"
+  },
+  {
+   "name": "zero_properties",
+   "hex": "000400000000050000fffeff00",
+   "report": "{\"lossless_readback\": true, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [], \"property_count\": 0, \"record_bytes\": 13, \"record_sha256\": \"D3933ADA4114BDC6416455763D61BA4D0903EA0E2D055FD7FBDEB9E8A0453AD7\", \"schema\": \"rugp-crimp-typed-properties/1\"}"
+  },
+  {
+   "name": "nonempty_terminal",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff01",
+   "error": "truncated Unicode property name"
+  },
+  {
+   "name": "too_many_properties",
+   "hex": "00040110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "error": "property count exceeds remaining bytes"
+  },
+  {
+   "name": "nul_in_name",
+   "hex": "00040200fffeff040000966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00",
+   "report": "{\"lossless_readback\": true, \"post_map_bytes_hex\": \"00 00 05 00 00\", \"post_map_cache_identity_resolved\": false, \"properties\": [{\"decoded_value\": {\"semantic_units\": \"not_established\", \"tag_word_hex\": \"0x01D4043A\", \"type\": \"tagged_integer\", \"value\": 7667982}, \"end_offset\": 20, \"name\": \"\\u0000準視点\", \"name_offset\": 4, \"value_hex\": \"3a 04 d4 01\", \"value_kind\": \"tagged_integer\", \"value_offset\": 16}, {\"decoded_value\": {\"component_units\": \"not_established\", \"components_i32\": [17694976, 7721444], \"descriptor_hex\": \"1a 2f 00 00\", \"struct_name\": \"_CPoint32\", \"type\": \"inline_struct\"}, \"end_offset\": 55, \"name\": \"原点\", \"name_offset\": 20, \"value_hex\": \"04 00 00 00 1a 2f 00 00 09 00 5f 43 50 6f 69 6e 74 33 32 00 01 0e 01 e4 d1 75 00\", \"value_kind\": \"inline_struct\", \"value_offset\": 28}], \"property_count\": 2, \"record_bytes\": 64, \"record_sha256\": \"1B9F04088297EA6ECDED06BE053C10CC3A5429E0F865EC7800679464548589CD\", \"schema\": \"rugp-crimp-typed-properties/1\"}"
+  }
+ ],
+ "records": [
+  {
+   "name": "example",
+   "python_test": "CrimpCodecTests.test_record_exact_byte_roundtrip_and_offsets",
+   "properties": [
+    {
+     "name_utf16le": "196a966e9689b970",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 7667982
+     }
+    },
+    {
+     "name_utf16le": "9f53b970",
+     "value": {
+      "kind": "inline_struct",
+      "struct_name": "_CPoint32",
+      "components": [
+       17694976,
+       7721444
+      ]
+     }
+    }
+   ],
+   "post_map": "0000050000",
+   "hex": "00040200fffeff04196a966e9689b9703a04d401fffeff029f53b970040000001a2f000009005f43506f696e74333200010e01e4d175000000050000fffeff00"
+  },
+  {
+   "name": "duplicate_names",
+   "python_test": "CrimpCodecTests.test_duplicate_names_are_outside_bounded_profile",
+   "properties": [
+    {
+     "name_utf16le": "196a966e9689b970",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 7667982
+     }
+    },
+    {
+     "name_utf16le": "196a966e9689b970",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 7667982
+     }
+    }
+   ],
+   "post_map": "0000050000",
+   "error": "empty or duplicate property name"
+  },
+  {
+   "name": "empty_name",
+   "properties": [
+    {
+     "name_utf16le": "",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 7667982
+     }
+    }
+   ],
+   "post_map": "0000050000",
+   "error": "empty or duplicate property name"
+  },
+  {
+   "name": "long_name_254",
+   "properties": [
+    {
+     "name_utf16le": "78007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 7667982
+     }
+    }
+   ],
+   "post_map": "0000050000",
+   "hex": "00040100fffefffe780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078003a04d4010000050000fffeff00"
+  },
+  {
+   "name": "long_name_255",
+   "properties": [
+    {
+     "name_utf16le": "780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800780078007800",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 7667982
+     }
+    }
+   ],
+   "post_map": "0000050000",
+   "error": "extended property-name length is outside this profile"
+  },
+  {
+   "name": "bad_value",
+   "properties": [
+    {
+     "name_utf16le": "6100",
+     "value": {
+      "kind": "tagged_integer",
+      "integer": 536870912
+     }
+    }
+   ],
+   "post_map": "0000050000",
+   "error": "integer does not fit the signed 30-bit tagged representation"
+  }
+ ]
+}

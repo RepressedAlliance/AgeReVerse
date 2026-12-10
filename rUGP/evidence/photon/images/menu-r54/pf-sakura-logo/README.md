@@ -20,6 +20,8 @@
 
 ## 复现和接入
 
+这里的 `render_sakura.py` 是当时交付用的版本，已于 2026-12-09 移出主分支，最后版本见[提交 `4309290`](https://github.com/RepressedAlliance/AgeReVerse/tree/4309290513a766701d35b7c60f792832f031ef23/rUGP/evidence/photon/images/menu-r54/pf-sakura-logo)。现行配方在 [PF 篇章标题配方](../../../../../tools/images/photon_chapter_titles/README.md)。
+
 ```text
 python render_sakura.py <输入目录> <成品目录> --g449-font <GlowSansSC-Normal-ExtraBold.otf> --g452-font <GlowSansSC-Normal-Heavy.otf> --all-layouts
 ```
