@@ -7,7 +7,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `ui/tda00-uistring.zh-Hans.json` … `ui/tda03-uistring.zh-Hans.json` | 各作原版 `assets/data/epk/uistring.epk` 里的按钮、菜单、成就等界面文字。每行有 `id`、`label`、日文 `ja` 和中文 `zh_hans`；行数依次为 82、90、205、196 |
-| `ui/credit-name-corrections.json` | 片尾职员表人名的更正记录：作品、条目、原文哈希、改前、改后和理由 |
+| `ui/credit-name-corrections.json` | 片尾职员表的更正记录（人名与职位标题）：作品、条目、原文哈希、改前、改后和理由 |
 
 使用时注意：
 

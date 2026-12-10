@@ -62,7 +62,7 @@ python -m AGE2.tools.runtime.build_point_release --spec $spec `
 分页符，跳过标成 `structural_empty` 的结构记录。帝都的 CSV 保留运行时控制符，写回时按
 完整日文槽校验。修改文案时，保留已发布中文槽中的内嵌控制符。
 
-[历史差异表](text-carryovers.json)锁定 TDA01 两条拟声和 TDA02 三条片尾文案的 CSV 哈希及
+[历史差异表](text-carryovers.json)锁定 TDA02 两条片尾文案的 CSV 哈希及
 已发布中文槽哈希（每组依次为 CSV、发布槽）。两边都仍匹配时沿用已发布字样。修改这类行
 时仍须保留发布槽里的控制符；若要采用表中现有字样，先复核控制符，再移除对应差异记录。
 包内其他姓名、选项、注音、UI 等沿用基线。安装器更新 `manifest.json` 和

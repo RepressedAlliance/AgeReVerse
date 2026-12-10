@@ -1,6 +1,6 @@
 {
   "bulk_official_dialogue_included": false,
-  "output_bytes": 1729917,
+  "output_bytes": 1729922,
   "output_columns": [
     "call_order",
     "id",
@@ -11,7 +11,7 @@
     "record_kind",
     "cn_text"
   ],
-  "output_sha256": "B36F5C4FD65F960DA3EEA07083BB09BEE3863A93DD134686718C2DFF8CA19884",
+  "output_sha256": "3058DED0E5FF86CEC6E092050A4D11F5CC4B40C206AD1A1BC871B5906F8F3E56",
   "record_kinds": {
     "text": 6910,
     "structural_empty": 3
