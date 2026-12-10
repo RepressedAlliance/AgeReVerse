@@ -540,7 +540,7 @@ def main() -> int:
     parser.add_argument("--slot-chapter-names", action="store_true",
                         help="Normalize historical PF/PM UUC chapter titles on the pinned Steam hosts")
     parser.add_argument("--empty-slot-label", action="store_true",
-                        help="Localize the empty-slot label in a staged Photon 0.2.2 runtime")
+                        help="Restore the original NO DATA empty-slot label in a staged Photon 0.2.2 runtime")
     parser.add_argument("--speaker-color-candidate", action="store_true",
                         help="Opt in to the unapproved speaker-name lookup candidate for live sampling")
     parser.add_argument('--pm-font-candidate', action='store_true',
