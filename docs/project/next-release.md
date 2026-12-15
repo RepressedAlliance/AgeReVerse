@@ -8,7 +8,8 @@
 
 ### 帝都燃烧篇
 
-- 中文模式下，竖版读档画面右下角重新显示「BACK／返回」。改动在运行库里，0.3.2 的说明草稿是 [imperial-capital-burns-BETA-0.3.2.md](../../AGE2/games/imperial-capital-burns/releases/imperial-capital-burns-BETA-0.3.2.md)。
+- 修正琵琶湖舰队等 7 个场景中 19 张背景语音字幕的位置（[#89](https://github.com/RepressedAlliance/AgeReVerse/issues/89)）。原版和本地化脚本同步调整纵坐标，保留原图、对白和播放时序。
+- 竖版读档布局补齐中文槽位，右下角重新显示「BACK／返回」。两项改动均由 [0.3.2 构建配置](../../AGE2/packaging/releases/point/tm-BETA-0.3.2.json) 生成，见 [0.3.2 发布说明草稿](../../AGE2/games/imperial-capital-burns/releases/imperial-capital-burns-BETA-0.3.2.md)。
 
 ### 光子之花、光子旋律
 
@@ -33,7 +34,7 @@
 2. **光子要连文本资源一起打包。** 0.2.2 草稿是只换 DLL 的小版本，文本资源沿用 0.2.1。上面 9 条系统文字只改在表里，只换 DLL 不会生效。
 3. **TDA 要重新生成剧情卡图片**，并重新打包四部的文本。
 4. **实机验收**，至少看这些：
-   - 帝都燃烧篇：中文模式下竖版读档的「BACK／返回」。
+   - 帝都燃烧篇：小泽提督说「安倍参谋……」时，横屏、超宽和竖屏下都要完整显示两行背景语音字幕，下一句清除。山城特写的两句字幕应避开眼睛和底部对白。从标题和剧情菜单进入竖版读档，点击「BACK／返回」应各自回到上一层。
    - 光子两作：切图像语言后退出重启，选择是否保留；中文和日文文本语言下，空档位是否都显示 `NO DATA`。
    - TDA00：存档、读档栏的章节名；TDA00～03 片尾 `Special Thanks` 一行。
    - TDA03：2006 年 2 月 18 日核爆一节的两次倒数；TDA00～03 改过的剧情卡。
