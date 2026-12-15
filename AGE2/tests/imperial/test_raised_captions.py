@@ -19,6 +19,8 @@ class RaisedCaptionTests(unittest.TestCase):
         scenes = [[32, 33, 34, 34], [39, 39, 40, 41], [59, 60, 61, 61, 61, 62],
                   [63], [73], [81, 81], [92, 92, 93, 93, 94, 95, 96, 97]]
         single = {32, 33, 34, 39, 41, 59, 60, 62, 92, 94}
+        positions = {n: -2084 for n in single}
+        positions.update({73: -2008, 95: -1732, 96: -1732})
         unchanged = (tag(79, -1550) + b'<message text="$game_t04336"/>'
                      b'<chara img_base="" pos="0,-2170,723"/>')
         expected = {}
@@ -32,7 +34,7 @@ class RaisedCaptionTests(unittest.TestCase):
                     y = -2170 if index == 5 else -2145
                     source.writestr(name, unchanged + b''.join(tag(n, y) for n in scene))
                     expected[name] = unchanged + b''.join(
-                        tag(n, -2084 if n in single else -2008 if n == 73 else -2046)
+                        tag(n, positions.get(n, -2046))
                         for n in scene)
             self.assertEqual(edit_raised_captions(source), expected)
 

@@ -16,6 +16,9 @@ POSITION = re.compile(rb'\spos="0,(-?\d+),723"')
 # The widest game viewport crops about 65 px off each vertical edge.
 BASE_Y = -1550
 TOP = 96
+# In the two overlapping helmet close-ups the eyes occupy the top band.
+# Keep the captions below the face and clear of the dialogue at the bottom.
+BELOW_FACE = {b'add_telop_95', b'add_telop_96'}
 
 
 def edit_raised_captions(source):
@@ -30,7 +33,8 @@ def edit_raised_captions(source):
             box = image.getbbox()
             if image.size != (1280, 720) or not box or box[3] != 673:
                 raise ValueError(f'Unexpected TM caption layout: {path}')
-            return str(BASE_Y + TOP - box[1]).encode('ascii')
+            top = 410 if asset in BELOW_FACE else TOP
+            return str(BASE_Y + top - box[1]).encode('ascii')
 
     def adjust(match):
         nonlocal calls
