@@ -5,7 +5,7 @@
 | 规格 | 新版 | 基线 | 变化 |
 | --- | --- | --- | --- |
 | [tm-BETA-0.3.1.json](tm-BETA-0.3.1.json) | 帝都燃烧篇 BETA 0.3.1 | BETA 0.3.0 | 1 张人名卡，10 个布局文件里的 32 处中文图路径 |
-| [tm-BETA-0.3.2.json](tm-BETA-0.3.2.json) | 帝都燃烧篇 BETA 0.3.2 | BETA 0.3.1 | 新增原版 `load_v.gut` 的中文返回按钮路径修正 |
+| [tm-BETA-0.3.2.json](tm-BETA-0.3.2.json) | 帝都燃烧篇 BETA 0.3.2 | BETA 0.3.1 | 修正上方字幕裁切及竖版读档的中文返回按钮 |
 
 从仓库根目录运行。需要 Windows x64、CPython 3.12、`AGE2/requirements.txt` 及
 .NET Framework 4.x 的 x64 C# 编译器。输入是规格里锁定 SHA-256 的上一版正式 ZIP。
@@ -74,6 +74,10 @@ python -m AGE2.tools.runtime.build_point_release --spec $spec `
 会检查 `data_spec*/gui/layers` 下的每个布局，把指向共用 `data/gui/textures` 的中文图槽
 改回日文图所在的本作目录；目标图不存在时构建失败。运行脚本、原版程序差分和其他资源
 都沿用基线。
+
+帝都 0.3.2 的 `repair_tm_raised_captions` 按 0.3.1 包内中文图的可见上沿定位字幕。
+构建会同时更新 `scr/` 与 `scr/localized/` 下对应的 7 组 XML，只修改抬高字幕的 Y 坐标。
+复查时在琵琶湖舰队一节等小泽提督说「安倍参谋……」，确认上方两行完整，切到「是……」时消失。
 
 帝都 0.3.2 的基线缺少 `load_v.gut` 的松散覆盖。先从自己 Steam 安装的 `obb/pack.bin`
 提取该文件，使用 [第三方来源说明](../../../../docs/legal/THIRD_PARTY.md) 中固定版本和 SHA-256 的

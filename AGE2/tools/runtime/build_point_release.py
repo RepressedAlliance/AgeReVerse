@@ -84,7 +84,13 @@ def write_payload(source, output, spec, original_layout_root=None):
     if spec.get('text'):
         game = IMPERIAL if spec['game'] == 'tm' else spec['game']
         text = edit_text(source, game, AGE2.parent / translation_path(game))
-    resources = {**images, **layouts, **text}
+    captions = {}
+    if spec.get('repair_tm_raised_captions'):
+        if (spec['game'], baseline['version']) != ('tm', 'BETA 0.3.1'):
+            raise ValueError('Raised caption repair requires TM BETA 0.3.1')
+        from .imperial_telops import edit_raised_captions
+        captions = edit_raised_captions(source)
+    resources = {**images, **layouts, **text, **captions}
     if not images.keys() <= paths:
         raise ValueError('An image replacement is not part of the baseline payload')
     if RUNTIME in resources:
