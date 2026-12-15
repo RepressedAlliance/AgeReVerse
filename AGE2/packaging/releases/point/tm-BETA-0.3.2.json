@@ -12,7 +12,9 @@
   "repair_missing_gui_locale_slots": {
     "root/assets/data_spec/gui/layers/load_v.gut": "ef82cda2de0a4f2bbf1add91397ff10181757f216e6ab4087c6287a231eae2af"
   },
+  "repair_tm_raised_captions": true,
   "readme_notes": [
+    "修正琵琶湖舰队等场景中，画面上方的背景语音字幕被裁切的问题。",
     "修正竖版读档画面右下角不显示橙色「BACK／返回」按钮的问题。"
   ]
 }
