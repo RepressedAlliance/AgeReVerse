@@ -7,7 +7,7 @@
 ### 最新追加发布
 
 - 光子之花和光子旋律于 2026-12-08（UTC）发布 BETA 0.2.1。
-- 帝都燃烧篇于 2026-12-09（UTC）发布 BETA 0.3.1。
+- 帝都燃烧篇于 2026-12-15（UTC）发布 BETA 0.3.2。
 
 ### GitHub 补丁版本总表
 
@@ -15,6 +15,7 @@
 
 | GitHub 发布日期（UTC） | 作品 | Release tag |
 | --- | --- | --- |
+| 2026-12-15 | 帝都燃烧篇 | [`imperial-capital-burns-BETA-0.3.2`](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.2) |
 | 2026-12-09 | 帝都燃烧篇 | [`imperial-capital-burns-BETA-0.3.1`](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/imperial-capital-burns-BETA-0.3.1) |
 | 2026-12-08 | 光子旋律 | [`pm-BETA-0.2.1`](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pm-BETA-0.2.1) |
 | 2026-12-08 | 光子之花 | [`pf-BETA-0.2.1`](https://github.com/RepressedAlliance/AgeReVerse/releases/tag/pf-BETA-0.2.1) |
