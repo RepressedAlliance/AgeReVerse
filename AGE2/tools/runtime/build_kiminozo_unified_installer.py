@@ -25,7 +25,7 @@ def write_deck_entry(installer, sha256):
     code = template.replace("'@INSTALLER@'", repr(installer.name)).replace("'@SHA256@'", repr(sha256))
     compile(code, launcher.name, 'exec')
     launcher.write_text(code, encoding='utf-8', newline='\n')
-    desktop.write_text((source / desktop.name).read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+    desktop.write_text((source / (desktop.name + '.txt')).read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
     return {file.name: digest(file) for file in (launcher, desktop)}
 
 

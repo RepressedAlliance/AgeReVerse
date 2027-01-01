@@ -30,4 +30,4 @@ python AGE2/tools/runtime/build_kiminozo_unified_installer.py --staging <完整�
 python AGE2/tests/packaging/run_kiminozo_deck_tests.py
 ```
 
-只分发输出目录中生成的安装器、两份入口文件和玩家说明。脚本模板中的文件名和 SHA-256 在构建时填入。每次重新构建安装器都需重新生成入口。ZIP 保留 UTF-8、LF 和桌面文件的可执行权限。构建报告和私有暂存目录留在本地。
+仓库中的 [Steam-Deck.desktop.txt](Steam-Deck.desktop.txt) 是文本模板。构建时生成可执行的桌面入口 `Steam-Deck.desktop`。分发时随安装器附上两份生成的入口文件、玩家说明和许可声明。脚本模板中的文件名和 SHA-256 在构建时填入。每次重新构建安装器都需重新生成入口。ZIP 保留 UTF-8、LF 和桌面文件的可执行权限。构建报告和私有暂存目录留在本地。
