@@ -92,11 +92,11 @@ class Component:
             require(native.count(old) == 2 and self.data(GUI + special) == native.replace(
                 old, old.replace(b'_ja', b'_zh')), 'review EER theater empty slots')
 
-    def exit_compatibility(self):
-        hook = Path(__file__).resolve().parents[2] / 'runtime/hooks/kiminozo_exit.js'
+    def runtime_fix(self, name):
+        hook = Path(__file__).resolve().parents[2] / 'runtime/hooks' / f'kiminozo_{name}.js'
         fragment = hook.read_text(encoding='utf-8').strip()
         script = self.data('game/age2-cn.js').decode('utf-8-sig').replace('\r\n', '\n')
-        require(script.count(fragment) == 1, 'expected the reviewed render-thread exit fix exactly once')
+        require(script.count(fragment) == 1, f'expected the reviewed {name} fix exactly once')
 
     def voice(self, orientation):
         root = ET.fromstring(self.data(GUI + 'advance_option_' + orientation + '.gut'))
@@ -138,14 +138,14 @@ def run(stage):
         tests.extend(('KZ-04', component.voice, (side,)) for side in ('h', 'v'))
         if edition in GALLERY:
             tests.extend([('KZ-03', component.gallery, (edition,)), ('KZ-06', component.empty_slots, (edition,))])
-        tests.append(('KZ-07', component.exit_compatibility, ()))
+        tests.extend([('KZ-07', component.runtime_fix, ('exit',)), ('KZ-08', component.runtime_fix, ('window',))])
         for code, check, args in tests:
             detail = ''
             try:
                 check(*args)
             except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
                 detail = type(exc).__name__ + ' ' + str(exc)
-            results.append((edition, code, check.__name__ + ('_' + args[0] if code == 'KZ-04' else ''), detail))
+            results.append((edition, code, check.__name__ + ('_' + args[0] if code in ('KZ-04', 'KZ-07', 'KZ-08') else ''), detail))
     return results
 
 

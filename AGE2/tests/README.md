@@ -37,7 +37,7 @@ python AGE2/tests/packaging/run_kiminozo_deck_tests.py
 
 `run_kiminozo_deck_tests.py` 使用模拟的 Steam 库检查桌面入口、校验值、进程占用、Proton 映射和异常目录。脚本不会启动 Steam 或调用 Proton。实机范围单独记录。
 
-运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 可在无游戏的环境下模拟 RTSS 图层与 DirectX 着色器转换组件的延迟加载和缺失情况。打包检查还会确认三个组件的运行脚本都包含且仅包含一次对应的[退出修正](../runtime/README.md#君望关闭窗口后仍在运行)。
+运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 可在无游戏的环境下模拟 RTSS 图层与 DirectX 着色器转换组件的延迟加载和缺失情况。运行 `node AGE2/tests/packaging/test_kiminozo_window.cjs` 可检查全屏切回窗口的调用顺序和适用范围。打包检查还会确认三个组件的运行脚本中各有一份对应的[退出和窗口修正](../runtime/README.md#君望关闭窗口后仍在运行)。
 
 每次构建统一包时，另用 Python 3.11 或更新版本检查本地暂存目录。安装器展开后也可再查一次。将下方路径换成含 `manifest.json`、`variants` 和 `kiminoaz` 的目录。
 
@@ -45,6 +45,6 @@ python AGE2/tests/packaging/run_kiminozo_deck_tests.py
 python -B -X utf8 AGE2/tests/packaging/check_kiminozo_resources.py --staging 'D:\KimiNozo\staging'
 ```
 
-此项使用维护者本地持有的资源，不在公开 CI 中运行。它按组件核对餐厅制服图及定位文件、书架背景、鉴赏选图范围、翻页语音选项、鸽群拟声字、鉴赏空位的语种和退出修正。退出码 1 表示需要复核。正式 1.0.0 预期检出六类显示差异和缺少退出修正。
+此项使用维护者本地持有的资源，不在公开 CI 中运行。它按组件核对餐厅制服图及定位文件、书架背景、鉴赏选图范围、翻页语音选项、鸽群拟声字、鉴赏空位的语种、退出和窗口修正。退出码 1 表示需要复核。正式 1.0.0 预期检出六类显示差异和缺少两项运行修正。
 
 图片或鉴赏列表有意更新时，先核查同一镜头、不同光线和同一进程的语言切换，确认内容后再更新测试中的摘要。文本长度或字体变更时，同步核对 `voice` 使用的三档字数和可用范围。这个脚本只读清单指定的文件，无法判断游戏实际显示效果、解锁情况或行文质量。

@@ -1,6 +1,6 @@
 # AGE2 独立中文运行时
 
-本目录保存 Steam 帝都燃烧、TDA00–03 的版本专用运行时源码及《君望》的退出兼容处理。
+本目录保存 Steam 帝都燃烧、TDA00–03 的版本专用运行时源码及《君望》的退出和窗口兼容处理。
 源码包含中文语言、资源选择、正文排版、字体缓存与存档摘要修正。挂钩和配置按游戏版本绑定，完整内容与实机覆盖范围见[适用范围](../docs/limitations.md)。
 
 ## 君望关闭窗口后仍在运行
@@ -10,6 +10,14 @@
 构建中文资源时，在 EE、社区 EER、AEC+ 各自的 `age2-cn.js` 初始化块中加入一次 [kiminozo_exit.js](hooks/kiminozo_exit.js)，再生成组件清单。脚本启动后每 250 毫秒用 [GetModuleHandleExW](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw) 查询一次，最多 120 次。分别查询 `RTSSVkLayer64.dll` 和 `dxilconv.dll`。每找到一个已加载的模块就为当前游戏保留一个引用到进程结束，随即停止查询该模块。这样渲染线程退出时不必卸载最后一份引用。脚本不加载新 DLL，也不修改 RTSS、Steam 或系统的设置。
 
 在仓库根目录运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 检查两个模块的加载顺序、缺失和超时行为。实机用有图层和无图层的环境分别验证标题退出、读档后退出和重新启动，核对 Steam 已停止跟踪游戏进程。其他原因引起的退出异常需另行定位。
+
+## 君望从全屏返回窗口后无法使用播放控制
+
+日文 EE 和 AEC+、中文 EE 和 EER 都在 Windows 上复现过。先进入剧情，再到设置中打开全屏并关掉。回到剧情，台词可以继续，底部的自动播放和快进面板却点不开。旧版本可先用标题栏最大化再还原窗口。
+
+原程序在恢复边框前后各执行了一次窗口还原。第一次用无边框时的尺寸触发重新布局，画面和可点击范围出现偏差。构建时把 [kiminozo_window.js](hooks/kiminozo_window.js) 接在上述退出修正后面。它只对已核对的 Windows 引擎生效。第一次调用 [ShowWindow](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-showwindow) 时保留最大化状态，交给原程序恢复边框后再还原。其他调用、未知版本和 Wine / Proton 均保持原行为。
+
+运行 `node AGE2/tests/packaging/test_kiminozo_window.cjs` 检查适用范围和还原顺序。游戏内需验证切换前后同一位置均能打开面板，自动播放和快进都能开启及停止，右侧菜单仍可用。
 
 ## 加载流程
 
