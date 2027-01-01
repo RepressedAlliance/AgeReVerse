@@ -2,7 +2,7 @@
 
 [返回 AGE2](../README.md) · [工具](../tools/README.md) · [CI 检查范围](../../docs/project/ci-checks.md)
 
-这些测试只用合成数据和仓库里的公开表，不需要安装游戏。它们证明格式分支和数据结构没有退化，不代替真实版本的安装、显示和全路线实机检查。
+自动测试只用合成数据和仓库里的公开表，不需要安装游戏。它们检查格式分支和数据结构。安装、显示和各路线演出还需实机验证。
 
 在仓库根目录运行（CI 跑的就是这一条）：
 
@@ -31,3 +31,15 @@ python AGE2/tests/packaging/run_kiminozo_installer_tests.py
 ```
 
 它们只在新建的临时目录里操作，不碰 Steam、AppData 或存档。详细说明见[运行时技术说明](../runtime/README.md)和 [Windows 安装工具说明](../packaging/windows/README.md)。
+
+### 君望后续版本的打包检查
+
+每次构建统一包时，另用 Python 3.11 或更新版本检查本地暂存目录。安装器展开后也可再查一次。将下方路径换成含 `manifest.json`、`variants` 和 `kiminoaz` 的目录。
+
+```powershell
+python -B -X utf8 AGE2/tests/packaging/check_kiminozo_resources.py --staging 'D:\KimiNozo\staging'
+```
+
+此项使用维护者本地持有的资源，不在公开 CI 中运行。它按组件核对餐厅制服图及定位文件、书架背景、鉴赏选图范围、翻页语音选项、鸽群拟声字和鉴赏空位的语种。退出码 1 表示需要复核。正式 1.0.0 可用于重现实例，预期会检出上述六类差异。
+
+图片或鉴赏列表有意更新时，先核查同一镜头、不同光线和同一进程的语言切换，确认内容后再更新测试中的摘要。文本长度或字体变更时，同步核对 `voice` 使用的三档字数和可用范围。这个脚本只读清单指定的文件，无法判断游戏实际显示效果、解锁情况或行文质量。
