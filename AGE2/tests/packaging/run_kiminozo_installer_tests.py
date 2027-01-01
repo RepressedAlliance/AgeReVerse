@@ -183,6 +183,22 @@ def main():
         assert (profile / 'ancr' / part / 'data/user/savedata.bin').read_bytes() == b'PLAYER-SAVE'
         assert all(not (game / part / name).exists() for name in RUNTIME)
 
+    # Reproduce the path length that previously allowed installation (258)
+    # but failed the bundle recovery (268) after AEC+ was interrupted.
+    suffix = Path('game/kiminozs/.age2-cn/transactions/00000000000000-00000000/new/kiminozs-win64vc14-release.exe')
+    length = 258 - len(str(work / suffix)) - 1
+    assert length > 0, 'run from a shorter checkout'
+    package, game, profile = fixture(work, 'r' * length, 0, True)
+    for part in ('kiminozs', 'kiminoaz'):
+        write(profile / 'ancr' / part / 'data/root/previous.txt', b'OLD-ROOT')
+    before = snapshot(game, profile)
+    run('deep-path-aec-failure-restores-both', ['rollback', package, game, profile])
+    for path, digest in before.items():
+        assert sha(Path(path).read_bytes()) == digest, path
+    for part in ('kiminozs', 'kiminoaz'):
+        assert not any((game / part / name).exists() for name in RUNTIME)
+        assert not (profile / 'ancr' / part / 'data/root/assets/probe.txt').exists()
+
     package, game, profile = fixture(work, 'version-mismatch')
     metadata = package / 'kiminoaz/manifest.json'
     value = json.loads(metadata.read_text('utf-8'))
