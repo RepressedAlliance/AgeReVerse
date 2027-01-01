@@ -5,9 +5,10 @@ const vm = require('node:vm');
 const path = require('node:path');
 const script = fs.readFileSync(path.join(__dirname, '../../runtime/hooks/kiminozo_exit.js'), 'utf8');
 
+const modules = ['RTSSVkLayer64.dll', 'dxilconv.dll'];
 function run(game, appearsAt, platform = 'windows', hasApi = true) {
   const queue = [];
-  let calls = 0, references = 0;
+  const calls = [0, 0], references = [0, 0];
   vm.runInNewContext(script, {
     CONFIG: {game},
     Process: {
@@ -27,10 +28,11 @@ function run(game, appearsAt, platform = 'windows', hasApi = true) {
       assert.deepEqual([...args], ['uint', 'pointer', 'pointer']);
       return (flags, name, ptr) => {
         assert.equal(flags, 0);
-        assert.equal(name, 'RTSSVkLayer64.dll');
+        const index = modules.indexOf(name);
+        assert.notEqual(index, -1);
         assert.equal(ptr.size, 8);
-        if (++calls < appearsAt) return 0;
-        references++;
+        if (++calls[index] < appearsAt[index]) return 0;
+        references[index]++;
         return 1;
       };
     },
@@ -40,18 +42,25 @@ function run(game, appearsAt, platform = 'windows', hasApi = true) {
       queue.push(fn);
     }
   });
-  assert.equal(calls, 0, 'must not wait for Vulkan during script initialization');
+  assert.deepEqual(calls, [0, 0], 'do not block startup');
+  let ticks = 0;
   while (queue.length) {
-    assert.ok(calls < 120, 'must stop on machines without the overlay');
+    assert.ok(++ticks <= 120, 'stop even when modules are absent');
     queue.shift()();
   }
-  return [calls, references];
+  return [calls, references, ticks];
 }
+const inactive = [[0, 0], [0, 0], 0];
 for (const game of ['kiminozs', 'kiminoaz']) {
-  for (const attempt of [1, 19, 120]) assert.deepEqual(run(game, attempt), [attempt, 1]);
-  assert.deepEqual(run(game, Infinity), [120, 0]);
-  assert.deepEqual(run(game, 1, 'windows', false), [0, 0]);
-  assert.deepEqual(run(game, 1, 'linux'), [0, 0]);
+  for (const layer of [1, 19, 120, Infinity]) {
+    for (const converter of [1, 25, 120, Infinity]) {
+      const times = [layer, converter];
+      const calls = times.map(t => Math.min(t, 120));
+      assert.deepEqual(run(game, times), [calls, times.map(t => Number(t <= 120)), Math.max(...calls)]);
+    }
+  }
+  assert.deepEqual(run(game, [1, 1], 'windows', false), inactive);
+  assert.deepEqual(run(game, [1, 1], 'linux'), inactive);
 }
-assert.deepEqual(run('tda00', 1), [0, 0]);
+assert.deepEqual(run('tda00', [1, 1]), inactive);
 console.log('KimiNozo exit checks passed');

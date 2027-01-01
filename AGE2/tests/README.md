@@ -37,7 +37,7 @@ python AGE2/tests/packaging/run_kiminozo_deck_tests.py
 
 `run_kiminozo_deck_tests.py` 使用模拟的 Steam 库检查桌面入口、校验值、进程占用、Proton 映射和异常目录。脚本不会启动 Steam 或调用 Proton。实机范围单独记录。
 
-运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 可在无游戏的环境下模拟 RTSS 图层加载及未加载两种情况。打包检查还会确认三个组件的运行脚本都包含且仅包含一次对应的[退出修正](../runtime/README.md#君望关闭窗口后仍在运行)。
+运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 可在无游戏的环境下模拟 RTSS 图层与 DirectX 着色器转换组件的延迟加载和缺失情况。打包检查还会确认三个组件的运行脚本都包含且仅包含一次对应的[退出修正](../runtime/README.md#君望关闭窗口后仍在运行)。
 
 每次构建统一包时，另用 Python 3.11 或更新版本检查本地暂存目录。安装器展开后也可再查一次。将下方路径换成含 `manifest.json`、`variants` 和 `kiminoaz` 的目录。
 

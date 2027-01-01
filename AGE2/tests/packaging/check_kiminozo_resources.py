@@ -96,7 +96,7 @@ class Component:
         hook = Path(__file__).resolve().parents[2] / 'runtime/hooks/kiminozo_exit.js'
         fragment = hook.read_text(encoding='utf-8').strip()
         script = self.data('game/age2-cn.js').decode('utf-8-sig').replace('\r\n', '\n')
-        require(script.count(fragment) == 1, 'expected the reviewed RTSS exit fix exactly once')
+        require(script.count(fragment) == 1, 'expected the reviewed render-thread exit fix exactly once')
 
     def voice(self, orientation):
         root = ET.fromstring(self.data(GUI + 'advance_option_' + orientation + '.gut'))

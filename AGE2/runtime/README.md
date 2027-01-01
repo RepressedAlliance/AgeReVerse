@@ -5,11 +5,11 @@
 
 ## 君望关闭窗口后仍在运行
 
-本篇与 AEC+ 退出时，主线程会持有 C 运行库的退出锁并等待渲染线程。若渲染线程同时卸载 RTSS 的 Vulkan 图层并请求同一把锁，窗口虽已关闭，Steam 仍在计时。
+本篇与 AEC+ 退出时，主线程会持有 C 运行库的退出锁并等待渲染线程。若渲染线程在卸载 RTSS 的 Vulkan 图层或 DirectX 着色器转换组件时请求同一把锁，窗口虽已关闭，Steam 仍在计时。
 
-构建中文资源时，在 EE、社区 EER、AEC+ 各自的 `age2-cn.js` 初始化块中加入一次 [kiminozo_exit.js](hooks/kiminozo_exit.js)，再生成组件清单。脚本启动后每 250 毫秒用 [GetModuleHandleExW](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw) 查询一次，最多 120 次。找到已经加载的 `RTSSVkLayer64.dll` 后，为当前游戏持有一个引用直到进程结束，随即停止查询。这样渲染线程退出时不必卸载最后一份引用。脚本不加载新 DLL，也不修改 RTSS、Steam 或系统的设置。
+构建中文资源时，在 EE、社区 EER、AEC+ 各自的 `age2-cn.js` 初始化块中加入一次 [kiminozo_exit.js](hooks/kiminozo_exit.js)，再生成组件清单。脚本启动后每 250 毫秒用 [GetModuleHandleExW](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw) 查询一次，最多 120 次。分别查询 `RTSSVkLayer64.dll` 和 `dxilconv.dll`。每找到一个已加载的模块就为当前游戏保留一个引用到进程结束，随即停止查询该模块。这样渲染线程退出时不必卸载最后一份引用。脚本不加载新 DLL，也不修改 RTSS、Steam 或系统的设置。
 
-在仓库根目录运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 检查启动、延迟加载及无图层分支。实机用有图层和无图层的环境分别验证标题退出、读档后退出和重新启动，核对 Steam 已停止跟踪游戏进程。其他原因引起的退出异常需另行定位。
+在仓库根目录运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 检查两个模块的加载顺序、缺失和超时行为。实机用有图层和无图层的环境分别验证标题退出、读档后退出和重新启动，核对 Steam 已停止跟踪游戏进程。其他原因引起的退出异常需另行定位。
 
 ## 加载流程
 
