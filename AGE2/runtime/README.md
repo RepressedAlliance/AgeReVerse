@@ -1,7 +1,15 @@
 # AGE2 独立中文运行时
 
-本目录保存 Steam 帝都燃烧与 TDA00–03 的版本专用运行时源码。
+本目录保存 Steam 帝都燃烧、TDA00–03 的版本专用运行时源码及《君望》的退出兼容处理。
 源码包含中文语言、资源选择、正文排版、字体缓存与存档摘要修正。挂钩和配置按游戏版本绑定，完整内容与实机覆盖范围见[适用范围](../docs/limitations.md)。
+
+## 君望关闭窗口后仍在运行
+
+本篇与 AEC+ 退出时，主线程会持有 C 运行库的退出锁并等待渲染线程。若渲染线程同时卸载 RTSS 的 Vulkan 图层并请求同一把锁，窗口虽已关闭，Steam 仍在计时。
+
+构建中文资源时，在 EE、社区 EER、AEC+ 各自的 `age2-cn.js` 初始化块中加入一次 [kiminozo_exit.js](hooks/kiminozo_exit.js)，再生成组件清单。脚本启动后每 250 毫秒用 [GetModuleHandleExW](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw) 查询一次，最多 120 次。找到已经加载的 `RTSSVkLayer64.dll` 后，为当前游戏持有一个引用直到进程结束，随即停止查询。这样渲染线程退出时不必卸载最后一份引用。脚本不加载新 DLL，也不修改 RTSS、Steam 或系统的设置。
+
+在仓库根目录运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 检查启动、延迟加载及无图层分支。实机用有图层和无图层的环境分别验证标题退出、读档后退出和重新启动，核对 Steam 已停止跟踪游戏进程。其他原因引起的退出异常需另行定位。
 
 ## 加载流程
 

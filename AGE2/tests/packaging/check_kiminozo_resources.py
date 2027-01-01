@@ -92,6 +92,12 @@ class Component:
             require(native.count(old) == 2 and self.data(GUI + special) == native.replace(
                 old, old.replace(b'_ja', b'_zh')), 'review EER theater empty slots')
 
+    def exit_compatibility(self):
+        hook = Path(__file__).resolve().parents[2] / 'runtime/hooks/kiminozo_exit.js'
+        fragment = hook.read_text(encoding='utf-8').strip()
+        script = self.data('game/age2-cn.js').decode('utf-8-sig').replace('\r\n', '\n')
+        require(script.count(fragment) == 1, 'expected the reviewed RTSS exit fix exactly once')
+
     def voice(self, orientation):
         root = ET.fromstring(self.data(GUI + 'advance_option_' + orientation + '.gut'))
         sliders = [x for x in root.iter('MagneticSliderComponentNode') if x.findtext('Tag') == 'vost']
@@ -132,6 +138,7 @@ def run(stage):
         tests.extend(('KZ-04', component.voice, (side,)) for side in ('h', 'v'))
         if edition in GALLERY:
             tests.extend([('KZ-03', component.gallery, (edition,)), ('KZ-06', component.empty_slots, (edition,))])
+        tests.append(('KZ-07', component.exit_compatibility, ()))
         for code, check, args in tests:
             detail = ''
             try:
