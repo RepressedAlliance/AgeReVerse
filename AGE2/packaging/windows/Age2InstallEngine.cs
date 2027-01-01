@@ -134,6 +134,15 @@ public static class Age2InstallEngine {
                 throw new IOException("检测到 EER 资源。本包用于普通 EE，请先恢复普通 EE 基底后安装："+relative);
         }
     }
+    static IOException MissingKimiBackup(string game, string detail) {
+        string title=game=="kiminozs"?"本篇":"AEC+ 追加篇";
+        string deck=Environment.GetEnvironmentVariable("KIMINOZO_DECK_SETUP")=="1"
+            ? "在 Dolphin 中按 Ctrl+H 可显示隐藏目录。\n" : "";
+        return new IOException(title+"："+detail+"，缺少原版程序备份。本次尚未写入。\n\n"+
+            "若从另一台设备迁移，请从自己的同版安装补回 "+game+"/.age2-cn/original.exe 后重试。\n"+deck+
+            "没有备份时，请按安装说明恢复原版，保留存档目录 data/user。");
+    }
+
     public static void Preflight(string package, string gameRoot, string localAppData) {
         var m=Verify(package);
         ValidateCompatibleBase(m,gameRoot);
@@ -143,15 +152,22 @@ public static class Age2InstallEngine {
         if(!File.Exists(exe))throw new IOException("所选目录没有对应游戏程序："+m.game);
         RequireStopped(exe);
         byte[] current=File.ReadAllBytes(exe), original=current;
-        if(Hash(current)!=m.native.original_sha256) {
-            if(Hash(current)!=m.native.patched_sha256 || !File.Exists(saved))throw new IOException("游戏程序版本不匹配："+m.game);
+        bool kimi=m.game=="kiminozs" || m.game=="kiminoaz";
+        string currentHash=Hash(current);
+        if(currentHash!=m.native.original_sha256) {
+            if(kimi && currentHash==m.native.patched_sha256 && !File.Exists(saved))
+                throw MissingKimiBackup(m.game,"已识别到汉化程序");
+            if(currentHash!=m.native.patched_sha256 || !File.Exists(saved))throw new IOException("游戏程序版本不匹配："+m.game);
             original=File.ReadAllBytes(saved);
         }
         if(File.Exists(saved) && Hash(File.ReadAllBytes(saved))!=m.native.original_sha256)throw new IOException("保存的原版程序校验失败："+m.game);
         ApplyDelta(original,ReadJson<Age2Delta>(Child(package,"exe.delta.json")));
         foreach(string name in RuntimeFiles) {
             string file=Child(gameRoot,name);NoLinks(file,false);
-            if(File.Exists(file) && !File.Exists(saved))throw new IOException("游戏目录已有同名运行组件："+name);
+            if(File.Exists(file) && !File.Exists(saved)) {
+                if(kimi)throw MissingKimiBackup(m.game,"已有同名运行文件 "+name);
+                throw new IOException("游戏目录已有同名运行组件："+name);
+            }
             if(File.Exists(file))using(var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.None)) { }
         }
         foreach(var entry in m.files.Where(f=>f.path.StartsWith("root/"))) {

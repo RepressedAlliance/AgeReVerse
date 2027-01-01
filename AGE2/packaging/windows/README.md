@@ -28,6 +28,8 @@ python AGE2/tools/runtime/build_installers.py --staging <五部候选包目录> 
 
 ## 君望 EE／社区 EER／AEC+ 统一安装器
 
+从电脑迁移后更新时，若检测到汉化程序或同名组件而缺少原程序备份，安装器会在写入前指出具体篇章。本篇需要 `kiminozs/.age2-cn/original.exe`，追加篇需要 `kiminoaz/.age2-cn/original.exe`，两份不可混用。请从自己的同版安装补回相应文件。没有备份时，先保留 `data/user`，另存中文覆盖资源和额外的汉化运行文件，通过 Steam 验证恢复原程序后再装。Steam 验证不会移走额外的汉化文件。
+
 `build_kiminozo_unified_installer.py` 接受已经冻结并核对的完整私有资源目录，顶层为 `age2-cn-variants-1` 清单，包含 `variants/ee`、`variants/eer`、`kiminoaz` 三部分。各部分使用独立的 `zh_hans` 中文资源，版本须一致。这个目录及游戏资源不随维护源码提交。
 
 ```powershell
