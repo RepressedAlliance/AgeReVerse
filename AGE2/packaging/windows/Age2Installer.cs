@@ -56,7 +56,20 @@ class Age2Installer : Form {
         progress.SetBounds(25,195,538,5);progress.Visible=false;progress.Style=ProgressBarStyle.Marquee;Controls.Add(progress);
         install.Text="安装汉化";install.SetBounds(430,218,133,37);install.BackColor=Color.FromArgb(37,99,235);install.ForeColor=Color.White;install.FlatStyle=FlatStyle.Flat;install.Click+=async(s,e)=>await Run("Install");Controls.Add(install);
         FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
-        path.Text=FindGame();
+        if(directory=="kiminozo" && Environment.GetEnvironmentVariable("KIMINOZO_DECK_SETUP")=="1") {
+            // Proton 10 maps the library and Proton 11 maps steamapps.
+            var found=new List<string>();
+            foreach(string dir in new[]{@"S:\steamapps\common\Kimi ga Nozomu Eien", @"S:\common\Kimi ga Nozomu Eien"}) {
+                if(File.Exists(Path.Combine(dir,exe)))found.Add(dir);
+            }
+            if(found.Count!=1)throw new IOException("未能唯一定位 Steam 库中的君望，请先从 Steam 运行一次游戏。");
+            Age2InstallEngine.NoLinks(found[0],false);
+            path.Text=found[0];path.ReadOnly=true;browse.Enabled=false;
+            status.Text="已找到 Steam 版。安装或升级时会保留旧资源和存档。";
+            install.Text="安装或更新";
+        } else {
+            path.Text=FindGame();
+        }
         if(path.Text.Length==0)status.Text="请选择游戏目录，然后点击安装汉化。";
     }
     string FindGame() {
@@ -104,7 +117,7 @@ class Age2Installer : Form {
         } catch(Exception e) {
             status.Text="未完成：请按提示处理后重试。";
             MessageBox.Show(this,e.Message,"安装提示",MessageBoxButtons.OK,MessageBoxIcon.Information);
-        } finally {busy=false;install.Enabled=browse.Enabled=path.Enabled=true;progress.Visible=false;}
+        } finally {busy=false;install.Enabled=path.Enabled=true;browse.Enabled=!path.ReadOnly;progress.Visible=false;}
     }
     static string temporaryRoot;
     static readonly List<string> createdFiles=new List<string>(), createdDirectories=new List<string>();

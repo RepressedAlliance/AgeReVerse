@@ -14,12 +14,28 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def write_deck_entry(installer, sha256):
+    """Bind the Linux desktop helper to this exact Windows installer."""
+    source = Path(__file__).resolve().parents[2] / 'packaging/steamdeck'
+    launcher = installer.with_name('KimiNozo-Deck.py')
+    desktop = installer.with_name('Steam-Deck.desktop')
+    template = (source / launcher.name).read_text(encoding='utf-8')
+    if template.count("'@INSTALLER@'") != 1 or template.count("'@SHA256@'") != 1:
+        raise ValueError('Unexpected Steam Deck template')
+    code = template.replace("'@INSTALLER@'", repr(installer.name)).replace("'@SHA256@'", repr(sha256))
+    compile(code, launcher.name, 'exec')
+    launcher.write_text(code, encoding='utf-8', newline='\n')
+    desktop.write_text((source / desktop.name).read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+    return {file.name: digest(file) for file in (launcher, desktop)}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--staging', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--version', help='Stable semantic version; leave unset to preserve the staged channel')
     parser.add_argument('--release-name', help='Optional player-facing name for a stable release')
+    parser.add_argument('--steam-deck', action='store_true', help='Also generate the SteamOS desktop entry')
     args = parser.parse_args()
     if args.version and not re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', args.version):
         parser.error('--version must be a stable major.minor.patch version')
@@ -65,6 +81,8 @@ def main():
     report = {'installer': str(output.resolve()), 'bytes': output.stat().st_size, 'sha256': digest(output),
               'manifest_sha256': digest(args.staging / 'manifest.json'), 'payload_counts': counts,
               'compiled_sources': {str(p): digest(p) for p in sources}}
+    if args.steam_deck:
+        report['steam_deck'] = write_deck_entry(output, report['sha256'])
     (args.output / 'build-report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps(report), flush=True)
 

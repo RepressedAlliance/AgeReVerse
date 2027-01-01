@@ -28,11 +28,14 @@ python -m unittest discover -s AGE2/tests -p "test_*.py" -v
 node AGE2/tests/packaging/test_gui_locale_cache.cjs
 python AGE2/tests/packaging/run_install_engine_tests.py
 python AGE2/tests/packaging/run_kiminozo_installer_tests.py
+python AGE2/tests/packaging/run_kiminozo_deck_tests.py
 ```
 
 它们只在新建的临时目录里操作，不碰 Steam、AppData 或存档。详细说明见[运行时技术说明](../runtime/README.md)和 [Windows 安装工具说明](../packaging/windows/README.md)。
 
 ### 君望后续版本的打包检查
+
+`run_kiminozo_deck_tests.py` 使用模拟的 Steam 库检查桌面入口、校验值、进程占用、Proton 映射和异常目录。脚本不会启动 Steam 或调用 Proton。实机范围单独记录。
 
 运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 可在无游戏的环境下模拟 RTSS 图层加载及未加载两种情况。打包检查还会确认三个组件的运行脚本都包含且仅包含一次对应的[退出修正](../runtime/README.md#君望关闭窗口后仍在运行)。
 

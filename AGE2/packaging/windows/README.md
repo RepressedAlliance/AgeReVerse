@@ -28,6 +28,8 @@ python AGE2/tools/runtime/build_installers.py --staging <五部候选包目录> 
 
 ## 君望 EE／社区 EER／AEC+ 统一安装器
 
+生成 Steam Deck 桌面入口时，在构建命令末尾加 `--steam-deck`。入口与 Windows 共用同一份安装器，打包方法、适用环境及用户操作见 [Steam Deck 说明](../steamdeck/README.md)。
+
 安装中断时，《君望》在当前事务的 `bad` 子目录中保留未能启用的程序和资源。游戏目录的 `.age2-cn/transactions` 与用户数据目录的 `.age2-cn-work` 分别存放对应文件。恢复路径不超过安装时的准备路径，避免追加篇出错后，本篇因恢复路径过长而无法还原。
 
 从电脑迁移后更新时，若检测到汉化程序或同名组件而缺少原程序备份，安装器会在写入前指出具体篇章。本篇需要 `kiminozs/.age2-cn/original.exe`，追加篇需要 `kiminoaz/.age2-cn/original.exe`，两份不可混用。请从自己的同版安装补回相应文件。没有备份时，先保留 `data/user`，另存中文覆盖资源和额外的汉化运行文件，通过 Steam 验证恢复原程序后再装。Steam 验证不会移走额外的汉化文件。
