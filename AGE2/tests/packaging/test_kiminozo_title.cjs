@@ -14,12 +14,17 @@ function run(game, expectedRva, fault) {
     equals(other) { return this === other; }
   });
   const jp = str('君が望む永遠 ～Enhanced Edition～' + (game === 'kiminoaz' ? ' another episode collection+' : ''));
-  const en = str('Kimi ga Nozomu Eien Enhanced Edition');
+  const en = str('Kimi ga Nozomu Eien Enhanced Edition' + (game === 'kiminoaz' ? ' Another Episode Collection+' : ''));
   const slots = [str('appdispname'), ...Array(12).fill(jp), str('next')];
   slots[3] = en;
   if (fault === 'key') slots[0] = str('other');
   if (fault === 'locale') slots[12] = str('other');
   if (fault === 'english') slots[3] = jp;
+  if (fault === 'wrong-game') {
+    const wrong = str('君が望む永遠 ～Enhanced Edition～' + (game === 'kiminoaz' ? '' : ' another episode collection+'));
+    slots.fill(wrong, 1, 13);
+    slots[3] = en;
+  }
   if (fault === 'edition') {
     slots.fill(str('other'), 1, 13);
     slots[3] = en;
@@ -50,7 +55,7 @@ function run(game, expectedRva, fault) {
     assert.equal(keep.length, 0);
     return;
   }
-  const title = game === 'kiminoaz' ? '你所期望的永远 ～增强版～ 追加篇合集+' : '你所期望的永远 ～增强版～';
+  const title = '你所期望的永远' + jp.readUtf8String().slice('君が望む永遠'.length);
   assert.equal(keep.length, 1);
   assert.equal(slots[0], before[0]);
   assert.equal(slots[13], before[13]);
@@ -60,7 +65,7 @@ function run(game, expectedRva, fault) {
   }
 }
 for (const [game, rva] of [['kiminozs', 0x9ee250], ['kiminoaz', 0x9eb250]]) {
-  for (const fault of [null, 'key', 'english', 'locale', 'edition', 'platform', 'unreadable']) run(game, rva, fault);
+  for (const fault of [null, 'key', 'english', 'locale', 'edition', 'wrong-game', 'platform', 'unreadable']) run(game, rva, fault);
 }
 run('tda01', 0, 'unsupported');
 console.log('KimiNozo window titles and language slots passed');
