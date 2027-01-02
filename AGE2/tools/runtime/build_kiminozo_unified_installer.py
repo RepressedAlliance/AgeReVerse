@@ -6,12 +6,49 @@ import json
 import os
 import re
 import subprocess
+import sys
 import zipfile
 
 
 def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def verify_review(staging, version):
+    """The historical 1.0.0 package has a different art set and layout."""
+    match = re.match(r'^(\d+)\.(\d+)\.(\d+)(?:[-+]|$)', version)
+    if match and tuple(map(int, match.groups())) <= (1, 0, 0):
+        return
+    checker = Path(__file__).resolve().parents[2] / 'tests/packaging/check_kiminozo_resources.py'
+    result = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(checker), '--staging', str(staging)],
+                            stdout=subprocess.PIPE, encoding='utf-8')
+    if result.returncode:
+        raise ValueError('KimiNozo resource check failed:\n' + result.stdout)
+
+
+def verify_installer(installer, payload):
+    """Reject incomplete csc outputs before producing checksums or Deck helpers."""
+    import pefile
+    import struct
+
+    with pefile.PE(str(installer), fast_load=True) as pe:
+        runtime = pe.OPTIONAL_HEADER.DATA_DIRECTORY[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR']]
+        if not runtime.VirtualAddress or runtime.Size < 72:
+            raise ValueError('Missing installer CLR header')
+        header = pe.get_data(runtime.VirtualAddress, 72)
+        metadata, size, _, entry, resources, length = struct.unpack_from('<6I', header, 8)
+        # Framework csc can exit with code 0 and leave both metadata fields zero.
+        if not metadata or size < 16 or not entry or pe.get_data(metadata, 4) != b'BSJB':
+            raise ValueError('Missing installer CLR metadata or entry point')
+        if not resources or length < 4 or pe.get_dword_at_rva(resources) != payload.stat().st_size:
+            raise ValueError('Missing or incomplete installer payload')
+        offset = pe.get_offset_from_rva(resources) + 4
+    with installer.open('rb') as built, payload.open('rb') as staged:
+        built.seek(offset)
+        while block := staged.read(1024 * 1024):
+            if built.read(len(block)) != block:
+                raise ValueError('Embedded installer payload does not match the staging archive')
 
 
 def write_deck_entry(installer, sha256):
@@ -49,6 +86,7 @@ def main():
         manifest.update(version=args.version, release_channel='stable', status='release')
         if args.release_name:
             manifest['release_name'] = args.release_name
+    verify_review(args.staging, manifest['version'])
     args.output.mkdir(parents=True, exist_ok=False)
     payload = args.output / 'kiminozo-payload.zip'
     counts = {}
@@ -78,6 +116,7 @@ def main():
                     '/reference:System.Drawing.dll', '/reference:System.Web.Extensions.dll',
                     '/reference:System.IO.Compression.dll', '/reference:System.IO.Compression.FileSystem.dll',
                     *map(str, sources)], check=True)
+    verify_installer(output, payload)
     report = {'installer': str(output.resolve()), 'bytes': output.stat().st_size, 'sha256': digest(output),
               'manifest_sha256': digest(args.staging / 'manifest.json'), 'payload_counts': counts,
               'compiled_sources': {str(p): digest(p) for p in sources}}
