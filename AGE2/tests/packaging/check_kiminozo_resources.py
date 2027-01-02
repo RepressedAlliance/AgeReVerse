@@ -4,7 +4,11 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import sys
 from xml.etree import ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'egpack'))
+from egpack_codec import parse_egpack_bytes
 
 
 GUI = 'root/assets/data_spec/gui/layers/'
@@ -27,7 +31,31 @@ THUMBNAILS = 'bg/cg鑑賞モードサムネイル/'
 SCENE_REVIEW = {
     'EE': (460, '7e217678985d494c07aa230b58bb459dc8c897bee074acaac52d49ee6942d469'),
     'EER': (487, 'c53bac95715a055378e5459a32e6aefd1ea6aa7a76dd0ec25fed3b95430cdde3'),
-    'AEC+': (92, '497c88e5b9e0d45ac9772c624abe4a1f1aca8ff1fa097190b9324eefc4c1f72a'),
+    'AEC+': (96, '574e720a0e43d36bea541e4466b6eb2646e5cc553dd5e3ffba28085313536bcb'),
+}
+# Review texture bytes separately from label-to-path bindings so that unrelated
+# layout/geometry changes do not change the reference. Includes native aliases.
+INTERFACE_REVIEW = {
+    'EE': (171, '964515c77ac659409320f72acb0116402f585cddff9c39c97bb12a49f4dceb2f',
+           602, '82f14f139260e62fccd9ed550e02273797c6a315972a97d4014a8d4572ed7fcb'),
+    'EER': (174, '688ac4fb8df3b52a64ed98460b2210bf635e8f05354d9fac79c0da824e87057e',
+            717, 'a6dbe28418670fa2c9c23c0dcc9f79f55a6abbf498817fdb437a94efa1bb3c2a'),
+    'AEC+': (178, 'f951c5cc6c1afbe4a96421d8a2cbfbaf97a2fd035db43143f76f7ead2bcb256c',
+             660, 'eb4209764773f67e10fe22145ebd00bb170519be2915a87f6b524c9b44a3ee5c'),
+}
+# Declarations can stay intact while a button starts displaying a different
+# asset. Also pin the ordered language-dependent selections within each layout.
+INTERFACE_SELECTIONS = {
+    'EE': '1cedd1268c07f4338a91888825e8923c740d882334f5a735f885c25c38f68f7a',
+    'EER': 'd3a31daebfb2764f721135758e5d6f41de93292059b89fa9e52b7411f7c12355',
+    'AEC+': 'ee38fc0f93fb6ac53195693a39da846daab1bde6e699b7a5532d718862421b13',
+}
+# Reviewed credit IDs and Simplified Chinese fields only. Keep the Japanese
+# and English forms of Special Thanks distinct even within the same roll.
+CREDIT_REVIEW = {
+    'EE': '8bf8be45cd5d9d1ad7a9aaf469201e9e98f59c06d21edb88b083bc5ad3880db7',
+    'EER': '66f6923ccd717b47e1d5454758816d83e8f4c2983e24176370042363455a471b',
+    'AEC+': 'e5ab6922fe932d372a4b3d4442b88d39e853aad52b6cc9ce8abb8fe318ea2479',
 }
 
 
@@ -128,6 +156,45 @@ class Component:
             require(set(names) == expected and len(names) == len(expected), 'review EER thumbnail routes')
             require('!kiminozoGalleryThumbnails.has(relative)' in script, 'thumbnail list unused')
 
+    def interface_art(self, edition):
+        textures, bindings, selections = [], [], []
+        for key in self.files:
+            if not key.startswith('root/assets/data_spec/gui/'):
+                continue
+            if key.startswith('root/assets/data_spec/gui/textures/') and key.endswith('.png'):
+                textures.append(key + ' ' + hashlib.sha256(self.data(key)).hexdigest())
+            if key.endswith('.gut'):
+                layout = ET.fromstring(self.data(key))
+                labels = (n.text or '' for n in layout.iter('ImageAssetLabel'))
+                localized = (s for s in labels if s.endswith(('_ja', '_zh', '_en', '_cn', '_footer')))
+                for position, label in enumerate(localized):
+                    selections.append('\x1f'.join((key, str(position), label)))
+                for asset in layout.iter('ImageAsset'):
+                    label = asset.findtext('Label', '')
+                    path = asset.findtext('Path', '').lower().replace('\\', '/')
+                    if label.endswith(('_zh', '_cn', '_footer')) or path.endswith(('_zh.png', '_cn.png', '_footer.png')):
+                        bindings.append('\x1f'.join((key, label, path)))
+        count, art, links, bound = INTERFACE_REVIEW[edition]
+        require(len(textures) == count and digest(textures) == art, 'review GUI images and button states')
+        require(len(bindings) == links and digest(bindings) == bound, 'review localized GUI bindings')
+        require(digest(selections) == INTERFACE_SELECTIONS[edition], 'review displayed GUI labels')
+
+    def credits_and_english(self, edition):
+        def records(name):
+            key = SCENE + 'scr/localized/' + name + '.egpack'
+            return parse_egpack_bytes(self.data(key), key).records
+
+        rows = [r.text_id + '\t' + r.slots['zh_hans'].text for r in records('__staffroll__')]
+        require(digest(rows) == CREDIT_REVIEW[edition], 'review credit roles, original names and English')
+        if edition == 'AEC+':
+            table, key, expected = '10前編：孝之編', 'game_t00219', 'GO！'
+        else:
+            table, key, expected = '__speakers__', 'game_s00124' if edition == 'EE' else 'game_s00127', 'TV'
+        found = [r.slots['zh_hans'].text for r in records(table) if r.text_id == key]
+        if edition == 'AEC+':
+            found = [token for text in found for token in re.findall(r'[A-Za-z]{2,}！?', text)]
+        require(found == [expected], f'{edition}: check original English in {key}')
+
     def empty_slots(self, edition):
         script = self.data('game/age2-cn.js').decode('utf-8-sig')
         require('09_thumb000' not in script, 'do not redirect the shared JA / EN empty-slot texture')
@@ -204,6 +271,7 @@ def run(stage):
         tests.extend([('KZ-07', component.runtime_fix, ('exit',)), ('KZ-08', component.runtime_fix, ('window',))])
         tests.append(('KZ-09', component.window_title, ()))
         tests.extend([('KZ-10', component.scene_routes, (edition,)), ('KZ-11', component.scene_art, (edition,))])
+        tests.extend([('KZ-12', component.interface_art, (edition,)), ('KZ-13', component.credits_and_english, (edition,))])
         for code, check, args in tests:
             detail = ''
             try:
