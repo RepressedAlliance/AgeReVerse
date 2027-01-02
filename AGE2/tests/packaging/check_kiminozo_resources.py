@@ -98,6 +98,15 @@ class Component:
         script = self.data('game/age2-cn.js').decode('utf-8-sig').replace('\r\n', '\n')
         require(script.count(fragment) == 1, f'expected the reviewed {name} fix exactly once')
 
+    def window_title(self):
+        folder = Path(__file__).resolve().parents[2] / 'runtime/hooks'
+        script = self.data('game/age2-cn.js').decode('utf-8-sig').replace('\r\n', '\n')
+        shared, title = [(folder / f'{name}.js').read_text(encoding='utf-8').strip()
+                         for name in ('window_title', 'kiminozo_title')]
+        require(script.count(shared) == script.count(title) == 1, 'missing or repeated title hook')
+        require(0 <= script.find('globalThis.age2RuntimeAllocations=keep;') < script.index(shared) <
+                script.index(title) < script.find('Interceptor.flush()'), 'review window title initialization')
+
     def voice(self, orientation):
         root = ET.fromstring(self.data(GUI + 'advance_option_' + orientation + '.gut'))
         sliders = [x for x in root.iter('MagneticSliderComponentNode') if x.findtext('Tag') == 'vost']
@@ -139,6 +148,7 @@ def run(stage):
         if edition in GALLERY:
             tests.extend([('KZ-03', component.gallery, (edition,)), ('KZ-06', component.empty_slots, (edition,))])
         tests.extend([('KZ-07', component.runtime_fix, ('exit',)), ('KZ-08', component.runtime_fix, ('window',))])
+        tests.append(('KZ-09', component.window_title, ()))
         for code, check, args in tests:
             detail = ''
             try:
