@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import zipfile
 
 
@@ -14,12 +15,64 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def verify_review(staging, version):
+    """The historical 1.0.0 package has a different art set and layout."""
+    match = re.match(r'^(\d+)\.(\d+)\.(\d+)(?:[-+]|$)', version)
+    if match and tuple(map(int, match.groups())) <= (1, 0, 0):
+        return
+    checker = Path(__file__).resolve().parents[2] / 'tests/packaging/check_kiminozo_resources.py'
+    result = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(checker), '--staging', str(staging)],
+                            stdout=subprocess.PIPE, encoding='utf-8')
+    if result.returncode:
+        raise ValueError('KimiNozo resource check failed:\n' + result.stdout)
+
+
+def verify_installer(installer, payload):
+    """Reject incomplete csc outputs before producing checksums or Deck helpers."""
+    import pefile
+    import struct
+
+    with pefile.PE(str(installer), fast_load=True) as pe:
+        runtime = pe.OPTIONAL_HEADER.DATA_DIRECTORY[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR']]
+        if not runtime.VirtualAddress or runtime.Size < 72:
+            raise ValueError('Missing installer CLR header')
+        header = pe.get_data(runtime.VirtualAddress, 72)
+        metadata, size, _, entry, resources, length = struct.unpack_from('<6I', header, 8)
+        # Framework csc can exit with code 0 and leave both metadata fields zero.
+        if not metadata or size < 16 or not entry or pe.get_data(metadata, 4) != b'BSJB':
+            raise ValueError('Missing installer CLR metadata or entry point')
+        if not resources or length < 4 or pe.get_dword_at_rva(resources) != payload.stat().st_size:
+            raise ValueError('Missing or incomplete installer payload')
+        offset = pe.get_offset_from_rva(resources) + 4
+    with installer.open('rb') as built, payload.open('rb') as staged:
+        built.seek(offset)
+        while block := staged.read(1024 * 1024):
+            if built.read(len(block)) != block:
+                raise ValueError('Embedded installer payload does not match the staging archive')
+
+
+def write_deck_entry(installer, sha256):
+    """Bind the Linux desktop helper to this exact Windows installer."""
+    source = Path(__file__).resolve().parents[2] / 'packaging/steamdeck'
+    launcher = installer.with_name('KimiNozo-Deck.py')
+    desktop = installer.with_name('Steam-Deck.desktop')
+    template = (source / launcher.name).read_text(encoding='utf-8')
+    if template.count("'@INSTALLER@'") != 1 or template.count("'@SHA256@'") != 1:
+        raise ValueError('Unexpected Steam Deck template')
+    code = template.replace("'@INSTALLER@'", repr(installer.name)).replace("'@SHA256@'", repr(sha256))
+    compile(code, launcher.name, 'exec')
+    launcher.write_text(code, encoding='utf-8', newline='\n')
+    desktop.write_text((source / (desktop.name + '.txt')).read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+    return {file.name: digest(file) for file in (launcher, desktop)}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--staging', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--version', help='Stable semantic version; leave unset to preserve the staged channel')
     parser.add_argument('--release-name', help='Optional player-facing name for a stable release')
+    parser.add_argument('--steam-deck', action='store_true', help='Also generate the SteamOS desktop entry')
     args = parser.parse_args()
     if args.version and not re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', args.version):
         parser.error('--version must be a stable major.minor.patch version')
@@ -33,6 +86,7 @@ def main():
         manifest.update(version=args.version, release_channel='stable', status='release')
         if args.release_name:
             manifest['release_name'] = args.release_name
+    verify_review(args.staging, manifest['version'])
     args.output.mkdir(parents=True, exist_ok=False)
     payload = args.output / 'kiminozo-payload.zip'
     counts = {}
@@ -62,9 +116,12 @@ def main():
                     '/reference:System.Drawing.dll', '/reference:System.Web.Extensions.dll',
                     '/reference:System.IO.Compression.dll', '/reference:System.IO.Compression.FileSystem.dll',
                     *map(str, sources)], check=True)
+    verify_installer(output, payload)
     report = {'installer': str(output.resolve()), 'bytes': output.stat().st_size, 'sha256': digest(output),
               'manifest_sha256': digest(args.staging / 'manifest.json'), 'payload_counts': counts,
               'compiled_sources': {str(p): digest(p) for p in sources}}
+    if args.steam_deck:
+        report['steam_deck'] = write_deck_entry(output, report['sha256'])
     (args.output / 'build-report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps(report), flush=True)
 

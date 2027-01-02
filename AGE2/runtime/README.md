@@ -1,7 +1,23 @@
 # AGE2 独立中文运行时
 
-本目录保存 Steam 帝都燃烧与 TDA00–03 的版本专用运行时源码。
+本目录保存 Steam 帝都燃烧、TDA00–03 的版本专用运行时源码及《君望》的退出和窗口兼容处理。
 源码包含中文语言、资源选择、正文排版、字体缓存与存档摘要修正。挂钩和配置按游戏版本绑定，完整内容与实机覆盖范围见[适用范围](../docs/limitations.md)。
+
+## 君望关闭窗口后仍在运行
+
+本篇与 AEC+ 退出时，主线程会持有 C 运行库的退出锁并等待渲染线程。若渲染线程在卸载 RTSS 的 Vulkan 图层或 DirectX 着色器转换组件时请求同一把锁，窗口虽已关闭，Steam 仍在计时。
+
+构建中文资源时，在 EE、社区 EER、AEC+ 各自的 `age2-cn.js` 初始化块中加入一次 [kiminozo_exit.js](hooks/kiminozo_exit.js)，再生成组件清单。脚本启动后的前 30 秒每 250 毫秒用 [GetModuleHandleExW](https://learn.microsoft.com/en-us/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw) 分别查询 `RTSSVkLayer64.dll` 和 `dxilconv.dll`。之后只对尚未出现的模块每 2 秒查询一次，兼顾进入剧情后才加载组件的情况。每找到一个已加载的模块就为当前游戏保留一个引用到进程结束，随即停止查询该模块。这样渲染线程退出时不必卸载最后一份引用。脚本不加载新 DLL，也不修改 RTSS、Steam 或系统的设置。
+
+在仓库根目录运行 `node AGE2/tests/packaging/test_kiminozo_exit.cjs` 检查两个模块的加载顺序、长期缺失、延迟加载和停止查询的时机。实机用有图层和无图层的环境分别验证标题退出、读档后退出和重新启动，核对 Steam 已停止跟踪游戏进程。其他原因引起的退出异常需另行定位。
+
+## 君望从全屏返回窗口后无法使用播放控制
+
+日文 EE 和 AEC+、中文 EE 和 EER 都在 Windows 上复现过。先进入剧情，再到设置中打开全屏并关掉。回到剧情，台词可以继续，底部的自动播放和快进面板却点不开。旧版本可先用标题栏最大化再还原窗口。
+
+原程序在恢复边框前后各执行了一次窗口还原。第一次用无边框时的尺寸触发重新布局，画面和可点击范围出现偏差。构建时把 [kiminozo_window.js](hooks/kiminozo_window.js) 接在上述退出修正后面。它只对已核对的 Windows 引擎生效。第一次调用 [ShowWindow](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-showwindow) 时保留最大化状态，交给原程序恢复边框后再还原。其他调用、未知版本和 Wine / Proton 均保持原行为。
+
+运行 `node AGE2/tests/packaging/test_kiminozo_window.cjs` 检查适用范围和还原顺序。游戏内需验证切换前后同一位置均能打开面板，自动播放和快进都能开启及停止，右侧菜单仍可用。
 
 ## 加载流程
 
@@ -33,6 +49,12 @@
 原生 `appdispname` 表，并将表内各语言项指向同一个中文名称。引擎照原样拼接版本号。
 游戏内切换语言时窗口标题持续显示同一个名称。表只在进程内修改，卸载脚本并恢复原版程序后，
 启动游戏即显示原版标题。
+
+君望的 EE 与社区 EER 使用「你所期望的永远 ～增强版～」，AEC+ 在其后加「追加篇合集+」。
+将 [共用标题脚本](hooks/window_title.js) 和 [君望标题配置](hooks/kiminozo_title.js) 按此顺序放在各自的
+`age2-cn.js` 中，位于 `keep` 初始化之后、`Interceptor.flush()` 之前。两个程序各有 12 个语言项。
+配置会核对原始标题，表不匹配时保持原样。此改动不涉及 Steam 库名称、游戏文件名、存档路径和游戏版本号。
+在仓库根目录运行 `node AGE2/tests/packaging/test_kiminozo_title.cjs` 可独立检查两个标题表。
 
 ## 正文与字体
 

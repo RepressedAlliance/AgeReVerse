@@ -28,6 +28,12 @@ python AGE2/tools/runtime/build_installers.py --staging <五部候选包目录> 
 
 ## 君望 EE／社区 EER／AEC+ 统一安装器
 
+生成 Steam Deck 桌面入口时，在构建命令末尾加 `--steam-deck`。入口与 Windows 共用同一份安装器，打包方法、适用环境及用户操作见 [Steam Deck 说明](../steamdeck/README.md)。
+
+安装中断时，《君望》在当前事务的 `bad` 子目录中保留未能启用的程序和资源。游戏目录的 `.age2-cn/transactions` 与用户数据目录的 `.age2-cn-work` 分别存放对应文件。恢复路径不超过安装时的准备路径，避免追加篇出错后，本篇因恢复路径过长而无法还原。
+
+从电脑迁移后更新时，若检测到汉化程序或同名组件而缺少原程序备份，安装器会在写入前指出具体篇章。本篇需要 `kiminozs/.age2-cn/original.exe`，追加篇需要 `kiminoaz/.age2-cn/original.exe`，两份不可混用。请从自己的同版安装补回相应文件。没有备份时，先保留 `data/user`，另存中文覆盖资源和额外的汉化运行文件，通过 Steam 验证恢复原程序后再装。Steam 验证不会移走额外的汉化文件。
+
 `build_kiminozo_unified_installer.py` 接受已经冻结并核对的完整私有资源目录，顶层为 `age2-cn-variants-1` 清单，包含 `variants/ee`、`variants/eer`、`kiminoaz` 三部分。各部分使用独立的 `zh_hans` 中文资源，版本须一致。这个目录及游戏资源不随维护源码提交。
 
 ```powershell
@@ -42,7 +48,9 @@ python AGE2/tools/runtime/build_kiminozo_unified_installer.py --staging <完整�
 
 此模式仅统一包清单的版本与发布渠道，保持经核验的文本、图片、字体和运行负载不变。安装界面显示 `1.0.0「再会」`；稳定渠道不附加“验收版”。未指定稳定版本时，继续保留 staging 中的版本和原有渠道行为。
 
-构建器逐项核对大小及 SHA-256，内嵌完整负载，记录四份编译输入的摘要。仅有改图覆盖层的目录不能作为完整输入。
+构建器需要 Python 3.11 及以上和 [运行工具依赖](../../tools/runtime/requirements.txt)。从 1.0.1 候选版起，构建前自动运行[君望资源检查](../../tests/README.md#君望后续版本的打包检查)。缺图、缺少调用路径或图片与已审版本不一致时停止。复现原有 1.0.0 时仍使用当时的资源范围。
+
+构建器逐项核对大小及 SHA-256，内嵌完整负载，记录四份编译输入的摘要。编译结束后检查 .NET 元数据和入口，逐字节比对内嵌 ZIP。通过后才写出构建报告和可选的 Steam Deck 入口。仅有改图覆盖层的目录不能作为完整输入。
 
 玩家选择 Steam 游戏根目录或本篇／追加篇目录。统一安装器检查本篇的三份指定 EER BIN：全无时选 EE；三份均符合清单时选受支持的社区 EER 1.0；部分存在或内容不符时停止，避免把不完整 EER 当成 EE。此识别不代表支持其他社区补丁或商业日文 EER。
 

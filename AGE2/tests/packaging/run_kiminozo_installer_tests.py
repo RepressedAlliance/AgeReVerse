@@ -33,13 +33,16 @@ public static class KimiHarness {
             if(line.StartsWith("AEC+ 追加篇：正在安装"))
               locked=new FileStream(Path.Combine(args[2],"kiminoaz","kiminoaz-win64vc14-release.exe"),FileMode.Open,FileAccess.Read,FileShare.None);
           });
-        }catch(IOException error){recovered=error.Message.Contains("已恢复已安装篇章");}
+        }catch(IOException error){
+          if(!error.Message.Contains("已恢复已安装篇章"))throw;
+          recovered=true;
+        }
         finally {if(locked!=null)locked.Dispose();}
         if(!recovered)throw new Exception("Bundle did not recover main component after AEC commit failure");
       }
       else throw new Exception("Unknown test action");
       return 0;
-    }catch(Exception error){Console.Error.WriteLine(error.Message);return 1;}
+    }catch(Exception error){Console.OutputEncoding=new System.Text.UTF8Encoding(false);Console.Error.WriteLine(error.Message);return 1;}
   }
 }
 '''
@@ -115,6 +118,7 @@ def main():
         if contains:
             assert contains.encode() in result.stdout, (name, result.stdout)
         results.append(name)
+        return result
 
     for name, bins, expected, selected in [('plain-ee', 0, 0, 'variants/ee'),
                                          ('partial-eer', 1, 1, None),
@@ -149,13 +153,51 @@ def main():
         else:
             assert not (profile / 'ancr/kiminoaz/data/root').exists()
 
-    package, game, profile = fixture(work, 'aec-commit-rollback', 0, True)
+    for part in ('kiminozs', 'kiminoaz'):
+        for scenario in ('patched', 'leftover', 'backed'):
+            name = 'migrated-' + part + '-' + scenario
+            # Keep paths short under nested Windows worktrees.
+            package, game, profile = fixture(work, part[-2:] + '-' + scenario, 0, True)
+            if scenario == 'leftover':
+                write(game / part / 'age2-cn.js', b'OLDER')
+            else:
+                write(game / part / (part + '-win64vc14-release.exe'), PATCHED)
+            if scenario == 'backed':
+                write(game / part / '.age2-cn/original.exe', ORIGINAL)
+                run(name, ['install', package, game, profile])
+                assert (game / part / '.age2-cn/original.exe').read_bytes() == ORIGINAL
+                assert (profile / 'ancr' / part / 'data/user/savedata.bin').read_bytes() == b'PLAYER-SAVE'
+                continue
+            before = snapshot(game, profile)
+            result = run(name, ['install', package, game, profile], 1)
+            hint = result.stderr.decode('utf-8')
+            assert part + '/.age2-cn/original.exe' in hint and 'data/user' in hint, hint
+            assert ('已识别到汉化程序' if scenario == 'patched' else '已有同名运行文件') in hint, hint
+            assert snapshot(game, profile) == before
+
+    package, game, profile = fixture(work, 'rollback', 0, True)
     run('aec-commit-failure-restores-main', ['rollback', package, game, profile])
     for part in ['kiminozs', 'kiminoaz']:
         assert (game / part / (part + '-win64vc14-release.exe')).read_bytes() == ORIGINAL
         assert not (profile / 'ancr' / part / 'data/root').exists()
         assert (profile / 'ancr' / part / 'data/user/savedata.bin').read_bytes() == b'PLAYER-SAVE'
         assert all(not (game / part / name).exists() for name in RUNTIME)
+
+    # Reproduce the path length that previously allowed installation (258)
+    # but failed the bundle recovery (268) after AEC+ was interrupted.
+    suffix = Path('game/kiminozs/.age2-cn/transactions/00000000000000-00000000/new/kiminozs-win64vc14-release.exe')
+    length = 258 - len(str(work / suffix)) - 1
+    assert length > 0, 'run from a shorter checkout'
+    package, game, profile = fixture(work, 'r' * length, 0, True)
+    for part in ('kiminozs', 'kiminoaz'):
+        write(profile / 'ancr' / part / 'data/root/previous.txt', b'OLD-ROOT')
+    before = snapshot(game, profile)
+    run('deep-path-aec-failure-restores-both', ['rollback', package, game, profile])
+    for path, digest in before.items():
+        assert sha(Path(path).read_bytes()) == digest, path
+    for part in ('kiminozs', 'kiminoaz'):
+        assert not any((game / part / name).exists() for name in RUNTIME)
+        assert not (profile / 'ancr' / part / 'data/root/assets/probe.txt').exists()
 
     package, game, profile = fixture(work, 'version-mismatch')
     metadata = package / 'kiminoaz/manifest.json'

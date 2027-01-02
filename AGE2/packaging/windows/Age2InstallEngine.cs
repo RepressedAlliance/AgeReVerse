@@ -134,6 +134,17 @@ public static class Age2InstallEngine {
                 throw new IOException("检测到 EER 资源。本包用于普通 EE，请先恢复普通 EE 基底后安装："+relative);
         }
     }
+    static bool IsKimi(Age2Manifest m) { return m.game=="kiminozs" || m.game=="kiminoaz"; }
+
+    static IOException MissingKimiBackup(string game, string detail) {
+        string title=game=="kiminozs"?"本篇":"AEC+ 追加篇";
+        string deck=Environment.GetEnvironmentVariable("KIMINOZO_DECK_SETUP")=="1"
+            ? "在 Dolphin 中按 Ctrl+H 可显示隐藏目录。\n" : "";
+        return new IOException(title+"："+detail+"，缺少原版程序备份。本次尚未写入。\n\n"+
+            "若从另一台设备迁移，请从自己的同版安装补回 "+game+"/.age2-cn/original.exe 后重试。\n"+deck+
+            "没有备份时，请按安装说明恢复原版，保留存档目录 data/user。");
+    }
+
     public static void Preflight(string package, string gameRoot, string localAppData) {
         var m=Verify(package);
         ValidateCompatibleBase(m,gameRoot);
@@ -143,15 +154,22 @@ public static class Age2InstallEngine {
         if(!File.Exists(exe))throw new IOException("所选目录没有对应游戏程序："+m.game);
         RequireStopped(exe);
         byte[] current=File.ReadAllBytes(exe), original=current;
-        if(Hash(current)!=m.native.original_sha256) {
-            if(Hash(current)!=m.native.patched_sha256 || !File.Exists(saved))throw new IOException("游戏程序版本不匹配："+m.game);
+        bool kimi=IsKimi(m);
+        string currentHash=Hash(current);
+        if(currentHash!=m.native.original_sha256) {
+            if(kimi && currentHash==m.native.patched_sha256 && !File.Exists(saved))
+                throw MissingKimiBackup(m.game,"已识别到汉化程序");
+            if(currentHash!=m.native.patched_sha256 || !File.Exists(saved))throw new IOException("游戏程序版本不匹配："+m.game);
             original=File.ReadAllBytes(saved);
         }
         if(File.Exists(saved) && Hash(File.ReadAllBytes(saved))!=m.native.original_sha256)throw new IOException("保存的原版程序校验失败："+m.game);
         ApplyDelta(original,ReadJson<Age2Delta>(Child(package,"exe.delta.json")));
         foreach(string name in RuntimeFiles) {
             string file=Child(gameRoot,name);NoLinks(file,false);
-            if(File.Exists(file) && !File.Exists(saved))throw new IOException("游戏目录已有同名运行组件："+name);
+            if(File.Exists(file) && !File.Exists(saved)) {
+                if(kimi)throw MissingKimiBackup(m.game,"已有同名运行文件 "+name);
+                throw new IOException("游戏目录已有同名运行组件："+name);
+            }
             if(File.Exists(file))using(var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.None)) { }
         }
         foreach(var entry in m.files.Where(f=>f.path.StartsWith("root/"))) {
@@ -169,12 +187,15 @@ public static class Age2InstallEngine {
             string target=entry.path.StartsWith("root/") ? Child(root,entry.path.Substring(5)) : Child(gameRoot,entry.path.Substring(5));
             if(!File.Exists(target)||Hash(File.ReadAllBytes(target))!=entry.sha256)throw new IOException("安装后资源已变化，停止自动恢复："+entry.path);
         }
-        string failedRoot=Child(Path.GetDirectoryName(root),".age2-cn-work/"+Path.GetFileName(work)+"/bundle-failed-root");
+        // Kimi rollback paths must be no longer than the staged "new" and "root".
+        // Each transaction has its own directory and only one failure path.
+        string failedRoot=Child(Path.GetDirectoryName(root),".age2-cn-work/"+Path.GetFileName(work)+
+            (IsKimi(m)?"/bad":"/bundle-failed-root"));
         NoLinks(Path.GetDirectoryName(failedRoot),false);
         Directory.CreateDirectory(Path.GetDirectoryName(failedRoot));Directory.Move(root,failedRoot);
         if(oldRoot!=null)Directory.Move(oldRoot,root);
         foreach(string name in RuntimeFiles.Concat(new[]{m.exe}).Reverse()) {
-            string failed=Child(work,"bundle-failed/"+name),previous=Child(work,"old/"+name);
+            string failed=Child(work,(IsKimi(m)?"bad/":"bundle-failed/")+name),previous=Child(work,"old/"+name);
             Directory.CreateDirectory(Path.GetDirectoryName(failed));File.Move(Child(gameRoot,name),failed);
             if(File.Exists(previous))File.Move(previous,Child(gameRoot,name));
         }
@@ -238,9 +259,13 @@ public static class Age2InstallEngine {
             // Move only this transaction's files; keep failed outputs for
             // diagnosis rather than deleting an unknown or newly changed file.
             try {
-                foreach (string name in installed.AsEnumerable().Reverse()) { string dest = Child(work, "failed/" + name); Directory.CreateDirectory(Path.GetDirectoryName(dest)); File.Move(Child(gameRoot, name), dest); }
+                foreach (string name in installed.AsEnumerable().Reverse()) {
+                    string dest = Child(work, (IsKimi(m) ? "bad/" : "failed/") + name);
+                    Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                    File.Move(Child(gameRoot, name), dest);
+                }
                 foreach (string name in movedOld.AsEnumerable().Reverse()) File.Move(Child(work, "old/" + name), Child(gameRoot, name));
-                if (activatedRoot) Directory.Move(root, Child(dataWork, "failed-root"));
+                if (activatedRoot) Directory.Move(root, Child(dataWork, IsKimi(m) ? "bad" : "failed-root"));
                 if (archivedRoot) Directory.Move(oldRoot, root);
                 WriteJson(Child(work, "receipt.json"), new { status = "rolled-back", error = error.Message });
             } catch (Exception rollback) { throw new IOException("安装中断且自动恢复未完成。请保留此目录以便恢复：" + work + "\n" + rollback.Message, error); }

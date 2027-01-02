@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=君望 · 安装或更新中文补丁
+Name[en]=KimiNozo - Install or update Chinese patch
+Name[zh_CN]=君望 · 安装或更新中文补丁
+Comment=为 Steam 版《你所期望的永远》安装中文补丁
+Icon=applications-games
+Exec=/usr/bin/python3 -I -B -c "import pathlib,runpy,sys,urllib.parse; s=sys.argv[1]; p=pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(s).path) if s.startswith('file:') else s); runpy.run_path(str(p.resolve().with_name('KimiNozo-Deck.py')),run_name='__main__')" %k
+Terminal=false
+StartupNotify=false
+Categories=Game;
