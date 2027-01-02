@@ -17,8 +17,17 @@ FAMILIES = {
 }
 AEC_SHELF = ('bg_015', 1, '6560783fe0d84f6f5a330f080c35130de350f01137329d7bb3dcd88f4a96bba5')
 GALLERY = {
-    'EE': (24, '6e86e5aa1a2660e040a86d830f5939903aa338c3119cc922842b9bc97433b2cd'),
-    'EER': (40, 'ed2e09c1534c98c795537ff074d4cee91c24804c07edb832d037c055583024a1'),
+    'EE': (38, '4f1d33ceff87664616d644e293b1a640ce68ed0718ec5e20081a5103b3405b41'),
+    'EER': (42, 'cedd5b15f21c79649bac65f67a06ba1070332af7c19fe3b987b357c9e03b521a'),
+}
+SCENE = 'root/assets/data_spec/adv/game/'
+THUMBNAILS = 'bg/cg鑑賞モードサムネイル/'
+# Independent of the JS allowlist. Includes every reviewed view, extension and placement
+# file, so dropping a file AND its registration or putting the original back fails too.
+SCENE_REVIEW = {
+    'EE': (460, '7e217678985d494c07aa230b58bb459dc8c897bee074acaac52d49ee6942d469'),
+    'EER': (487, 'c53bac95715a055378e5459a32e6aefd1ea6aa7a76dd0ec25fed3b95430cdde3'),
+    'AEC+': (92, '497c88e5b9e0d45ac9772c624abe4a1f1aca8ff1fa097190b9324eefc4c1f72a'),
 }
 
 
@@ -73,6 +82,51 @@ class Component:
             require(uri.endswith('.webp'), uri)
             image = self.data('root/' + uri[:-5] + '_ck.webp')
             require(image[:4] == b'RIFF' and image[8:12] == b'WEBP', 'invalid CG: ' + uri)
+
+    def scene_members(self):
+        return {k for k in self.files if k.startswith(SCENE) and k.endswith(('.webp', '.png', '.xml'))}
+
+    def scene_art(self, edition):
+        members = self.scene_members()
+        count, expected = SCENE_REVIEW[edition]
+        require(len(members) == count, f'{edition}: expected {count} scene members, got {len(members)}')
+        checked = []
+        for name in sorted(members):
+            data = self.data(name)
+            if name.endswith('.xml'):
+                require(name[:-4] + '.webp' in members, 'orphan placement: ' + name)
+                require(ET.fromstring(data).tag == 'image', 'unexpected placement: ' + name)
+            checked.append(name + ' ' + hashlib.sha256(data).hexdigest())
+        require(digest(checked) == expected, f'{edition}: review scene artwork and placement changes')
+
+    def scene_routes(self, edition):
+        script = self.data('game/age2-cn.js').decode('utf-8-sig')
+        routes = set()
+        for group in ('SCENE', 'STAFFROLL'):
+            matches = re.findall(r'^const KIMINOZO_' + group + r'_ASSETS=(\[.*\]);', script, re.M)
+            require(len(matches) == 1, 'missing or multiple resource lists: ' + group)
+            for key in json.loads(matches[0]):
+                require(key not in routes, 'repeated route: ' + key)
+                kind = key.partition('/')[0]
+                allowed = ('staffroll',) if group == 'STAFFROLL' else ('bg', 'chr', 'pattern')
+                require(kind in allowed and key == key.lower() and '\\' not in key, 'bad route: ' + key)
+                routes.add(key)
+        images = set()
+        for name in self.scene_members():
+            if name.endswith('.xml'):
+                continue
+            match = re.fullmatch(r'(.+)_ck(?:!\d+)?\.(?:webp|png)', name[len(SCENE):])
+            require(match is not None, 'nonlocalized scene member: ' + name)
+            images.add(match.group(1))
+        require(not images - routes, 'missing route: ' + ', '.join(sorted(images - routes)[:3]))
+        require(not routes - images, 'missing image: ' + ', '.join(sorted(routes - images)[:3]))
+        if edition == 'EER':
+            tables = re.findall(r'^const kiminozoGalleryThumbnails = new Set\((\[.*\])\);', script, re.M)
+            require(len(tables) == 1, 'missing or repeated EER thumbnail list')
+            names = json.loads(tables[0])
+            expected = {SCENE[5:] + k + '.webp' for k in images if k.startswith(THUMBNAILS)}
+            require(set(names) == expected and len(names) == len(expected), 'review EER thumbnail routes')
+            require('!kiminozoGalleryThumbnails.has(relative)' in script, 'thumbnail list unused')
 
     def empty_slots(self, edition):
         script = self.data('game/age2-cn.js').decode('utf-8-sig')
@@ -149,6 +203,7 @@ def run(stage):
             tests.extend([('KZ-03', component.gallery, (edition,)), ('KZ-06', component.empty_slots, (edition,))])
         tests.extend([('KZ-07', component.runtime_fix, ('exit',)), ('KZ-08', component.runtime_fix, ('window',))])
         tests.append(('KZ-09', component.window_title, ()))
+        tests.extend([('KZ-10', component.scene_routes, (edition,)), ('KZ-11', component.scene_art, (edition,))])
         for code, check, args in tests:
             detail = ''
             try:
