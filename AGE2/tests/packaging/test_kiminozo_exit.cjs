@@ -6,8 +6,12 @@ const path = require('node:path');
 const script = fs.readFileSync(path.join(__dirname, '../../runtime/hooks/kiminozo_exit.js'), 'utf8');
 
 const modules = ['RTSSVkLayer64.dll', 'dxilconv.dll'];
+// Model a game session that ends after 30 minutes.
+const sessionMs = 30 * 60 * 1000;
+const polls = 120 + (sessionMs - 30000) / 2000;
 function run(game, appearsAt, platform = 'windows', hasApi = true) {
   const queue = [];
+  let elapsed = 0;
   const calls = [0, 0], references = [0, 0];
   vm.runInNewContext(script, {
     CONFIG: {game},
@@ -37,26 +41,27 @@ function run(game, appearsAt, platform = 'windows', hasApi = true) {
       };
     },
     setTimeout(fn, ms) {
-      assert.equal(ms, 250);
+      assert.equal(ms, elapsed < 30000 ? 250 : 2000);
       assert.equal(queue.length, 0);
-      queue.push(fn);
+      assert.ok(references.includes(0), 'stop when both modules are retained');
+      if (elapsed + ms <= sessionMs) queue.push(() => { elapsed += ms; fn(); });
     }
   });
   assert.deepEqual(calls, [0, 0], 'do not block startup');
   let ticks = 0;
   while (queue.length) {
-    assert.ok(++ticks <= 120, 'stop even when modules are absent');
+    assert.ok(++ticks <= polls, 'at most one outstanding timer');
     queue.shift()();
   }
   return [calls, references, ticks];
 }
 const inactive = [[0, 0], [0, 0], 0];
 for (const game of ['kiminozs', 'kiminoaz']) {
-  for (const layer of [1, 19, 120, Infinity]) {
-    for (const converter of [1, 25, 120, Infinity]) {
+  for (const layer of [1, 19, 120, 121, 302, polls, Infinity]) {
+    for (const converter of [1, 25, 120, 121, 887, polls, Infinity]) {
       const times = [layer, converter];
-      const calls = times.map(t => Math.min(t, 120));
-      assert.deepEqual(run(game, times), [calls, times.map(t => Number(t <= 120)), Math.max(...calls)]);
+      const calls = times.map(t => Math.min(t, polls));
+      assert.deepEqual(run(game, times), [calls, times.map(t => Number(t <= polls)), Math.max(...calls)]);
     }
   }
   assert.deepEqual(run(game, [1, 1], 'windows', false), inactive);

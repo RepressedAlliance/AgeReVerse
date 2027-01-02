@@ -11,11 +11,14 @@
   let pending = ['RTSSVkLayer64.dll', 'dxilconv.dll'].map(name => Memory.allocUtf16String(name));
   const result = Memory.alloc(Process.pointerSize);
 
-  // Both modules can load after the startup script, independently of each other.
-  let remaining = 120;
+  // A first movie or a late overlay can load a module well after the title screen.
+  // Keep the startup interval for 30 seconds, then check only missing modules.
+  let startupChecks = 120;
   function check() {
     pending = pending.filter(name => !acquire(0, name, result));
-    if (pending.length && --remaining > 0) setTimeout(check, 250);
+    if (!pending.length) return;
+    if (startupChecks > 0) startupChecks--;
+    setTimeout(check, startupChecks ? 250 : 2000);
   }
   setTimeout(check, 250);
 })();
